@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2200" height="2100" viewBox="0 0 2200 2100" role="img">
+<rect x="0" y="0" width="2200" height="2100" fill="#F4F7FA"/>
+<text x="72" y="42" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" text-anchor="start" dominant-baseline="hanging">Perubahan nilai menurut kabupaten/kota</text>
+<text x="74" y="100" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="hanging">Nilai akhir 2025 dikurangi nilai awal 2021 • perubahan kemiskinan dalam poin persentase</text>
+<line x1="72" y1="151" x2="2128" y2="151" stroke="#D7E0E8" stroke-width="2"/>
+<text x="74" y="166" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">Perubahan indikator bersifat deskriptif dan tidak mengidentifikasi sebab atau dampak kebijakan.</text>
+<rect x="72" y="205" width="2056" height="570" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="223" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="hanging">Kemiskinan • perubahan absolut 2021–2025</text>
+<text x="100" y="257" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">Satuan perubahan: poin persentase • garis tegak = nol</text>
+<line x1="1222.5" y1="305" x2="1222.5" y2="740" stroke="#102B46" stroke-width="3"/>
+<line x1="520" y1="305" x2="520" y2="740" stroke="#D7E0E8" stroke-width="1"/>
+<text x="520" y="745" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-5,02</text>
+<line x1="871.25" y1="305" x2="871.25" y2="740" stroke="#D7E0E8" stroke-width="1"/>
+<text x="871.25" y="745" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-2,51</text>
+<text x="1222.5" y="745" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,00</text>
+<line x1="1573.75" y1="305" x2="1573.75" y2="740" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1573.75" y="745" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2,51</text>
+<line x1="1925" y1="305" x2="1925" y2="740" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1925" y="745" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">5,02</text>
+<text x="105" y="307" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesawaran</text>
+<line x1="1222.5" y1="317" x2="637.083333333333" y2="317" stroke="#2875B8" stroke-width="4"/>
+<circle cx="637.083333333333" cy="317" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="625.083333333333" y="307" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-4,18</text>
+<text x="105" y="336" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Utara</text>
+<line x1="1222.5" y1="346" x2="683.300438596491" y2="346" stroke="#2875B8" stroke-width="4"/>
+<circle cx="683.300438596491" cy="346" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="671.300438596491" y="336" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-3,85</text>
+<text x="105" y="365" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Way Kanan</text>
+<line x1="1222.5" y1="375" x2="700.106658692185" y2="375" stroke="#2875B8" stroke-width="4"/>
+<circle cx="700.106658692185" cy="375" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="688.106658692185" y="365" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-3,73</text>
+<text x="105" y="394" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Timur</text>
+<line x1="1222.5" y1="404" x2="812.14812599681" y2="404" stroke="#2875B8" stroke-width="4"/>
+<circle cx="812.14812599681" cy="404" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="800.14812599681" y="394" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,93</text>
+<text x="105" y="423" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Barat</text>
+<line x1="1222.5" y1="433" x2="817.750199362041" y2="433" stroke="#2875B8" stroke-width="4"/>
+<circle cx="817.750199362041" cy="433" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="805.750199362041" y="423" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,89</text>
+<text x="105" y="452" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesisir Barat</text>
+<line x1="1222.5" y1="462" x2="847.161084529506" y2="462" stroke="#2875B8" stroke-width="4"/>
+<circle cx="847.161084529506" cy="462" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="835.161084529506" y="452" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,68</text>
+<text x="105" y="481" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pringsewu</text>
+<line x1="1222.5" y1="491" x2="870.969896331738" y2="491" stroke="#2875B8" stroke-width="4"/>
+<circle cx="870.969896331738" cy="491" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="858.969896331738" y="481" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,51</text>
+<text x="105" y="510" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Metro</text>
+<line x1="1222.5" y1="520" x2="873.770933014354" y2="520" stroke="#2875B8" stroke-width="4"/>
+<circle cx="873.770933014354" cy="520" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="861.770933014354" y="510" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,49</text>
+<text x="105" y="539" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Tengah</text>
+<line x1="1222.5" y1="549" x2="886.375598086124" y2="549" stroke="#2875B8" stroke-width="4"/>
+<circle cx="886.375598086124" cy="549" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="874.375598086124" y="539" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,40</text>
+<text x="105" y="568" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Bandar Lampung</text>
+<line x1="1222.5" y1="578" x2="919.988038277512" y2="578" stroke="#2875B8" stroke-width="4"/>
+<circle cx="919.988038277512" cy="578" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="907.988038277512" y="568" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,16</text>
+<text x="105" y="597" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Selatan</text>
+<line x1="1222.5" y1="607" x2="922.789074960127" y2="607" stroke="#2875B8" stroke-width="4"/>
+<circle cx="922.789074960127" cy="607" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="910.789074960127" y="597" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,14</text>
+<text x="105" y="626" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang</text>
+<line x1="1222.5" y1="636" x2="924.189593301435" y2="636" stroke="#2875B8" stroke-width="4"/>
+<circle cx="924.189593301435" cy="636" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="912.189593301435" y="626" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-2,13</text>
+<text x="105" y="655" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tanggamus</text>
+<line x1="1222.5" y1="665" x2="983.011363636364" y2="665" stroke="#2875B8" stroke-width="4"/>
+<circle cx="983.011363636364" cy="665" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="971.011363636364" y="655" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-1,71</text>
+<text x="105" y="684" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Mesuji</text>
+<line x1="1222.5" y1="694" x2="995.616028708134" y2="694" stroke="#2875B8" stroke-width="4"/>
+<circle cx="995.616028708134" cy="694" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="983.616028708134" y="684" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-1,62</text>
+<text x="105" y="713" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang Barat</text>
+<line x1="1222.5" y1="723" x2="998.417065390749" y2="723" stroke="#2875B8" stroke-width="4"/>
+<circle cx="998.417065390749" cy="723" r="6" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="986.417065390749" y="713" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end" dominant-baseline="hanging">-1,60</text>
+<rect x="72" y="793" width="2056" height="570" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="811" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="hanging">RLS Metode Baru • perubahan absolut 2021–2025</text>
+<text x="100" y="845" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">Satuan perubahan: tahun • garis tegak = nol</text>
+<line x1="1222.5" y1="893" x2="1222.5" y2="1328" stroke="#102B46" stroke-width="3"/>
+<line x1="520" y1="893" x2="520" y2="1328" stroke="#D7E0E8" stroke-width="1"/>
+<text x="520" y="1333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,83</text>
+<line x1="871.25" y1="893" x2="871.25" y2="1328" stroke="#D7E0E8" stroke-width="1"/>
+<text x="871.25" y="1333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,41</text>
+<text x="1222.5" y="1333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,00</text>
+<line x1="1573.75" y1="893" x2="1573.75" y2="1328" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1573.75" y="1333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,41</text>
+<line x1="1925" y1="893" x2="1925" y2="1328" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1925" y="1333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,83</text>
+<text x="105" y="895" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Timur</text>
+<line x1="1222.5" y1="905" x2="1807.91666666667" y2="905" stroke="#16865A" stroke-width="4"/>
+<circle cx="1807.91666666667" cy="905" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1819.91666666667" y="895" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,69</text>
+<text x="105" y="924" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Tengah</text>
+<line x1="1222.5" y1="934" x2="1714.58937198068" y2="934" stroke="#16865A" stroke-width="4"/>
+<circle cx="1714.58937198068" cy="934" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1726.58937198068" y="924" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,58</text>
+<text x="105" y="953" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesisir Barat</text>
+<line x1="1222.5" y1="963" x2="1706.10507246377" y2="963" stroke="#16865A" stroke-width="4"/>
+<circle cx="1706.10507246377" cy="963" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1718.10507246377" y="953" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,57</text>
+<text x="105" y="982" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Barat</text>
+<line x1="1222.5" y1="992" x2="1646.71497584541" y2="992" stroke="#16865A" stroke-width="4"/>
+<circle cx="1646.71497584541" cy="992" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1658.71497584541" y="982" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,50</text>
+<text x="105" y="1011" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang Barat</text>
+<line x1="1222.5" y1="1021" x2="1578.84057971014" y2="1021" stroke="#16865A" stroke-width="4"/>
+<circle cx="1578.84057971014" cy="1021" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1590.84057971014" y="1011" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,42</text>
+<text x="105" y="1040" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang</text>
+<line x1="1222.5" y1="1050" x2="1519.45048309179" y2="1050" stroke="#16865A" stroke-width="4"/>
+<circle cx="1519.45048309179" cy="1050" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1531.45048309179" y="1040" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,35</text>
+<text x="105" y="1069" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pringsewu</text>
+<line x1="1222.5" y1="1079" x2="1502.48188405797" y2="1079" stroke="#16865A" stroke-width="4"/>
+<circle cx="1502.48188405797" cy="1079" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1514.48188405797" y="1069" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,33</text>
+<text x="105" y="1098" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesawaran</text>
+<line x1="1222.5" y1="1108" x2="1477.02898550725" y2="1108" stroke="#16865A" stroke-width="4"/>
+<circle cx="1477.02898550725" cy="1108" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1489.02898550725" y="1098" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,30</text>
+<text x="105" y="1127" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tanggamus</text>
+<line x1="1222.5" y1="1137" x2="1468.54468599034" y2="1137" stroke="#16865A" stroke-width="4"/>
+<circle cx="1468.54468599034" cy="1137" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1480.54468599034" y="1127" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,29</text>
+<text x="105" y="1156" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Utara</text>
+<line x1="1222.5" y1="1166" x2="1468.54468599034" y2="1166" stroke="#16865A" stroke-width="4"/>
+<circle cx="1468.54468599034" cy="1166" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1480.54468599034" y="1156" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,29</text>
+<text x="105" y="1185" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Selatan</text>
+<line x1="1222.5" y1="1195" x2="1460.06038647343" y2="1195" stroke="#16865A" stroke-width="4"/>
+<circle cx="1460.06038647343" cy="1195" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1472.06038647343" y="1185" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,28</text>
+<text x="105" y="1214" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Metro</text>
+<line x1="1222.5" y1="1224" x2="1409.15458937198" y2="1224" stroke="#16865A" stroke-width="4"/>
+<circle cx="1409.15458937198" cy="1224" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1421.15458937198" y="1214" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,22</text>
+<text x="105" y="1243" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Mesuji</text>
+<line x1="1222.5" y1="1253" x2="1409.15458937198" y2="1253" stroke="#16865A" stroke-width="4"/>
+<circle cx="1409.15458937198" cy="1253" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1421.15458937198" y="1243" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,22</text>
+<text x="105" y="1272" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Way Kanan</text>
+<line x1="1222.5" y1="1282" x2="1392.18599033816" y2="1282" stroke="#16865A" stroke-width="4"/>
+<circle cx="1392.18599033816" cy="1282" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1404.18599033816" y="1272" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,20</text>
+<text x="105" y="1301" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Bandar Lampung</text>
+<line x1="1222.5" y1="1311" x2="1358.24879227053" y2="1311" stroke="#16865A" stroke-width="4"/>
+<circle cx="1358.24879227053" cy="1311" r="6" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1370.24879227053" y="1301" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,16</text>
+<rect x="72" y="1381" width="2056" height="570" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="1399" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start" dominant-baseline="hanging">UHH LF SP2020 • perubahan absolut 2021–2025</text>
+<text x="100" y="1433" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">Satuan perubahan: tahun • garis tegak = nol</text>
+<line x1="1222.5" y1="1481" x2="1222.5" y2="1916" stroke="#102B46" stroke-width="3"/>
+<line x1="520" y1="1481" x2="520" y2="1916" stroke="#D7E0E8" stroke-width="1"/>
+<text x="520" y="1921" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-1,36</text>
+<line x1="871.25" y1="1481" x2="871.25" y2="1916" stroke="#D7E0E8" stroke-width="1"/>
+<text x="871.25" y="1921" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,68</text>
+<text x="1222.5" y="1921" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,00</text>
+<line x1="1573.75" y1="1481" x2="1573.75" y2="1916" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1573.75" y="1921" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,68</text>
+<line x1="1925" y1="1481" x2="1925" y2="1916" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1925" y="1921" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">1,36</text>
+<text x="105" y="1483" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Metro</text>
+<line x1="1222.5" y1="1493" x2="1807.91666666667" y2="1493" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1807.91666666667" cy="1493" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1819.91666666667" y="1483" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">1,13</text>
+<text x="105" y="1512" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Bandar Lampung</text>
+<line x1="1222.5" y1="1522" x2="1776.83259587021" y2="1522" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1776.83259587021" cy="1522" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1788.83259587021" y="1512" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">1,07</text>
+<text x="105" y="1541" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Selatan</text>
+<line x1="1222.5" y1="1551" x2="1735.38716814159" y2="1551" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1735.38716814159" cy="1551" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1747.38716814159" y="1541" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,99</text>
+<text x="105" y="1570" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Timur</text>
+<line x1="1222.5" y1="1580" x2="1730.20648967552" y2="1580" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1730.20648967552" cy="1580" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1742.20648967552" y="1570" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,98</text>
+<text x="105" y="1599" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pringsewu</text>
+<line x1="1222.5" y1="1609" x2="1709.48377581121" y2="1609" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1709.48377581121" cy="1609" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1721.48377581121" y="1599" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,94</text>
+<text x="105" y="1628" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang Barat</text>
+<line x1="1222.5" y1="1638" x2="1704.30309734513" y2="1638" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1704.30309734513" cy="1638" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1716.30309734513" y="1628" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,93</text>
+<text x="105" y="1657" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Way Kanan</text>
+<line x1="1222.5" y1="1667" x2="1678.39970501475" y2="1667" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1678.39970501475" cy="1667" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1690.39970501475" y="1657" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,88</text>
+<text x="105" y="1686" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tanggamus</text>
+<line x1="1222.5" y1="1696" x2="1678.39970501475" y2="1696" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1678.39970501475" cy="1696" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1690.39970501475" y="1686" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,88</text>
+<text x="105" y="1715" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Tengah</text>
+<line x1="1222.5" y1="1725" x2="1678.39970501475" y2="1725" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1678.39970501475" cy="1725" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1690.39970501475" y="1715" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,88</text>
+<text x="105" y="1744" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Utara</text>
+<line x1="1222.5" y1="1754" x2="1673.21902654867" y2="1754" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1673.21902654867" cy="1754" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1685.21902654867" y="1744" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,87</text>
+<text x="105" y="1773" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Tulang Bawang</text>
+<line x1="1222.5" y1="1783" x2="1662.85766961652" y2="1783" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1662.85766961652" cy="1783" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1674.85766961652" y="1773" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,85</text>
+<text x="105" y="1802" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesawaran</text>
+<line x1="1222.5" y1="1812" x2="1636.95427728614" y2="1812" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1636.95427728614" cy="1812" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1648.95427728614" y="1802" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,80</text>
+<text x="105" y="1831" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Lampung Barat</text>
+<line x1="1222.5" y1="1841" x2="1621.41224188791" y2="1841" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1621.41224188791" cy="1841" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1633.41224188791" y="1831" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,77</text>
+<text x="105" y="1860" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Mesuji</text>
+<line x1="1222.5" y1="1870" x2="1616.23156342183" y2="1870" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1616.23156342183" cy="1870" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1628.23156342183" y="1860" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,76</text>
+<text x="105" y="1889" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start" dominant-baseline="hanging">Pesisir Barat</text>
+<line x1="1222.5" y1="1899" x2="1611.05088495575" y2="1899" stroke="#8A5A0A" stroke-width="4"/>
+<circle cx="1611.05088495575" cy="1899" r="6" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1623.05088495575" y="1889" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start" dominant-baseline="hanging">0,75</text>
+<line x1="72" y1="2028" x2="2128" y2="2028" stroke="#D7E0E8" stroke-width="1"/>
+<text x="74" y="2046" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="hanging">Sumber: data/analysis/regional_growth.csv. Perubahan kemiskinan = poin persentase; RLS dan UHH LF SP2020 = tahun. Urutan wilayah mengikuti perubahan indikator pada panel masing-masing.</text>
+</svg>

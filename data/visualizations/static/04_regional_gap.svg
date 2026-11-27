@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1530" viewBox="0 0 1900 1530" role="img">
+<rect x="0" y="0" width="1900" height="1530" fill="#F4F7FA"/>
+<text x="72" y="42" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" text-anchor="start" dominant-baseline="hanging">Rentang nilai antarwilayah</text>
+<text x="74" y="100" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="hanging">Selisih maksimum dan minimum dari 15 kabupaten/kota setiap tahun • 2021–2025</text>
+<line x1="72" y1="151" x2="1828" y2="151" stroke="#D7E0E8" stroke-width="2"/>
+<text x="74" y="166" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start" dominant-baseline="hanging">Rentang ini deskriptif, bukan ukuran ketimpangan formal.</text>
+<rect x="72" y="205" width="1756" height="385" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="223" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="hanging">Kemiskinan • rentang antarwilayah (poin persentase)</text>
+<line x1="280" y1="507" x2="1600" y2="507" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="498" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">0,00</text>
+<line x1="280" y1="435.333333333333" x2="1600" y2="435.333333333333" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="426.333333333333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">4,96</text>
+<line x1="280" y1="363.666666666667" x2="1600" y2="363.666666666667" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="354.666666666667" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">9,91</text>
+<line x1="280" y1="292" x2="1600" y2="292" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="283" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">14,87</text>
+<line x1="280" y1="332.20325203252" x2="610" y2="339.721391730046" stroke="#2875B8" stroke-width="5"/>
+<line x1="610" y1="339.721391730046" x2="940" y2="356.058887611209" stroke="#2875B8" stroke-width="5"/>
+<line x1="940" y1="356.058887611209" x2="1270" y2="353.601034248556" stroke="#2875B8" stroke-width="5"/>
+<line x1="1270" y1="353.601034248556" x2="1600" y2="364.444504966141" stroke="#2875B8" stroke-width="5"/>
+<polygon points="280,325.20325203252 287,332.20325203252 280,339.20325203252 273,332.20325203252" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="280" y="305.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">12,09</text>
+<text x="280" y="520" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2021</text>
+<polygon points="610,332.721391730046 617,339.721391730046 610,346.721391730046 603,339.721391730046" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="610" y="312.721391730046" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">11,57</text>
+<text x="610" y="520" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2022</text>
+<polygon points="940,349.058887611209 947,356.058887611209 940,363.058887611209 933,356.058887611209" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="940" y="329.058887611209" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">10,44</text>
+<text x="940" y="520" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2023</text>
+<polygon points="1270,346.601034248556 1277,353.601034248556 1270,360.601034248556 1263,353.601034248556" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="1270" y="326.601034248556" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">10,61</text>
+<text x="1270" y="520" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2024</text>
+<polygon points="1600,357.444504966141 1607,364.444504966141 1600,371.444504966141 1593,364.444504966141" fill="#2875B8" stroke="#102B46" stroke-width="2"/>
+<text x="1600" y="337.444504966141" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">9,86</text>
+<text x="1600" y="520" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2025</text>
+<rect x="72" y="607" width="1756" height="385" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="625" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="hanging">RLS Metode Baru • rentang antarwilayah (tahun)</text>
+<line x1="280" y1="909" x2="1600" y2="909" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="900" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">0,00</text>
+<line x1="280" y1="837.333333333333" x2="1600" y2="837.333333333333" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="828.333333333333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">1,59</text>
+<line x1="280" y1="765.666666666667" x2="1600" y2="765.666666666667" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="756.666666666667" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">3,19</text>
+<line x1="280" y1="694" x2="1600" y2="694" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="685" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">4,78</text>
+<line x1="280" y1="734.20325203252" x2="610" y2="734.20325203252" stroke="#16865A" stroke-width="5"/>
+<line x1="610" y1="734.20325203252" x2="940" y2="734.20325203252" stroke="#16865A" stroke-width="5"/>
+<line x1="940" y1="734.20325203252" x2="1270" y2="738.247392730997" stroke="#16865A" stroke-width="5"/>
+<line x1="1270" y1="738.247392730997" x2="1600" y2="734.20325203252" stroke="#16865A" stroke-width="5"/>
+<polygon points="280,727.20325203252 287,734.20325203252 280,741.20325203252 273,734.20325203252" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="280" y="707.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">3,89</text>
+<text x="280" y="922" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2021</text>
+<polygon points="610,727.20325203252 617,734.20325203252 610,741.20325203252 603,734.20325203252" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="610" y="707.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">3,89</text>
+<text x="610" y="922" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2022</text>
+<polygon points="940,727.20325203252 947,734.20325203252 940,741.20325203252 933,734.20325203252" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="940" y="707.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">3,89</text>
+<text x="940" y="922" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2023</text>
+<polygon points="1270,731.247392730997 1277,738.247392730997 1270,745.247392730997 1263,738.247392730997" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1270" y="711.247392730997" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">3,80</text>
+<text x="1270" y="922" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2024</text>
+<polygon points="1600,727.20325203252 1607,734.20325203252 1600,741.20325203252 1593,734.20325203252" fill="#16865A" stroke="#102B46" stroke-width="2"/>
+<text x="1600" y="707.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">3,89</text>
+<text x="1600" y="922" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2025</text>
+<rect x="72" y="1009" width="1756" height="385" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="1027" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start" dominant-baseline="hanging">UHH LF SP2020 • rentang antarwilayah (tahun)</text>
+<line x1="280" y1="1311" x2="1600" y2="1311" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="1302" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">0,00</text>
+<line x1="280" y1="1239.33333333333" x2="1600" y2="1239.33333333333" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="1230.33333333333" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">0,70</text>
+<line x1="280" y1="1167.66666666667" x2="1600" y2="1167.66666666667" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="1158.66666666667" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">1,39</text>
+<line x1="280" y1="1096" x2="1600" y2="1096" stroke="#D7E0E8" stroke-width="1"/>
+<text x="264" y="1087" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="end" dominant-baseline="hanging">2,09</text>
+<line x1="280" y1="1174.24725011956" x2="610" y2="1171.16260162602" stroke="#8A5A0A" stroke-width="5"/>
+<line x1="610" y1="1171.16260162602" x2="940" y2="1163.96508847441" stroke="#8A5A0A" stroke-width="5"/>
+<line x1="940" y1="1163.96508847441" x2="1270" y2="1153.68292682927" stroke="#8A5A0A" stroke-width="5"/>
+<line x1="1270" y1="1153.68292682927" x2="1600" y2="1136.20325203252" stroke="#8A5A0A" stroke-width="5"/>
+<polygon points="280,1167.24725011956 287,1174.24725011956 280,1181.24725011956 273,1174.24725011956" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="280" y="1147.24725011956" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">1,33</text>
+<text x="280" y="1324" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2021</text>
+<polygon points="610,1164.16260162602 617,1171.16260162602 610,1178.16260162602 603,1171.16260162602" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="610" y="1144.16260162602" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">1,36</text>
+<text x="610" y="1324" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2022</text>
+<polygon points="940,1156.96508847441 947,1163.96508847441 940,1170.96508847441 933,1163.96508847441" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="940" y="1136.96508847441" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">1,43</text>
+<text x="940" y="1324" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2023</text>
+<polygon points="1270,1146.68292682927 1277,1153.68292682927 1270,1160.68292682927 1263,1153.68292682927" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1270" y="1126.68292682927" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">1,53</text>
+<text x="1270" y="1324" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2024</text>
+<polygon points="1600,1129.20325203252 1607,1136.20325203252 1600,1143.20325203252 1593,1136.20325203252" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1600" y="1109.20325203252" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle" dominant-baseline="hanging">1,70</text>
+<text x="1600" y="1324" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle" dominant-baseline="hanging">2025</text>
+<line x1="72" y1="1458" x2="1828" y2="1458" stroke="#D7E0E8" stroke-width="1"/>
+<text x="74" y="1476" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="hanging">Sumber: data/analysis/regional_gap.csv. Definisi: nilai maksimum dikurangi nilai minimum pada 15 kabupaten/kota untuk tahun yang sama.</text>
+</svg>

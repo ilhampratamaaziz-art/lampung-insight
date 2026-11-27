@@ -1,0 +1,56 @@
+{
+  "name": "lampung-insight-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lampung Insight — Independent Regional Data Visualization Platform (Web Foundation)",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "data:prepare": "node scripts/prepare-data.mjs",
+    "data:validate": "node scripts/validate-data.mjs",
+    "test:data": "node scripts/run-data-tests.mjs",
+    "test:unit": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test tests/e2e",
+    "test:a11y": "playwright test tests/a11y",
+    "test:all": "npm run test:data && npm run test:coverage && npm run test:e2e && npm run test:a11y",
+    "audit:lighthouse": "node scripts/run-lighthouse-audit.mjs",
+    "build": "npm run data:prepare && npm run data:validate && next build",
+    "build:functions": "wrangler pages functions build ../functions --outdir=../.wrangler/functions-dist --build-output-directory=out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "typecheck:functions": "tsc -p ../functions/tsconfig.json --noEmit",
+    "check": "npm run data:prepare && npm run data:validate && npm run test:data && npm run test:coverage && npm run typecheck && npm run lint && npm run build"
+  },
+  "dependencies": {
+    "echarts": "6.1.0",
+    "leaflet": "1.9.4",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/leaflet": "1.9.23",
+    "@types/node": "^22.0.0",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "9.39.5",
+    "eslint-config-next": "16.4.6",
+    "jsdom": "^31.0.1",
+    "lighthouse": "^13.6.0",
+    "postcss": "8.5.33",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  }
+}

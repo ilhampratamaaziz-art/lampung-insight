@@ -1,0 +1,23 @@
+input_file,object_or_layer,field_or_property,data_type,record_count,non_empty_count,unique_count,sample_or_domain,audit_status
+data/processed/lampung_insight_dataset.csv,CSV Table,kabupaten_kota,string,225,225,15,Bandar Lampung; Lampung Barat; Lampung Selatan; Lampung Tengah; Lampung Timur,PASS
+data/processed/lampung_insight_dataset.csv,CSV Table,tahun,integer_year,225,225,5,2021; 2022; 2023; 2024; 2025,PASS
+data/processed/lampung_insight_dataset.csv,CSV Table,indikator,string,225,225,3,Persentase Penduduk Miskin; Rata-rata Lama Sekolah (Metode Baru); Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),PASS
+data/processed/lampung_insight_dataset.csv,CSV Table,nilai,decimal_numeric,225,225,200,10.10; 10.11; 10.28; 10.37; 10.43,PASS
+data/processed/lampung_insight_dataset.csv,CSV Table,satuan,string,225,225,2,persen; tahun,PASS
+data/processed/lampung_insight_dataset.csv,CSV Table,sumber,string,225,225,3,"BPS Web API (domain_id=1800, var_id=36); BPS Web API, domain 1800, var_id 241, metode LF SP2020; BPS Web API, domain 1800, var_id 243",PASS
+data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson,"Feature.properties (MultiPolygon, EPSG:4326, period=2025_1)",kdprov,string,15,15,1,18,PASS
+data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson,"Feature.properties (MultiPolygon, EPSG:4326, period=2025_1)",kdkab,string,15,15,15,01; 02; 03; 04; 05,PASS
+data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson,"Feature.properties (MultiPolygon, EPSG:4326, period=2025_1)",nmprov,string,15,15,1,LAMPUNG,PASS
+data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson,"Feature.properties (MultiPolygon, EPSG:4326, period=2025_1)",nmkab,string,15,15,15,BANDAR LAMPUNG; LAMPUNG BARAT; LAMPUNG SELATAN; LAMPUNG TENGAH; LAMPUNG TIMUR,PASS
+data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson,Feature.id (GeoServer layer & period identifier),id,string,15,15,15,kabupaten_2025_1.fid--7fa9a383_1a214461f60_-6747,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,source_region_name,string,15,15,15,BANDAR LAMPUNG; LAMPUNG BARAT; LAMPUNG SELATAN; LAMPUNG TENGAH,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,bps_region_name,string,15,15,15,Bandar Lampung; Lampung Barat; Lampung Selatan; Lampung Tengah,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,mapping_rule,string,15,15,15,exact_bps_code_1801_case_normalized; exact_bps_code_1802_case_normalized; exact_bps_code_1803_case_normalized; exact_bps_code_1804_case_normalized,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,verification_status,string,15,15,1,VERIFIED_EXACT_CODE_AND_OFFICIAL_CROSSWALK,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,bps_kabkota_code,string,15,15,15,1801; 1802; 1803; 1804,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,source_kdprov,string,15,15,1,18,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,source_kdkab,string,15,15,15,01; 02; 03; 04,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,kemendagri_pum_code,string,15,15,15,18.01; 18.02; 18.03; 18.04,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,kemendagri_official_name,string,15,15,15,KABUPATEN LAMPUNG BARAT; KABUPATEN LAMPUNG SELATAN; KABUPATEN LAMPUNG TENGAH; KABUPATEN LAMPUNG TIMUR,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,bps_relasi_official_name,string,15,15,15,KAB. LAMPUNG BARAT; KAB. LAMPUNG SELATAN; KAB. LAMPUNG TENGAH; KAB. LAMPUNG TIMUR,PASS
+data/processed/geospatial/region_name_mapping.csv,Crosswalk CSV,target_administrative_name,string,15,15,15,Kota Bandar Lampung; Kota Metro; Lampung Barat; Lampung Selatan,PASS

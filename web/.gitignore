@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js build & static export outputs
+.next/
+out/
+
+# Test & QA artifacts
+coverage/
+playwright-report/
+test-results/
+
+# TypeScript build cache & generated env types
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment files (never commit secrets)
+.env
+.env.*
+!.env.example
+
+# Logs & temporary files
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,36 @@
+// =============================================================================
+// REFERENCE ONLY — NOT AUTO-LOADED BY WRANGLER OR CLOUDFLARE PAGES DASHBOARD
+// =============================================================================
+// This template documents optional local/future Cloudflare configuration.
+// Do NOT rename to `wrangler.jsonc` until your Cloudflare Pages project name,
+// account, custom domain, and Dashboard settings are confirmed, because a
+// `wrangler.jsonc` containing `pages_build_output_dir` becomes Cloudflare's
+// authoritative source of truth for Pages project configuration.
+//
+// For local development right now, use CLI flags directly (no production config
+// file needed):
+//   cd lampung-insight
+//   ./web/node_modules/.bin/wrangler pages dev web/out
+//
+// If you later adopt Wrangler config-as-code after verifying your Dashboard:
+// 1. Replace `<YOUR_CLOUDFLARE_PAGES_PROJECT_NAME>` with your real project name.
+// 2. Reconcile `pages_build_output_dir` with Dashboard Settings -> Builds.
+// 3. Provision GEMINI_API_KEY and GROQ_API_KEY as Encrypted Secrets in Dashboard.
+// 4. Note: `ratelimits` binding is approximate per-location (per-PoP), NOT a
+//    strict global distributed quota across all Cloudflare data centers.
+{
+  "$schema": "./web/node_modules/wrangler/config-schema.json",
+  "name": "<YOUR_CLOUDFLARE_PAGES_PROJECT_NAME>",
+  "compatibility_date": "2026-01-01",
+  "pages_build_output_dir": "web/out",
+  "ratelimits": [
+    {
+      "name": "AI_RATE_LIMITER",
+      "namespace_id": "1001",
+      "simple": {
+        "limit": 20,
+        "period": 60
+      }
+    }
+  ]
+}

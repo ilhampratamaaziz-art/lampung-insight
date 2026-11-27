@@ -1,0 +1,93 @@
+import type { ReactNode } from "react";
+import { Card } from "@/components/ui";
+import { ChartHeader } from "@/components/charts/ChartHeader";
+import type { IndicatorAccent } from "@/types/ui.types";
+
+export interface ChartContainerProps {
+  readonly title: string;
+  readonly subtitle: string;
+  readonly unitLabel: string;
+  readonly periodLabel: string;
+  readonly sourceAttribution: string;
+  readonly accent?: IndicatorAccent;
+  readonly methodBadge?: string;
+  readonly scaleDisclosure?: string;
+  readonly controls?: ReactNode;
+  readonly contextualNote?: string;
+  readonly accessibleSummary?: string;
+  readonly accessibleTable?: ReactNode;
+  readonly accessibleTableLabel?: string;
+  readonly children: ReactNode;
+}
+
+export function ChartContainer({
+  title,
+  subtitle,
+  unitLabel,
+  periodLabel,
+  sourceAttribution,
+  accent = "navy",
+  methodBadge,
+  scaleDisclosure,
+  controls,
+  contextualNote,
+  accessibleSummary,
+  accessibleTable,
+  accessibleTableLabel = "Lihat ringkasan tabel data grafik (alternatif aksesibel)",
+  children,
+}: ChartContainerProps) {
+  return (
+    <Card as="figure" accent={accent} padding="lg" className="space-y-4">
+      <ChartHeader
+        title={title}
+        subtitle={subtitle}
+        unitLabel={unitLabel}
+        periodLabel={periodLabel}
+        methodBadge={methodBadge}
+        scaleDisclosure={scaleDisclosure}
+      />
+
+      {controls && (
+        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-li-border-soft bg-li-canvas px-4 py-3">
+          {controls}
+        </div>
+      )}
+
+      <div className="w-full">{children}</div>
+
+      {accessibleSummary && (
+        <p className="text-xs leading-relaxed text-li-text">
+          <strong className="font-semibold text-li-navy">
+            Ringkasan Pembacaan:
+          </strong>{" "}
+          {accessibleSummary}
+        </p>
+      )}
+
+      {contextualNote && (
+        <p className="rounded-xl border border-li-info-border bg-li-info-bg px-4 py-3 text-xs leading-relaxed text-li-info-fg">
+          {contextualNote}
+        </p>
+      )}
+
+      {accessibleTable && (
+        <details className="rounded-xl border border-li-border bg-li-canvas">
+          <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 py-2 text-xs font-semibold text-li-navy select-none transition-colors hover:bg-li-surface-muted">
+            <span>{accessibleTableLabel}</span>
+            <span aria-hidden="true" className="text-li-secondary">
+              ▾
+            </span>
+          </summary>
+          <div className="border-t border-li-border-soft bg-li-surface p-3.5">
+            {accessibleTable}
+          </div>
+        </details>
+      )}
+
+      <figcaption className="border-t border-li-border-soft pt-3 text-[11px] leading-relaxed text-li-secondary">
+        <strong className="font-semibold text-li-navy">Sumber:</strong>{" "}
+        {sourceAttribution}
+      </figcaption>
+    </Card>
+  );
+}

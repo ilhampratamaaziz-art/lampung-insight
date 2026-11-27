@@ -1,0 +1,74 @@
+{
+  "dataset_name": "Peta Wilayah Kerja Statistik (Wilkerstat) Tingkat Kabupaten/Kota — Provinsi Lampung",
+  "resource_name": "wilkerstat:kabupaten_2025_1 (Lampung subset, kodeInduk=18)",
+  "publisher": "Badan Pusat Statistik Republik Indonesia (BPS - Statistics Indonesia), Direktorat Metodologi Statistik dan Sains Data",
+  "original_source_url": "https://sig.bps.go.id/peta-wilkerstat",
+  "download_url": "https://sig.bps.go.id/api/v1/wilkerstat/child-regions/kabupaten/2025_1?kodeInduk=18",
+  "retrieval_date_and_time": "2026-11-26T04:48:44.354024+00:00 (2026-11-26T11:48:44+07:00 WIB)",
+  "response_embedded_timestamp": "2026-11-26T04:48:43.391Z",
+  "original_content_disposition_filename": null,
+  "source_feature_layer_id_prefix": "kabupaten_2025_1",
+  "original_filename": "wilkerstat_kabupaten_2025_1_18.geojson",
+  "original_file_format": "GeoJSON (application/json; FeatureCollection)",
+  "file_size": 2007605,
+  "sha256": "7cc8e31e3cd7b2f13b0d4fec3dc223217469ec11d2b1689b37d6af47e84dc64d",
+  "geometry_type": "MultiPolygon",
+  "crs": "urn:ogc:def:crs:EPSG::4326 (WGS 84 / EPSG:4326)",
+  "administrative_level": "Kabupaten/Kota (Regency/Municipality — 13 Kabupaten and 2 Kota in Provinsi Lampung, bridged 1:1 to Kemendagri 2025 PUM codes)",
+  "geographic_coverage": {
+    "province_code_bps": "18",
+    "province_name": "LAMPUNG",
+    "feature_count": 15,
+    "bbox_wgs84": [
+      103.5895,
+      -6.1686,
+      105.9169,
+      -3.7238
+    ],
+    "geodesic_area_km2": 33633.39,
+    "regions": [
+      "Lampung Barat",
+      "Tanggamus",
+      "Lampung Selatan",
+      "Lampung Timur",
+      "Lampung Tengah",
+      "Lampung Utara",
+      "Way Kanan",
+      "Tulang Bawang",
+      "Pesawaran",
+      "Pringsewu",
+      "Mesuji",
+      "Tulang Bawang Barat",
+      "Pesisir Barat",
+      "Bandar Lampung",
+      "Metro"
+    ]
+  },
+  "dataset_edition": "2025 - Periode 1 (2025_1), bridged to Kemendagri 2025 administrative codes",
+  "publication_date": "not verified",
+  "update_date": "2026-09-22T09:09:12.000000Z (BPS-Kemendagri period-mapping bridging timestamp; standalone GeoServer layer revision date not verified)",
+  "license": {
+    "label": "Ketentuan Penggunaan Website Badan Pusat Statistik (BPS Terms of Use — Free Worldwide Continuous Non-Exclusive License)",
+    "terms_url_id": "https://www.bps.go.id/id/term-of-use",
+    "terms_url_en": "https://www.bps.go.id/en/term-of-use",
+    "permitted_uses": [
+      "Commercial and non-commercial data use",
+      "Copying, distributing, and/or transmitting content",
+      "Utilizing content for development, modification, or extraction for third parties"
+    ],
+    "conditions": [
+      "Lawful use in compliance with Indonesian regulations and BPS Terms of Use",
+      "Mandatory citation/credit to BPS including content title, access date, author (if applicable), and direct link to original content",
+      "Acknowledgment that BPS may update or withdraw content without liability",
+      "Prohibition on implying BPS endorsement, sponsorship, or affiliation"
+    ]
+  },
+  "attribution": "Sumber batas wilayah: Peta Wilayah Kerja Statistik (Wilkerstat) Tingkat Kabupaten/Kota Periode 2025 - Periode 1 (kabupaten_2025_1), WebGIS Badan Pusat Statistik Republik Indonesia (https://sig.bps.go.id/peta-wilkerstat), diakses 26 November 2026.",
+  "known_limitations": [
+    "Priority 4 fallback source: Priority 1 primary candidate BIG BATAS_KABKOTA_AR_2026 (geoservices.big.go.id) completed TCP/TLS 1.2 handshakes on 2026-11-26 but timed out on all HTTP upstream reads after 45.4s, and data.go.id catalog metadata contains an unresolved June 2026 vs December 2026 vs August 2026 edition date discrepancy.",
+    "Statutory scope distinction: BPS Peta Wilkerstat represents official statistical working area boundaries (Wilayah Kerja Statistik) synchronized 1:1 with Kemendagri 2025 Kabupaten/Kota codes for census/survey and statistical mapping, rather than BIG/Kemendagri de jure legal boundary demarcation (batas wilayah administrasi definitif).",
+    "Coordinate precision & raw topology: BPS GeoServer exports coordinates rounded to 4 decimal places (0.0001 deg ~ 11.1 m), introducing 17,461 consecutive duplicate vertices, zero-area backtrack spikes, 16 micro-crossings, 1 degenerate zero-area interior ring, and CW exterior ring orientation in the raw file. The raw file is preserved untouched, and a separate repaired OGC/RFC-7946-valid copy is saved in data/processed/geospatial/wilkerstat_kabupaten_2025_1_18_repaired.geojson (area difference +0.0029 km2 across 33,633.39 km2).",
+    "Orthographic naming differences: Source attribute nmkab uses uppercase names without 'Kabupaten'/'Kota' prefixes and spells 'TULANGBAWANG' without a space (kdkab=08); reconciled deterministically via 4-digit BPS codes in data/processed/geospatial/region_name_mapping.csv."
+  ],
+  "acquisition_method": "Unauthenticated HTTP GET (Python urllib.request) from official WebGIS BPS public CORS JSON/GeoJSON endpoint (/api/v1/wilkerstat/child-regions/kabupaten/2025_1?kodeInduk=18) after Priority 1–3 BIG endpoints failed HTTP upstream delivery."
+}

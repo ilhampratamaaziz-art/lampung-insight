@@ -1,0 +1,12 @@
+REUSABLE ATTRIBUTION STATEMENT (SUPPORTED BY OFFICIAL BPS TERMS OF USE)
+=======================================================================
+
+Indonesian (for Lampung Insight visualizations & methodology):
+Sumber batas wilayah: Peta Wilayah Kerja Statistik (Wilkerstat) Tingkat Kabupaten/Kota Periode 2025 - Periode 1 (kabupaten_2025_1), WebGIS Badan Pusat Statistik Republik Indonesia (https://sig.bps.go.id/peta-wilkerstat), diakses 26 November 2026. Digunakan sesuai Syarat dan Ketentuan BPS (https://www.bps.go.id/id/term-of-use); BPS tidak bertanggung jawab atas pengolahan atau interpretasi lanjutan oleh pihak ketiga.
+
+English:
+Boundary source: Statistical Working Area Map (Peta Wilkerstat) Regency/Municipality Level, 2025 Period 1 Edition (kabupaten_2025_1), WebGIS BPS-Statistics Indonesia (https://sig.bps.go.id/peta-wilkerstat), accessed 26 November 2026. Used under BPS Terms of Use (https://www.bps.go.id/en/term-of-use); BPS-Statistics Indonesia does not endorse and is not liable for downstream processing or interpretation.
+
+REFERENCE ATTRIBUTION STATEMENT FOR PRIMARY BIG CANDIDATE (IF ACQUIRED LATER)
+=============================================================================
+Sumber batas wilayah administrasi: Badan Informasi Geospasial / BIG (BATAS_KABKOTA_AR_2026, https://geoportal.big.go.id/indekspetarbi/).

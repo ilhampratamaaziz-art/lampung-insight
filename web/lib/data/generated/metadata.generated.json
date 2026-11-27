@@ -1,0 +1,287 @@
+{
+  "schemaVersion": "1.0.0",
+  "datasetVersion": "v1.0.0-bps2021_2025-geo2025_1",
+  "platformIdentity": {
+    "name": "Lampung Insight",
+    "subtitle": "Independent Regional Data Visualization Platform",
+    "status": "Independent public regional data visualization platform",
+    "nonAffiliationNotice": "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah."
+  },
+  "studyArea": "Provinsi Lampung, Indonesia",
+  "geographicCoverage": "15 Kabupaten/Kota di Provinsi Lampung (13 Kabupaten dan 2 Kota)",
+  "yearsCovered": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "totalObservations": 225,
+  "regionCount": 15,
+  "indicatorCount": 3,
+  "dataSourceOrganizations": [
+    "Badan Pusat Statistik Republik Indonesia",
+    "BPS Provinsi Lampung"
+  ],
+  "extractionDate": "2026-11-25",
+  "validationStatus": "LOLOS",
+  "updatePolicyNotice": "Dataset pada rilis ini bersifat statis (snapshot tervalidasi 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.",
+  "sourceAttribution": "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). Lampung Insight adalah platform visualisasi data independen.",
+  "geographicDisclaimer": "BPS Wilkerstat 2025 Periode 1 merupakan batas pemetaan statistik BPS yang memiliki relasi kode wilayah dengan kode administrasi Kemendagri 2025. Sumber ini bukan pengganti penetapan batas wilayah administratif hukum definitif oleh instansi yang berwenang.",
+  "knownLimitations": [
+    "Dataset mencakup 15 kabupaten/kota Provinsi Lampung tahun 2021–2025 dan tidak memuat agregat Provinsi Lampung berbobot penduduk di dalam 225 baris observasi.",
+    "Rata-rata sederhana 15 kabupaten/kota berbeda dari agregat provinsi berbobot jumlah penduduk.",
+    "Indikator kemiskinan kabupaten/kota mengacu pada seri periode Maret; tidak dicampur dengan seri September.",
+    "Indikator UHH menggunakan metodologi LF SP2020 (var_id=241) dan tidak dapat dibandingkan langsung dengan seri SP2010 (var_id=43).",
+    "Indikator RLS menggunakan Metode Baru (var_id=243) dan tidak dapat dibandingkan langsung dengan seri metode lama (var_id=44).",
+    "Peta geospasial dikunci pada tahun referensi 2025 dengan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1, bukan batas administratif hukum definitif."
+  ],
+  "indicators": [
+    {
+      "indicatorId": "kemiskinan",
+      "officialName": "Persentase Penduduk Miskin",
+      "variableId": 36,
+      "domainId": 1800,
+      "sourceUnit": "persen",
+      "displayUnit": "%",
+      "decimalPrecision": 2,
+      "yearsCovered": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "observationCount": 75,
+      "methodology": "Seri tahunan BPS Web API; pembanding resmi BPS Provinsi Lampung mengacu pada periode Maret.",
+      "referencePeriod": "Persentase Penduduk Miskin - Maret",
+      "methodologicalGuardrail": "Tidak mencampur periode Maret dengan September dan tidak mengganti dengan jumlah penduduk miskin (var_id=34).",
+      "crossCheckStatus": "verified",
+      "crossCheckSummary": "3 sampel nilai kabupaten/kota tahun 2025 (Lampung Barat 9,93%, Tanggamus 10,10%, Lampung Selatan 12,05%) cocok 100% dengan tabel resmi BPS Provinsi Lampung.",
+      "crossCheckSamples": [
+        {
+          "kabupaten_kota": "Lampung Barat",
+          "tahun": 2025,
+          "apiValue": "9.93",
+          "officialValue": "9.93",
+          "unit": "persen",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Tanggamus",
+          "tahun": 2025,
+          "apiValue": "10.10",
+          "officialValue": "10.10",
+          "unit": "persen",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Lampung Selatan",
+          "tahun": 2025,
+          "apiValue": "12.05",
+          "officialValue": "12.05",
+          "unit": "persen",
+          "status": "Cocok"
+        }
+      ],
+      "source": {
+        "organization": "Badan Pusat Statistik Republik Indonesia",
+        "provincialOffice": "BPS Provinsi Lampung",
+        "platform": "BPS Web API (Data Dinamis)",
+        "domainId": 1800,
+        "variableId": 36,
+        "officialTableName": "Jumlah dan Persentase Penduduk Miskin Menurut Kabupaten/Kota di Provinsi Lampung, 2025",
+        "documentationUrl": "https://webapi.bps.go.id/documentation/",
+        "officialComparisonUrl": "https://lampung.bps.go.id/id/statistics-table/3/UkVkWGJVZFNWakl6VWxKVFQwWjVWeTlSZDNabVFUMDkjMw%3D%3D/number-and-percentage-of-poor-people-by-regency-municipality-in-lampung-province--2019.html?year=2025",
+        "retrievalDate": "2026-11-25",
+        "referencePeriod": "Maret (tahunan kabupaten/kota)",
+        "methodology": "Persentase Penduduk Miskin — Seri Maret",
+        "rawBatchCount": 2
+      }
+    },
+    {
+      "indicatorId": "rls",
+      "officialName": "Rata-rata Lama Sekolah (Metode Baru)",
+      "variableId": 243,
+      "domainId": 1800,
+      "sourceUnit": "tahun",
+      "displayUnit": "Tahun",
+      "decimalPrecision": 2,
+      "yearsCovered": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "observationCount": 75,
+      "methodology": "Metode Baru penghitungan IPM BPS untuk penduduk usia 25 tahun ke atas.",
+      "referencePeriod": "Tahunan (Tahun)",
+      "methodologicalGuardrail": "Tidak mengganti dengan variabel RLS metode lama (var_id=44) atau Harapan Lama Sekolah (HLS).",
+      "crossCheckStatus": "verified",
+      "crossCheckSummary": "3 sampel nilai tahun 2025 (Lampung Barat 8,57; Tanggamus 7,63; Bandar Lampung 11,11 tahun) cocok 100% dengan tabel resmi BPS Provinsi Lampung.",
+      "crossCheckSamples": [
+        {
+          "kabupaten_kota": "Lampung Barat",
+          "tahun": 2025,
+          "apiValue": "8.57",
+          "officialValue": "8.57",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Tanggamus",
+          "tahun": 2025,
+          "apiValue": "7.63",
+          "officialValue": "7.63",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Bandar Lampung",
+          "tahun": 2025,
+          "apiValue": "11.11",
+          "officialValue": "11.11",
+          "unit": "tahun",
+          "status": "Cocok"
+        }
+      ],
+      "source": {
+        "organization": "Badan Pusat Statistik Republik Indonesia",
+        "provincialOffice": "BPS Provinsi Lampung",
+        "platform": "BPS Web API (Data Dinamis)",
+        "domainId": 1800,
+        "variableId": 243,
+        "officialTableName": "Rata-rata Lama Sekolah (Metode Baru)",
+        "documentationUrl": "https://webapi.bps.go.id/documentation/",
+        "officialComparisonUrl": "https://lampung.bps.go.id/id/statistics-table/2/MjQzIzI%3D/rata-rata-lama-sekolah-",
+        "retrievalDate": "2026-11-25",
+        "referencePeriod": "Tahunan (Tahun)",
+        "methodology": "Metode Baru",
+        "rawBatchCount": 2
+      }
+    },
+    {
+      "indicatorId": "uhh",
+      "officialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+      "variableId": 241,
+      "domainId": 1800,
+      "sourceUnit": "tahun",
+      "displayUnit": "Tahun",
+      "decimalPrecision": 2,
+      "yearsCovered": [
+        2021,
+        2022,
+        2023,
+        2024,
+        2025
+      ],
+      "observationCount": 75,
+      "methodology": "LF SP2020 (Metode Baru)",
+      "referencePeriod": "Tahunan (Tahun)",
+      "methodologicalGuardrail": "Mempertahankan metodologi LF SP2020 (var_id=241) dan tidak mengganti dengan seri SP2010 (var_id=43).",
+      "crossCheckStatus": "verified",
+      "crossCheckSummary": "3 sampel nilai tahun 2025 (Lampung Barat 74,24; Tanggamus 74,39; Bandar Lampung 75,21 tahun) cocok 100% dengan Publikasi IPM Provinsi Lampung 2025 (Gambar 3.2, hlm. 33) dan tabel resmi BPS.",
+      "crossCheckSamples": [
+        {
+          "kabupaten_kota": "Lampung Barat",
+          "tahun": 2025,
+          "apiValue": "74.24",
+          "officialValue": "74.24",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Tanggamus",
+          "tahun": 2025,
+          "apiValue": "74.39",
+          "officialValue": "74.39",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Bandar Lampung",
+          "tahun": 2025,
+          "apiValue": "75.21",
+          "officialValue": "75.21",
+          "unit": "tahun",
+          "status": "Cocok"
+        }
+      ],
+      "source": {
+        "organization": "Badan Pusat Statistik Republik Indonesia",
+        "provincialOffice": "BPS Provinsi Lampung",
+        "platform": "BPS Web API (Data Dinamis)",
+        "domainId": 1800,
+        "variableId": 241,
+        "officialTableName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+        "documentationUrl": "https://webapi.bps.go.id/documentation/",
+        "officialComparisonUrl": "https://lampung.bps.go.id/id/publication/2026/04/24/b10b8dce41a081d3ca0e3dea/indeks-pembangunan-manusia-provinsi-lampung-2025.html",
+        "retrievalDate": "2026-11-25",
+        "referencePeriod": "Tahunan (Tahun)",
+        "methodology": "LF SP2020 (Metode Baru)",
+        "rawBatchCount": 2
+      }
+    }
+  ],
+  "geographic": {
+    "sourceOrganization": "Badan Pusat Statistik Republik Indonesia",
+    "datasetName": "Peta Wilayah Kerja Statistik (Wilkerstat) Tingkat Kabupaten/Kota 2025 Periode 1",
+    "sourceUrl": "https://sig.bps.go.id/peta-wilkerstat",
+    "period": "2025_1 (2025 - Periode 1)",
+    "crs": "EPSG:4326",
+    "geometryType": "MultiPolygon",
+    "featureCount": 15,
+    "matchedIndicatorValues": 45,
+    "referenceYear": 2025,
+    "geometrySimplified": false,
+    "crosswalkRule": "Penggabungan eksak 1:1 menggunakan kode 4 digit wilayah BPS (kdprov + kdkab: 1801–1813, 1871, 1872) yang diverifikasi silang dengan kode PUM Kemendagri 2025.",
+    "legalBoundaryDisclaimer": "BPS Wilkerstat 2025 Periode 1 merupakan batas pemetaan statistik BPS yang memiliki relasi kode wilayah dengan kode administrasi Kemendagri 2025. Sumber ini bukan pengganti penetapan batas wilayah administratif hukum definitif oleh instansi yang berwenang."
+  },
+  "publicDownloads": [
+    {
+      "id": "integrated-csv",
+      "title": "Dataset Terpadu Lampung Insight 2021–2025 (CSV)",
+      "format": "CSV",
+      "publicPath": "/data/lampung_insight_dataset.csv",
+      "description": "Dataset terproses dan tervalidasi berisi 225 observasi (15 kabupaten/kota × 5 tahun × 3 indikator BPS) dengan skema 6 kolom baku.",
+      "yearCoverage": "2021–2025",
+      "recordOrFeatureCount": 225,
+      "sha256": "fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe",
+      "sizeBytes": 27930
+    },
+    {
+      "id": "joined-geojson-2025",
+      "title": "GeoJSON Indikator Kabupaten/Kota Lampung 2025",
+      "format": "GeoJSON",
+      "publicPath": "/geojson/lampung_indicators_2025.geojson",
+      "description": "Peta Wilkerstat 2025 Periode 1 (15 fitur MultiPolygon, EPSG:4326) tergabung dengan 45 nilai indikator Kemiskinan, RLS, dan UHH tahun 2025.",
+      "yearCoverage": "2025",
+      "recordOrFeatureCount": 15,
+      "sha256": "3e3f55370d43a89645121b9659bc4a7ef5c9b1c93da74a35459300c00a731184",
+      "sizeBytes": 1692979
+    },
+    {
+      "id": "public-metadata-json",
+      "title": "Metadata Publik dan Provenance Dataset (JSON)",
+      "format": "JSON",
+      "publicPath": "/data/metadata-public.json",
+      "description": "Metadata publik terkurasi mencakup definisi 3 indikator BPS, metodologi, cross-check, keterbatasan, dan penyangkalan batas Wilkerstat.",
+      "yearCoverage": "2021–2025",
+      "recordOrFeatureCount": 3,
+      "sha256": null,
+      "sizeBytes": null
+    },
+    {
+      "id": "public-methodology-doc",
+      "title": "Dokumentasi Sumber dan Metodologi Publik (Markdown)",
+      "format": "Markdown",
+      "publicPath": "/data/sumber-dan-metodologi.md",
+      "description": "Ringkasan sumber BPS, definisi variabel, batasan metodologi, penyangkalan batas geografis, dan panduan sitasi untuk pengguna publik.",
+      "yearCoverage": "2021–2025",
+      "recordOrFeatureCount": null,
+      "sha256": "1c4d45082708452acf202735c65ebf569b4ba58b0986af744595b4d4f4182ad8",
+      "sizeBytes": 3236
+    }
+  ]
+}

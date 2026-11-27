@@ -1,0 +1,614 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Container, Divider, Section } from "@/components/layout";
+import { Alert, Badge, Card, StaggerGroup, StaggerItem } from "@/components/ui";
+import { DeferredAnalysisChartSlots } from "@/components/pages/DeferredChartSlots";
+import {
+  DataSourceNote,
+  PageIntro,
+  RegionalComparator,
+  RelatedIndicators,
+  SectionJumpNav,
+  type ComparatorIndicatorEntry,
+  type ComparatorRegionRecord,
+} from "@/components/pages";
+import {
+  APPROVED_CORRELATION_FINDINGS,
+  APPROVED_EDA_REFERENCE,
+  APPROVED_SENSITIVITY_FINDINGS,
+} from "@/config/approved-eda.config";
+import { MAIN_VERIFIED_INSIGHTS } from "@/config/insights-recommendations.config";
+import {
+  buildAllRegionalGapsData,
+  buildCorrelationScatterData,
+  buildSensitivityComparisonData,
+} from "@/lib/charts";
+import {
+  calculateAverageRanks,
+  compareYears,
+  formatIdNumber,
+  formatIndicatorChange,
+  formatIndicatorValue,
+  getAllIndicators,
+  getAllRegions,
+  getAvailableYears,
+  getObservation,
+  getObservationsByIndicatorAndYear,
+  summarizeObservations,
+} from "@/lib/data";
+import { buildPageMetadata } from "@/lib/seo";
+import type { IndicatorId } from "@/types/data.types";
+import type { IndicatorAccent } from "@/types/ui.types";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Analisis Data Pembangunan Lampung (2021–2025)",
+  description:
+    "Sintesis analisis tervalidasi (2021–2025) tentang tren indikator, kesenjangan (gap) antarwilayah, korelasi antarindikator, serta uji sensitivitas IQR di 15 kabupaten/kota Provinsi Lampung.",
+  pathname: "/analisis-data/",
+  keywords: [
+    "analisis data Lampung",
+    "korelasi kemiskinan pendidikan kesehatan",
+    "gap antarwilayah Lampung",
+    "sensitivitas IQR",
+  ],
+});
+
+const ACCENTS: Record<"kemiskinan" | "rls" | "uhh", IndicatorAccent> = {
+  kemiskinan: "poverty",
+  rls: "education",
+  uhh: "health",
+};
+
+export default function AnalisisDataPage() {
+  const years = getAvailableYears();
+  const firstYear = years[0] ?? 2021;
+  const latestYear = years[years.length - 1] ?? 2025;
+  const indicators = getAllIndicators();
+  const regions = getAllRegions();
+  const allGapsData = buildAllRegionalGapsData();
+  const scatterCharts = buildCorrelationScatterData();
+  const sensitivityData = buildSensitivityComparisonData();
+
+  const ranksByIndicator: Record<IndicatorId, ReadonlyMap<string, number>> = {
+    kemiskinan: new Map(),
+    rls: new Map(),
+    uhh: new Map(),
+  };
+  for (const indId of ["kemiskinan", "rls", "uhh"] as const) {
+    const res = getObservationsByIndicatorAndYear(indId, latestYear);
+    if (res.status === "ok") {
+      ranksByIndicator[indId] = calculateAverageRanks(
+        res.data.map((rec) => ({
+          key: rec.kabupaten_kota,
+          value: rec.nilai,
+        })),
+        indId === "kemiskinan" ? "lower" : "higher"
+      );
+    }
+  }
+
+  const comparatorRegions: ComparatorRegionRecord[] = regions.map((region) => {
+    const buildEntry = (indId: IndicatorId): ComparatorIndicatorEntry => {
+      const obsFirst = getObservation(region.canonicalName, indId, firstYear);
+      const obsLatest = getObservation(region.canonicalName, indId, latestYear);
+      const cmp = compareYears(region.canonicalName, indId, firstYear, latestYear);
+      const series: { readonly year: number; readonly value: number }[] = [];
+      for (const yr of years) {
+        const r = getObservation(region.canonicalName, indId, yr);
+        if (r.status === "ok" && r.record !== null && r.record.nilai !== null) {
+          series.push({ year: Number(yr), value: r.record.nilai });
+        }
+      }
+
+      return {
+        value2021:
+          obsFirst.status === "ok" && obsFirst.record !== null
+            ? formatIndicatorValue(
+                obsFirst.record.nilai,
+                indId,
+                obsFirst.record.rawValuePrecision
+              )
+            : "Tidak tersedia",
+        value2025:
+          obsLatest.status === "ok" && obsLatest.record !== null
+            ? formatIndicatorValue(
+                obsLatest.record.nilai,
+                indId,
+                obsLatest.record.rawValuePrecision
+              )
+            : "Tidak tersedia",
+        deltaLabel:
+          cmp.status === "ok"
+            ? formatIndicatorChange(cmp.absoluteChange, indId, 2)
+            : "Tidak tersedia",
+        rank2025: ranksByIndicator[indId].get(region.canonicalName) ?? 0,
+        series,
+      };
+    };
+
+    return {
+      bpsCode: region.bpsCode,
+      canonicalName: region.canonicalName,
+      category: region.category,
+      indicators: {
+        kemiskinan: buildEntry("kemiskinan"),
+        rls: buildEntry("rls"),
+        uhh: buildEntry("uhh"),
+      },
+    };
+  });
+
+  const trendAndGapRows = indicators.map((def) => {
+    const firstRes = getObservationsByIndicatorAndYear(def.id, firstYear);
+    const latestRes = getObservationsByIndicatorAndYear(def.id, latestYear);
+    const firstStats =
+      firstRes.status === "ok" ? summarizeObservations(firstRes.data) : null;
+    const latestStats =
+      latestRes.status === "ok" ? summarizeObservations(latestRes.data) : null;
+
+    const firstMeanRounded =
+      firstStats?.mean !== null && firstStats !== null
+        ? Number(firstStats.mean.toFixed(6))
+        : null;
+    const latestMeanRounded =
+      latestStats?.mean !== null && latestStats !== null
+        ? Number(latestStats.mean.toFixed(6))
+        : null;
+    const meanDiff =
+      firstMeanRounded !== null && latestMeanRounded !== null
+        ? Number((latestMeanRounded - firstMeanRounded).toFixed(6))
+        : null;
+
+    const gapDiff =
+      firstStats?.range !== null &&
+      firstStats !== null &&
+      latestStats?.range !== null &&
+      latestStats !== null
+        ? Number((latestStats.range - firstStats.range).toFixed(2))
+        : null;
+
+    return {
+      def,
+      accent: ACCENTS[def.id],
+      firstStats,
+      latestStats,
+      firstMeanRounded,
+      latestMeanRounded,
+      meanDiff,
+      gapDiff,
+    };
+  });
+
+  return (
+    <>
+      <PageIntro
+        title="Analisis Data Pembangunan Lampung"
+        description={`Sintesis deskriptif atas 225 observasi BPS tervalidasi untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji sensitivitas, serta insight dan rekomendasi berbasis data.`}
+        contextLabel={`Sintesis Analitik Tervalidasi · ${firstYear}–${latestYear}`}
+        accent="navy"
+        heroArtwork={{
+          src: "/images/hero-analisis-lampung.webp",
+          alt: "Ilustrasi 3D editorial dasbor analitik statistik berlapis dengan grafik batang, kurva tren, diagram donat, panel kaca transparan, dan lensa pembesar bernuansa biru-putih",
+          layout: "split",
+        }}
+        ctaLink={{ href: "#pembanding-wilayah", label: "Lihat Analisis" }}
+        breadcrumb={[
+          { label: "Beranda", href: "/" },
+          { label: "Analisis Data" },
+        ]}
+      />
+
+      <SectionJumpNav
+        items={[
+          { href: "#pembanding-wilayah", label: "Pembanding 2–4 Wilayah" },
+          { href: "#ringkasan-tren", label: "Tren & Gap" },
+          { href: "#visualisasi-analitik", label: "5 Grafik Analitik" },
+          { href: "#ringkasan-korelasi", label: "Korelasi & Sensitivitas" },
+          { href: "#insight-rekomendasi", label: "Ringkasan Insight" },
+        ]}
+      />
+
+      <Container>
+        {/* Interactive Side-by-Side Regional Comparator */}
+        <Section
+          id="pembanding-wilayah"
+          title="Pembanding Kabupaten/Kota Berdampingan (2–4 Wilayah)"
+          description="Pilih 2 hingga 4 kabupaten/kota untuk membandingkan capaian 2021–2025, perubahan, dan peringkat deskriptif tunggal pada ketiga indikator BPS tanpa membentuk skor komposit."
+          spacing="md"
+          animate={false}
+        >
+          <RegionalComparator regions={comparatorRegions} />
+        </Section>
+
+        <Divider />
+
+        {/* Unified Trend & Regional Gap Summary (2021–2025) */}
+        <Section
+          id="ringkasan-tren"
+          title={`Ringkasan Tren & Kesenjangan Antarwilayah (${firstYear}–${latestYear})`}
+          description="Perubahan rata-rata aritmetika sederhana lintas 15 kabupaten/kota (presisi 6 desimal) sekaligus pergerakan rentang maksimum–minimum (gap deskriptif, bukan indeks ketimpangan formal) dari 225 observasi BPS tervalidasi."
+          spacing="md"
+          animate={false}
+          animateHeader
+        >
+          <div id="ringkasan-gap">
+            <StaggerGroup className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {trendAndGapRows.map(
+                (
+                  {
+                    def,
+                    accent,
+                    firstStats,
+                    latestStats,
+                    firstMeanRounded,
+                    latestMeanRounded,
+                    meanDiff,
+                    gapDiff,
+                  },
+                  idx
+                ) => {
+                  const changeUnitLabel =
+                    def.id === "kemiskinan" ? "poin persentase" : "Tahun";
+                  const meanSuffix = def.displayUnit === "%" ? "%" : " Tahun";
+                  const unitShort = def.id === "kemiskinan" ? "pp" : "Tahun";
+                  const gapStatusLabel =
+                    gapDiff === null
+                      ? "Tidak tersedia"
+                      : gapDiff < 0
+                        ? `Menyempit ${formatIndicatorChange(gapDiff, def.id, 2)}`
+                        : gapDiff > 0
+                          ? `Melebar ${formatIndicatorChange(gapDiff, def.id, 2)}`
+                          : `Kembali sama pada ${firstYear} & ${latestYear} (0,00 ${unitShort})`;
+
+                  return (
+                    <StaggerItem key={def.id} index={idx} stepMs={110}>
+                      <Card
+                        variant="interactive"
+                        accent={accent}
+                        padding="md"
+                        className="flex h-full flex-col justify-between gap-4"
+                      >
+                        <div>
+                          <Badge variant="neutral">
+                            Tren {firstYear}–{latestYear} · {def.shortLabel}
+                          </Badge>
+                          <h3 className="mt-3 li-h4">{def.officialName}</h3>
+                          <p className="mt-2.5 font-heading text-2xl font-extrabold text-li-navy tabular-nums">
+                            {meanDiff !== null
+                              ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
+                              : "Tidak tersedia"}
+                          </p>
+                          <p className="mt-1.5 text-xs leading-relaxed text-li-secondary tabular-nums">
+                            Rata-rata sederhana 15 kab/kota bergerak dari{" "}
+                            <strong className="font-semibold text-li-navy">
+                              {firstMeanRounded !== null
+                                ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
+                                : "—"}
+                            </strong>{" "}
+                            ({firstYear}) menjadi{" "}
+                            <strong className="font-semibold text-li-navy">
+                              {latestMeanRounded !== null
+                                ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
+                                : "—"}
+                            </strong>{" "}
+                            ({latestYear}).
+                          </p>
+                        </div>
+
+                        <div className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-3 text-xs tabular-nums">
+                          <p className="font-semibold text-li-navy">
+                            Gap Maks–Min: {gapStatusLabel}
+                          </p>
+                          <p className="mt-0.5 text-li-secondary">
+                            {firstYear}:{" "}
+                            <strong className="font-semibold text-li-navy">
+                              {formatIdNumber(firstStats?.range, 2)} {unitShort}
+                            </strong>{" "}
+                            → {latestYear}:{" "}
+                            <strong className="font-semibold text-li-navy">
+                              {formatIdNumber(latestStats?.range, 2)} {unitShort}
+                            </strong>
+                          </p>
+                        </div>
+                      </Card>
+                    </StaggerItem>
+                  );
+                }
+              )}
+            </StaggerGroup>
+          </div>
+
+          <div className="mt-5">
+            <Alert
+              variant="info"
+              title="Perbedaan Rata-rata Kabupaten/Kota vs Statistik Resmi Provinsi"
+            >
+              {APPROVED_EDA_REFERENCE.simpleMeanNotice} Seluruh 15 wilayah
+              menunjukkan penurunan angka kemiskinan serta kenaikan RLS dan UHH
+              antara titik {firstYear} dan {latestYear}, namun arah perubahan
+              deskriptif ini tidak membuktikan dampak kebijakan tertentu.
+            </Alert>
+          </div>
+        </Section>
+
+        <Divider />
+
+        {/* Interactive Analytical Visualizations */}
+        <Section
+          id="visualisasi-analitik"
+          title="Visualisasi Interaktif Gap, Korelasi & Uji Sensitivitas"
+          description="Seluruh grafik berikut dirender dengan Apache ECharts dari 225 observasi BPS tervalidasi dan koefisien analisis deskriptif 2021–2025 tanpa garis regresi maupun klaim sebab-akibat."
+          spacing="md"
+          animate={false}
+        >
+          <DeferredAnalysisChartSlots
+            allGapsData={allGapsData}
+            scatterCharts={scatterCharts}
+            sensitivityData={sensitivityData}
+          />
+        </Section>
+
+        <Divider />
+
+        {/* Correlation & Sensitivity Summary */}
+        <Section
+          id="ringkasan-korelasi"
+          title="Ringkasan Korelasi Antarindikator & Uji Sensitivitas"
+          description="Menyajikan perbandingan korelasi level pooled (n = 75), rentang korelasi lintas bagian tahunan (n = 15), korelasi perubahan 2021–2025 (n = 15), serta uji sensitivitas terhadap observasi bertanda IQR."
+          spacing="md"
+        >
+          <div className="space-y-6">
+            <Alert
+              variant="warning"
+              title="Batas Kritis Interpretasi Korelasi (Korelasi ≠ Sebab-Akibat)"
+            >
+              <ul className="mt-1.5 list-disc space-y-1 pl-5 text-sm">
+                <li>
+                  <strong>Korelasi tidak membuktikan sebab-akibat.</strong>{" "}
+                  Keterkaitan antarindikator tidak mengendalikan faktor sosial,
+                  ekonomi, maupun demografi lain di luar ketiga variabel ini.
+                </li>
+                <li>{APPROVED_EDA_REFERENCE.pValueLimitation}</li>
+                <li>
+                  Korelasi pada level observasi berbeda dari korelasi perubahan
+                  2021–2025 sehingga pola lintas wilayah tidak dapat otomatis
+                  dianggap sebagai pola perubahan bersama.
+                </li>
+              </ul>
+            </Alert>
+
+            <p className="text-xs text-li-secondary md:hidden">
+              Geser tabel ke samping untuk melihat seluruh kolom korelasi.
+            </p>
+            <div
+              role="region"
+              aria-label="Tabel ringkasan korelasi pooled, tahunan, dan perubahan antarindikator"
+              tabIndex={0}
+              className="overflow-x-auto rounded-2xl border border-li-border bg-li-surface shadow-li-1"
+            >
+              <table className="w-full min-w-200 border-collapse text-left text-sm">
+                <caption className="border-b border-li-border-soft bg-li-canvas px-5 py-3.5 text-left text-xs font-semibold text-li-navy">
+                  Ringkasan Korelasi Antarindikator (Sumber: Analisis Statistik
+                  Tervalidasi atas Dataset BPS Provinsi Lampung 2021–2025)
+                </caption>
+                <thead>
+                  <tr className="border-b border-li-border bg-li-surface-muted text-xs font-semibold text-li-navy">
+                    <th scope="col" className="px-5 py-3">
+                      Pasangan Indikator
+                    </th>
+                    <th scope="col" className="px-3.5 py-3 text-right">
+                      Pearson Pooled (n=75)
+                    </th>
+                    <th scope="col" className="px-3.5 py-3 text-right">
+                      Spearman Pooled (n=75)
+                    </th>
+                    <th scope="col" className="px-3.5 py-3">
+                      Rentang Tahunan (n=15)
+                    </th>
+                    <th scope="col" className="px-3.5 py-3">
+                      Korelasi Perubahan 2021–2025
+                    </th>
+                    <th scope="col" className="px-5 py-3">
+                      Catatan Deskriptif
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-li-border-soft">
+                  {APPROVED_CORRELATION_FINDINGS.map((row) => (
+                    <tr key={row.pair} className="align-top transition-colors hover:bg-li-canvas">
+                      <th
+                        scope="row"
+                        className="whitespace-nowrap px-5 py-3 font-semibold text-li-navy"
+                      >
+                        {row.pair}
+                      </th>
+                      <td className="whitespace-nowrap px-3.5 py-3 text-right font-semibold text-li-navy tabular-nums">
+                        {row.pearsonR}
+                      </td>
+                      <td className="whitespace-nowrap px-3.5 py-3 text-right tabular-nums">
+                        {row.spearmanRho}
+                      </td>
+                      <td className="px-3.5 py-3 text-xs text-li-secondary tabular-nums">
+                        <div>Pearson: {row.annualPearsonRange}</div>
+                        <div>Spearman: {row.annualSpearmanRange}</div>
+                      </td>
+                      <td className="px-3.5 py-3 text-xs text-li-secondary tabular-nums">
+                        <div>Pearson: {row.changePearsonR}</div>
+                        <div>Spearman: {row.changeSpearmanRho}</div>
+                      </td>
+                      <td className="px-5 py-3 text-xs leading-relaxed text-li-text">
+                        {row.descriptiveNote}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <Card padding="lg" accent="navy">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h3 className="li-h3">
+                  Uji Sensitivitas Terhadap Observasi Bertanda IQR
+                </h3>
+                <Badge variant="warning">
+                  Dataset Utama Tetap Mempertahankan Seluruh 225 Observasi
+                </Badge>
+              </div>
+              <p className="mt-2 max-w-prose li-body-sm text-li-secondary">
+                Pemeriksaan sebaran data menandai 10 observasi RLS tinggi dengan
+                aturan 1,5 IQR (Bandar Lampung dan Metro pada tahun 2021–2025)
+                serta 2 observasi UHH Metro (2024–2025). Penandaan statistik
+                bukan bukti kesalahan data; pengecualian dilakukan sementara
+                hanya untuk menguji kestabilan koefisien korelasi.
+              </p>
+
+              <p className="mt-3 text-xs text-li-secondary md:hidden">
+                Geser tabel ke samping untuk melihat seluruh kolom uji sensitivitas.
+              </p>
+
+              <div
+                role="region"
+                aria-label="Tabel uji sensitivitas korelasi terhadap observasi IQR"
+                tabIndex={0}
+                className="mt-4 overflow-x-auto rounded-xl border border-li-border"
+              >
+                <table className="w-full min-w-176 border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="border-b border-li-border bg-li-surface-muted text-xs font-semibold text-li-navy">
+                      <th scope="col" className="px-4 py-3">
+                        Pasangan
+                      </th>
+                      <th scope="col" className="px-3.5 py-3 text-right">
+                        n Penuh → Uji
+                      </th>
+                      <th scope="col" className="px-3.5 py-3 text-right">
+                        Pearson Penuh → Uji
+                      </th>
+                      <th scope="col" className="px-3.5 py-3 text-right">
+                        Spearman Penuh → Uji
+                      </th>
+                      <th scope="col" className="px-4 py-3">
+                        Implikasi Interpretasi
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-li-border-soft bg-li-surface">
+                    {APPROVED_SENSITIVITY_FINDINGS.map((row) => (
+                      <tr key={row.pair} className="align-top transition-colors hover:bg-li-canvas">
+                        <th
+                          scope="row"
+                          className="whitespace-nowrap px-4 py-3 font-semibold text-li-navy"
+                        >
+                          {row.pair}
+                        </th>
+                        <td className="whitespace-nowrap px-3.5 py-3 text-right tabular-nums">
+                          {row.fullN} → {row.sensitivityN}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-3 text-right font-semibold text-li-navy tabular-nums">
+                          {row.pearsonFull} → {row.pearsonSensitivity}
+                        </td>
+                        <td className="whitespace-nowrap px-3.5 py-3 text-right tabular-nums">
+                          {row.spearmanFull} → {row.spearmanSensitivity}
+                        </td>
+                        <td className="px-4 py-3 text-xs leading-relaxed text-li-text">
+                          {row.impactSummary}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          </div>
+        </Section>
+
+        <Divider />
+
+        {/* Analytical Synthesis Bridge */}
+        <Section
+          id="insight-rekomendasi"
+          title="Sintesis Insight & Tindak Lanjut Rekomendasi"
+          description="Tiga temuan analitik utama di bawah merangkum implikasi lintas indikator. Uraian lengkap arah aksi, wilayah sasaran, batas klaim, dan data pendukung lanjutan tersedia terpusat di Beranda."
+          spacing="sm"
+          animate={false}
+        >
+          <Card accent="navy" padding="lg" className="space-y-5">
+            <StaggerGroup className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {MAIN_VERIFIED_INSIGHTS.map((item, idx) => (
+                <StaggerItem key={item.id} index={idx} stepMs={85}>
+                  <div className="flex h-full flex-col justify-between gap-3 rounded-xl border border-li-border-soft bg-li-canvas p-4">
+                    <div className="space-y-2">
+                      <div className="flex flex-wrap items-center justify-between gap-1.5">
+                        <Badge variant="neutral">{item.tag}</Badge>
+                        <span className="font-heading text-base font-extrabold text-li-navy tabular-nums">
+                          {item.headlineStat}
+                        </span>
+                      </div>
+                      <h3 className="font-heading text-sm font-bold leading-snug text-li-navy">
+                        {item.title}
+                      </h3>
+                      <p className="text-xs leading-relaxed text-li-secondary">
+                        {item.meaning}
+                      </p>
+                    </div>
+                    <Link
+                      href={item.detailHref}
+                      prefetch={false}
+                      className="inline-flex min-h-11 items-center text-xs font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+                    >
+                      Buka detail indikator →
+                    </Link>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+
+            <div className="flex flex-col gap-3 border-t border-li-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs leading-relaxed text-li-secondary">
+                Ingin meninjau paket lengkap 3 Insight Terverifikasi dan 3
+                Rekomendasi Berbasis Bukti beserta wilayah sasaran prioritas?
+              </p>
+              <Link
+                href="/#insight-dan-solusi"
+                prefetch={false}
+                className="li-pressable inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-li-navy bg-li-navy px-4 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
+              >
+                Lihat Insight &amp; Rekomendasi di Beranda →
+              </Link>
+            </div>
+          </Card>
+        </Section>
+
+        <Section id="transparansi-metodologi" spacing="sm">
+          <Card accent="navy" padding="md" className="mb-4">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+              <div>
+                <h2 className="li-h3">Transparansi Metodologi &amp; Validasi</h2>
+                <p className="mt-1 text-sm text-li-secondary">
+                  Pelajari sumber resmi BPS, definisi variabel, 8 gerbang
+                  validasi pra-build, dan seluruh keterbatasan data pada halaman
+                  Metodologi.
+                </p>
+              </div>
+              <Link
+                href="/metodologi/"
+                prefetch={false}
+                className="li-pressable inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl border border-li-navy bg-li-navy px-4 text-sm font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
+              >
+                Buka Halaman Metodologi →
+              </Link>
+            </div>
+          </Card>
+
+          <DataSourceNote />
+        </Section>
+
+        <Divider />
+
+        <Section title="Jelajahi Halaman Terkait" spacing="md" animate={false}>
+          <RelatedIndicators excludeHref="/analisis-data/" maxItems={3} />
+        </Section>
+      </Container>
+    </>
+  );
+}

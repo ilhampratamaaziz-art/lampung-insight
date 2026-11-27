@@ -1,0 +1,309 @@
+{
+  "admin_organization": [],
+  "creator_profile": {
+    "about": null,
+    "activity_streams_email_notifications": false,
+    "created": "Sat, 08 Oct 2022 05:50:05 GMT",
+    "email": null,
+    "fullname": null,
+    "id": "f28ed00f-17c6-4ad1-9e24-778f6af7123d",
+    "image_url": null,
+    "name": "default",
+    "state": "active",
+    "sysadmin": true
+  },
+  "creator_user_id": "f28ed00f-17c6-4ad1-9e24-778f6af7123d",
+  "extras": [
+    {
+      "key": "access_constraints",
+      "value": "[]"
+    },
+    {
+      "key": "bbox-east-long",
+      "value": "141.020049"
+    },
+    {
+      "key": "bbox-north-lat",
+      "value": "6.076741"
+    },
+    {
+      "key": "bbox-south-lat",
+      "value": "-11.007552"
+    },
+    {
+      "key": "bbox-west-long",
+      "value": "94.97195"
+    },
+    {
+      "key": "contact-email",
+      "value": ""
+    },
+    {
+      "key": "coupled-resource",
+      "value": "[]"
+    },
+    {
+      "key": "dataset-reference-date",
+      "value": "[{\"type\": \"creation\", \"value\": \"2026-06-10T00:00:00\"}, {\"type\": \"publication\", \"value\": \"2026-06-10T00:00:00\"}, {\"type\": \"revision\", \"value\": \"2026-06-12T00:00:00\"}]"
+    },
+    {
+      "key": "frequency-of-update",
+      "value": "annually"
+    },
+    {
+      "key": "guid",
+      "value": "TASWIL5000020260612KABKOTA"
+    },
+    {
+      "key": "licence",
+      "value": "[]"
+    },
+    {
+      "key": "lineage",
+      "value": "Data ini merupakan kompilasi batas wilayah administrasi kabupaten/kota dari berbagai sumber data."
+    },
+    {
+      "key": "metadata-date",
+      "value": "2026-06-12T00:00:00"
+    },
+    {
+      "key": "metadata-language",
+      "value": "ind"
+    },
+    {
+      "key": "progress",
+      "value": "completed"
+    },
+    {
+      "key": "resource-type",
+      "value": "dataset"
+    },
+    {
+      "key": "responsible-party",
+      "value": "[{\"name\": \"Diretoktorat Pemetaan Batas Wilayah dan Nama Rupabumi\", \"roles\": [\"originator\"]}, {\"name\": \"Direktorat Kelembagaan dan Jaringan Informasi Geospasial\", \"roles\": [\"custodian\"]}]"
+    },
+    {
+      "key": "spatial",
+      "value": "{\"type\": \"Polygon\", \"coordinates\": [[[94.97195, -11.007552], [141.020049, -11.007552], [141.020049, 6.076741], [94.97195, 6.076741], [94.97195, -11.007552]]]}"
+    },
+    {
+      "key": "spatial-data-service-type",
+      "value": ""
+    },
+    {
+      "key": "spatial-reference-system",
+      "value": "EPSG 4326"
+    },
+    {
+      "key": "spatial_harvester",
+      "value": "true"
+    },
+    {
+      "key": "harvest_object_id",
+      "value": "a3eaebda-85ad-4bb9-bce3-5617d7f5d072"
+    },
+    {
+      "key": "harvest_source_id",
+      "value": "80e67824-3e8b-4d80-9e67-280f3d582314"
+    },
+    {
+      "key": "harvest_source_title",
+      "value": "Badan Informasi Geospasial - CSW"
+    }
+  ],
+  "groups": [],
+  "id": "1897ac11-744b-466e-bea4-17602ec7c3bc",
+  "isopen": false,
+  "license_title": null,
+  "metadata_created": "2026-08-21T04:04:00.978114",
+  "metadata_modified": "2026-08-21T04:04:00.978126",
+  "name": "batas_kabkota_ar_2026",
+  "notes": "$23",
+  "num_resources": 3,
+  "num_tags": 2,
+  "organization": {
+    "approval_status": "approved",
+    "created": "2022-10-08T06:34:14.603415",
+    "description": "",
+    "id": "0cb334ed-6b15-429e-b54a-374e0e5dc539",
+    "image_url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Logo_Badan_Informasi_Geospasial.png",
+    "is_organization": true,
+    "name": "badan-informasi-geospasial",
+    "state": "active",
+    "title": "Badan Informasi Geospasial",
+    "type": "organization"
+  },
+  "owner_org": "0cb334ed-6b15-429e-b54a-374e0e5dc539",
+  "private": false,
+  "relationships_as_object": [],
+  "relationships_as_subject": [],
+  "resources": [
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-08-21T04:04:00.979543",
+      "datastore_active": false,
+      "datastore_contains_all_records_of_source_file": false,
+      "description": "BATAS_KABUPATEN KOTA_AR",
+      "download": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer",
+      "format": "",
+      "hash": "",
+      "id": "ddf13e07-ad3d-48bc-81ee-8748148df09c",
+      "last_modified": null,
+      "metadata_modified": "2026-08-21T04:04:00.972285",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "BATAS_KABKOTA_AR",
+      "package_id": "1897ac11-744b-466e-bea4-17602ec7c3bc",
+      "position": 0,
+      "resource_locator_function": "",
+      "resource_locator_protocol": "ESRI:ArcGIS:MapServer",
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer",
+      "url_status": {
+        "checked_at": null,
+        "error": "pending",
+        "ok": null,
+        "status_code": null
+      },
+      "url_type": null
+    },
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-08-21T04:04:00.979552",
+      "datastore_active": false,
+      "datastore_contains_all_records_of_source_file": false,
+      "description": "",
+      "download": "https://www.big.go.id/",
+      "format": "",
+      "hash": "",
+      "id": "189d530a-6694-4669-9915-521268930c44",
+      "last_modified": null,
+      "metadata_modified": "2026-08-21T04:04:00.972564",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "Unnamed resource",
+      "package_id": "1897ac11-744b-466e-bea4-17602ec7c3bc",
+      "position": 1,
+      "resource_locator_function": "",
+      "resource_locator_protocol": "",
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://www.big.go.id/",
+      "url_status": {
+        "checked_at": null,
+        "error": "pending",
+        "ok": null,
+        "status_code": null
+      },
+      "url_type": null
+    },
+    {
+      "cache_last_updated": null,
+      "cache_url": null,
+      "created": "2026-08-21T04:04:00.979582",
+      "datastore_active": false,
+      "datastore_contains_all_records_of_source_file": false,
+      "description": "",
+      "download": "https://www.big.go.id/",
+      "format": "",
+      "hash": "",
+      "id": "a97bcaf2-c3c2-4cdb-9e1f-b7dd49621a47",
+      "last_modified": null,
+      "metadata_modified": "2026-08-21T04:04:00.972718",
+      "mimetype": null,
+      "mimetype_inner": null,
+      "name": "Unnamed resource",
+      "package_id": "1897ac11-744b-466e-bea4-17602ec7c3bc",
+      "position": 2,
+      "resource_locator_function": "",
+      "resource_locator_protocol": "",
+      "resource_type": null,
+      "size": null,
+      "state": "active",
+      "url": "https://www.big.go.id/",
+      "url_status": {
+        "checked_at": null,
+        "error": "pending",
+        "ok": null,
+        "status_code": null
+      },
+      "url_type": null
+    }
+  ],
+  "state": "active",
+  "sysadmin": [
+    {
+      "created": "2026-05-03T02:07:54.801623",
+      "email": "sysadmin@domain.com",
+      "fullname": null,
+      "id": "e6a34141-04ea-41ce-b5da-11c4c1fde4a0",
+      "state": "active",
+      "sysadmin": true,
+      "username": "ckan"
+    },
+    {
+      "created": "2023-08-31T02:23:10.554834",
+      "email": "aptekadmin@mail.com",
+      "fullname": "",
+      "id": "0de2cb26-97de-46f6-a1d7-389cdbc64f24",
+      "state": "active",
+      "sysadmin": true,
+      "username": "aptekadmin"
+    },
+    {
+      "created": "2026-06-11T07:29:04.079472",
+      "email": "mariani.workmail@gmail.com",
+      "fullname": null,
+      "id": "d541a078-6c19-45cf-82d6-3962a9edddf4",
+      "state": "active",
+      "sysadmin": true,
+      "username": "mariani"
+    },
+    {
+      "created": "2025-10-30T01:48:34.617761",
+      "email": "sysadmin@ckantest.com",
+      "fullname": "",
+      "id": "b80e2bdb-bc19-4ea6-9527-787045aae25b",
+      "state": "active",
+      "sysadmin": true,
+      "username": "sysadmin"
+    },
+    {
+      "created": "2022-10-08T05:50:18.574331",
+      "email": "apteksdi@gmail.com",
+      "fullname": "apteksdi gmail.com",
+      "id": "acf0aa68-c182-4e51-9cfd-1668ee29f36c",
+      "state": "deleted",
+      "sysadmin": true,
+      "username": "aptek1"
+    }
+  ],
+  "tags": [
+    {
+      "display_name": "Downloadable Data",
+      "id": "e194e353-b3e8-4ada-b8af-2cf76d265c89",
+      "name": "Downloadable Data",
+      "state": "active",
+      "vocabulary_id": null
+    },
+    {
+      "display_name": "Wilayah Administrasi Kabupaten/Kota Indonesia",
+      "id": "87092ec7-3ee3-4656-acdf-b75c908473d5",
+      "name": "Wilayah Administrasi Kabupaten/Kota Indonesia",
+      "state": "active",
+      "vocabulary_id": null
+    }
+  ],
+  "title": "BATAS_KABKOTA_AR_2026",
+  "type": "dataset",
+  "url_status": null,
+  "has_access": true,
+  "has_admin": false,
+  "has_stream": false,
+  "notes_resolved": "Geodatabase data batas wilayah administrasi kabupaten/kota edisi Juni 2026 (merupakan pemutakhiran dari geodatabase batas wilayah administrasi kabupaten/kota bulan Desember tahun 2026). Proses pemutakhiran yang dilakukan antara lain pemutakhiran segmen batas negara antara Republik Indonesia-Malaysia dan pemutakhiran garis pantai.Sumber data yang digunakan untuk fitur area batas wilayah administrasi antara lain: (1) Unsur batas wilayah administrasi kabupaten/kota (ADMINISTRASI_LN); (2) Garis pantai berdasarkan Keputusan Kepala Badan Informasi Geospasial Nomor 235 tahun 2025 tentang penetapan Unsur Garis Pantai untuk Wilayah Negara Kesatuan Republik Indonesia Edisi Tahun 2025 (3) Data batas negara edisi Agustus 2018 (4) Batas negara RI - Malaysia pada MoU between The Government of The Republic of Indonesia and The Government of Malaysia on the Demarcation and Survey of The international Boundary between Indonesia (Kalimantan Utara &amp; Kalimantan Barat) and Malaysia (Sabah &amp; Sarawak) No. 33 dan 34 9 (5) Batas Negara RI-Papua New Guinea pada MoU between The Government of The Republic of Indonesia and The Government of The Independent State of Papua New Guinea on The Densification of Boundary Pillars - JTSC-SDM 34 Desember 2019. Sumber data untuk alokasi wilayah administrasi pulau antara lain: (1) Keputusan Menteri Dalam Negeri Nomor 300.2.2-2138 Tahun 2025 Pemberian dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, dan Pulau; (2) Keputusan Menteri Dalam Negeri Nomor 300.2.2-2430 Tahun 2025 tentang Perubahan atas Kepmendagri Nomor 300.2.2-2138 mengenai Pemberian dan Pemutakhiran Kode, Data Wilayah Administrasi Pemerintahan, dan Pulau; (3) Berita Acara Kesepakatan Nomor 002/TOPONIMI/VI/2025."
+}

@@ -1,0 +1,278 @@
+{
+  "project": "Lampung Insight",
+  "application_name": "Lampung Insight",
+  "description": "Lampung Insight merupakan proyek pengumpulan dan analisis data indikator kesejahteraan masyarakat di Provinsi Lampung. Aplikasi ini menggunakan data statistik resmi Badan Pusat Statistik untuk mengumpulkan indikator kemiskinan, pendidikan, kesehatan, ketenagakerjaan, pengeluaran per kapita, dan akses internet pada 15 kabupaten/kota di Provinsi Lampung.",
+  "api_usage_purpose": "Pengumpulan data statistik resmi BPS secara otomatis untuk kebutuhan penelitian, pengolahan dataset, validasi data, dan pengembangan sistem informasi berbasis data.",
+  "region": "Provinsi Lampung",
+  "study_area": "Provinsi Lampung, Indonesia",
+  "data_source_organizations": [
+    "Badan Pusat Statistik Republik Indonesia",
+    "BPS Provinsi Lampung"
+  ],
+  "collection_date": "2026-11-25",
+  "sources": [
+    "https://webapi.bps.go.id/documentation/",
+    "https://lampung.bps.go.id/id/statistics-table/3/UkVkWGJVZFNWakl6VWxKVFQwWjVWeTlSZDNabVFUMDkjMw%3D%3D/number-and-percentage-of-poor-people-by-regency-municipality-in-lampung-province--2019.html?year=2025",
+    "https://lampung.bps.go.id/id/publication/2026/04/24/b10b8dce41a081d3ca0e3dea/indeks-pembangunan-manusia-provinsi-lampung-2025.html"
+  ],
+  "poverty_indicator_extraction": {
+    "official_table_name": "Jumlah dan Persentase Penduduk Miskin Menurut Kabupaten/Kota di Provinsi Lampung, 2025",
+    "api_variable_name": "Persentase Penduduk Miskin",
+    "variable_id": 36,
+    "domain_id": 1800,
+    "unit": "persen",
+    "documentation_url": "https://webapi.bps.go.id/documentation/",
+    "official_comparison_table_url": "https://lampung.bps.go.id/id/statistics-table/3/UkVkWGJVZFNWakl6VWxKVFQwWjVWeTlSZDNabVFUMDkjMw%3D%3D/number-and-percentage-of-poor-people-by-regency-municipality-in-lampung-province--2019.html?year=2025",
+    "endpoint_templates_without_credentials": [
+      "/v1/api/list/model/data/domain/1800/var/36/th/{th}/key/{key}",
+      "/v1/api/list/model/th/domain/1800/key/{key}?var=36"
+    ],
+    "batch_endpoints_without_credentials": [
+      "/v1/api/list/model/data/domain/1800/var/36/th/121:123/key/{key}",
+      "/v1/api/list/model/data/domain/1800/var/36/th/124:125/key/{key}"
+    ],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "retrieval_date": "2026-11-25",
+    "raw_files": [
+      "lampung-insight/data/raw/kemiskinan/kemiskinan_2021_2023_raw.json",
+      "lampung-insight/data/raw/kemiskinan/kemiskinan_2024_2025_raw.json"
+    ],
+    "raw_sha256": {
+      "lampung-insight/data/raw/kemiskinan/kemiskinan_2021_2023_raw.json": "b37eb197918367c342b12015065d85c962720b79377ef8bb4adbe338d2211126",
+      "lampung-insight/data/raw/kemiskinan/kemiskinan_2024_2025_raw.json": "358e0e67e8838c13c5a2248ecc9f5c7715bba465c5eb9bfb1cad52df4278270b"
+    },
+    "processed_file": "lampung-insight/data/processed/kemiskinan_validation.csv",
+    "expected_observations": 75,
+    "extracted_observations": 75,
+    "validation": {
+      "distinct_regions": 15,
+      "year_counts": {
+        "2021": 15,
+        "2022": 15,
+        "2023": 15,
+        "2024": 15,
+        "2025": 15
+      },
+      "missing_observations": 0,
+      "duplicate_observations": 0,
+      "null_or_empty_values": 0,
+      "invalid_numeric_values": 0,
+      "unit_confirmed": "persen",
+      "official_region_names_match": true
+    },
+    "cross_check": {
+      "table_name": "Jumlah dan Persentase Penduduk Miskin Menurut Kabupaten/Kota di Provinsi Lampung, 2025",
+      "checked_values": 3,
+      "all_match": true,
+      "reference_period": "Persentase Penduduk Miskin - Maret"
+    }
+  },
+  "rls_indicator_extraction": {
+    "official_table_name": "Rata-rata Lama Sekolah (Metode Baru)",
+    "api_variable_name": "Rata-rata Lama Sekolah (Metode Baru)",
+    "variable_id": 243,
+    "domain_id": 1800,
+    "data_type": "dinamis",
+    "method": "Metode Baru",
+    "unit": "tahun",
+    "decimal_precision": 2,
+    "documentation_url": "https://webapi.bps.go.id/documentation/",
+    "openapi_url": "https://webapi.bps.go.id/documentation/openapi.yaml",
+    "official_comparison_table_url": "https://lampung.bps.go.id/id/statistics-table/2/MjQzIzI%3D/rata-rata-lama-sekolah-",
+    "endpoint_templates_without_credentials": [
+      "/v1/api/list/model/th/domain/1800/key/{key}?var=243",
+      "/v1/api/list/model/data/domain/1800/var/243/th/{th}/key/{key}"
+    ],
+    "batch_endpoints_without_credentials": [
+      "/v1/api/list/model/data/domain/1800/var/243/th/121:123/key/{key}",
+      "/v1/api/list/model/data/domain/1800/var/243/th/124:125/key/{key}"
+    ],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "period_ids": {
+      "2021": 121,
+      "2022": 122,
+      "2023": 123,
+      "2024": 124,
+      "2025": 125
+    },
+    "period_reference": "Tahunan (Tahun)",
+    "retrieval_date": "2026-11-25",
+    "raw_files": [
+      "lampung-insight/data/raw/rls/rls_2021_2023_raw.json",
+      "lampung-insight/data/raw/rls/rls_2024_2025_raw.json"
+    ],
+    "raw_sha256": {
+      "lampung-insight/data/raw/rls/rls_2021_2023_raw.json": "a5edb4c617f7c80cceca1ab71c68c624eab5954043bc63598d899362a62ccf96",
+      "lampung-insight/data/raw/rls/rls_2024_2025_raw.json": "939a54081a64634d0591b83075676198ea162abdc37bbd3cb73b23c2c1c1c989"
+    },
+    "processed_file": "lampung-insight/data/processed/rls_validation.csv",
+    "expected_observations": 75,
+    "extracted_observations": 75,
+    "validation": {
+      "distinct_regions": 15,
+      "year_counts": {
+        "2021": 15,
+        "2022": 15,
+        "2023": 15,
+        "2024": 15,
+        "2025": 15
+      },
+      "missing_observations": 0,
+      "duplicate_observations": 0,
+      "duplicate_json_keys": 0,
+      "null_or_empty_values": 0,
+      "invalid_numeric_values": 0,
+      "unit_confirmed": "tahun",
+      "official_region_names_match": true,
+      "method_confirmed": "Metode Baru",
+      "period_reference": "Tahunan (Tahun)"
+    },
+    "cross_check": {
+      "table_name": "Rata-rata Lama Sekolah (Metode Baru) (tahun), 2025",
+      "checked_values": 3,
+      "all_match": true,
+      "reference_period": "2025 tahunan",
+      "values": [
+        {
+          "kabupaten_kota": "Lampung Barat",
+          "tahun": 2025,
+          "api": "8.57",
+          "bps_table": "8.57",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Tanggamus",
+          "tahun": 2025,
+          "api": "7.63",
+          "bps_table": "7.63",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Bandar Lampung",
+          "tahun": 2025,
+          "api": "11.11",
+          "bps_table": "11.11",
+          "unit": "tahun",
+          "status": "Cocok"
+        }
+      ]
+    }
+  },
+  "ahh_indicator_extraction": {
+    "official_table_name": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+    "api_variable_name": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+    "variable_id": 241,
+    "domain_id": 1800,
+    "data_type": "dinamis",
+    "method": "LF SP2020 (Metode Baru)",
+    "unit": "tahun",
+    "decimal_precision": 2,
+    "documentation_url": "https://webapi.bps.go.id/documentation/",
+    "openapi_url": "https://webapi.bps.go.id/documentation/openapi.yaml",
+    "official_comparison_table_url": "https://lampung.bps.go.id/id/publication/2026/04/24/b10b8dce41a081d3ca0e3dea/indeks-pembangunan-manusia-provinsi-lampung-2025.html",
+    "endpoint_templates_without_credentials": [
+      "/v1/api/list/model/th/domain/1800/key/{key}?var=241",
+      "/v1/api/list/model/data/domain/1800/var/241/th/{th}/key/{key}"
+    ],
+    "batch_endpoints_without_credentials": [
+      "/v1/api/list/model/data/domain/1800/var/241/th/121:123/key/{key}",
+      "/v1/api/list/model/data/domain/1800/var/241/th/124:125/key/{key}"
+    ],
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "period_ids": {
+      "2021": 121,
+      "2022": 122,
+      "2023": 123,
+      "2024": 124,
+      "2025": 125
+    },
+    "period_reference": "Tahunan (Tahun)",
+    "retrieval_date": "2026-11-25",
+    "raw_files": [
+      "lampung-insight/data/raw/ahh/ahh_2021_2023_raw.json",
+      "lampung-insight/data/raw/ahh/ahh_2024_2025_raw.json"
+    ],
+    "raw_sha256": {
+      "lampung-insight/data/raw/ahh/ahh_2021_2023_raw.json": "80aacb67e160ca2509842e4c8eaead9df3e54b58ac8092f89c3b6370f403a205",
+      "lampung-insight/data/raw/ahh/ahh_2024_2025_raw.json": "01812192bbd7014121d3aeb855b5b6fd64ae3dbd463bc0bd0fc0f5e252cac652"
+    },
+    "processed_file": "lampung-insight/data/processed/ahh_validation.csv",
+    "expected_observations": 75,
+    "extracted_observations": 75,
+    "validation": {
+      "distinct_regions": 15,
+      "year_counts": {
+        "2021": 15,
+        "2022": 15,
+        "2023": 15,
+        "2024": 15,
+        "2025": 15
+      },
+      "missing_observations": 0,
+      "duplicate_observations": 0,
+      "duplicate_json_keys": 0,
+      "invalid_numeric_values": 0,
+      "unit_confirmed": "tahun",
+      "official_region_names_match": true,
+      "method_confirmed": "LF SP2020 (Metode Baru)",
+      "no_SP2010_records": true,
+      "years_over_2026": 0,
+      "source_on_each_row": true
+    },
+    "cross_check": {
+      "table_name": "Angka Umur Harapan Hidup Kabupaten/Kota di Provinsi Lampung, 2025 (Gambar 3.2, halaman tercetak 33)",
+      "checked_values": 3,
+      "all_match": true,
+      "status": "verified",
+      "reference_period": "2025 tahunan",
+      "reason": "Tiga nilai API tahun 2025 cocok dengan publikasi resmi BPS Provinsi Lampung, Indeks Pembangunan Manusia Provinsi Lampung 2025. Metode LF SP2020 dijelaskan pada halaman tercetak 9; Gambar 3.2 pada halaman tercetak 33 menyajikan UHH kabupaten/kota tahun 2025.",
+      "values": [
+        {
+          "kabupaten_kota": "Lampung Barat",
+          "tahun": 2025,
+          "api": "74.24",
+          "bps_table": "74.24",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Tanggamus",
+          "tahun": 2025,
+          "api": "74.39",
+          "bps_table": "74.39",
+          "unit": "tahun",
+          "status": "Cocok"
+        },
+        {
+          "kabupaten_kota": "Bandar Lampung",
+          "tahun": 2025,
+          "api": "75.21",
+          "bps_table": "75.21",
+          "unit": "tahun",
+          "status": "Cocok"
+        }
+      ]
+    },
+    "overall_status": "LOLOS"
+  }
+}

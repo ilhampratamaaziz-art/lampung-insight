@@ -1,0 +1,705 @@
+@import "tailwindcss";
+
+:root {
+  /* =========================================================
+     1. Swiss Editorial Data Palette (Reference-Aligned)
+     ========================================================= */
+  --li-navy-900: #102B4E;       /* Deep Navy — primary headings, brand, footer */
+  --li-navy-800: #174A78;       /* Primary Blue — interactive hover, strong data */
+  --li-navy-700: #286A9B;       /* Editorial Blue — links, active accents */
+
+  --li-blue-600: #286A9B;       /* Editorial Blue */
+  --li-blue-700: #174A78;       /* Primary Blue (WCAG AAA on white) */
+  --li-blue-500: #3D86B8;       /* Accent Blue */
+  --li-blue-100: #EAF2F9;       /* Soft Blue Background */
+
+  /* Semantic Data & Status Palette */
+  --li-green-600: #27856A;      /* Semantic Success */
+  --li-green-700: #1A6650;      /* High-contrast Success Text (>= 6.4:1 on white) */
+  --li-green-100: #E8F5F0;
+
+  --li-amber-500: #D69A37;      /* Semantic Warning */
+  --li-amber-700: #8A5A0A;      /* High-contrast Warning Text */
+  --li-amber-800: #683D05;
+  --li-amber-100: #FDF6E7;
+
+  /* Data Visualization Palette */
+  --li-viz-dark: #174A78;
+  --li-viz-medium: #347EAE;
+  --li-viz-light: #76A9CE;
+  --li-viz-pale: #BBD5E8;
+  --li-viz-neutral: #AAB7C4;
+
+  /* =========================================================
+     2. Surface, Text, Border & Action Semantic Tokens
+     ========================================================= */
+  --li-bg-canvas: #F5F8FC;      /* Main Background */
+  --li-bg-surface: #FFFFFF;     /* White Surface */
+  --li-bg-surface-muted: #F0F5FA; /* Light Section Background */
+  --li-bg-soft-blue: #EAF2F9;   /* Soft Blue Accent Surface */
+  --li-bg-map-sea: #EAF2F9;     /* Editorial Map Sea Canvas */
+
+  --li-gold-accent: #D69A37;
+  --li-gold-soft: #FDF6E7;
+  --li-gold-on-dark: #F3CA7A;
+  --li-blue-on-dark: #76A9CE;
+  --li-green-on-dark: #5CC4A3;
+
+  --li-text-heading: #102B4E;   /* Deep Navy Heading */
+  --li-text-primary: #172B42;   /* Primary Body Text */
+  --li-text-secondary: #53667A; /* WCAG AA safe secondary text (>= 5.1:1 on light blue & white) */
+  --li-text-muted: #5F7185;     /* WCAG AA safe metadata on white (4.95:1) */
+  --li-icon-muted: #8998A8;     /* Decorative icons/hairlines only */
+  --li-text-inverse: #FFFFFF;
+  --li-text-inverse-muted: #C5D6E8; /* High-contrast muted blue-gray on #102B4E */
+
+  --li-border-default: #DCE5EE;
+  --li-border-soft: #E8EEF4;
+  --li-border-divider: #E3EAF1;
+  --li-border-strong: #B6C7D8;
+
+  --li-action-primary: #102B4E;
+  --li-action-primary-hover: #174A78;
+  --li-action-primary-active: #0B1F3A;
+  --li-action-secondary: #FFFFFF;
+  --li-action-secondary-hover: #F0F5FA;
+  --li-focus-ring: #286A9B;
+
+  /* Status Feedback Surfaces */
+  --li-info-bg: #EAF2F9;
+  --li-info-border: #BBD5E8;
+  --li-info-fg: #174A78;
+
+  --li-success-bg: #E8F5F0;
+  --li-success-border: #9FD4C3;
+  --li-success-fg: #1A6650;
+
+  --li-warning-bg: #FDF6E7;
+  --li-warning-border: #E8C782;
+  --li-warning-fg: #7A4E08;
+
+  --li-error-bg: #FDF1F1;
+  --li-error-border: #E8B1B1;
+  --li-error-fg: #9E2F2F;
+
+  /* =========================================================
+     3. Typography Tokens (Self-Hosted Plus Jakarta Sans + Inter)
+     ========================================================= */
+  --li-font-heading: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"),
+    var(--font-inter, "Inter"), "Segoe UI", Arial, sans-serif;
+  --li-font-body: var(--font-inter, "Inter"), "Segoe UI", Arial, sans-serif;
+  --li-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* =========================================================
+     4. Layout, Spacing, Radius, Elevation & Motion Tokens
+     ========================================================= */
+  --li-container-editorial: 80rem;   /* 1280px */
+  --li-container-wide: 90rem;        /* 1440px */
+  --li-container-prose: 46.25rem;    /* 740px  */
+  --li-header-height: 4.5rem;        /* 72px   */
+
+  --li-space-section-sm: 2rem;       /* 32px */
+  --li-space-section-md: 3rem;       /* 48px */
+  --li-space-section-lg: 4rem;       /* 64px */
+  --li-space-card-sm: 1.125rem;      /* 18px */
+  --li-space-card-lg: 1.75rem;       /* 28px */
+
+  --li-radius-sm: 0.375rem;          /* 6px  */
+  --li-radius-md: 0.625rem;          /* 10px */
+  --li-radius-lg: 0.875rem;          /* 14px */
+  --li-radius-xl: 1rem;              /* 16px */
+  --li-radius-pill: 9999px;
+
+  --li-shadow-0: none;
+  --li-shadow-1: 0 1px 2px rgba(16, 43, 78, 0.04), 0 4px 12px rgba(16, 43, 78, 0.04);
+  --li-shadow-2: 0 4px 16px rgba(16, 43, 78, 0.08), 0 12px 28px rgba(16, 43, 78, 0.06);
+  --li-shadow-3: 0 12px 36px rgba(16, 43, 78, 0.14);
+
+  --li-ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --li-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --li-transition-fast: 160ms;
+  --li-transition-base: 240ms;
+  --li-reveal-duration: 720ms;
+}
+
+@theme inline {
+  --color-li-navy: var(--li-navy-900);
+  --color-li-navy-hover: var(--li-navy-800);
+  --color-li-navy-active: var(--li-navy-700);
+  --color-li-blue: var(--li-blue-600);
+  --color-li-blue-accent: var(--li-blue-500);
+  --color-li-blue-text: var(--li-blue-700);
+  --color-li-blue-soft: var(--li-blue-100);
+  --color-li-green: var(--li-green-600);
+  --color-li-green-text: var(--li-green-700);
+  --color-li-green-soft: var(--li-green-100);
+  --color-li-amber: var(--li-amber-500);
+  --color-li-amber-text: var(--li-amber-700);
+  --color-li-amber-dark: var(--li-amber-800);
+  --color-li-amber-soft: var(--li-amber-100);
+  --color-li-gold: var(--li-gold-accent);
+  --color-li-gold-soft: var(--li-gold-soft);
+  --color-li-gold-on-dark: var(--li-gold-on-dark);
+  --color-li-blue-on-dark: var(--li-blue-on-dark);
+  --color-li-green-on-dark: var(--li-green-on-dark);
+
+  --color-li-canvas: var(--li-bg-canvas);
+  --color-li-surface: var(--li-bg-surface);
+  --color-li-surface-muted: var(--li-bg-surface-muted);
+  --color-li-soft-blue: var(--li-bg-soft-blue);
+  --color-li-map-sea: var(--li-bg-map-sea);
+
+  --color-li-heading: var(--li-text-heading);
+  --color-li-text: var(--li-text-primary);
+  --color-li-secondary: var(--li-text-secondary);
+  --color-li-muted: var(--li-text-muted);
+  --color-li-inverse: var(--li-text-inverse);
+  --color-li-inverse-muted: var(--li-text-inverse-muted);
+
+  --color-li-border: var(--li-border-default);
+  --color-li-border-soft: var(--li-border-soft);
+  --color-li-divider: var(--li-border-divider);
+  --color-li-border-strong: var(--li-border-strong);
+
+  --color-li-info-bg: var(--li-info-bg);
+  --color-li-info-border: var(--li-info-border);
+  --color-li-info-fg: var(--li-info-fg);
+  --color-li-success-bg: var(--li-success-bg);
+  --color-li-success-border: var(--li-success-border);
+  --color-li-success-fg: var(--li-success-fg);
+  --color-li-warning-bg: var(--li-warning-bg);
+  --color-li-warning-border: var(--li-warning-border);
+  --color-li-warning-fg: var(--li-warning-fg);
+  --color-li-error-bg: var(--li-error-bg);
+  --color-li-error-border: var(--li-error-border);
+  --color-li-error-fg: var(--li-error-fg);
+
+  --font-heading: var(--li-font-heading);
+  --font-sans: var(--li-font-body);
+  --font-mono: var(--li-font-mono);
+
+  --radius-li-sm: var(--li-radius-sm);
+  --radius-li-md: var(--li-radius-md);
+  --radius-li-lg: var(--li-radius-lg);
+  --radius-li-xl: var(--li-radius-xl);
+
+  --shadow-li-1: var(--li-shadow-1);
+  --shadow-li-2: var(--li-shadow-2);
+  --shadow-li-3: var(--li-shadow-3);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--li-bg-canvas);
+    color: var(--li-text-primary);
+    font-family: var(--li-font-body);
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--li-border-strong) var(--li-bg-canvas);
+    scrollbar-width: thin;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--li-bg-canvas);
+    color: var(--li-text-primary);
+    font-size: 0.9375rem; /* 15px */
+    line-height: 1.62;
+    caret-color: var(--li-blue-600);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--li-font-heading);
+    color: var(--li-text-heading);
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-family: var(--li-font-heading);
+    color: var(--li-text-heading);
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--li-blue-100);
+    color: var(--li-navy-900);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--li-focus-ring);
+    outline-offset: 2px;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem; /* clears 72px sticky header */
+  }
+}
+
+/* =========================================================
+   5. Swiss Editorial Surface Treatments
+   ========================================================= */
+.li-editorial-hero-bg {
+  background: linear-gradient(
+    180deg,
+    #EEF5FC 0%,
+    #F5F8FC 64%,
+    #F5F8FC 100%
+  );
+}
+
+.li-page-intro-bg {
+  background: linear-gradient(
+    180deg,
+    #FFFFFF 0%,
+    #F8FBFE 100%
+  );
+}
+
+/* Seamless edge feather for soft-3D editorial hero artwork against #F5F8FC canvas */
+.li-hero-art-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 93%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 7%, #000 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 6%, #000 93%, transparent 100%);
+  mask-composite: intersect;
+}
+
+.li-pressable {
+  transition:
+    transform 160ms var(--li-ease-out),
+    background-color 180ms var(--li-ease-out),
+    border-color 180ms var(--li-ease-out),
+    color 180ms var(--li-ease-out),
+    box-shadow 200ms var(--li-ease-out);
+}
+
+.li-pressable:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+/* =========================================================
+   6. Typographic Scale (Swiss Editorial Hierarchy)
+   ========================================================= */
+.li-hero-title {
+  font-family: var(--li-font-heading);
+  font-size: clamp(2.125rem, 1.35rem + 2.5vw, 3.5rem); /* 34px -> 56px */
+  line-height: 1.09;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--li-text-heading);
+}
+
+.li-display {
+  font-family: var(--li-font-heading);
+  font-size: clamp(1.875rem, 1.35rem + 1.6vw, 2.75rem); /* 30px -> 44px */
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--li-text-heading);
+}
+
+.li-h1 {
+  font-family: var(--li-font-heading);
+  font-size: clamp(1.75rem, 1.3rem + 1.25vw, 2.375rem); /* 28px -> 38px */
+  line-height: 1.18;
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  color: var(--li-text-heading);
+}
+
+.li-h2 {
+  font-family: var(--li-font-heading);
+  font-size: clamp(1.375rem, 1.15rem + 0.65vw, 1.75rem); /* 22px -> 28px */
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.018em;
+  color: var(--li-text-heading);
+}
+
+.li-h3 {
+  font-family: var(--li-font-heading);
+  font-size: clamp(1.0625rem, 1rem + 0.2vw, 1.25rem); /* 17px -> 20px */
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: -0.012em;
+  color: var(--li-text-heading);
+}
+
+.li-h4 {
+  font-family: var(--li-font-heading);
+  font-size: 1rem; /* 16px */
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  color: var(--li-text-heading);
+}
+
+.li-body-lg {
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.65;
+  color: var(--li-text-primary);
+}
+
+.li-body {
+  font-size: 0.9375rem; /* 15px */
+  line-height: 1.62;
+  color: var(--li-text-primary);
+}
+
+.li-body-sm {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.55;
+  color: var(--li-text-primary);
+}
+
+.li-caption {
+  font-size: 0.75rem; /* 12px */
+  line-height: 1.48;
+  color: var(--li-text-secondary);
+}
+
+.li-label {
+  font-size: 0.875rem; /* 14px */
+  line-height: 1.4;
+  font-weight: 500;
+  color: var(--li-text-heading);
+}
+
+.li-numeric {
+  font-family: var(--li-font-heading);
+  font-size: clamp(1.75rem, 1.5rem + 0.75vw, 2.25rem); /* 28px -> 36px */
+  line-height: 1.08;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--li-text-heading);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* =========================================================
+   7. Go Green-Inspired Motion & Scroll-Triggered Reveal System
+   - Signature easing: cubic-bezier(0.22, 0.8, 0.3, 1)
+   - Distinct motion patterns by content type (text, media, card, chart, map, fade)
+   - SSR defaults visible (0 CLS, LCP-safe initial frames)
+   - Full prefers-reduced-motion & print compliance
+   ========================================================= */
+[data-reveal-state="hidden"] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  will-change: opacity, transform;
+}
+
+[data-reveal-state="hidden"][data-reveal-variant="card"] {
+  transform: translate3d(0, 30px, 0) scale(0.974);
+}
+
+[data-reveal-state="hidden"][data-reveal-variant="media"] {
+  transform: translate3d(0, 24px, 0) scale(0.956);
+  clip-path: inset(0 0 8% 0 round 16px);
+  will-change: opacity, transform, clip-path;
+}
+
+[data-reveal-state="hidden"][data-reveal-variant="chart"] {
+  transform: translate3d(0, 24px, 0) scale(0.988);
+}
+
+[data-reveal-state="hidden"][data-reveal-variant="map"] {
+  transform: translate3d(0, 16px, 0);
+}
+
+[data-reveal-state="hidden"][data-reveal-variant="fade"] {
+  transform: translate3d(0, 14px, 0);
+}
+
+[data-reveal-state="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  clip-path: inset(0 0 0 0 round 16px);
+  transition-property: opacity, transform, clip-path;
+  transition-duration: var(--reveal-duration, var(--li-reveal-duration));
+  transition-timing-function: var(--li-ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-stagger-group="hidden"] [data-stagger-item] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.974);
+  will-change: opacity, transform;
+}
+
+[data-stagger-group="hidden"][data-reveal-variant="text"] [data-stagger-item] {
+  transform: translate3d(0, 22px, 0);
+}
+
+[data-stagger-group="hidden"][data-reveal-variant="media"] [data-stagger-item] {
+  transform: translate3d(0, 26px, 0) scale(0.955);
+}
+
+[data-stagger-group="visible"] [data-stagger-item] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition-property: opacity, transform;
+  transition-duration: var(--reveal-duration, 700ms);
+  transition-timing-function: var(--li-ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Choreographed Hero Entrance Sequence (Go Green-inspired progressive reveal) */
+@keyframes liHeroRise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 26px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes liHeroRiseFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes liHeroMediaReveal {
+  from {
+    opacity: 0.12;
+    transform: translate3d(20px, 12px, 0) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liHeroBackdropReveal {
+  from {
+    opacity: 0.16;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes liHeroCardRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.972);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liPageEnter {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.li-page-transition {
+  animation: liPageEnter 300ms var(--li-ease-out) both;
+}
+
+.li-hero-enter {
+  animation: liHeroRise 740ms var(--li-ease-out) both;
+}
+
+.li-hero-eyebrow {
+  animation: liHeroRiseFade 640ms var(--li-ease-out) 40ms both;
+}
+
+.li-hero-heading {
+  animation: liHeroRise 760ms var(--li-ease-out) 0ms both;
+}
+
+.li-hero-desc {
+  animation: liHeroRiseFade 740ms var(--li-ease-out) 140ms both;
+}
+
+.li-hero-actions {
+  animation: liHeroRiseFade 720ms var(--li-ease-out) 250ms both;
+}
+
+.li-hero-meta {
+  animation: liHeroRiseFade 700ms var(--li-ease-out) 350ms both;
+}
+
+.li-hero-media {
+  animation: liHeroMediaReveal 820ms var(--li-ease-out) 0ms both;
+}
+
+.li-hero-backdrop {
+  animation: liHeroBackdropReveal 880ms var(--li-ease-out) 0ms both;
+}
+
+.li-hero-card-0 {
+  animation: liHeroCardRise 720ms var(--li-ease-out) 260ms both;
+}
+.li-hero-card-1 {
+  animation: liHeroCardRise 720ms var(--li-ease-out) 360ms both;
+}
+.li-hero-card-2 {
+  animation: liHeroCardRise 720ms var(--li-ease-out) 460ms both;
+}
+.li-hero-card-3 {
+  animation: liHeroCardRise 720ms var(--li-ease-out) 560ms both;
+}
+
+/* =========================================================
+   8. Editorial Leaflet Map Canvas (Zero External Basemap)
+   ========================================================= */
+.li-leaflet-map.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+  background-color: var(--li-bg-map-sea);
+  background-image:
+    radial-gradient(circle at 22% 24%, rgba(255, 255, 255, 0.65) 0%, rgba(234, 242, 249, 0) 58%),
+    linear-gradient(to right, rgba(187, 213, 232, 0.36) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(187, 213, 232, 0.36) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+  font-family: var(--li-font-body);
+  outline: none;
+}
+
+.li-leaflet-map .leaflet-interactive:focus {
+  outline: 2px solid var(--li-focus-ring);
+}
+
+.li-leaflet-map .leaflet-control-scale-line {
+  border-color: var(--li-navy-900);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--li-navy-900);
+  font-family: var(--li-font-body);
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+.leaflet-tooltip.li-map-tooltip {
+  background-color: var(--li-bg-surface);
+  border: 1px solid var(--li-border-default);
+  border-radius: 12px;
+  box-shadow: var(--li-shadow-2);
+  color: var(--li-text-primary);
+  font-family: var(--li-font-body);
+  padding: 10px 13px;
+  min-width: 215px;
+  width: max-content;
+  max-width: 270px;
+  white-space: normal;
+}
+
+.li-map-tooltip-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.li-map-tooltip-title {
+  font-family: var(--li-font-heading);
+  font-weight: 700;
+  font-size: 12.5px;
+  color: var(--li-navy-900);
+}
+
+.li-map-tooltip-value {
+  font-family: var(--li-font-heading);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--li-navy-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.li-map-tooltip-meta {
+  font-size: 11px;
+  color: var(--li-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.li-map-tooltip-hint {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--li-blue-700);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal-state="hidden"],
+  [data-reveal-state="visible"],
+  [data-stagger-group="hidden"] [data-stagger-item],
+  [data-stagger-group="visible"] [data-stagger-item] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .li-page-transition,
+  .li-hero-enter,
+  .li-hero-eyebrow,
+  .li-hero-heading,
+  .li-hero-desc,
+  .li-hero-actions,
+  .li-hero-meta,
+  .li-hero-media,
+  .li-hero-backdrop,
+  .li-hero-card-0,
+  .li-hero-card-1,
+  .li-hero-card-2,
+  .li-hero-card-3 {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

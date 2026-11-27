@@ -1,0 +1,39 @@
+# Local environment & Cloudflare Pages Functions secrets (never commit)
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Private keys & local credentials
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*credentials*.json
+*service-account*.json
+
+# Dependencies & Python virtual environments
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local Cloudflare Wrangler, Next.js build & static export outputs
+.wrangler/
+web/.next/
+web/out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Coverage, test & QA artifacts
+coverage/
+playwright-report/
+test-results/
+*.log
+
+# OS artifacts
+.DS_Store
+Thumbs.db

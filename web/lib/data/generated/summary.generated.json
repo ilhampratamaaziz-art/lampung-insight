@@ -1,0 +1,58 @@
+{
+  "datasetVersion": "v1.0.0-bps2021_2025-geo2025_1",
+  "sourceCsvSha256": "fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe",
+  "sourceCollectionDate": "2026-11-25",
+  "totalObservations": 225,
+  "regionCount": 15,
+  "yearCount": 5,
+  "indicatorCount": 3,
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "observationsPerIndicator": {
+    "kemiskinan": 75,
+    "rls": 75,
+    "uhh": 75
+  },
+  "missingObservations": 0,
+  "duplicateCombinations": 0,
+  "indicatorRanges": {
+    "kemiskinan": {
+      "indicatorId": "kemiskinan",
+      "officialName": "Persentase Penduduk Miskin",
+      "count": 75,
+      "unit": "persen",
+      "displayUnit": "%",
+      "min": 5.92,
+      "max": 19.63,
+      "minRaw": "5.92",
+      "maxRaw": "19.63"
+    },
+    "rls": {
+      "indicatorId": "rls",
+      "officialName": "Rata-rata Lama Sekolah (Metode Baru)",
+      "count": 75,
+      "unit": "tahun",
+      "displayUnit": "Tahun",
+      "min": 7.08,
+      "max": 11.19,
+      "minRaw": "7.08",
+      "maxRaw": "11.19"
+    },
+    "uhh": {
+      "indicatorId": "uhh",
+      "officialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+      "count": 75,
+      "unit": "tahun",
+      "displayUnit": "Tahun",
+      "min": 73.4,
+      "max": 75.86,
+      "minRaw": "73.40",
+      "maxRaw": "75.86"
+    }
+  }
+}

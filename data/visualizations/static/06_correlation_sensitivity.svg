@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2050" height="1460" viewBox="0 0 2050 1460" role="img">
+<rect x="0" y="0" width="2050" height="1460" fill="#F4F7FA"/>
+<text x="72" y="42" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" text-anchor="start" dominant-baseline="hanging">Sensitivitas korelasi terhadap observasi berflag IQR</text>
+<text x="74" y="100" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start" dominant-baseline="hanging">Koefisien penuh dibandingkan dengan analisis sensitivitas yang mengecualikan sementara pasangan berflag</text>
+<line x1="72" y1="151" x2="1978" y2="151" stroke="#D7E0E8" stroke-width="2"/>
+<circle cx="760" cy="178" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<text x="780" y="166" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="hanging">Data penuh</text>
+<rect x="957.5" y="170.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="980" y="166" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="hanging">Sensitivitas sementara</text>
+<rect x="72" y="205" width="1906" height="365" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="221" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="hanging">Kemiskinan — RLS Metode Baru</text>
+<text x="100" y="253" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="hanging">n penuh 75 → sensitivitas 65 • 10 pasangan berflag dikecualikan sementara</text>
+<line x1="563.214285714286" y1="305" x2="563.214285714286" y2="481" stroke="#D7E0E8" stroke-width="1"/>
+<text x="563.214285714286" y="486" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,5</text>
+<line x1="1004.28571428571" y1="305" x2="1004.28571428571" y2="481" stroke="#102B46" stroke-width="3"/>
+<text x="1004.28571428571" y="486" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,0</text>
+<line x1="1445.35714285714" y1="305" x2="1445.35714285714" y2="481" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1445.35714285714" y="486" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,5</text>
+<text x="110" y="326" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Pearson r</text>
+<line x1="808.185919420909" y1="337" x2="1381.21924619465" y2="337" stroke="#526575" stroke-width="2"/>
+<circle cx="808.185919420909" cy="337" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="1373.71924619465" y="329.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="808.185919420909" y="306" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">-0,222</text>
+<text x="1381.21924619465" y="349" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,427</text>
+<text x="110" y="414" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Spearman ρ</text>
+<line x1="1031.53736769242" y1="425" x2="1339.51060683878" y2="425" stroke="#526575" stroke-width="2"/>
+<circle cx="1031.53736769242" cy="425" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="1332.01060683878" y="417.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1031.53736769242" y="394" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,031</text>
+<text x="1339.51060683878" y="437" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,380</text>
+<text x="1450" y="523" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end" dominant-baseline="hanging">Pearson berbalik tanda; analisis sensitivitas bukan hasil utama.</text>
+<rect x="72" y="584" width="1906" height="365" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="600" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="hanging">Kemiskinan — UHH LF SP2020</text>
+<text x="100" y="632" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="hanging">n penuh 75 → sensitivitas 73 • 2 pasangan berflag dikecualikan sementara</text>
+<line x1="563.214285714286" y1="684" x2="563.214285714286" y2="860" stroke="#D7E0E8" stroke-width="1"/>
+<text x="563.214285714286" y="865" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,5</text>
+<line x1="1004.28571428571" y1="684" x2="1004.28571428571" y2="860" stroke="#102B46" stroke-width="3"/>
+<text x="1004.28571428571" y="865" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,0</text>
+<line x1="1445.35714285714" y1="684" x2="1445.35714285714" y2="860" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1445.35714285714" y="865" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,5</text>
+<text x="110" y="705" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Pearson r</text>
+<line x1="619.563035449356" y1="716" x2="664.230657616499" y2="716" stroke="#526575" stroke-width="2"/>
+<circle cx="619.563035449356" cy="716" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="656.730657616499" y="708.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="619.563035449356" y="685" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">-0,436</text>
+<text x="664.230657616499" y="728" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">-0,385</text>
+<text x="110" y="793" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Spearman ρ</text>
+<line x1="639.40648051882" y1="804" x2="677.090314879" y2="804" stroke="#526575" stroke-width="2"/>
+<circle cx="639.40648051882" cy="804" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="669.590314879" y="796.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="639.40648051882" y="773" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">-0,414</text>
+<text x="677.090314879" y="816" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">-0,371</text>
+<rect x="72" y="963" width="1906" height="365" fill="#FFFFFF" stroke="#D7E0E8" stroke-width="1"/>
+<text x="100" y="979" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="700" text-anchor="start" dominant-baseline="hanging">RLS Metode Baru — UHH LF SP2020</text>
+<text x="100" y="1011" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start" dominant-baseline="hanging">n penuh 75 → sensitivitas 65 • 10 pasangan berflag dikecualikan sementara</text>
+<line x1="563.214285714286" y1="1063" x2="563.214285714286" y2="1239" stroke="#D7E0E8" stroke-width="1"/>
+<text x="563.214285714286" y="1244" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">-0,5</text>
+<line x1="1004.28571428571" y1="1063" x2="1004.28571428571" y2="1239" stroke="#102B46" stroke-width="3"/>
+<text x="1004.28571428571" y="1244" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,0</text>
+<line x1="1445.35714285714" y1="1063" x2="1445.35714285714" y2="1239" stroke="#D7E0E8" stroke-width="1"/>
+<text x="1445.35714285714" y="1244" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle" dominant-baseline="hanging">0,5</text>
+<text x="110" y="1084" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Pearson r</text>
+<line x1="1601.08484057222" y1="1095" x2="1295.91509337397" y2="1095" stroke="#526575" stroke-width="2"/>
+<circle cx="1601.08484057222" cy="1095" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="1288.41509337397" y="1087.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1601.08484057222" y="1064" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,677</text>
+<text x="1295.91509337397" y="1107" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,331</text>
+<text x="110" y="1172" fill="#263746" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start" dominant-baseline="hanging">Spearman ρ</text>
+<line x1="1481.06253714495" y1="1183" x2="1305.7824591536" y2="1183" stroke="#526575" stroke-width="2"/>
+<circle cx="1481.06253714495" cy="1183" r="8" fill="#102B46" stroke="#102B46" stroke-width="1"/>
+<rect x="1298.2824591536" y="1175.5" width="15" height="15" fill="#D99A35" stroke="#102B46" stroke-width="2"/>
+<text x="1481.06253714495" y="1152" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,540</text>
+<text x="1305.7824591536" y="1195" fill="#102B46" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle" dominant-baseline="hanging">0,342</text>
+<line x1="72" y1="1388" x2="1978" y2="1388" stroke="#D7E0E8" stroke-width="1"/>
+<text x="74" y="1406" fill="#526575" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start" dominant-baseline="hanging">Sumber: data/analysis/correlation_sensitivity.csv. Data penuh tetap hasil utama; flag IQR bukan bukti kesalahan dan tidak mengubah dataset.</text>
+</svg>

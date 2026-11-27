@@ -1,0 +1,2 @@
+﻿"dataset","row_count","column_count","columns","indicator_count","region_count","year_count","year_min","year_max","expected_combinations","observed_combinations","missing_combinations","duplicate_combinations","missing_values","invalid_numeric_values","empty_sources","unit_consistency","source_consistency","sha256_before_analysis"
+"data/processed/lampung_insight_dataset.csv","225","6","kabupaten_kota|tahun|indikator|nilai|satuan|sumber","3","15","5","2021","2025","225","225","0","0","0","0","0","OK","OK","fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe"

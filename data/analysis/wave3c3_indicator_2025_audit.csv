@@ -1,0 +1,46 @@
+kode_wilayah,kabupaten_kota,tahun,indikator,nilai,satuan,satuan_standar_peta,sumber,individual_csv_match,range_check_status
+1801,Lampung Barat,2025,Persentase Penduduk Miskin,9.93,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1802,Tanggamus,2025,Persentase Penduduk Miskin,10.10,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1803,Lampung Selatan,2025,Persentase Penduduk Miskin,12.05,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1804,Lampung Timur,2025,Persentase Penduduk Miskin,12.15,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1805,Lampung Tengah,2025,Persentase Penduduk Miskin,9.59,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1806,Lampung Utara,2025,Persentase Penduduk Miskin,15.78,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1807,Way Kanan,2025,Persentase Penduduk Miskin,9.36,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1808,Tulang Bawang,2025,Persentase Penduduk Miskin,7.54,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1809,Pesawaran,2025,Persentase Penduduk Miskin,10.93,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1810,Pringsewu,2025,Persentase Penduduk Miskin,7.60,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1811,Mesuji,2025,Persentase Penduduk Miskin,5.92,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1812,Tulang Bawang Barat,2025,Persentase Penduduk Miskin,6.72,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1813,Pesisir Barat,2025,Persentase Penduduk Miskin,12.13,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1871,Bandar Lampung,2025,Persentase Penduduk Miskin,6.95,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1872,Metro,2025,Persentase Penduduk Miskin,6.44,persen,%,"BPS Web API (domain_id=1800, var_id=36)",EXACT_MATCH,PASS
+1801,Lampung Barat,2025,Rata-rata Lama Sekolah (Metode Baru),8.57,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1802,Tanggamus,2025,Rata-rata Lama Sekolah (Metode Baru),7.63,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1803,Lampung Selatan,2025,Rata-rata Lama Sekolah (Metode Baru),7.98,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1804,Lampung Timur,2025,Rata-rata Lama Sekolah (Metode Baru),8.46,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1805,Lampung Tengah,2025,Rata-rata Lama Sekolah (Metode Baru),8.17,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1806,Lampung Utara,2025,Rata-rata Lama Sekolah (Metode Baru),8.63,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1807,Way Kanan,2025,Rata-rata Lama Sekolah (Metode Baru),7.91,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1808,Tulang Bawang,2025,Rata-rata Lama Sekolah (Metode Baru),7.90,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1809,Pesawaran,2025,Rata-rata Lama Sekolah (Metode Baru),8.01,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1810,Pringsewu,2025,Rata-rata Lama Sekolah (Metode Baru),8.72,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1811,Mesuji,2025,Rata-rata Lama Sekolah (Metode Baru),7.30,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1812,Tulang Bawang Barat,2025,Rata-rata Lama Sekolah (Metode Baru),7.81,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1813,Pesisir Barat,2025,Rata-rata Lama Sekolah (Metode Baru),8.76,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1871,Bandar Lampung,2025,Rata-rata Lama Sekolah (Metode Baru),11.11,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1872,Metro,2025,Rata-rata Lama Sekolah (Metode Baru),11.19,tahun,Tahun,"BPS Web API, domain 1800, var_id 243",EXACT_MATCH,PASS
+1801,Lampung Barat,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.24,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1802,Tanggamus,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.39,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1803,Lampung Selatan,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.84,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1804,Lampung Timur,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.54,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1805,Lampung Tengah,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.70,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1806,Lampung Utara,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.41,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1807,Way Kanan,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.61,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1808,Tulang Bawang,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.32,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1809,Pesawaran,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.30,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1810,Pringsewu,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.92,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1811,Mesuji,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.16,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1812,Tulang Bawang Barat,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.55,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1813,Pesisir Barat,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),74.21,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1871,Bandar Lampung,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),75.21,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS
+1872,Metro,2025,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),75.86,tahun,Tahun,"BPS Web API, domain 1800, var_id 241, metode LF SP2020",EXACT_MATCH,PASS

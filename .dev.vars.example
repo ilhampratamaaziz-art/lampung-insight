@@ -1,0 +1,13 @@
+# Local development secrets template for Cloudflare Pages Functions (`wrangler pages dev`).
+# Copy this file to `.dev.vars` at repository root and fill in your server-side keys.
+# NEVER commit `.dev.vars` and NEVER prefix API keys with `NEXT_PUBLIC_`.
+
+GEMINI_API_KEY=
+GROQ_API_KEY=
+
+# Optional model overrides (defaults verified against official catalogs)
+GEMINI_MODEL=gemini-2.5-flash
+GROQ_MODEL=openai/gpt-oss-20b
+
+# Optional comma-separated allowlist for additional local/preview origins (never "*")
+AI_ALLOWED_ORIGINS=

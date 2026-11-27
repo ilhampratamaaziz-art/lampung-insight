@@ -1,0 +1,557 @@
+import { describe, expect, it } from "vitest";
+import {
+  executeRoutedAnalysis,
+  narrateAnalysisBundle,
+  narrateRouteBoundary,
+  routeUserQuery,
+  verifyNarrativeOrFallback,
+  verifyStructuredClaim,
+} from "@/lib/ai";
+import type { CandidateNarrative, StructuredClaim } from "@/lib/ai";
+
+describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (Phase 2A)", () => {
+  describe("1. Intent Router & Fail-Closed Scope Guard", () => {
+    it("routes all 6 supported capabilities cleanly and extracts canonical entities longest-match-first", () => {
+      // Exact metric lookup (data_assistant)
+      const exact = routeUserQuery(
+        "Berapa persentase kemiskinan Lampung Utara tahun 2025?"
+      );
+      expect(exact.status).toBe("routed");
+      if (exact.status === "routed") {
+        expect(exact.intent).toBe("data_assistant");
+        expect(exact.analysisType).toBe("exact_metric");
+        expect(exact.entities.indicators).toEqual(["kemiskinan"]);
+        expect(exact.entities.regions.map((r) => r.bpsCode)).toEqual(["1806"]);
+        expect(exact.entities.years).toEqual([2025]);
+      }
+
+      // Prefix collision guard: "Tulang Bawang Barat" must NOT double-match "Tulang Bawang"
+      const tubaba = routeUserQuery(
+        "Bagaimana tren RLS Tulang Bawang Barat 2021-2025?"
+      );
+      expect(tubaba.status).toBe("routed");
+      if (tubaba.status === "routed") {
+        expect(tubaba.intent).toBe("insight_generator");
+        expect(tubaba.analysisType).toBe("regional_trend");
+        expect(tubaba.entities.regions.map((r) => r.canonicalName)).toEqual([
+          "Tulang Bawang Barat",
+        ]);
+      }
+
+      // Multi-region comparison preserving mention order
+      const cmp = routeUserQuery(
+        "Bandingkan Kota Metro dan Kabupaten Mesuji pada indikator kemiskinan dan UHH tahun 2025"
+      );
+      expect(cmp.status).toBe("routed");
+      if (cmp.status === "routed") {
+        expect(cmp.intent).toBe("regional_comparison");
+        expect(cmp.entities.regions.map((r) => r.canonicalName)).toEqual([
+          "Metro",
+          "Mesuji",
+        ]);
+        expect(cmp.entities.indicators).toEqual(["kemiskinan", "uhh"]);
+      }
+
+      // Anomaly detection
+      const anom = routeUserQuery("Cek outlier IQR untuk Rata-rata Lama Sekolah");
+      expect(anom.status).toBe("routed");
+      if (anom.status === "routed") {
+        expect(anom.intent).toBe("anomaly_detection");
+        expect(anom.entities.indicators).toEqual(["rls"]);
+      }
+
+      // Relationship analysis with causation flag
+      const rel = routeUserQuery(
+        "Apakah pendidikan menyebabkan kemiskinan turun di Lampung?"
+      );
+      expect(rel.status).toBe("routed");
+      if (rel.status === "routed") {
+        expect(rel.intent).toBe("relationship_analysis");
+        expect(rel.entities.indicators).toEqual(["rls", "kemiskinan"]);
+        expect(rel.entities.causationRequested).toBe(true);
+      }
+
+      // Recommendations
+      const rec = routeUserQuery(
+        "Apa rekomendasi prioritas untuk kesehatan di Kabupaten Mesuji?"
+      );
+      expect(rec.status).toBe("routed");
+      if (rec.status === "routed") {
+        expect(rec.intent).toBe("development_recommendation");
+        expect(rec.entities.indicators).toEqual(["uhh"]);
+        expect(rec.entities.regions.map((r) => r.canonicalName)).toEqual([
+          "Mesuji",
+        ]);
+      }
+
+      // Uses pageContext safely when intent is clear
+      const ctxRoute = routeUserQuery("Tampilkan peringkat tahun 2025", {
+        defaultIndicator: "uhh",
+      });
+      expect(ctxRoute.status).toBe("routed");
+      if (ctxRoute.status === "routed") {
+        expect(ctxRoute.analysisType).toBe("ranking_profile");
+        expect(ctxRoute.entities.indicators).toEqual(["uhh"]);
+      }
+    });
+
+    it("refuses out-of-scope variables, prohibited series, years, granularity, unknown regions, and forecasts", () => {
+      const cases: readonly { query: string; expectedReason: string }[] = [
+        {
+          query: "Berapa IPM Provinsi Lampung tahun 2025?",
+          expectedReason: "unsupported_variable",
+        },
+        {
+          query: "Bagaimana PDRB dan tingkat pengangguran Bandar Lampung?",
+          expectedReason: "unsupported_variable",
+        },
+        {
+          query: "Berapa prevalensi stunting dan APBD Lampung Utara?",
+          expectedReason: "unsupported_variable",
+        },
+        {
+          query: "Berapa jumlah penduduk Kota Metro 2025?",
+          expectedReason: "unsupported_variable",
+        },
+        {
+          query: "Berapa jumlah penduduk miskin Lampung Utara 2025?",
+          expectedReason: "prohibited_series_substitution",
+        },
+        {
+          query: "Tampilkan Harapan Lama Sekolah (HLS) di Metro 2025",
+          expectedReason: "prohibited_series_substitution",
+        },
+        {
+          query: "Berapa kemiskinan periode September 2024?",
+          expectedReason: "prohibited_series_substitution",
+        },
+        {
+          query: "Data kemiskinan kecamatan Sukarame tahun 2025",
+          expectedReason: "unsupported_granularity",
+        },
+        {
+          query: "Kemiskinan tingkat desa di Kabupaten Pesawaran",
+          expectedReason: "unsupported_granularity",
+        },
+        {
+          query: "Bandingkan Bandar Lampung dengan Kota Palembang 2025",
+          expectedReason: "unknown_region",
+        },
+        {
+          query: "Berapa kemiskinan Kabupaten Bogor 2025?",
+          expectedReason: "unknown_region",
+        },
+        {
+          query: "Berapa tingkat kemiskinan Lampung Utara tahun 2026?",
+          expectedReason: "unsupported_year",
+        },
+        {
+          query: "Tren kemiskinan Metro 2020-2025",
+          expectedReason: "unsupported_year",
+        },
+        {
+          query: "Prediksi kemiskinan Lampung tahun depan",
+          expectedReason: "forecast_or_prediction",
+        },
+      ];
+
+      for (const tc of cases) {
+        const res = routeUserQuery(tc.query);
+        expect(res.status, `Query: ${tc.query}`).toBe("out_of_scope");
+        if (res.status === "out_of_scope") {
+          expect(res.reason, `Query: ${tc.query}`).toBe(tc.expectedReason);
+          expect(res.suggestedValidQueries.length).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    it("requires explicit clarification for ambiguous or incomplete queries instead of guessing", () => {
+      const empty = routeUserQuery("   ");
+      expect(empty.status).toBe("clarification_required");
+      if (empty.status === "clarification_required") {
+        expect(empty.reason).toBe("empty_query");
+      }
+
+      const vague = routeUserQuery("Halo, bisa bantu analisis?");
+      expect(vague.status).toBe("clarification_required");
+      if (vague.status === "clarification_required") {
+        expect(vague.reason).toBe("ambiguous_intent");
+      }
+
+      const missingInd = routeUserQuery("Data Metro tahun 2025");
+      expect(missingInd.status).toBe("clarification_required");
+      if (missingInd.status === "clarification_required") {
+        expect(missingInd.reason).toBe("missing_indicator");
+      }
+
+      const oneRegionCmp = routeUserQuery(
+        "Bandingkan Bandar Lampung untuk kemiskinan"
+      );
+      expect(oneRegionCmp.status).toBe("clarification_required");
+      if (oneRegionCmp.status === "clarification_required") {
+        expect(oneRegionCmp.reason).toBe("insufficient_comparison_regions");
+      }
+
+      const oneIndRel = routeUserQuery("Bagaimana korelasi kemiskinan?");
+      expect(oneIndRel.status).toBe("clarification_required");
+      if (oneIndRel.status === "clarification_required") {
+        expect(oneIndRel.reason).toBe("missing_pair_indicator");
+      }
+
+      const noIndAnom = routeUserQuery("Apakah ada outlier di Lampung?");
+      expect(noIndAnom.status).toBe("clarification_required");
+      if (noIndAnom.status === "clarification_required") {
+        expect(noIndAnom.reason).toBe("missing_indicator");
+      }
+    });
+  });
+
+  describe("2. Deterministic Narrator across all capabilities and boundaries", () => {
+    it("generates accurate Indonesian narratives with mandatory methodological disclaimers", () => {
+      // Trend narration (simple mean + percentage points vs relative %)
+      const trendRoute = routeUserQuery(
+        "Bagaimana tren kemiskinan rata-rata Lampung 2021-2025?"
+      );
+      expect(trendRoute.status).toBe("routed");
+      const trendBundle = executeRoutedAnalysis(
+        trendRoute.status === "routed" ? trendRoute : (null as never)
+      );
+      const trendNarrative = narrateAnalysisBundle(trendBundle);
+      expect(trendNarrative.status).toBe("ok");
+      expect(trendNarrative.summary).toContain("poin persentase");
+      expect(trendNarrative.summary).toContain("rata-rata aritmetika sederhana");
+      expect(trendNarrative.summary).toContain("bukan agregat resmi");
+      expect(trendNarrative.comparisonTable?.rows).toHaveLength(5);
+
+      // Relationship narration (Kemiskinan–RLS sign reversal + no causation)
+      const relRoute = routeUserQuery(
+        "Apakah RLS menyebabkan penurunan kemiskinan?"
+      );
+      expect(relRoute.status).toBe("routed");
+      const relBundle = executeRoutedAnalysis(
+        relRoute.status === "routed" ? relRoute : (null as never)
+      );
+      const relNarrative = narrateAnalysisBundle(relBundle);
+      expect(relNarrative.status).toBe("ok");
+      expect(relNarrative.summary).toContain("tidak dapat membuktikan hubungan sebab-akibat");
+      expect(relNarrative.summary).toContain("membalik tanda korelasi Pearson");
+      expect(relNarrative.summary).toContain("\u22120,2223");
+      expect(relNarrative.summary).toContain("+0,4273");
+      expect(relNarrative.comparisonTable?.rows.length).toBeGreaterThanOrEqual(8);
+
+      // Anomaly narration (distinguishes statistical outlier from validation error)
+      const anomRoute = routeUserQuery("Deteksi outlier IQR RLS");
+      expect(anomRoute.status).toBe("routed");
+      const anomBundle = executeRoutedAnalysis(
+        anomRoute.status === "routed" ? anomRoute : (null as never)
+      );
+      const anomNarrative = narrateAnalysisBundle(anomBundle);
+      expect(anomNarrative.status).toBe("ok");
+      expect(anomNarrative.summary).toContain("bukan data validation error");
+      expect(anomNarrative.comparisonTable?.rows).toHaveLength(10);
+
+      // Ranking narration (explains ranking direction + simple mean)
+      const rankRoute = routeUserQuery("Peringkat kemiskinan 2025");
+      expect(rankRoute.status).toBe("routed");
+      const rankBundle = executeRoutedAnalysis(
+        rankRoute.status === "routed" ? rankRoute : (null as never)
+      );
+      const rankNarrative = narrateAnalysisBundle(rankBundle);
+      expect(rankNarrative.summary).toContain("Peringkat 1 = Kemiskinan terendah");
+      expect(rankNarrative.summary).toContain("Mesuji");
+      expect(rankNarrative.summary).toContain("Lampung Utara");
+
+      // Comparison narration (unit separation & Kota vs Kabupaten)
+      const cmpRoute = routeUserQuery(
+        "Bandingkan Bandar Lampung dan Lampung Utara tahun 2025"
+      );
+      expect(cmpRoute.status).toBe("routed");
+      const cmpBundle = executeRoutedAnalysis(
+        cmpRoute.status === "routed" ? cmpRoute : (null as never)
+      );
+      const cmpNarrative = narrateAnalysisBundle(cmpBundle);
+      expect(cmpNarrative.summary).toContain("1 Kota dan 1 Kabupaten");
+      expect(cmpNarrative.comparisonTable?.rows).toHaveLength(2);
+
+      // Recommendation narration (suggested investigation + required external data)
+      const recRoute = routeUserQuery("Rekomendasi prioritas pembangunan Lampung");
+      expect(recRoute.status).toBe("routed");
+      const recBundle = executeRoutedAnalysis(
+        recRoute.status === "routed" ? recRoute : (null as never)
+      );
+      const recNarrative = narrateAnalysisBundle(recBundle);
+      expect(recNarrative.summary).toContain("bukan keputusan kebijakan definitif");
+      expect(recNarrative.recommendations).toHaveLength(3);
+      for (const card of recNarrative.recommendations ?? []) {
+        expect(card.requiredExternalData.length).toBeGreaterThan(0);
+      }
+
+      // Route boundary narration (out_of_scope and clarification)
+      const oosRoute = routeUserQuery("Berapa IPM 2025?");
+      expect(oosRoute.status).toBe("out_of_scope");
+      if (oosRoute.status === "out_of_scope") {
+        const oosResp = narrateRouteBoundary(oosRoute);
+        expect(oosResp.status).toBe("out_of_scope");
+        expect(oosResp.mode).toBe("scope_refusal");
+      }
+
+      const clarRoute = routeUserQuery("Halo");
+      expect(clarRoute.status).toBe("clarification_required");
+      if (clarRoute.status === "clarification_required") {
+        const clarResp = narrateRouteBoundary(clarRoute);
+        expect(clarResp.status).toBe("clarification_required");
+        expect(clarResp.mode).toBe("clarification");
+      }
+    });
+  });
+
+  describe("3. Structured Numeric Claim Verifier & Fail-Closed Fallback", () => {
+    const exactRoute = routeUserQuery(
+      "Berapa persentase kemiskinan Lampung Utara tahun 2025?"
+    );
+    const exactBundle = executeRoutedAnalysis(
+      exactRoute.status === "routed" ? exactRoute : (null as never)
+    );
+
+    const validClaim: StructuredClaim = {
+      claimId: "c1",
+      indicatorId: "kemiskinan",
+      regionCode: "1806",
+      regionName: "Lampung Utara",
+      period: "2025",
+      numericValue: 15.78,
+      unit: "%",
+      calculationMethod: "Observasi langsung BPS (exact lookup)",
+      evidenceRef: "exact:kemiskinan:1806:2025",
+      statement: "Kemiskinan Lampung Utara 2025 adalah 15,78%.",
+    };
+
+    it("accepts a structurally verified candidate narrative with matching evidence claims", () => {
+      const claimCheck = verifyStructuredClaim(validClaim, exactBundle);
+      expect(claimCheck.valid).toBe(true);
+      expect(claimCheck.issues).toHaveLength(0);
+
+      const candidate: CandidateNarrative = {
+        summary:
+          "Persentase Penduduk Miskin Kabupaten Lampung Utara pada tahun 2025 tercatat sebesar 15,78% berdasarkan data BPS (var_id=36).",
+        keyFindings: [
+          {
+            title: "Kemiskinan Lampung Utara 2025",
+            detail: "Tercatat sebesar 15,78% pada periode Maret 2025.",
+            classification: "descriptive_fact",
+          },
+        ],
+        claims: [validClaim],
+      };
+
+      const verification = verifyNarrativeOrFallback(candidate, exactBundle);
+      expect(verification.verified).toBe(true);
+      expect(verification.mode).toBe("llm_grounded");
+      expect(verification.verifiedClaims).toHaveLength(1);
+      expect(verification.rejectedClaims).toHaveLength(0);
+      expect(verification.finalResponse.mode).toBe("llm_grounded");
+      expect(verification.finalResponse.evidence).toEqual(exactBundle.evidence);
+    });
+
+    it("rejects mismatched indicator, region, period, unit, method, value, or missing evidenceRef and falls back deterministically", () => {
+      const badClaims: readonly {
+        name: string;
+        claim: StructuredClaim;
+        expectedCode: string;
+      }[] = [
+        {
+          name: "missing evidenceRef",
+          claim: { ...validClaim, evidenceRef: "exact:kemiskinan:1806:2024" },
+          expectedCode: "MISSING_EVIDENCE_REF",
+        },
+        {
+          name: "wrong indicatorId",
+          claim: { ...validClaim, indicatorId: "rls" },
+          expectedCode: "INDICATOR_MISMATCH",
+        },
+        {
+          name: "wrong region",
+          claim: { ...validClaim, regionCode: "1872", regionName: "Metro" },
+          expectedCode: "REGION_MISMATCH",
+        },
+        {
+          name: "wrong period",
+          claim: { ...validClaim, period: "2024" },
+          expectedCode: "PERIOD_MISMATCH",
+        },
+        {
+          name: "incompatible unit (Tahun instead of %)",
+          claim: { ...validClaim, unit: "Tahun" },
+          expectedCode: "UNIT_MISMATCH",
+        },
+        {
+          name: "forbidden method claim (berbobot penduduk)",
+          claim: {
+            ...validClaim,
+            calculationMethod: "Rata-rata berbobot penduduk provinsi",
+          },
+          expectedCode: "METHOD_MISMATCH",
+        },
+        {
+          name: "fabricated numeric value (18.50 instead of 15.78)",
+          claim: { ...validClaim, numericValue: 18.5 },
+          expectedCode: "VALUE_MISMATCH",
+        },
+        {
+          name: "NaN numeric value",
+          claim: { ...validClaim, numericValue: Number.NaN },
+          expectedCode: "INVALID_NUMERIC_VALUE",
+        },
+      ];
+
+      for (const tc of badClaims) {
+        const res = verifyStructuredClaim(tc.claim, exactBundle);
+        expect(res.valid, tc.name).toBe(false);
+        expect(
+          res.issues.some((i) => i.code === tc.expectedCode),
+          tc.name
+        ).toBe(true);
+
+        const fallbackRes = verifyNarrativeOrFallback(
+          {
+            summary: "Kemiskinan Lampung Utara tahun 2025 adalah 15,78%.",
+            keyFindings: [],
+            claims: [tc.claim],
+          },
+          exactBundle
+        );
+        expect(fallbackRes.verified, tc.name).toBe(false);
+        expect(fallbackRes.mode, tc.name).toBe("deterministic_fallback");
+        expect(fallbackRes.finalResponse.mode, tc.name).toBe(
+          "deterministic_fallback"
+        );
+      }
+    });
+
+    it("rejects forbidden causal prose, methodology misrepresentations, empty claims, invalid shapes, and ungrounded prose numbers", () => {
+      // 1. Invalid structure
+      const badShape = verifyNarrativeOrFallback({ foo: "bar" }, exactBundle);
+      expect(badShape.verified).toBe(false);
+      expect(badShape.issues[0]?.code).toBe("INVALID_STRUCTURE");
+      expect(badShape.finalResponse.mode).toBe("deterministic_fallback");
+
+      // 2. Empty claims on quantitative bundle
+      const emptyClaims = verifyNarrativeOrFallback(
+        {
+          summary: "Kemiskinan Lampung Utara 2025 adalah 15,78%.",
+          keyFindings: [],
+          claims: [],
+        },
+        exactBundle
+      );
+      expect(emptyClaims.verified).toBe(false);
+      expect(
+        emptyClaims.issues.some(
+          (i) => i.code === "EMPTY_CLAIMS_FOR_QUANTITATIVE_BUNDLE"
+        )
+      ).toBe(true);
+
+      // 3. Forbidden causal prose claim
+      const causalCandidate: CandidateNarrative = {
+        summary:
+          "Data Lampung Utara 15,78% pada 2025 terbukti menyebabkan penurunan daya beli secara kausal.",
+        keyFindings: [],
+        claims: [validClaim],
+      };
+      const causalCheck = verifyNarrativeOrFallback(causalCandidate, exactBundle);
+      expect(causalCheck.verified).toBe(false);
+      expect(
+        causalCheck.issues.some((i) => i.code === "FORBIDDEN_CAUSAL_CLAIM")
+      ).toBe(true);
+      expect(causalCheck.finalResponse.mode).toBe("deterministic_fallback");
+
+      // 4. Ungrounded invented number in prose (even when StructuredClaim is valid!)
+      const halluNumberCandidate: CandidateNarrative = {
+        summary:
+          "Kemiskinan Lampung Utara tahun 2025 sebesar 15,78%, jauh lebih tinggi dari angka fiktif 42,90%.",
+        keyFindings: [],
+        claims: [validClaim],
+      };
+      const halluCheck = verifyNarrativeOrFallback(
+        halluNumberCandidate,
+        exactBundle
+      );
+      expect(halluCheck.verified).toBe(false);
+      expect(
+        halluCheck.issues.some((i) => i.code === "UNGROUNDED_PROSE_NUMBER")
+      ).toBe(true);
+      expect(halluCheck.finalResponse.mode).toBe("deterministic_fallback");
+
+      // 5. Forbidden methodology claim in prose
+      const badMethodProse: CandidateNarrative = {
+        summary:
+          "Nilai 15,78% pada 2025 merupakan rata-rata berbobot penduduk provinsi.",
+        keyFindings: [],
+        claims: [validClaim],
+      };
+      const methodCheck = verifyNarrativeOrFallback(badMethodProse, exactBundle);
+      expect(methodCheck.verified).toBe(false);
+      expect(
+        methodCheck.issues.some((i) => i.code === "FORBIDDEN_METHODOLOGY_CLAIM")
+      ).toBe(true);
+    });
+
+    it("verifies grounded candidate narratives across trend, ranking, comparison, anomaly, relationship, and recommendation bundles", () => {
+      const queries = [
+        "Bagaimana tren kemiskinan Pesawaran 2021-2025?",
+        "Peringkat UHH tahun 2025",
+        "Bandingkan Metro dan Mesuji tahun 2025",
+        "Deteksi outlier IQR RLS",
+        "Analisis hubungan Kemiskinan dan RLS",
+        "Rekomendasi prioritas pembangunan Lampung",
+      ];
+
+      for (const q of queries) {
+        const route = routeUserQuery(q);
+        expect(route.status, q).toBe("routed");
+        if (route.status !== "routed") continue;
+        const bundle = executeRoutedAnalysis(route);
+        const ev = bundle.evidence[0]!;
+        const claim: StructuredClaim = {
+          claimId: `claim-${bundle.analysisType}`,
+          indicatorId: ev.indicatorId,
+          regionCode: ev.regionCode,
+          regionName: ev.regionName,
+          period: ev.period,
+          numericValue: ev.numericValue,
+          unit: ev.unit,
+          calculationMethod: ev.calculationMethod,
+          evidenceRef: ev.evidenceId,
+          statement: `Nilai ${ev.regionName} pada ${ev.period} adalah ${ev.formattedValue}.`,
+        };
+
+        const validCandidate: CandidateNarrative = {
+          summary: `Berdasarkan data BPS (var_id=${ev.bpsVariableId}), ${ev.regionName} pada ${ev.period} mencatat ${ev.formattedValue}. Hasil ini bersifat deskriptif dan tidak membuktikan sebab-akibat.`,
+          keyFindings: [
+            {
+              title: `Temuan ${ev.regionName}`,
+              detail: `Nilai tercatat sebesar ${ev.formattedValue}.`,
+              classification: "descriptive_fact",
+            },
+          ],
+          claims: [claim],
+        };
+
+        const ok = verifyNarrativeOrFallback(validCandidate, bundle);
+        expect(ok.verified, `Should verify: ${q} (${JSON.stringify(ok.issues)})`).toBe(true);
+        expect(ok.mode, q).toBe("llm_grounded");
+
+        // Also ensure an invented stray number triggers fallback on every bundle kind
+        const bad = verifyNarrativeOrFallback(
+          {
+            ...validCandidate,
+            summary: `${validCandidate.summary} Angka tak terverifikasi 88,77.`,
+          },
+          bundle
+        );
+        expect(bad.verified, `Should reject ungrounded number: ${q}`).toBe(false);
+        expect(bad.mode, q).toBe("deterministic_fallback");
+      }
+    });
+  });
+});

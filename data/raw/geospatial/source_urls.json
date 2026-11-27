@@ -1,0 +1,20 @@
+{
+  "primary_candidate_blocked": {
+    "catalog_url": "https://data.go.id/dataset/dataset/batas_kabkota_ar_2026",
+    "mapserver_url": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer",
+    "layer_url": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer/0",
+    "query_url": "https://geoservices.big.go.id/rbi/rest/services/BATASWILAYAH/BATAS_KABKOTA_AR/MapServer/0/query",
+    "geoportal_terms_url": "https://geoportal.big.go.id/indekspetarbi/",
+    "inageoportal_download_portal": "https://tanahair.indonesia.go.id/portal-web",
+    "status": "BLOCKED (TCP/TLS 1.2 to geoservices.big.go.id:443 succeeds in ~0.4s, but all HTTP upstream reads time out after 45.4s)"
+  },
+  "acquired_priority4_official_source": {
+    "portal_url": "https://sig.bps.go.id/peta-wilkerstat",
+    "geojson_download_url": "https://sig.bps.go.id/api/v1/wilkerstat/child-regions/kabupaten/2025_1?kodeInduk=18",
+    "kode_relasi_regencies_url": "https://sig.bps.go.id/api/v1/kode-relasi/regencies/18?periode_bps=2025_1",
+    "kode_relasi_period_mapping_url": "https://sig.bps.go.id/api/v1/kode-relasi/period-mapping",
+    "terms_of_use_id_url": "https://www.bps.go.id/id/term-of-use",
+    "terms_of_use_en_url": "https://www.bps.go.id/en/term-of-use",
+    "status": "SOURCE ACQUIRED"
+  }
+}

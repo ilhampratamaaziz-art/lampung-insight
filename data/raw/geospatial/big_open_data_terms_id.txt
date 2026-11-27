@@ -1,0 +1,22 @@
+Source URL: https://geoportal.big.go.id/indekspetarbi/
+Retrieved UTC: 2026-11-26T04:25:15Z
+
+&times;
+Syarat & Ketentuan Penggunaan Data Terbuka
+Penggunaan data geospasial terbuka yang disediakan oleh Badan Informasi Geospasial (BIG) diatur
+berdasarkan ketentuan berikut:
+Atribusi dan Sumber Data:
+Pengguna wajib mencantumkan sumber data secara jelas
+(*Badan Informasi Geospasial / BIG*) pada setiap produk turunan, peta, artikel ilmiah, atau aplikasi
+yang dipublikasikan.
+Hak Penggunaan:
+Data dapat dimanfaatkan, diolah, diintegrasikan, serta
+didistribusikan kembali secara bebas untuk keperluan pendidikan, penelitian, maupun
+komersial/non-komersial.
+Batas Tanggung Jawab (Disclaimer):
+Data disediakan "apa adanya" (*as-is*). BIG
+tidak bertanggung jawab atas kerugian, kesalahan analisis, atau dampak hukum yang timbul dari
+interpretasi dan penggunaan data oleh pihak ketiga.
+Larangan Komersialisasi Data Mentah:
+Pengguna dilarang memperjualbelikan data
+mentah ini secara langsung tanpa memberikan nilai tambah (*value-added products*).

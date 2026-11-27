@@ -1,0 +1,4 @@
+x_indicator,y_indicator,n,pearson_r,pearson_p_value,spearman_rho,spearman_p_value,p_value_method
+Persentase Penduduk Miskin,Rata-rata Lama Sekolah (Metode Baru),75,-0.22229936259977953,0.05525147725210342,0.030892562566306302,0.7924683531705989,"Dua sisi; aproksimasi t, df=n-2"
+Persentase Penduduk Miskin,Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),75,-0.4361228747942523,0.00009182930075461544,-0.4136282811932399,0.00022548614237070442,"Dua sisi; aproksimasi t, df=n-2"
+Rata-rata Lama Sekolah (Metode Baru),Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020),75,0.6765334225110133,2.7021259488731197e-11,0.5404757506096546,5.579612628741214e-7,"Dua sisi; aproksimasi t, df=n-2"
