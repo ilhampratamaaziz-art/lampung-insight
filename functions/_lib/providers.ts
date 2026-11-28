@@ -19,7 +19,7 @@ export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
 export const DEFAULT_GEMINI_TIMEOUT_MS = 8_000;
 export const DEFAULT_GROQ_TIMEOUT_MS = 6_000;
-export const MAX_OUTPUT_TOKENS = 2048;
+export const MAX_OUTPUT_TOKENS = 3072;
 
 const SAFE_MODEL_ID_PATTERN = /^[a-zA-Z0-9._/-]{3,80}$/;
 

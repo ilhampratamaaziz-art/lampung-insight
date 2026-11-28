@@ -3,6 +3,7 @@ import { handleAiRequest } from "../../../functions/_lib/handler";
 import {
   DEFAULT_GEMINI_MODEL,
   DEFAULT_GROQ_MODEL,
+  MAX_OUTPUT_TOKENS,
   type FetchLike,
 } from "../../../functions/_lib/providers";
 import {
@@ -315,7 +316,7 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
             thinkingConfig?: { thinkingBudget: number };
           };
         };
-        expect(sent.generationConfig.maxOutputTokens).toBe(2048);
+        expect(sent.generationConfig.maxOutputTokens).toBe(MAX_OUTPUT_TOKENS);
         expect(sent.generationConfig.responseMimeType).toBe("application/json");
         expect(sent.generationConfig.responseSchema).toBeDefined();
         expect(sent.generationConfig.thinkingConfig).toBeUndefined();
