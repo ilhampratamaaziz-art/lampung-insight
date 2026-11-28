@@ -6,7 +6,7 @@ const ROUTES = [
   { path: "/pendidikan/", expectedCharts: 3, expectMap: false },
   { path: "/kesehatan/", expectedCharts: 3, expectMap: false },
   { path: "/peta-interaktif/", expectedCharts: 0, expectMap: true },
-  { path: "/analisis-data/", expectedCharts: 5, expectMap: false },
+  { path: "/analisis-data/", expectedCharts: 9, expectMap: false },
   { path: "/metodologi/", expectedCharts: 0, expectMap: false },
 ] as const;
 
@@ -24,6 +24,10 @@ const PUBLIC_DOWNLOADS = [
   "/data/metadata-public.json",
   "/data/sumber-dan-metodologi.md",
   "/geojson/lampung_indicators_2025.geojson",
+  "/data/derived/lampung_kesenjangan_cv_gap_2021_2025.csv",
+  "/data/derived/lampung_konvergensi_2021_2025.csv",
+  "/data/derived/lampung_tipologi_wilayah_2025.csv",
+  "/data/derived/lampung_derived_analytics_2021_2025.json",
 ] as const;
 
 test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactions & Responsive QA", () => {
@@ -71,12 +75,24 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await expect(page.locator("h1")).toHaveCount(1);
 
       if (route.expectedCharts > 0) {
-        // Scroll to below-the-fold chart section to trigger IntersectionObserver lazy hydration
-        const sectionId =
+        // Scroll through below-the-fold chart containers to trigger IntersectionObserver lazy hydration
+        const sectionIds =
           route.path === "/analisis-data/"
-            ? "#visualisasi-analitik"
-            : "#visualisasi-tren";
-        await page.locator(sectionId).scrollIntoViewIfNeeded();
+            ? [
+                "#kesenjangan-antarwilayah",
+                "#analisis-konvergensi",
+                "#visualisasi-analitik",
+              ]
+            : ["#visualisasi-tren"];
+        for (const sectionId of sectionIds) {
+          const section = page.locator(sectionId);
+          await section.scrollIntoViewIfNeeded();
+          const containers = section.locator("figure");
+          const count = await containers.count();
+          for (let i = 0; i < count; i += 1) {
+            await containers.nth(i).scrollIntoViewIfNeeded();
+          }
+        }
         await expect
           .poll(async () =>
             page.evaluate(

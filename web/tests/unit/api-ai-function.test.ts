@@ -476,6 +476,44 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       const body = (await res.json()) as AiVerifiedResponse;
       expect(body.mode).toBe("llm_grounded");
     });
+
+    it("rejects subtle off-by-0.01 and thousands-grouped fake numbers from both Gemini and Groq and replaces with deterministic answer", async () => {
+      const subtleFakeGemini: CandidateNarrative = {
+        ...buildValidLampungUtaraCandidate(
+          "Kemiskinan Lampung Utara tahun 2025 tercatat 15,79% berdasarkan BPS."
+        ),
+      };
+      const fakeBudgetGroq: CandidateNarrative = {
+        ...buildValidLampungUtaraCandidate(
+          "Kemiskinan Lampung Utara tahun 2025 tercatat 15,78% dengan dana Rp 1.500 miliar."
+        ),
+      };
+
+      const fetchSpy = vi.fn<FetchLike>().mockImplementation(async (url) => {
+        if (String(url).includes("generativelanguage.googleapis.com")) {
+          return makeGeminiSuccessResponse(subtleFakeGemini);
+        }
+        return makeGroqSuccessResponse(fakeBudgetGroq);
+      });
+
+      const res = await handleAiRequest(
+        makePostRequest({
+          message: "Berapa kemiskinan Lampung Utara tahun 2025?",
+        }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
+        { fetchImpl: fetchSpy }
+      );
+
+      expect(fetchSpy).toHaveBeenCalledTimes(2);
+      expect(res.status).toBe(200);
+      expect(res.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+      expect(res.headers.get("X-Lampung-AI-Mode")).toBe("deterministic_fallback");
+      const body = (await res.json()) as AiVerifiedResponse;
+      expect(body.mode).toBe("deterministic_fallback");
+      expect(body.summary).toContain("15,78%");
+      expect(body.summary).not.toContain("15,79");
+      expect(body.summary).not.toContain("1.500");
+    });
   });
 
   describe("6. Rate limiting (Cloudflare binding + local isolate dev safeguard)", () => {

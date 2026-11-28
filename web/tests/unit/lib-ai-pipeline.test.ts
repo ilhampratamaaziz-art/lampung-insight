@@ -281,7 +281,13 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       );
       const recNarrative = narrateAnalysisBundle(recBundle);
       expect(recNarrative.summary).toContain("bukan keputusan kebijakan definitif");
-      expect(recNarrative.recommendations).toHaveLength(3);
+      expect(recNarrative.summary).toContain("Pesawaran dan Tanggamus");
+      expect(recNarrative.recommendations).toHaveLength(4);
+      expect(
+        recNarrative.recommendations?.some((c) =>
+          c.targetArea.includes("Pesawaran & Tanggamus")
+        )
+      ).toBe(true);
       for (const card of recNarrative.recommendations ?? []) {
         expect(card.requiredExternalData.length).toBeGreaterThan(0);
       }
@@ -494,6 +500,62 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       expect(
         methodCheck.issues.some((i) => i.code === "FORBIDDEN_METHODOLOGY_CLAIM")
       ).toBe(true);
+
+      // 6. Subtle off-by-0.01 fabricated number in prose (15,79% instead of 15,78%)
+      const subtleOffset = verifyNarrativeOrFallback(
+        {
+          summary:
+            "Persentase Penduduk Miskin Lampung Utara pada tahun 2025 adalah 15,79%.",
+          keyFindings: [],
+          claims: [validClaim],
+        },
+        exactBundle
+      );
+      expect(subtleOffset.verified).toBe(false);
+      expect(
+        subtleOffset.issues.some((i) => i.code === "UNGROUNDED_PROSE_NUMBER")
+      ).toBe(true);
+      expect(subtleOffset.finalResponse.mode).toBe("deterministic_fallback");
+      expect(subtleOffset.finalResponse.summary).toContain("15,78%");
+
+      // 7. Indonesian thousands-grouped fabricated budget (1.500 must NOT parse as 1.5!)
+      const fakeBudget = verifyNarrativeOrFallback(
+        {
+          summary:
+            "Kemiskinan Lampung Utara tahun 2025 adalah 15,78% dengan anggaran Rp 1.500 miliar.",
+          keyFindings: [],
+          claims: [validClaim],
+        },
+        exactBundle
+      );
+      expect(fakeBudget.verified).toBe(false);
+      expect(
+        fakeBudget.issues.some((i) => i.code === "UNGROUNDED_PROSE_NUMBER")
+      ).toBe(true);
+      expect(fakeBudget.finalResponse.mode).toBe("deterministic_fallback");
+
+      // 8. Fake number smuggled inside keyFindings while summary & claims look valid
+      const smuggledInFinding = verifyNarrativeOrFallback(
+        {
+          summary: "Kemiskinan Lampung Utara tahun 2025 adalah 15,78%.",
+          keyFindings: [
+            {
+              title: "Angka Fiktif",
+              detail: "Diproyeksikan turun menjadi 12,34% tahun depan.",
+              classification: "descriptive_fact",
+            },
+          ],
+          claims: [validClaim],
+        },
+        exactBundle
+      );
+      expect(smuggledInFinding.verified).toBe(false);
+      expect(
+        smuggledInFinding.issues.some(
+          (i) => i.code === "UNGROUNDED_PROSE_NUMBER"
+        )
+      ).toBe(true);
+      expect(smuggledInFinding.finalResponse.mode).toBe("deterministic_fallback");
     });
 
     it("verifies grounded candidate narratives across trend, ranking, comparison, anomaly, relationship, and recommendation bundles", () => {

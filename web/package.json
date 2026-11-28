@@ -9,20 +9,23 @@
   "scripts": {
     "dev": "next dev",
     "data:prepare": "node scripts/prepare-data.mjs",
+    "analytics:compute": "node scripts/compute-derived-analytics.mjs",
     "data:validate": "node scripts/validate-data.mjs",
     "test:data": "node scripts/run-data-tests.mjs",
     "test:unit": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test tests/e2e",
     "test:a11y": "playwright test tests/a11y",
-    "test:all": "npm run test:data && npm run test:coverage && npm run test:e2e && npm run test:a11y",
+    "audit:consistency": "node scripts/audit-html-consistency.mjs",
+    "test:ai:live": "node scripts/test-ai-live.mjs",
+    "test:all": "npm run test:data && npm run test:coverage && npm run audit:consistency && npm run test:e2e && npm run test:a11y",
     "audit:lighthouse": "node scripts/run-lighthouse-audit.mjs",
-    "build": "npm run data:prepare && npm run data:validate && next build",
+    "build": "npm run data:prepare && npm run analytics:compute && npm run data:validate && next build && npm run audit:consistency",
     "build:functions": "wrangler pages functions build ../functions --outdir=../.wrangler/functions-dist --build-output-directory=out",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "typecheck:functions": "tsc -p ../functions/tsconfig.json --noEmit",
-    "check": "npm run data:prepare && npm run data:validate && npm run test:data && npm run test:coverage && npm run typecheck && npm run lint && npm run build"
+    "check": "npm run data:prepare && npm run analytics:compute && npm run data:validate && npm run test:data && npm run test:coverage && npm run typecheck && npm run lint && npm run build"
   },
   "dependencies": {
     "echarts": "6.1.0",

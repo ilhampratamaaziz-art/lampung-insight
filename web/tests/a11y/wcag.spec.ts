@@ -28,12 +28,37 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
         route === "/pendidikan/" ||
         route === "/kesehatan/"
       ) {
-        await page.locator("#visualisasi-tren").scrollIntoViewIfNeeded();
+        const figures = page.locator("#visualisasi-tren figure");
+        const count = await figures.count();
+        for (let i = 0; i < count; i += 1) {
+          await figures.nth(i).scrollIntoViewIfNeeded();
+        }
         await expect(page.locator("canvas")).toHaveCount(3);
       } else if (route === "/analisis-data/") {
-        await page.locator("#visualisasi-analitik").scrollIntoViewIfNeeded();
-        await expect(page.locator("canvas")).toHaveCount(5);
+        for (const sectionId of [
+          "#kesenjangan-antarwilayah",
+          "#analisis-konvergensi",
+          "#visualisasi-analitik",
+        ]) {
+          const figures = page.locator(`${sectionId} figure`);
+          const count = await figures.count();
+          for (let i = 0; i < count; i += 1) {
+            await figures.nth(i).scrollIntoViewIfNeeded();
+          }
+        }
+        await expect(page.locator("canvas")).toHaveCount(9);
       }
+
+      // Wait for any active ScrollReveal CSS opacity transitions to reach 1 so axe checks settled contrast
+      await expect
+        .poll(async () =>
+          page.evaluate(() =>
+            Array.from(
+              document.querySelectorAll('[data-reveal-state="visible"]')
+            ).every((el) => Number(getComputedStyle(el).opacity) >= 0.99)
+          )
+        )
+        .toBe(true);
 
       const results = await new AxeBuilder({ page })
         .withTags(WCAG_TAGS)

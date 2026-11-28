@@ -19,15 +19,18 @@ import { RegionDetailPanel } from "@/components/maps/RegionDetailPanel";
 import {
   AnalyticalStoryFrame,
   CitationCopyBox,
+  DataDownloadLinks,
   InsightsAndRecommendations,
   InteractiveDataTable,
   QuickRegionExplorer,
   RegionalComparator,
+  RegionalTypologySection,
   RelatedIndicators,
   type ComparatorRegionRecord,
   type InteractiveDataTableRow,
   type QuickRegionProfile,
 } from "@/components/pages";
+import { getDerivedAnalytics } from "@/lib/data";
 import { buildInteractiveMap2025Data } from "@/lib/maps/map-data";
 import { SITE_IDENTITY } from "@/config/site.config";
 
@@ -81,17 +84,56 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     }
   });
 
-  it("renders ChartStates loading, empty, and error states accessibly", () => {
+  it("renders ChartStates loading, empty, and error states with retry callback accessibly", () => {
+    const onRetry = vi.fn();
     render(
       <div>
         <ChartLoadingState label="Memuat grafik uji..." />
         <ChartEmptyState title="Kosong" description="Tidak ada data" />
-        <ChartErrorState title="Gagal" message="Kanvas tidak dapat dimuat" />
+        <ChartErrorState
+          title="Gagal"
+          message="Kanvas tidak dapat dimuat"
+          onRetry={onRetry}
+        />
       </div>
     );
     expect(screen.getByRole("status", { name: "Memuat grafik uji..." })).toBeInTheDocument();
     expect(screen.getByText("Kosong")).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent("Kanvas tidak dapat dimuat");
+    fireEvent.click(screen.getByRole("button", { name: /Muat Ulang Grafik/i }));
+    expect(onRetry).toHaveBeenCalledTimes(1);
+  });
+
+  it("renders RegionalTypologySection with transparent 2025 median rules, exact 2-region 3-dim count, and non-BPS attribution", () => {
+    const derived = getDerivedAnalytics();
+    render(<RegionalTypologySection derived={derived} />);
+    expect(
+      screen.getAllByText(/Wilayah dengan tantangan pada tiga dimensi indikator/i)
+        .length
+    ).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText(/Pesawaran/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Tanggamus/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/9,59%/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/8,17 tahun/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/74,54 tahun/).length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getAllByText(/Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS\./i)
+        .length
+    ).toBeGreaterThanOrEqual(1);
+  });
+
+  it("renders cleanly separated DataDownloadLinks derived section with mandatory header", () => {
+    render(<DataDownloadLinks includeDerived />);
+    expect(
+      screen.getByText("Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.")
+    ).toBeInTheDocument();
+    const links = screen.getAllByRole("link");
+    const hrefs = links.map((a) => a.getAttribute("href"));
+    expect(hrefs).toContain("/data/lampung_insight_dataset.csv");
+    expect(hrefs).toContain("/data/derived/lampung_kesenjangan_cv_gap_2021_2025.csv");
+    expect(hrefs).toContain("/data/derived/lampung_konvergensi_2021_2025.csv");
+    expect(hrefs).toContain("/data/derived/lampung_tipologi_wilayah_2025.csv");
+    expect(hrefs).toContain("/data/derived/lampung_derived_analytics_2021_2025.json");
   });
 
   it("integrates FisherJenksLegend with real 2025 DAL counts and interactive class filter", () => {
@@ -429,8 +471,10 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     );
 
     expect(screen.getByText("3 Insight Terverifikasi")).toBeInTheDocument();
-    expect(screen.getByText("3 Rekomendasi Terarah")).toBeInTheDocument();
-    expect(screen.getAllByText(/Data Pendukung Lanjutan:/i)).toHaveLength(3);
+    expect(screen.getByText("4 Rekomendasi Terarah")).toBeInTheDocument();
+    expect(screen.getAllByText(/Data Pendukung Lanjutan:/i)).toHaveLength(4);
+    expect(screen.getAllByText(/Pesawaran/).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByText(/Tanggamus/).length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/Konfirmasi Substansi/i)).not.toBeInTheDocument();
     expect(screen.queryByText(/pemilik proyek/i)).not.toBeInTheDocument();
     expect(screen.getByText("1. Masalah yang Dibahas")).toBeInTheDocument();
