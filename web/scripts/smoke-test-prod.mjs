@@ -30,23 +30,57 @@ const ROUTES = [
     mustContain: [
       "Memahami Kesenjangan Pembangunan di Seluruh Lampung",
       "Pertanyaan Analisis",
+      "Mesuji 5,92%",
+      "Lampung Utara 15,78%",
+      "Mesuji 7,30 Tahun",
+      "Metro 11,19 Tahun",
+      "Mesuji 74,16 Tahun",
+      "Metro 75,86 Tahun",
       "Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun)",
       "Pesawaran",
       "Tanggamus",
     ],
   },
-  { path: "/kemiskinan/", mustContain: ["15,78%", "5,92%", "9,55%"] },
+  {
+    path: "/kemiskinan/",
+    mustContain: [
+      "Wilayah terendah: Mesuji",
+      "5,92% (Mesuji)",
+      "Wilayah tertinggi: Lampung Utara",
+      "15,78% (Lampung Utara)",
+      "9,55%",
+    ],
+  },
   {
     path: "/pendidikan/",
     mustContain: [
-      "11,19",
-      "7,30",
+      "Wilayah terendah: Mesuji",
+      "7,30 tahun (Mesuji)",
+      "Wilayah tertinggi: Metro",
+      "11,19 tahun (Kota Metro)",
+      "8,54",
       "3,89",
       "Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun)",
     ],
   },
-  { path: "/kesehatan/", mustContain: ["75,86", "74,16", "74,62"] },
-  { path: "/peta-interaktif/", mustContain: ["Wilkerstat 2025 Periode 1", "15,78%"] },
+  {
+    path: "/kesehatan/",
+    mustContain: [
+      "Wilayah terendah: Mesuji",
+      "74,16 tahun (Mesuji)",
+      "Wilayah tertinggi: Metro",
+      "75,86 tahun (Kota Metro)",
+      "74,62",
+    ],
+  },
+  {
+    path: "/peta-interaktif/",
+    mustContain: [
+      "Wilkerstat 2025 Periode 1",
+      "Tertinggi: Lampung Utara (15,78%)",
+      "Terendah: Mesuji (5,92%)",
+    ],
+  },
   {
     path: "/analisis-data/",
     mustContain: [
@@ -113,14 +147,14 @@ async function main() {
       page.on("pageerror", onP);
 
       const resp = await page.goto(`${baseUrl}${r.path}`, { waitUntil: "networkidle" });
-      const text = await page.evaluate(() => document.body.textContent ?? "");
-      const norm = text.replace(/\u2212/g, "-");
+      const text = await page.evaluate(() => document.body.innerText ?? document.body.textContent ?? "");
+      const norm = text.replace(/\u2212/g, "-").replace(/\s+/g, " ");
 
       const missing = r.mustContain.filter(
-        (t) => !norm.includes(t.replace(/\u2212/g, "-"))
+        (t) => !norm.includes(t.replace(/\u2212/g, "-").replace(/\s+/g, " "))
       );
       const forbidden = (r.mustNotContain ?? []).filter((t) =>
-        norm.includes(t.replace(/\u2212/g, "-"))
+        norm.includes(t.replace(/\u2212/g, "-").replace(/\s+/g, " "))
       );
       const passed =
         resp?.status() === 200 &&
@@ -134,6 +168,7 @@ async function main() {
         httpStatus: resp?.status() ?? null,
         consoleErrors,
         pageErrors,
+        verifiedChecks: r.mustContain,
         missing,
         forbidden,
         passed,
