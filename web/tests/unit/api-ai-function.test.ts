@@ -309,14 +309,16 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
 
         const sent = JSON.parse(String(init?.body)) as {
           generationConfig: {
+            maxOutputTokens: number;
             responseMimeType: string;
             responseSchema: unknown;
             thinkingConfig?: { thinkingBudget: number };
           };
         };
+        expect(sent.generationConfig.maxOutputTokens).toBe(2048);
         expect(sent.generationConfig.responseMimeType).toBe("application/json");
         expect(sent.generationConfig.responseSchema).toBeDefined();
-        expect(sent.generationConfig.thinkingConfig?.thinkingBudget).toBe(0);
+        expect(sent.generationConfig.thinkingConfig).toBeUndefined();
 
         return makeGeminiSuccessResponse(buildValidLampungUtaraCandidate());
       });
@@ -724,6 +726,65 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
         expect(logRaw).not.toContain(FAKE_GEMINI_KEY);
         expect(logRaw).not.toContain("99,99");
         expect(logRaw).not.toContain("Lampung Utara");
+      } finally {
+        warnSpy.mockRestore();
+      }
+    });
+
+    it("logs safe finishReason and token usage on PROVIDER_INVALID_JSON (truncated MAX_TOKENS) without raw response leakage", async () => {
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        const truncatedJson = `{"summary":"Lampung Utara ${FAKE_GEMINI_KEY} 15,78%`;
+        const fetchTruncated = vi.fn<FetchLike>().mockResolvedValue(
+          new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  finishReason: "MAX_TOKENS",
+                  content: { parts: [{ text: truncatedJson }] },
+                },
+              ],
+              usageMetadata: {
+                promptTokenCount: 412,
+                candidatesTokenCount: 2048,
+                thoughtsTokenCount: 0,
+                totalTokenCount: 2460,
+              },
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+
+        const res = await handleAiRequest(
+          makePostRequest({
+            message: "Berapa kemiskinan Lampung Utara tahun 2025?",
+          }),
+          { GEMINI_API_KEY: FAKE_GEMINI_KEY },
+          { fetchImpl: fetchTruncated }
+        );
+
+        expect(res.status).toBe(200);
+        expect(res.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+        expect(res.headers.get("X-Lampung-AI-Mode")).toBe(
+          "deterministic_fallback"
+        );
+
+        expect(warnSpy).toHaveBeenCalledTimes(1);
+        const logRaw = String(warnSpy.mock.calls[0]?.[0] ?? "");
+        const parsed = JSON.parse(logRaw) as Record<string, unknown>;
+        expect(parsed).toEqual({
+          event: "lampung_ai_provider_fallback",
+          provider: "gemini",
+          model: DEFAULT_GEMINI_MODEL,
+          httpStatus: null,
+          errorCategory: "PROVIDER_INVALID_JSON",
+          finishReason: "MAX_TOKENS",
+          outputTokenCount: 2048,
+          thoughtTokenCount: 0,
+        });
+        expect(logRaw).not.toContain(FAKE_GEMINI_KEY);
+        expect(logRaw).not.toContain("Lampung Utara");
+        expect(logRaw).not.toContain("15,78");
       } finally {
         warnSpy.mockRestore();
       }

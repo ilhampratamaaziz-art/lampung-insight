@@ -57,6 +57,9 @@ function logProviderDiagnostic(entry: {
   readonly model: string;
   readonly httpStatus: number | null;
   readonly errorCategory: ProviderDiagnosticCategory;
+  readonly finishReason?: string;
+  readonly outputTokenCount?: number;
+  readonly thoughtTokenCount?: number;
   readonly verificationIssueCodes?: readonly ClaimVerificationIssue["code"][];
 }): void {
   const payload = {
@@ -65,6 +68,15 @@ function logProviderDiagnostic(entry: {
     model: entry.model,
     httpStatus: entry.httpStatus,
     errorCategory: entry.errorCategory,
+    ...(entry.finishReason !== undefined
+      ? { finishReason: entry.finishReason }
+      : {}),
+    ...(entry.outputTokenCount !== undefined
+      ? { outputTokenCount: entry.outputTokenCount }
+      : {}),
+    ...(entry.thoughtTokenCount !== undefined
+      ? { thoughtTokenCount: entry.thoughtTokenCount }
+      : {}),
     ...(entry.verificationIssueCodes && entry.verificationIssueCodes.length > 0
       ? { verificationIssueCodes: [...new Set(entry.verificationIssueCodes)] }
       : {}),
@@ -184,6 +196,9 @@ export async function handleAiRequest(
           model: geminiResult.model,
           httpStatus: geminiResult.httpStatus ?? null,
           errorCategory: geminiResult.errorCode,
+          finishReason: geminiResult.finishReason,
+          outputTokenCount: geminiResult.outputTokenCount,
+          thoughtTokenCount: geminiResult.thoughtTokenCount,
         });
       }
     }

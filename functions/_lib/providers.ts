@@ -4,7 +4,7 @@
  * Design principles:
  * - Zero heavy SDKs — pure Web Standard `fetch()` compatible with Cloudflare Pages Functions.
  * - Verified stable model defaults (configurable via server-side env vars):
- *     - Primary: `gemini-2.5-flash` (Google Gemini REST API with native `responseSchema` & `thinkingBudget: 0`)
+ *     - Primary: `gemini-3.5-flash-lite` (Google Gemini REST API with native `responseSchema`)
  *     - Fallback: `openai/gpt-oss-20b` (Groq production catalog with native `json_schema` strict support)
  * - Strictly bounded timeouts (`AbortController`), zero secret leakage, sanitized error codes.
  * - LLMs NEVER calculate statistics or receive the entire raw dataset; they only narrate
@@ -15,11 +15,11 @@ import type { AiAnalysisBundle } from "../../web/lib/ai/types";
 import { narrateAnalysisBundle } from "../../web/lib/ai/deterministic-narrator";
 import type { AiFunctionEnv, SanitizedHistoryTurn } from "./security";
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite";
 export const DEFAULT_GROQ_MODEL = "openai/gpt-oss-20b";
 export const DEFAULT_GEMINI_TIMEOUT_MS = 8_000;
 export const DEFAULT_GROQ_TIMEOUT_MS = 6_000;
-export const MAX_OUTPUT_TOKENS = 900;
+export const MAX_OUTPUT_TOKENS = 2048;
 
 const SAFE_MODEL_ID_PATTERN = /^[a-zA-Z0-9._/-]{3,80}$/;
 
@@ -40,6 +40,9 @@ export type ProviderCallResult =
       readonly provider: "gemini" | "groq";
       readonly model: string;
       readonly httpStatus?: number;
+      readonly finishReason?: string;
+      readonly outputTokenCount?: number;
+      readonly thoughtTokenCount?: number;
       readonly errorCode:
         | "PROVIDER_TIMEOUT"
         | "PROVIDER_HTTP_ERROR"
@@ -298,7 +301,7 @@ function stripJsonCodeFences(raw: string): string {
 }
 
 /**
- * Primary Provider: Google Gemini REST API (`gemini-2.5-flash` by default).
+ * Primary Provider: Google Gemini REST API (`gemini-3.5-flash-lite` by default).
  * Uses `x-goog-api-key` header (never URL query parameter) and native `responseSchema`.
  */
 export async function callGeminiNarrator(options: {
@@ -401,12 +404,14 @@ export async function callGeminiNarrator(options: {
     };
   }
 
+  const meta = extractGeminiSafeMeta(data);
   const text = extractGeminiText(data);
   if (!text) {
     return {
       ok: false,
       provider: "gemini",
       model,
+      ...meta,
       errorCode: "PROVIDER_EMPTY_RESPONSE",
     };
   }
@@ -424,9 +429,47 @@ export async function callGeminiNarrator(options: {
       ok: false,
       provider: "gemini",
       model,
+      ...meta,
       errorCode: "PROVIDER_INVALID_JSON",
     };
   }
+}
+
+function extractGeminiSafeMeta(data: unknown): {
+  readonly finishReason?: string;
+  readonly outputTokenCount?: number;
+  readonly thoughtTokenCount?: number;
+} {
+  if (!data || typeof data !== "object") return {};
+  const obj = data as Record<string, unknown>;
+  const candidates = obj.candidates;
+  const first =
+    Array.isArray(candidates) && candidates.length > 0
+      ? (candidates[0] as Record<string, unknown> | undefined)
+      : undefined;
+  const rawFinish =
+    typeof first?.finishReason === "string" &&
+    /^[A-Z0-9_]{1,40}$/.test(first.finishReason)
+      ? first.finishReason
+      : undefined;
+
+  const usage = obj.usageMetadata as Record<string, unknown> | undefined;
+  const outputTokenCount =
+    typeof usage?.candidatesTokenCount === "number" &&
+    Number.isFinite(usage.candidatesTokenCount)
+      ? usage.candidatesTokenCount
+      : undefined;
+  const thoughtTokenCount =
+    typeof usage?.thoughtsTokenCount === "number" &&
+    Number.isFinite(usage.thoughtsTokenCount)
+      ? usage.thoughtsTokenCount
+      : undefined;
+
+  return {
+    ...(rawFinish !== undefined ? { finishReason: rawFinish } : {}),
+    ...(outputTokenCount !== undefined ? { outputTokenCount } : {}),
+    ...(thoughtTokenCount !== undefined ? { thoughtTokenCount } : {}),
+  };
 }
 
 function extractGeminiText(data: unknown): string | null {

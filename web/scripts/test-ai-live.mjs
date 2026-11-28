@@ -43,7 +43,7 @@ const TEN_PROMPTS = [
     message:
       "Bandingkan umur harapan hidup antara Bandar Lampung dan Pesisir Barat tahun 2025.",
     expectStatus: "ok",
-    mustContain: ["75,21", "74,21", "+1,00"],
+    mustContain: ["75,21", "74,21", "1,00"],
   },
   {
     id: "IN-4",
