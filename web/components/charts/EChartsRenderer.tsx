@@ -1,17 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import type { ECharts } from "echarts/core";
 import {
-  getEChartsCore,
-  type LampungChartOption,
-} from "@/lib/charts/echarts-core";
+  Component,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type ReactNode,
+} from "react";
+import type { ECharts } from "echarts/core";
+import type { LampungChartOption } from "@/lib/charts/echarts-core";
 import {
   ChartErrorState,
   ChartLoadingState,
 } from "@/components/charts/ChartStates";
 
 const COMPACT_MEDIA_QUERY = "(max-width: 520px)";
+const DEFAULT_LOAD_TIMEOUT_MS = 10_000;
 
 function subscribeCompactViewport(onStoreChange: () => void): () => void {
   if (typeof window === "undefined") return () => {};
@@ -31,7 +36,6 @@ function getCompactViewportServerSnapshot(): boolean {
 
 /**
  * Hydration-safe compact viewport hook (<= 520px) using React 19 `useSyncExternalStore`.
- * Allows ECharts grid/legend options to adapt cleanly on mobile without hydration mismatch.
  */
 export function useIsCompactChartViewport(): boolean {
   return useSyncExternalStore(
@@ -41,48 +45,123 @@ export function useIsCompactChartViewport(): boolean {
   );
 }
 
+interface ChartErrorBoundaryProps {
+  readonly children: ReactNode;
+}
+
+interface ChartErrorBoundaryState {
+  readonly hasError: boolean;
+  readonly message: string;
+}
+
+class ChartErrorBoundary extends Component<
+  ChartErrorBoundaryProps,
+  ChartErrorBoundaryState
+> {
+  override state: ChartErrorBoundaryState = {
+    hasError: false,
+    message: "",
+  };
+
+  static getDerivedStateFromError(error: Error): ChartErrorBoundaryState {
+    return {
+      hasError: true,
+      message:
+        error?.message ||
+        "Terjadi kendala saat menampilkan grafik. Silakan baca tabel data pendukung di bawah ini.",
+    };
+  }
+
+  override render() {
+    if (this.state.hasError) {
+      return (
+        <ChartErrorState
+          message={this.state.message}
+          onRetry={() => this.setState({ hasError: false, message: "" })}
+        />
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export interface EChartsRendererProps {
   readonly option: LampungChartOption;
   readonly ariaLabel: string;
   readonly height?: number;
   readonly className?: string;
+  readonly timeoutMs?: number;
 }
 
 /**
- * Hydration-safe Apache ECharts 6.1.0 Client Component boundary.
- * - Initializes ECharts once after client mount (`useEffect`).
- * - Updates options smoothly without tearing down the canvas instance on control changes.
- * - Respects `prefers-reduced-motion: reduce`.
- * - Tracks container resizing via `ResizeObserver` with full disconnect & `dispose()` cleanup.
- * - Avoids synchronous setState inside effects (React 19 strict hooks compliance).
+ * Hydration-safe, viewport-deferred Apache ECharts 6.1.0 Client Component boundary.
+ * - Dynamically imports `echarts-core` ONLY when scrolled near view (keeping initial
+ *   HTML & static fallback tables lightweight and SSR-rendered without JavaScript).
+ * - Enforces a bounded loading timeout (10 s default) transitioning to ChartErrorState + retry.
+ * - Wrapped in an isolated ErrorBoundary so a chart failure never blanks the page.
+ * - Respects `prefers-reduced-motion: reduce` and cleans up ResizeObserver + `dispose()`.
  */
-export function EChartsRenderer({
+function EChartsCanvasInner({
   option,
   ariaLabel,
   height = 340,
   className,
+  timeoutMs = DEFAULT_LOAD_TIMEOUT_MS,
 }: EChartsRendererProps) {
+  const hostRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const instanceRef = useRef<ECharts | null>(null);
+  const [inView, setInView] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
+  const [retryNonce, setRetryNonce] = useState<number>(0);
 
+  // Trigger lazy ECharts bundle import once near viewport
   useEffect(() => {
+    if (inView) return undefined;
+    const node = hostRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      const raf = window.requestAnimationFrame(() => setInView(true));
+      return () => window.cancelAnimationFrame(raf);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "80px" }
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [inView]);
+
+  // Dynamically load ECharts core & initialize canvas with strict timeout guard
+  useEffect(() => {
+    if (!inView) return undefined;
     const el = containerRef.current;
     if (!el) return undefined;
 
     let cancelled = false;
     let chart: ECharts | null = null;
     let observer: ResizeObserver | null = null;
-    let initTimer: number | null = null;
     let rafId: number | null = null;
 
-    // Yield one macrotask after DOM commit so React render and ECharts init
-    // do not coalesce into a single long main-thread task.
-    initTimer = window.setTimeout(() => {
-      if (cancelled) return;
-      try {
-        const echarts = getEChartsCore();
+    const timeoutId = window.setTimeout(() => {
+      if (!cancelled) {
+        setErrorMessage(
+          "Waktu muat grafik melewati batas tunggu. Anda tetap dapat membaca seluruh angka pada tabel data pendukung di bawah ini atau mencoba memuat ulang."
+        );
+        setStatus("error");
+      }
+    }, timeoutMs);
+
+    import("@/lib/charts/echarts-core")
+      .then((mod) => {
+        if (cancelled) return;
+        const echarts = mod.getEChartsCore();
         const existing = echarts.getInstanceByDom(el);
         chart = existing ?? echarts.init(el, undefined, { renderer: "canvas" });
         instanceRef.current = chart;
@@ -96,28 +175,29 @@ export function EChartsRenderer({
           observer.observe(el);
         }
 
+        window.clearTimeout(timeoutId);
         rafId = window.requestAnimationFrame(() => {
           if (!cancelled) setStatus("ready");
         });
-      } catch (err) {
+      })
+      .catch((err: unknown) => {
+        if (cancelled) return;
+        window.clearTimeout(timeoutId);
         const msg =
           err instanceof Error
             ? err.message
-            : "Gagal menginisialisasi kanvas ECharts.";
+            : "Gagal memuat pustaka grafik interaktif. Seluruh data tetap tersedia pada tabel pendukung.";
         rafId = window.requestAnimationFrame(() => {
           if (!cancelled) {
             setErrorMessage(msg);
             setStatus("error");
           }
         });
-      }
-    }, 0);
+      });
 
     return () => {
       cancelled = true;
-      if (initTimer !== null) {
-        window.clearTimeout(initTimer);
-      }
+      window.clearTimeout(timeoutId);
       if (rafId !== null) {
         window.cancelAnimationFrame(rafId);
       }
@@ -127,8 +207,9 @@ export function EChartsRenderer({
       }
       instanceRef.current = null;
     };
-  }, []);
+  }, [inView, retryNonce, timeoutMs]);
 
+  // Update chart option cleanly when ready
   useEffect(() => {
     if (status !== "ready") return undefined;
     const chart = instanceRef.current;
@@ -138,6 +219,7 @@ export function EChartsRenderer({
     try {
       const prefersReducedMotion =
         typeof window !== "undefined" &&
+        typeof window.matchMedia === "function" &&
         window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       chart.setOption(
@@ -159,7 +241,7 @@ export function EChartsRenderer({
       const msg =
         err instanceof Error
           ? err.message
-          : "Gagal memperbarui konfigurasi ECharts.";
+          : "Gagal memperbarui konfigurasi grafik.";
       rafId = window.requestAnimationFrame(() => {
         setErrorMessage(msg);
         setStatus("error");
@@ -173,12 +255,19 @@ export function EChartsRenderer({
     };
   }, [option, ariaLabel, status]);
 
+  const handleRetry = () => {
+    setErrorMessage("");
+    setStatus("loading");
+    setInView(true);
+    setRetryNonce((n) => n + 1);
+  };
+
   if (status === "error") {
-    return <ChartErrorState message={errorMessage} />;
+    return <ChartErrorState message={errorMessage} onRetry={handleRetry} />;
   }
 
   return (
-    <div className={`relative w-full ${className ?? ""}`}>
+    <div ref={hostRef} className={`relative w-full ${className ?? ""}`}>
       {status === "loading" && (
         <div className="pointer-events-none absolute inset-0 z-10">
           <ChartLoadingState height={height} />
@@ -192,5 +281,13 @@ export function EChartsRenderer({
         className="w-full"
       />
     </div>
+  );
+}
+
+export function EChartsRenderer(props: EChartsRendererProps) {
+  return (
+    <ChartErrorBoundary>
+      <EChartsCanvasInner {...props} />
+    </ChartErrorBoundary>
   );
 }

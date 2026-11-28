@@ -53,7 +53,17 @@ export function ChartContainer({
         </div>
       )}
 
-      <div className="w-full">{children}</div>
+      <div className="w-full">
+        {children}
+        {accessibleTable && (
+          <noscript>
+            <p className="mt-2 rounded-lg border border-li-info-border bg-li-info-bg px-3.5 py-2.5 text-xs text-li-info-fg">
+              Kanvas grafik interaktif memerlukan JavaScript. Seluruh data
+              pendukung tetap tersedia pada tabel di bawah ini.
+            </p>
+          </noscript>
+        )}
+      </div>
 
       {accessibleSummary && (
         <p className="text-xs leading-relaxed text-li-text">

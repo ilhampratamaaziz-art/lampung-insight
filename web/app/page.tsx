@@ -28,6 +28,7 @@ import {
   getAllRegions,
   getAvailableYears,
   getDatasetSummary,
+  getDerivedAnalytics,
   getObservation,
   getObservationsByIndicatorAndYear,
   summarizeObservations,
@@ -54,6 +55,7 @@ const INDICATOR_CARD_META: Readonly<
     {
       readonly accent: IndicatorAccent;
       readonly href: string;
+      readonly plainLabel: string;
       readonly shortDescription: string;
       readonly methodologyTag: string;
       readonly sparkStroke: string;
@@ -65,9 +67,10 @@ const INDICATOR_CARD_META: Readonly<
   kemiskinan: {
     accent: "poverty",
     href: "/kemiskinan/",
+    plainLabel: "Penduduk miskin (%)",
     shortDescription:
-      "Analisis persentase penduduk di bawah garis kemiskinan 15 kabupaten/kota berdasarkan seri Maret BPS.",
-    methodologyTag: "Seri Maret · var_id 36",
+      "Proporsi penduduk di bawah garis kemiskinan pada 15 kabupaten/kota berdasarkan seri Maret BPS.",
+    methodologyTag: "Seri Maret · Data resmi BPS",
     sparkStroke: "#286A9B",
     iconBg: "bg-li-soft-blue",
     iconFg: "text-li-blue-text",
@@ -75,9 +78,10 @@ const INDICATOR_CARD_META: Readonly<
   rls: {
     accent: "education",
     href: "/pendidikan/",
+    plainLabel: "Rata-rata lama sekolah (tahun)",
     shortDescription:
       "Rata-rata tahun pendidikan formal penduduk usia 25 tahun ke atas menggunakan Metode Baru BPS.",
-    methodologyTag: "Metode Baru · var_id 243",
+    methodologyTag: "Metode Baru · Data resmi BPS",
     sparkStroke: "#27856A",
     iconBg: "bg-li-green-soft",
     iconFg: "text-li-green-text",
@@ -85,9 +89,10 @@ const INDICATOR_CARD_META: Readonly<
   uhh: {
     accent: "health",
     href: "/kesehatan/",
+    plainLabel: "Umur harapan hidup (tahun)",
     shortDescription:
       "Perkiraan rata-rata lama hidup sejak lahir berdasarkan mortalitas wilayah berbasis LF SP2020.",
-    methodologyTag: "LF SP2020 · var_id 241",
+    methodologyTag: "LF SP2020 · Data resmi BPS",
     sparkStroke: "#D69A37",
     iconBg: "bg-li-amber-soft",
     iconFg: "text-li-amber-text",
@@ -252,6 +257,7 @@ export default function HomePage() {
   const years = getAvailableYears();
   const regions = getAllRegions();
   const indicators = getAllIndicators();
+  const derived = getDerivedAnalytics();
 
   const firstYear = years[0] ?? 2021;
   const latestYear = years[years.length - 1] ?? 2025;
@@ -430,20 +436,22 @@ export default function HomePage() {
             {/* Editorial Headline, Supporting Copy & Primary Actions */}
             <div className="lg:col-span-6">
               <h1 className="li-hero-heading li-hero-title text-balance">
-                Data Berkualitas untuk Lampung Lebih Maju
+                Memahami Kesenjangan Pembangunan di Seluruh Lampung
               </h1>
 
               <p className="li-hero-desc mt-5 max-w-xl text-base leading-relaxed text-li-text sm:text-lg">
-                Jelajahi statistik, indikator pembangunan, dan informasi
-                strategis Provinsi Lampung melalui satu platform data terpadu.
+                Platform analisis independen berbasis data resmi BPS untuk
+                membaca arah kemiskinan, pendidikan, dan kesehatan pada 15
+                kabupaten/kota Provinsi Lampung periode {firstYear}–{latestYear}.
               </p>
 
               <div className="li-hero-actions mt-7 flex flex-wrap items-center gap-3">
-                <a
-                  href="#eksplorasi-data"
+                <Link
+                  href="/analisis-data/#kesenjangan-antarwilayah"
+                  prefetch={false}
                   className="li-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-li-navy px-6 text-sm font-semibold text-li-inverse shadow-li-2 hover:bg-li-navy-hover"
                 >
-                  <span>Jelajahi Data</span>
+                  <span>Baca Analisis Kesenjangan</span>
                   <svg
                     aria-hidden="true"
                     width="16"
@@ -457,7 +465,7 @@ export default function HomePage() {
                   >
                     <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
                   </svg>
-                </a>
+                </Link>
                 <Link
                   href="/peta-interaktif/"
                   prefetch={false}
@@ -534,7 +542,7 @@ export default function HomePage() {
                       : "—"}
                   </p>
                   <p className="mt-1.5 text-xs font-semibold text-li-text">
-                    {def.shortLabel}{" "}
+                    {cardMeta.plainLabel}{" "}
                     <span className="font-normal text-li-secondary tabular-nums">
                       ({latestYear})
                     </span>
@@ -593,6 +601,138 @@ export default function HomePage() {
       </Container>
 
       <Container>
+        {/* ================================================================
+            PERTANYAAN ANALISIS — Core Development Intelligence Anchor (Tugas 1)
+           ================================================================ */}
+        <Section
+          id="pertanyaan-analisis"
+          spacing="md"
+          animate={false}
+        >
+          <Card accent="navy" padding="lg" className="space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <Badge variant="primary">Pertanyaan Analisis</Badge>
+                <Badge variant="neutral">
+                  15 Kab/Kota · {firstYear}–{latestYear}
+                </Badge>
+              </div>
+              <span className="text-[11px] font-medium text-li-secondary">
+                Analisis independen · Bukan situs resmi BPS/pemerintah daerah
+              </span>
+            </div>
+
+            <div className="space-y-2.5">
+              <h2 className="font-heading text-xl font-extrabold leading-snug tracking-tight text-li-navy sm:text-2xl">
+                Apakah kesenjangan antarwilayah di Lampung (kemiskinan,
+                pendidikan, kesehatan) menyempit atau melebar pada 2021–2025,
+                dan wilayah mana yang tertinggal di ketiga dimensi sekaligus?
+              </h2>
+              <p className="max-w-3xl text-sm leading-relaxed text-li-secondary">
+                Disusun bagi warga, jurnalis, peneliti, dan perencana daerah di
+                Provinsi Lampung agar pola perbedaan antarwilayah dapat dibaca
+                secara jernih, terverifikasi, dan bebas klaim berlebihan.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4 text-xs leading-relaxed text-li-text">
+                <p className="font-heading text-xs font-bold uppercase tracking-wide text-li-blue-text">
+                  1. Arah Kesenjangan 2021–2025 (Gap &amp; CV)
+                </p>
+                <p className="mt-1.5">
+                  Selisih tertinggi–terendah penduduk miskin menyempit dari{" "}
+                  <strong className="font-semibold text-li-navy tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2021, 2)}
+                  </strong>{" "}
+                  menjadi{" "}
+                  <strong className="font-semibold text-li-navy tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2025, 2)} pp
+                  </strong>
+                  , namun koefisien variasi relatif naik (
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.kemiskinan.cv2021, 2)}% →{" "}
+                    {formatIdNumber(derived.disparity.indicators.kemiskinan.cv2025, 2)}%
+                  </span>
+                  ). Gap rata-rata lama sekolah tetap{" "}
+                  <strong className="font-semibold text-li-navy tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.rls.gap2025, 2)} tahun
+                  </strong>{" "}
+                  (perubahan 0,00 tahun; CV turun{" "}
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.rls.cv2021, 2)}% →{" "}
+                    {formatIdNumber(derived.disparity.indicators.rls.cv2025, 2)}%
+                  </span>
+                  ), sedangkan kesenjangan umur harapan hidup melebar baik dari
+                  gap (
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.uhh.gap2021, 2)} →{" "}
+                    {formatIdNumber(derived.disparity.indicators.uhh.gap2025, 2)} tahun
+                  </span>
+                  ) maupun CV (
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.disparity.indicators.uhh.cv2021, 2)}% →{" "}
+                    {formatIdNumber(derived.disparity.indicators.uhh.cv2025, 2)}%
+                  </span>
+                  ).
+                </p>
+              </div>
+
+              <div className="rounded-xl border border-li-warning-border bg-li-warning-bg/40 p-4 text-xs leading-relaxed text-li-text">
+                <p className="font-heading text-xs font-bold uppercase tracking-wide text-li-amber-text">
+                  2. Tipologi Tiga Dimensi Tahun 2025 (Basis Median)
+                </p>
+                <p className="mt-1.5">
+                  Terdapat{" "}
+                  <strong className="font-semibold text-li-navy">
+                    {derived.typology2025.counts.threeDimensions} kabupaten
+                  </strong>{" "}
+                  —{" "}
+                  <strong className="font-semibold text-li-navy">
+                    {derived.typology2025.categories.threeDimensions.join(" dan ")}
+                  </strong>{" "}
+                  — yang tercatat sebagai{" "}
+                  <em>wilayah dengan tantangan pada tiga dimensi indikator</em>{" "}
+                  sekaligus (penduduk miskin &gt;{" "}
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.typology2025.medians.kemiskinan, 2)}%
+                  </span>
+                  , lama sekolah &lt;{" "}
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.typology2025.medians.rls, 2)} tahun
+                  </span>
+                  , umur harapan hidup &lt;{" "}
+                  <span className="tabular-nums">
+                    {formatIdNumber(derived.typology2025.medians.uhh, 2)} tahun
+                  </span>
+                  ). Secara keseluruhan,{" "}
+                  <strong className="font-semibold text-li-navy">
+                    {derived.typology2025.counts.atLeastTwoDimensions} dari 15 wilayah
+                  </strong>{" "}
+                  menghadapi tantangan minimal pada dua dimensi.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-li-border-soft pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-[11px] leading-relaxed text-li-secondary">
+                {derived.attributionLabel}
+              </p>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Link
+                  href="/analisis-data/#kesenjangan-antarwilayah"
+                  prefetch={false}
+                  className="li-pressable inline-flex min-h-11 items-center justify-center rounded-xl bg-li-navy px-4 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
+                >
+                  Lihat Kesenjangan, Konvergensi &amp; Tipologi →
+                </Link>
+              </div>
+            </div>
+          </Card>
+        </Section>
+
+        <Divider />
+
         {/* ================================================================
             DATA EXPLORATION SECTION (4 Editorial Exploration Cards)
            ================================================================ */}
@@ -704,7 +844,7 @@ export default function HomePage() {
                                 <SectorIcon kind={def.id} />
                               </span>
                               <div>
-                                <h3 className="li-h3">{def.shortLabel}</h3>
+                                <h3 className="li-h3">{cardMeta.plainLabel}</h3>
                                 <p className="text-[11px] font-medium text-li-secondary">
                                   {cardMeta.methodologyTag}
                                 </p>

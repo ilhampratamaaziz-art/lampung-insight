@@ -27,3 +27,9 @@ export {
   CorrelationScatterChart,
   type CorrelationScatterChartProps,
 } from "./ScatterChart";
+export {
+  DisparityCvGapChart,
+  ConvergenceScatterSection,
+  type DisparityCvGapChartProps,
+  type ConvergenceScatterSectionProps,
+} from "./DerivedAnalyticsCharts";

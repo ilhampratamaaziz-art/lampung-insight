@@ -292,35 +292,45 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             })}
           </div>
 
-          {/* Year Reference Selector (Locked to 2025) */}
-          <div
-            aria-label="Tahun referensi geospasial"
-            className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
-          >
-            <span className="hidden text-xs font-semibold text-li-secondary sm:inline">
-              Tahun:
-            </span>
-            {MAP_YEAR_OPTIONS.map((yr) =>
-              yr.available ? (
-                <span
-                  key={yr.year}
-                  className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-li-info-border bg-li-soft-blue px-3 text-xs font-bold text-li-navy tabular-nums sm:px-3.5"
-                >
-                  {yr.year} ({yr.statusLabel})
-                </span>
-              ) : (
-                <button
-                  key={yr.year}
-                  type="button"
-                  aria-disabled="true"
-                  title="Data geospasial historis 2021–2024 belum tersedia di peta (lihat grafik/tabel)"
-                  onClick={() => setMapNotice(HISTORICAL_YEAR_NOTICE)}
-                  className="inline-flex min-h-11 shrink-0 cursor-not-allowed items-center rounded-full border border-li-border-soft bg-li-surface-muted px-2.5 text-xs font-medium text-li-secondary opacity-70 tabular-nums hover:opacity-90 sm:px-3"
-                >
-                  {yr.year}
-                </button>
-              )
-            )}
+          {/* Year Reference Selector (Locked to 2025 — Transparent Historical Boundary Notice) */}
+          <div className="flex flex-col gap-1 sm:items-end">
+            <div
+              aria-label="Tahun referensi geospasial"
+              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+            >
+              <span className="hidden text-xs font-semibold text-li-secondary sm:inline">
+                Tahun Peta:
+              </span>
+              {MAP_YEAR_OPTIONS.map((yr) =>
+                yr.available ? (
+                  <span
+                    key={yr.year}
+                    className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-li-info-border bg-li-soft-blue px-3 text-xs font-bold text-li-navy tabular-nums sm:px-3.5"
+                  >
+                    {yr.year} ({yr.statusLabel})
+                  </span>
+                ) : (
+                  <button
+                    key={yr.year}
+                    type="button"
+                    aria-disabled="true"
+                    title="Terkunci: geometri BPS Wilkerstat hanya tersedia untuk tahun 2025 (data 2021–2024 tersedia di grafik dan tabel)"
+                    onClick={() => setMapNotice(HISTORICAL_YEAR_NOTICE)}
+                    className="inline-flex min-h-11 shrink-0 cursor-not-allowed items-center gap-1 rounded-full border border-dashed border-li-border bg-li-surface-muted px-2.5 text-xs font-medium text-li-secondary opacity-65 tabular-nums hover:opacity-90 sm:px-3"
+                  >
+                    <span aria-hidden="true" className="text-[10px]">
+                      🔒
+                    </span>
+                    <span>{yr.year}</span>
+                  </button>
+                )
+              )}
+            </div>
+            <p className="text-[11px] text-li-secondary">
+              Peta terkunci pada <strong>2025</strong> (Wilkerstat 2025 Periode
+              1); data 2021–2024 tersedia di grafik &amp; tabel halaman
+              Indikator dan Analisis Data.
+            </p>
           </div>
         </div>
 

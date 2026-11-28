@@ -22,7 +22,7 @@ export default function KesehatanPage() {
       routeHref="/kesehatan/"
       pageTitle="Kesehatan di Provinsi Lampung"
       breadcrumbLabel="Kesehatan"
-      contextLabel="Indikator Kesehatan · BPS var_id = 241 (LF SP2020)"
+      contextLabel="Umur harapan hidup (tahun) · LF SP2020 2021–2025"
       pageDescription="Umur Harapan Hidup Saat Lahir (UHH) berbasis metodologi Long Form SP2020 pada 15 kabupaten/kota di Provinsi Lampung selama 2021–2025 berdasarkan data resmi BPS."
       accent="health"
       periodBadgeLabel="LF SP2020"

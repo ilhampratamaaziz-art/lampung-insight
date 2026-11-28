@@ -22,7 +22,7 @@ export default function PendidikanPage() {
       routeHref="/pendidikan/"
       pageTitle="Pendidikan di Provinsi Lampung"
       breadcrumbLabel="Pendidikan"
-      contextLabel="Indikator Pendidikan · BPS var_id = 243"
+      contextLabel="Rata-rata lama sekolah (tahun) · Metode Baru 2021–2025"
       pageDescription="Rata-rata Lama Sekolah (Metode Baru) pada 15 kabupaten/kota di Provinsi Lampung periode 2021–2025 berdasarkan data resmi Badan Pusat Statistik (BPS)."
       accent="education"
       periodBadgeLabel="Metode Baru"
@@ -33,7 +33,7 @@ export default function PendidikanPage() {
         "Rata-rata tahunan lintas 15 kabupaten/kota merupakan rata-rata sederhana (tidak berbobot jumlah penduduk) dan tidak mengukur perubahan pendidikan individu secara langsung.",
         "Perbedaan RLS antarwilayah (termasuk nilai lebih tinggi di wilayah perkotaan Metro dan Bandar Lampung) bersifat deskriptif dan tidak menyimpulkan sebab-akibat tunggal.",
       ]}
-      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, Rata-rata Lama Sekolah meningkat di seluruh 15 kabupaten/kota antara 2021 dan 2025. Wilayah perkotaan mencatat capaian tertinggi sepanjang periode, sedangkan rentang maksimum–minimum (gap) pada titik awal 2021 dan akhir 2025 tercatat sama."
+      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, Rata-rata Lama Sekolah meningkat di seluruh 15 kabupaten/kota. Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun) dan koefisien variasi turun dari 13,99% menjadi 12,88% (perubahan gap maks–min: 0,00 tahun; sempat 3,80 tahun pada 2024)."
     />
   );
 }

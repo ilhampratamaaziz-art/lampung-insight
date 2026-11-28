@@ -219,40 +219,78 @@ export function AiResponseContent({
         )}
       </div>
 
-      {/* Primary Verified Summary */}
-      <p className="text-[13.5px] leading-[1.62] text-li-text">
-        {response.summary}
-      </p>
+      {/* Tier 1: Ringkasan Jawaban (Plain Summary First) */}
+      <div>
+        <p className="mb-1 text-[10.5px] font-bold uppercase tracking-wide text-li-blue-text">
+          Ringkasan Jawaban
+        </p>
+        <p className="text-[13.5px] leading-[1.62] text-li-text">
+          {response.summary}
+        </p>
+      </div>
 
-      {/* Structured Key Findings */}
+      {/* Tier 2: Temuan Utama */}
       {response.keyFindings.length > 0 && (
-        <ul className="space-y-2" aria-label="Temuan utama">
-          {response.keyFindings.map((finding, idx) => (
-            <li
-              key={`${finding.title}-${idx}`}
-              className={`rounded-r-lg border border-l-[3px] border-li-border-soft bg-li-canvas/70 px-3 py-2 ${getFindingAccentClass(
-                finding.classification
-              )}`}
-            >
-              <div className="flex flex-wrap items-baseline justify-between gap-1">
-                <h4 className="font-heading text-[12.5px] font-bold text-li-navy">
-                  {finding.title}
-                </h4>
-                <span className="text-[10.5px] font-medium text-li-secondary">
-                  {getClassificationCaption(finding.classification)}
-                </span>
-              </div>
-              <p className="mt-1 text-[12.5px] leading-[1.55] text-li-text">
-                {finding.detail}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div>
+          <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
+            Temuan Utama
+          </p>
+          <ul className="space-y-2" aria-label="Temuan utama">
+            {response.keyFindings.map((finding, idx) => (
+              <li
+                key={`${finding.title}-${idx}`}
+                className={`rounded-r-lg border border-l-[3px] border-li-border-soft bg-li-canvas/70 px-3 py-2 ${getFindingAccentClass(
+                  finding.classification
+                )}`}
+              >
+                <div className="flex flex-wrap items-baseline justify-between gap-1">
+                  <h4 className="font-heading text-[12.5px] font-bold text-li-navy">
+                    {finding.title}
+                  </h4>
+                  <span className="text-[10.5px] font-medium text-li-secondary">
+                    {getClassificationCaption(finding.classification)}
+                  </span>
+                </div>
+                <p className="mt-1 text-[12.5px] leading-[1.55] text-li-text">
+                  {finding.detail}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
-      {/* Structured Comparison / Ranking / Correlation Table */}
-      {response.comparisonTable && response.comparisonTable.rows.length > 0 && (
-        <ComparisonTableCard table={response.comparisonTable} />
+      {/* Tier 3: Bukti Angka (Structured Table or Verified Key Figures) */}
+      {response.comparisonTable && response.comparisonTable.rows.length > 0 ? (
+        <div className="space-y-1.5">
+          <p className="text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
+            Bukti Angka Terverifikasi
+          </p>
+          <ComparisonTableCard table={response.comparisonTable} />
+        </div>
+      ) : (
+        response.evidence.length > 0 && (
+          <div className="space-y-1.5">
+            <p className="text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
+              Bukti Angka Terverifikasi
+            </p>
+            <div className="flex flex-wrap gap-1.5">
+              {response.evidence.slice(0, 4).map((ev) => (
+                <span
+                  key={ev.evidenceId}
+                  className="inline-flex items-baseline gap-1.5 rounded-lg border border-li-border-soft bg-li-canvas px-2.5 py-1 text-[11.5px]"
+                >
+                  <span className="text-li-secondary">
+                    {ev.regionName} ({ev.period}):
+                  </span>
+                  <strong className="font-semibold text-li-navy tabular-nums">
+                    {ev.formattedValue}
+                  </strong>
+                </span>
+              ))}
+            </div>
+          </div>
+        )
       )}
 
       {/* Evidence-Based Recommendation Cards */}
@@ -284,11 +322,11 @@ export function AiResponseContent({
         </div>
       )}
 
-      {/* Collapsible Verified Evidence & Methodological Limitations */}
+      {/* Tier 4: Detail Statistik yang Bisa Dibuka */}
       <details className="group rounded-xl border border-li-border-soft bg-li-surface-muted/60">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 text-[12px] font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
           <span>
-            Bukti Data, Sumber BPS &amp; Batasan Metodologi
+            Detail Statistik &amp; Bukti Data, Sumber BPS
             {response.evidence.length > 0
               ? ` (${response.evidence.length})`
               : ""}
@@ -349,19 +387,28 @@ export function AiResponseContent({
               </code>
             </p>
           </div>
-
-          {response.provenance.limitations.length > 0 && (
-            <div>
-              <p className="font-semibold text-li-navy">Batasan Interpretasi</p>
-              <ul className="mt-1 list-disc space-y-0.5 pl-4">
-                {response.provenance.limitations.map((lim, limIdx) => (
-                  <li key={limIdx}>{lim}</li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </details>
+
+      {/* Tier 5: Batasan Metodologi (Concise Visible Boundary Strip) */}
+      <div className="rounded-xl border border-li-border-soft bg-li-canvas/80 px-3 py-2 text-[11px] leading-relaxed text-li-secondary">
+        <p className="font-semibold text-li-navy">
+          Batasan Metodologi · {response.provenance.sourceInstitution} (
+          {response.provenance.coveragePeriod})
+        </p>
+        {response.provenance.limitations.length > 0 ? (
+          <ul className="mt-1 list-disc space-y-0.5 pl-4">
+            {response.provenance.limitations.slice(0, 2).map((lim, limIdx) => (
+              <li key={limIdx}>{lim}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="mt-0.5">
+            Seluruh angka berasal dari 225 observasi BPS tervalidasi dan
+            bersifat deskriptif (tidak membuktikan sebab-akibat).
+          </p>
+        )}
+      </div>
 
       {/* Follow-up Interactive Suggestions */}
       {response.followUpSuggestions.length > 0 && (

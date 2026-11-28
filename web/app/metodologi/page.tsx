@@ -116,6 +116,69 @@ const INDICATOR_EXPLANATIONS: Record<
   },
 };
 
+const GLOSSARY_TERMS = [
+  {
+    term: "var_id",
+    plainTitle: "Kode Identitas Variabel BPS",
+    explanation:
+      "Nomor pengenal unik yang digunakan Badan Pusat Statistik (BPS) untuk setiap indikator statistik resmi. Di Lampung Insight: var_id 36 untuk Penduduk Miskin (%), var_id 243 untuk Rata-rata Lama Sekolah (Metode Baru), dan var_id 241 untuk Umur Harapan Hidup (LF SP2020).",
+  },
+  {
+    term: "Wilkerstat",
+    plainTitle: "Wilayah Kerja Statistik BPS",
+    explanation:
+      "Peta batas administrasi statistik yang diterbitkan BPS untuk keperluan survei dan sensus (di platform ini menggunakan Wilkerstat 2025 Periode 1). Batas ini dipakai khusus untuk penyajian statistik, bukan penegasan hukum batas wilayah resmi.",
+  },
+  {
+    term: "Gate (Gerbang Validasi)",
+    plainTitle: "Pemeriksaan Mutu Otomatis Sebelum Publikasi",
+    explanation:
+      "Delapan lapis pemeriksaan otomatis yang memastikan berkas sumber asli BPS utuh, jumlah observasi tepat 225, tidak ada duplikasi atau nilai rusak, peta cocok dengan data, dan berkas unduhan aman. Jika satu gerbang gagal, proses build langsung dihentikan.",
+  },
+  {
+    term: "Fisher-Jenks",
+    plainTitle: "Pengelompokan Kelas Warna Peta (Natural Breaks)",
+    explanation:
+      "Metode pengelompokan angka ke dalam 5 kelas peta (K1–K5) berdasarkan kemiripan alami nilai antarwilayah, sehingga wilayah dengan angka berdekatan berada di warna kelas yang sama. Kelas K1–K5 bersifat deskriptif, bukan penilaian kualitas daerah.",
+  },
+  {
+    term: "IQR (Interquartile Range)",
+    plainTitle: "Rentang Antarkuartil untuk Mendeteksi Nilai Ekstrem",
+    explanation:
+      "Selisih antara kuartil ketiga (Q3) dan kuartil pertama (Q1) yang menggambarkan sebaran 50% data di tengah. Aturan 1,5 × IQR digunakan pada uji sensitivitas untuk menandai sementara nilai perkotaan yang jauh lebih tinggi (misalnya RLS Kota Metro & Bandar Lampung) tanpa menghapusnya dari dataset utama.",
+  },
+  {
+    term: "Koefisien variasi (CV)",
+    plainTitle: "Ukuran Kesenjangan Relatif Antarwilayah",
+    explanation:
+      "Perbandingan antara simpangan baku populasi (σ) dan rata-rata dalam bentuk persen (CV = Simpangan Baku / Rata-rata × 100%). Semakin besar CV, semakin lebar variasi relatif antar 15 kabupaten/kota dibandingkan rata-ratanya.",
+  },
+  {
+    term: "Simpangan baku (Standard Deviation)",
+    plainTitle: "Ukuran Sebaran Nilai di Sekitar Rata-rata",
+    explanation:
+      "Angka yang menunjukkan seberapa jauh nilai 15 kabupaten/kota menyebar dari nilai rata-ratanya. Lampung Insight memakai simpangan baku populasi (pembagi N = 15) karena seluruh 15 kabupaten/kota di Provinsi Lampung tercakup lengkap.",
+  },
+  {
+    term: "Pearson (Korelasi Pearson r)",
+    plainTitle: "Ukuran Keterkaitan Linear Dua Indikator",
+    explanation:
+      "Koefisien antara −1 hingga +1 yang mengukur seberapa erat dua angka bergerak bersama secara garis lurus. Nilai positif berarti cenderung searah, nilai negatif berarti berlawanan arah, dan tidak pernah membuktikan hubungan sebab-akibat.",
+  },
+  {
+    term: "Spearman (Korelasi Spearman ρ)",
+    plainTitle: "Ukuran Keterkaitan Berbasis Peringkat",
+    explanation:
+      "Koefisien antara −1 hingga +1 yang mengukur keterkaitan dua indikator berdasarkan urutan peringkat wilayah (menggunakan rata-rata peringkat jika ada nilai sama). Lebih tahan terhadap nilai ekstrem dibandingkan Pearson.",
+  },
+  {
+    term: "Konvergensi",
+    plainTitle: "Pola Mengejar Ketertinggalan Antarwilayah",
+    explanation:
+      "Pemeriksaan deskriptif apakah wilayah yang posisinya lebih tertinggal pada tahun awal (2021) mencatat perbaikan lebih cepat hingga tahun akhir (2025) dibanding wilayah yang sudah lebih maju. Dengan n = 15 wilayah, hasilnya bersifat deskriptif dan tidak membuktikan sebab-akibat.",
+  },
+] as const;
+
 export default function MetodologiPage() {
   const metadata = getPublicMetadata();
   const provenance = getDataProvenance();
@@ -149,9 +212,9 @@ export default function MetodologiPage() {
           { href: "#definisi-tiga-indikator", label: "Definisi Indikator" },
           { href: "#cakupan-geografis", label: "Wilkerstat 2025" },
           { href: "#metodologi-validasi", label: "8 Gerbang Validasi" },
-          { href: "#mesin-visualisasi", label: "Visualisasi ECharts" },
+          { href: "#analisis-turunan", label: "Analisis Turunan" },
+          { href: "#glosarium-istilah", label: "Glosarium" },
           { href: "#klasifikasi-peta", label: "Klasifikasi Fisher–Jenks" },
-          { href: "#keterbatasan-data", label: "Keterbatasan" },
           { href: "#unduhan-publik", label: "Unduhan Publik" },
         ]}
       />
@@ -552,6 +615,93 @@ export default function MetodologiPage() {
           </Card>
         </Section>
 
+        {/* Derived Analytics Methodology */}
+        <Section
+          id="analisis-turunan"
+          title="Metodologi Analisis Turunan Lampung Insight (Kesenjangan, Konvergensi & Tipologi)"
+          description="Seluruh perhitungan analitik tambahan dihitung secara deterministik dari 225 observasi BPS tervalidasi dan disimpan terpisah dari CSV sumber asli BPS."
+          spacing="sm"
+        >
+          <Card accent="navy" padding="lg" className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <Badge variant="primary">Simpangan Baku Populasi (N = 15)</Badge>
+              <Badge variant="neutral">Konvergensi Deskriptif (n = 15)</Badge>
+              <Badge variant="warning">Bukan Rilis Resmi BPS</Badge>
+            </div>
+            <p className="text-xs font-semibold text-li-navy">
+              Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.
+            </p>
+            <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-li-text">
+              <li>
+                <strong>Kesenjangan Antarwilayah (CV &amp; Gap 2021–2025):</strong>{" "}
+                Rata-rata aritmetika sederhana 15 wilayah, simpangan baku populasi{" "}
+                <code>σ = √(Σ(xᵢ − μ)² / 15)</code> (konsisten dengan{" "}
+                <code>annual_summary.csv</code>), koefisien variasi{" "}
+                <code>CV = (σ / μ) × 100%</code>, serta rentang maksimum–minimum{" "}
+                (<code>Maks − Min</code>) untuk setiap indikator per tahun.
+              </li>
+              <li>
+                <strong>Konvergensi Deskriptif (2021 vs 2025 − 2021, n = 15):</strong>{" "}
+                Menghitung korelasi Pearson <em>r</em> dan Spearman <em>ρ</em>{" "}
+                (dengan <em>fractional midranks</em> untuk nilai sama) antara nilai
+                awal 2021 dan perubahan absolut <code>Nilai 2025 − Nilai 2021</code>{" "}
+                pada 15 kabupaten/kota. Tidak menggunakan garis regresi maupun klaim
+                sebab-akibat.
+              </li>
+              <li>
+                <strong>Penanganan Nilai Kembar pada Korelasi Spearman:</strong>{" "}
+                Seluruh koefisien korelasi Spearman (<em>pooled</em> n = 75,
+                tahunan n = 15, perubahan 2021–2025 n = 15, konvergensi n = 15,
+                serta uji sensitivitas IQR) dihitung dengan{" "}
+                <strong>peringkat rata-rata pecahan (<em>fractional average ranks / midranks</em>)</strong>{" "}
+                setelah pengurangan desimal eksak berbasis 10, lalu menerapkan
+                rumus korelasi Pearson atas vektor peringkat. Pengurangan desimal
+                eksak menjaga nilai kembar asli (misalnya kenaikan RLS +0,29 dan
+                +0,22 tahun serta kenaikan UHH +0,88 tahun pada 2021–2025) agar
+                tidak terpecah oleh artefak pembulatan biner IEEE-754.
+              </li>
+              <li>
+                <strong>Tipologi Wilayah 2025 Berbasis Median:</strong>{" "}
+                Membandingkan nilai 2025 setiap kabupaten/kota terhadap median 15
+                wilayah tahun 2025 (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54
+                tahun) dengan kriteria ketat: Kemiskinan &gt; median, RLS &lt;
+                median, dan UHH &lt; median. Tipologi ini bersifat indikatif dan
+                bergantung pada batas median; wilayah yang tepat berada pada
+                nilai median (Lampung Tengah dan Lampung Timur) tidak masuk
+                kriteria tantangan pada dimensi tersebut. Tidak ada penggabungan
+                skor komposit.
+              </li>
+            </ul>
+          </Card>
+        </Section>
+
+        {/* Glossary of Statistical & Methodological Terms (Tugas 3) */}
+        <Section
+          id="glosarium-istilah"
+          title="Glosarium Istilah Statistik & Metodologi"
+          description="Penjelasan bahasa awam untuk istilah teknis yang muncul pada halaman Metodologi, Peta Interaktif, dan Analisis Data."
+          spacing="md"
+          animate={false}
+        >
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {GLOSSARY_TERMS.map((item) => (
+              <Card key={item.term} padding="md" className="h-full">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <h3 className="font-heading text-sm font-bold text-li-navy">
+                    {item.term}
+                  </h3>
+                  <span className="text-[11px] font-semibold text-li-blue-text">
+                    {item.plainTitle}
+                  </span>
+                </div>
+                <p className="mt-2 text-xs leading-relaxed text-li-secondary">
+                  {item.explanation}
+                </p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
         {/* Known Limitations */}
         <Section
           id="keterbatasan-data"
@@ -586,10 +736,10 @@ export default function MetodologiPage() {
         <Section
           id="unduhan-publik"
           title="Unduhan Data & Dokumentasi Publik"
-          description="Seluruh berkas berikut telah melewati sanitasi dan verifikasi integritas Gate 8 (bebas data mentah internal, kredensial, dan path lokal)."
+          description="Seluruh berkas sumber resmi BPS di bawah telah melewati sanitasi dan verifikasi integritas Gate 8, disajikan terpisah dari data turunan hasil perhitungan Lampung Insight."
           spacing="md"
         >
-          <DataDownloadLinks />
+          <DataDownloadLinks includeDerived />
         </Section>
 
         <Section spacing="sm">

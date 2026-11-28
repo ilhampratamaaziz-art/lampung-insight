@@ -35,13 +35,26 @@ export function ChartEmptyState({
 export function ChartErrorState({
   title = "Visualisasi tidak dapat dimuat",
   message = "Terjadi kendala saat merender kanvas grafik. Anda tetap dapat membaca seluruh angka pada tabel data yang menyertainya.",
+  onRetry,
 }: {
   readonly title?: string;
   readonly message?: string;
+  readonly onRetry?: () => void;
 }) {
   return (
     <Alert variant="error" title={title}>
-      {message}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <span>{message}</span>
+        {onRetry && (
+          <button
+            type="button"
+            onClick={onRetry}
+            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-li-error-border bg-li-surface px-4 text-xs font-semibold text-li-error-fg hover:bg-li-canvas"
+          >
+            Muat Ulang Grafik
+          </button>
+        )}
+      </div>
     </Alert>
   );
 }

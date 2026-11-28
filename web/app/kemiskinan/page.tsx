@@ -17,7 +17,7 @@ export default function KemiskinanPage() {
       routeHref="/kemiskinan/"
       pageTitle="Kemiskinan di Provinsi Lampung"
       breadcrumbLabel="Kemiskinan"
-      contextLabel="Indikator Kemiskinan · BPS var_id = 36"
+      contextLabel="Penduduk miskin (%) · Seri Maret 2021–2025"
       pageDescription="Persentase penduduk yang berada di bawah garis kemiskinan pada 15 kabupaten/kota di Provinsi Lampung selama 2021–2025 berdasarkan data resmi BPS (seri Maret)."
       accent="poverty"
       periodBadgeLabel="Seri Maret"

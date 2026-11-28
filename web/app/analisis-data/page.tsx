@@ -2,11 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Container, Divider, Section } from "@/components/layout";
 import { Alert, Badge, Card, StaggerGroup, StaggerItem } from "@/components/ui";
+import {
+  ConvergenceScatterSection,
+  DisparityCvGapChart,
+} from "@/components/charts";
 import { DeferredAnalysisChartSlots } from "@/components/pages/DeferredChartSlots";
 import {
+  DataDownloadLinks,
   DataSourceNote,
   PageIntro,
   RegionalComparator,
+  RegionalTypologySection,
   RelatedIndicators,
   SectionJumpNav,
   type ComparatorIndicatorEntry,
@@ -32,6 +38,7 @@ import {
   getAllIndicators,
   getAllRegions,
   getAvailableYears,
+  getDerivedAnalytics,
   getObservation,
   getObservationsByIndicatorAndYear,
   summarizeObservations,
@@ -65,6 +72,7 @@ export default function AnalisisDataPage() {
   const latestYear = years[years.length - 1] ?? 2025;
   const indicators = getAllIndicators();
   const regions = getAllRegions();
+  const derived = getDerivedAnalytics();
   const allGapsData = buildAllRegionalGapsData();
   const scatterCharts = buildCorrelationScatterData();
   const sensitivityData = buildSensitivityComparisonData();
@@ -191,7 +199,7 @@ export default function AnalisisDataPage() {
           alt: "Ilustrasi 3D editorial dasbor analitik statistik berlapis dengan grafik batang, kurva tren, diagram donat, panel kaca transparan, dan lensa pembesar bernuansa biru-putih",
           layout: "split",
         }}
-        ctaLink={{ href: "#pembanding-wilayah", label: "Lihat Analisis" }}
+        ctaLink={{ href: "#kesenjangan-antarwilayah", label: "Lihat Analisis Kesenjangan" }}
         breadcrumb={[
           { label: "Beranda", href: "/" },
           { label: "Analisis Data" },
@@ -200,33 +208,22 @@ export default function AnalisisDataPage() {
 
       <SectionJumpNav
         items={[
-          { href: "#pembanding-wilayah", label: "Pembanding 2–4 Wilayah" },
-          { href: "#ringkasan-tren", label: "Tren & Gap" },
-          { href: "#visualisasi-analitik", label: "5 Grafik Analitik" },
-          { href: "#ringkasan-korelasi", label: "Korelasi & Sensitivitas" },
-          { href: "#insight-rekomendasi", label: "Ringkasan Insight" },
+          { href: "#ringkasan-tren", label: "Ringkasan & Tren" },
+          { href: "#kesenjangan-antarwilayah", label: "Kesenjangan (CV & Gap)" },
+          { href: "#analisis-konvergensi", label: "Konvergensi (n=15)" },
+          { href: "#tipologi-wilayah", label: "Tipologi 2025" },
+          { href: "#pembanding-wilayah", label: "Pembanding Wilayah" },
+          { href: "#visualisasi-analitik", label: "Korelasi & IQR" },
+          { href: "#unduhan-data-turunan", label: "Unduh Data Turunan" },
         ]}
       />
 
       <Container>
-        {/* Interactive Side-by-Side Regional Comparator */}
-        <Section
-          id="pembanding-wilayah"
-          title="Pembanding Kabupaten/Kota Berdampingan (2–4 Wilayah)"
-          description="Pilih 2 hingga 4 kabupaten/kota untuk membandingkan capaian 2021–2025, perubahan, dan peringkat deskriptif tunggal pada ketiga indikator BPS tanpa membentuk skor komposit."
-          spacing="md"
-          animate={false}
-        >
-          <RegionalComparator regions={comparatorRegions} />
-        </Section>
-
-        <Divider />
-
-        {/* Unified Trend & Regional Gap Summary (2021–2025) */}
+        {/* 1. Unified Trend & Regional Gap Summary (2021–2025) */}
         <Section
           id="ringkasan-tren"
-          title={`Ringkasan Tren & Kesenjangan Antarwilayah (${firstYear}–${latestYear})`}
-          description="Perubahan rata-rata aritmetika sederhana lintas 15 kabupaten/kota (presisi 6 desimal) sekaligus pergerakan rentang maksimum–minimum (gap deskriptif, bukan indeks ketimpangan formal) dari 225 observasi BPS tervalidasi."
+          title={`Ringkasan Temuan Utama, Tren & Gap (${firstYear}–${latestYear})`}
+          description="Perubahan rata-rata aritmetika sederhana lintas 15 kabupaten/kota sekaligus pergerakan selisih maksimum–minimum (gap) dari 225 observasi BPS tervalidasi."
           spacing="md"
           animate={false}
           animateHeader
@@ -247,18 +244,24 @@ export default function AnalisisDataPage() {
                   },
                   idx
                 ) => {
+                  const plainTitle =
+                    def.id === "kemiskinan"
+                      ? "Penduduk miskin (%)"
+                      : def.id === "rls"
+                        ? "Rata-rata lama sekolah (tahun)"
+                        : "Umur harapan hidup (tahun)";
                   const changeUnitLabel =
-                    def.id === "kemiskinan" ? "poin persentase" : "Tahun";
-                  const meanSuffix = def.displayUnit === "%" ? "%" : " Tahun";
-                  const unitShort = def.id === "kemiskinan" ? "pp" : "Tahun";
+                    def.id === "kemiskinan" ? "poin persentase" : "tahun";
+                  const meanSuffix = def.displayUnit === "%" ? "%" : " tahun";
+                  const unitShort = def.id === "kemiskinan" ? "pp" : "tahun";
                   const gapStatusLabel =
                     gapDiff === null
                       ? "Tidak tersedia"
                       : gapDiff < 0
-                        ? `Menyempit ${formatIndicatorChange(gapDiff, def.id, 2)}`
+                        ? `Menyempit ${formatIndicatorChange(gapDiff, def.id, 2).replace("Tahun", "tahun")}`
                         : gapDiff > 0
-                          ? `Melebar ${formatIndicatorChange(gapDiff, def.id, 2)}`
-                          : `Kembali sama pada ${firstYear} & ${latestYear} (0,00 ${unitShort})`;
+                          ? `Melebar ${formatIndicatorChange(gapDiff, def.id, 2).replace("Tahun", "tahun")}`
+                          : `Perubahan gap: 0,00 ${unitShort}.`;
 
                   return (
                     <StaggerItem key={def.id} index={idx} stepMs={110}>
@@ -272,32 +275,53 @@ export default function AnalisisDataPage() {
                           <Badge variant="neutral">
                             Tren {firstYear}–{latestYear} · {def.shortLabel}
                           </Badge>
-                          <h3 className="mt-3 li-h4">{def.officialName}</h3>
+                          <h3 className="mt-3 li-h4">{plainTitle}</h3>
                           <p className="mt-2.5 font-heading text-2xl font-extrabold text-li-navy tabular-nums">
                             {meanDiff !== null
-                              ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
+                              ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 2)} ${changeUnitLabel}`
                               : "Tidak tersedia"}
                           </p>
                           <p className="mt-1.5 text-xs leading-relaxed text-li-secondary tabular-nums">
                             Rata-rata sederhana 15 kab/kota bergerak dari{" "}
                             <strong className="font-semibold text-li-navy">
                               {firstMeanRounded !== null
-                                ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
+                                ? `${formatIdNumber(firstMeanRounded, 2)}${meanSuffix}`
                                 : "—"}
                             </strong>{" "}
                             ({firstYear}) menjadi{" "}
                             <strong className="font-semibold text-li-navy">
                               {latestMeanRounded !== null
-                                ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
+                                ? `${formatIdNumber(latestMeanRounded, 2)}${meanSuffix}`
                                 : "—"}
                             </strong>{" "}
                             ({latestYear}).
                           </p>
+                          <details className="mt-2 text-[11px] text-li-secondary">
+                            <summary className="cursor-pointer font-medium text-li-blue-text hover:underline">
+                              Detail presisi 6 desimal ({def.officialName})
+                            </summary>
+                            <p className="mt-1 tabular-nums">
+                              {firstMeanRounded !== null
+                                ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
+                                : "—"}{" "}
+                              →{" "}
+                              {latestMeanRounded !== null
+                                ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
+                                : "—"}{" "}
+                              (Δ{" "}
+                              {meanDiff !== null
+                                ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
+                                : "—"}
+                              ).
+                            </p>
+                          </details>
                         </div>
 
                         <div className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-3 text-xs tabular-nums">
                           <p className="font-semibold text-li-navy">
-                            Gap Maks–Min: {gapStatusLabel}
+                            {gapDiff === 0
+                              ? gapStatusLabel
+                              : `Gap Maks–Min: ${gapStatusLabel}`}
                           </p>
                           <p className="mt-0.5 text-li-secondary">
                             {firstYear}:{" "}
@@ -333,7 +357,105 @@ export default function AnalisisDataPage() {
 
         <Divider />
 
-        {/* Interactive Analytical Visualizations */}
+        {/* 2. Disparity Analysis (CV & Gap 2021–2025) — Tugas 2A */}
+        <Section
+          id="kesenjangan-antarwilayah"
+          title="Analisis Kesenjangan Antarwilayah (2021–2025)"
+          description="Mengukur perbedaan antar 15 kabupaten/kota menggunakan selisih tertinggi–terendah (gap absolut) sekaligus koefisien variasi (CV = simpangan baku populasi / rata-rata × 100%) agar pola relatif dan absolut terbaca utuh."
+          spacing="md"
+          animate={false}
+        >
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {(["kemiskinan", "rls", "uhh"] as const).map((indId) => {
+                const disp = derived.disparity.indicators[indId];
+                return (
+                  <Card
+                    key={indId}
+                    accent={ACCENTS[indId]}
+                    padding="md"
+                    className="flex h-full flex-col justify-between gap-3"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Badge variant="neutral">{disp.plainLabel}</Badge>
+                        <span className="text-xs font-semibold text-li-navy tabular-nums">
+                          CV {formatIdNumber(disp.cv2021, 2)}% →{" "}
+                          {formatIdNumber(disp.cv2025, 2)}%
+                        </span>
+                      </div>
+                      <p className="mt-2.5 text-xs leading-relaxed text-li-text">
+                        {disp.plainLanguageSummary}
+                      </p>
+                    </div>
+                    <div className="rounded-lg border border-li-border-soft bg-li-canvas px-3 py-2 text-[11px] text-li-secondary tabular-nums">
+                      <span>
+                        Δ CV:{" "}
+                        <strong className="font-semibold text-li-navy">
+                          {disp.cvChange2021To2025 > 0 ? "+" : ""}
+                          {formatIdNumber(disp.cvChange2021To2025, 2)} pp
+                        </strong>
+                      </span>{" "}
+                      ·{" "}
+                      <span>
+                        Gap:{" "}
+                        <strong className="font-semibold text-li-navy">
+                          {formatIdNumber(disp.gap2021, 2)} →{" "}
+                          {formatIdNumber(disp.gap2025, 2)} {disp.changeUnit}
+                        </strong>
+                      </span>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+
+            <DisparityCvGapChart derived={derived} />
+          </div>
+        </Section>
+
+        <Divider />
+
+        {/* 3. Descriptive Convergence Analysis (2021 vs 2025−2021, n=15) — Tugas 2B */}
+        <Section
+          id="analisis-konvergensi"
+          title="Analisis Konvergensi Deskriptif (Nilai Awal 2021 vs Perubahan 2021–2025)"
+          description="Memeriksa secara deskriptif apakah kabupaten/kota dengan posisi awal lebih tertinggal pada 2021 mencatat perbaikan lebih besar hingga 2025 pada masing-masing indikator secara terpisah (n = 15 wilayah)."
+          spacing="md"
+          animate={false}
+        >
+          <ConvergenceScatterSection derived={derived} />
+        </Section>
+
+        <Divider />
+
+        {/* 4. 2025 Three-Dimension Median Typology — Tugas 2C */}
+        <Section
+          id="tipologi-wilayah"
+          title="Tipologi Wilayah 2025 Berdasarkan Median Tiga Dimensi"
+          description="Mengelompokkan 15 kabupaten/kota berdasarkan perbandingan transparan terhadap median 2025 pada masing-masing dimensi (kemiskinan, lama sekolah, dan umur harapan hidup) tanpa membuat skor gabungan."
+          spacing="md"
+          animate={false}
+        >
+          <RegionalTypologySection derived={derived} />
+        </Section>
+
+        <Divider />
+
+        {/* 5. Interactive Side-by-Side Regional Comparator */}
+        <Section
+          id="pembanding-wilayah"
+          title="Pembanding Kabupaten/Kota Berdampingan (2–4 Wilayah)"
+          description="Pilih 2 hingga 4 kabupaten/kota untuk membandingkan capaian 2021–2025, perubahan, dan peringkat deskriptif tunggal pada ketiga indikator BPS tanpa membentuk skor komposit."
+          spacing="md"
+          animate={false}
+        >
+          <RegionalComparator regions={comparatorRegions} />
+        </Section>
+
+        <Divider />
+
+        {/* 6. Interactive Analytical Visualizations (Gap, Correlation & IQR) */}
         <Section
           id="visualisasi-analitik"
           title="Visualisasi Interaktif Gap, Korelasi & Uji Sensitivitas"
@@ -577,6 +699,18 @@ export default function AnalisisDataPage() {
               </Link>
             </div>
           </Card>
+        </Section>
+
+        <Divider />
+
+        {/* 7. Derived Analytics Downloads (Cleanly Separated from BPS Source CSV) */}
+        <Section
+          id="unduhan-data-turunan"
+          title="Unduhan Data Turunan Analisis"
+          description="Unduh hasil perhitungan kesenjangan (CV & gap), konvergensi 2021–2025, dan tipologi wilayah 2025 dalam format CSV dan JSON terpisah dari CSV sumber asli BPS."
+          spacing="sm"
+        >
+          <DataDownloadLinks derivedOnly />
         </Section>
 
         <Section id="transparansi-metodologi" spacing="sm">

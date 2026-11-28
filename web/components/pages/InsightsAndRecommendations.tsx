@@ -7,7 +7,7 @@ import {
 import type { IndicatorAccent } from "@/types/ui.types";
 
 export interface InsightsAndRecommendationsProps {
-  /** Compact mode highlights the 3 insights + 3 recommendations concisely for Beranda */
+  /** Compact mode highlights Layer 1 plain language first with expandable technical detail */
   readonly mode?: "compact" | "full";
 }
 
@@ -19,8 +19,8 @@ const ACCENT_STAT_CLASSES: Record<IndicatorAccent, string> = {
 };
 
 /**
- * Competition-focused "From Data to Insight, From Insight to Solution" block.
- * Every number, source, period, and boundary matches `BPS_FINAL_EDA_REPORT.md` verbatim.
+ * Two-Layer Presentation ("Lapisan 1: Bahasa Awam" + "Lapisan 2: Detail Teknis")
+ * grounded strictly in verified 225-observation BPS data and reproducible derived analytics.
  */
 export function InsightsAndRecommendations({
   mode = "full",
@@ -35,9 +35,9 @@ export function InsightsAndRecommendations({
               Tiga Temuan Utama (Dari Data ke Insight)
             </h3>
             <p className="mt-1 max-w-2xl text-sm text-li-secondary">
-              Disarikan langsung dari 225 observasi BPS tervalidasi (2021–2025)
-              dengan sumber, periode, makna temuan, dan batas interpretasi yang
-              eksplisit.
+              Setiap temuan dibuka dengan ringkasan bahasa sederhana, diikuti
+              detail angka dan batas metodologi yang dapat dibuka sesuai
+              kebutuhan.
             </p>
           </div>
           <Badge variant="primary">3 Insight Terverifikasi</Badge>
@@ -56,6 +56,11 @@ export function InsightsAndRecommendations({
                 <div className="space-y-3">
                   <Badge variant="neutral">{item.tag}</Badge>
 
+                  {/* Layer 1: Plain-Language Lead */}
+                  <p className="rounded-xl border border-li-info-border/70 bg-li-soft-blue/45 px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
+                    {item.plainSummary}
+                  </p>
+
                   <div>
                     <p
                       className={`font-heading text-2xl font-extrabold tracking-tight tabular-nums ${ACCENT_STAT_CLASSES[item.accent]}`}
@@ -69,25 +74,42 @@ export function InsightsAndRecommendations({
 
                   <h4 className="li-h4">{item.title}</h4>
 
-                  <p className="text-sm leading-relaxed text-li-text">
-                    {item.dataEvidence}
-                  </p>
-
                   <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5 text-xs leading-relaxed text-li-text">
                     <strong className="font-semibold text-li-navy">
-                      Arti Temuan:
+                      Makna bagi Pembangunan Lampung:
                     </strong>{" "}
                     {item.meaning}
                   </div>
 
-                  {mode === "full" && (
-                    <p className="text-xs leading-relaxed text-li-secondary">
-                      <strong className="font-semibold text-li-navy">
-                        Batas Interpretasi:
-                      </strong>{" "}
-                      {item.limitation}
-                    </p>
-                  )}
+                  {/* Layer 2: Technical Detail & Methodological Boundaries */}
+                  <details
+                    open={mode === "full"}
+                    className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
+                  >
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
+                      <span>Detail Teknis, Angka &amp; Batas Klaim</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+                      >
+                        ▾
+                      </span>
+                    </summary>
+                    <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                      <p className="text-li-text">
+                        <strong className="font-semibold text-li-navy">
+                          Bukti Angka:
+                        </strong>{" "}
+                        {item.dataEvidence}
+                      </p>
+                      <p className="text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Batas Interpretasi:
+                        </strong>{" "}
+                        {item.limitation}
+                      </p>
+                    </div>
+                  </details>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-xs">
@@ -114,18 +136,20 @@ export function InsightsAndRecommendations({
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h3 className="li-h3">
-              Rekomendasi Berbasis Bukti (Dari Insight ke Solusi)
+              Bahan Pertimbangan Berbasis Bukti (Dari Insight ke Solusi)
             </h3>
             <p className="mt-1 max-w-2xl text-sm text-li-secondary">
-              Arah tindak lanjut yang terikat langsung pada wilayah sasaran dan
-              pola data 2021–2025 tanpa mengarang dampak kebijakan atau klaim
-              sebab-akibat.
+              Disusun sebagai bahan pertimbangan perencanaan berbasis indikator
+              dan wilayah sasaran 2021–2025 tanpa klaim kebijakan resmi atau
+              hubungan sebab-akibat.
             </p>
           </div>
-          <Badge variant="success">3 Rekomendasi Terarah</Badge>
+          <Badge variant="success">
+            {ACTION_RECOMMENDATIONS.length} Rekomendasi Terarah
+          </Badge>
         </div>
 
-        <StaggerGroup className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <StaggerGroup className="grid grid-cols-1 gap-5 lg:grid-cols-2">
           {ACTION_RECOMMENDATIONS.map((rec, idx) => (
             <StaggerItem key={rec.id} index={idx} stepMs={90}>
               <Card
@@ -137,11 +161,17 @@ export function InsightsAndRecommendations({
               >
                 <div className="space-y-3">
                   <Badge variant="neutral">{rec.priorityLabel}</Badge>
+
+                  {/* Layer 1: Plain-Language Lead */}
+                  <p className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
+                    {rec.plainSummary}
+                  </p>
+
                   <h4 className="li-h4">{rec.title}</h4>
 
                   <div>
                     <p className="text-xs font-semibold text-li-navy">
-                      Wilayah Sasaran Prioritas:
+                      Wilayah Relevan:
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {rec.targetRegions.map((reg) => (
@@ -156,35 +186,44 @@ export function InsightsAndRecommendations({
                   </div>
 
                   <p className="text-sm leading-relaxed text-li-text">
-                    <strong className="font-semibold text-li-navy">
-                      Arah Aksi:
-                    </strong>{" "}
                     {rec.actionDirection}
                   </p>
 
-                  {mode === "full" && (
-                    <p className="text-xs leading-relaxed text-li-secondary">
-                      <strong className="font-semibold text-li-navy">
-                        Dasar Temuan:
-                      </strong>{" "}
-                      {rec.dataBasis}
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-2.5 border-t border-li-border-soft pt-3 text-xs leading-relaxed">
-                  <p className="text-li-secondary">
-                    <strong className="font-semibold text-li-navy">
-                      Batas Klaim:
-                    </strong>{" "}
-                    {rec.interpretationBoundary}
-                  </p>
-                  <p className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-2.5 text-li-secondary">
-                    <strong className="font-semibold text-li-navy">
-                      Data Pendukung Lanjutan:
-                    </strong>{" "}
-                    {rec.supportingDataNote}
-                  </p>
+                  {/* Layer 2: Technical Evidence & Boundaries */}
+                  <details
+                    open={mode === "full"}
+                    className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
+                  >
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
+                      <span>Dasar Indikator, Batas Klaim &amp; Data Lanjutan</span>
+                      <span
+                        aria-hidden="true"
+                        className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+                      >
+                        ▾
+                      </span>
+                    </summary>
+                    <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                      <p className="text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Dasar Temuan:
+                        </strong>{" "}
+                        {rec.dataBasis}
+                      </p>
+                      <p className="text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Batas Klaim:
+                        </strong>{" "}
+                        {rec.interpretationBoundary}
+                      </p>
+                      <p className="rounded-lg border border-li-border-soft bg-li-surface px-3 py-2 text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Data Pendukung Lanjutan:
+                        </strong>{" "}
+                        {rec.supportingDataNote}
+                      </p>
+                    </div>
+                  </details>
                 </div>
               </Card>
             </StaggerItem>
@@ -195,13 +234,12 @@ export function InsightsAndRecommendations({
           variant="info"
           title="Kejujuran Metodologis: Batas Bukti Dataset 3 Indikator"
         >
-          Seluruh rekomendasi di atas disusun secara konservatif untuk menetapkan
-          prioritas wilayah dan fokus evaluasi lanjutan berdasarkan pola
-          deskriptif BPS 2021–2025. Penetapan anggaran, target kuantitatif
-          program, dan analisis kausalitas berada di luar cakupan tiga indikator
-          ini dan memerlukan data pendukung tambahan (seperti data tingkat
-          kecamatan, rincian realisasi anggaran, serta sebaran fasilitas
-          pendidikan dan kesehatan).
+          Seluruh uraian di atas merupakan bahan pertimbangan berbasis pola
+          deskriptif BPS 2021–2025, bukan keputusan atau rekomendasi kebijakan
+          resmi pemerintah daerah maupun BPS. Perancangan program operasional
+          dan analisis kausalitas berada di luar cakupan tiga indikator ini dan
+          memerlukan data pendukung tambahan (seperti data tingkat kecamatan,
+          sebaran fasilitas pendidikan, serta rasio layanan kesehatan).
         </Alert>
       </div>
     </div>

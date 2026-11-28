@@ -65,6 +65,10 @@ export {
   type DataDownloadLinksProps,
 } from "./DataDownloadLinks";
 export {
+  RegionalTypologySection,
+  type RegionalTypologySectionProps,
+} from "./RegionalTypologySection";
+export {
   IndicatorDetailTemplate,
   type IndicatorDetailTemplateProps,
 } from "./IndicatorDetailTemplate";
