@@ -92,7 +92,7 @@ lampung-insight/
     └── tests/                         # Suite tes integrasi data, unit/integration (Vitest), E2E & WCAG (Playwright)
 ```
 
-> **Catatan Skrip Visualisasi Historis (`scripts/`):** Berkas `scripts/generate_wave3c3_choropleths.py` dan `scripts/render_wave3c3_png.ps1` dipertahankan **utuh tanpa modifikasi** untuk menjaga keutuhan 91 berkas baseline SHA-256 historis. Kedua skrip tersebut masih memuat jalur lokal komputer pengembang awal pada variabel konstanta atas (`PROJ` / `SCRATCH_DIR`) sehingga perlu disesuaikan terlebih dahulu apabila ingin dijalankan ulang di mesin lain. Kedua skrip ini **tidak** dipakai oleh pipeline build maupun runtime aplikasi web (`web/`).
+> **Catatan Skrip Visualisasi Historis (`scripts/`):** Berkas `scripts/generate_wave3c3_choropleths.py` dan `scripts/render_wave3c3_png.ps1` dipertahankan **utuh tanpa modifikasi** sebagai arsip skrip visualisasi statis historis. Kedua skrip tersebut masih memuat jalur lokal komputer pengembang awal pada variabel konstanta atas (`PROJ` / `SCRATCH_DIR`) sehingga perlu disesuaikan terlebih dahulu apabila ingin dijalankan ulang di mesin lain. Kedua skrip ini **tidak** dipakai oleh pipeline build maupun runtime aplikasi web (`web/`).
 
 ---
 

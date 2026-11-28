@@ -12,7 +12,7 @@
 - **Bahasa:** TypeScript `5.9.3` (`strict: true`, `noImplicitAny: true`, `noUncheckedIndexedAccess: true`, alias `@/*`)
 - **Styling:** Tailwind CSS `4.3.5` (`@tailwindcss/postcss` `4.3.5`, PostCSS `8.5.33`), font lokal via `next/font/google` (`Plus Jakarta Sans`, `Inter`)
 - **Visualisasi & GIS:**
-  - **Apache ECharts `6.1.0`** (*tree-shaken* `echarts/core` di `lib/charts/echarts-core.ts`, 14 grafik interaktif, dimuat *lazy* melalui `DeferredChartSlots`)
+  - **Apache ECharts `6.1.0`** (*tree-shaken* `echarts/core` di `lib/charts/echarts-core.ts`, **18 grafik interaktif**: `3` per halaman indikator × 3 halaman + `9` di `/analisis-data/`, dimuat *lazy* melalui `DeferredChartSlots` dan `DerivedAnalyticsCharts`)
   - **Leaflet `1.9.4`** (*client-only* `next/dynamic(..., { ssr: false })` di `components/maps/LeafletMapCanvas.tsx`, SVG renderer, **nol tile basemap eksternal**, proyeksi tunggal + *single-feature yielding*)
 - **Kualitas & Pengujian:** ESLint `9.39.5` (*flat config*), Vitest `5.1.2` (`vitest.config.mts`) + React Testing Library, Playwright `1.65.1` + `@axe-core/playwright` `4.14.1`, dan Google Lighthouse `13.6.0`
 - **Target Node.js:** `.nvmrc` = `22` (LTS, selaras *Cloudflare Pages Build System V3*), `engines.node` = `>=20.9.0`
@@ -22,7 +22,7 @@
 ## 2. Mode Ekspor Statis (`output: "export"`) & Batasan Wajib
 
 Konfigurasi [web/next.config.ts](next.config.ts):
-- `output: "export"` mengekspor seluruh situs statis murni ke `web/out/` (`12` rute statis: 7 halaman publik, `_not-found` / `404.html`, `icon.svg`, `robots.txt`, `sitemap.xml`, ditambah `_headers`, `og-image.png`, `/data/*`, dan `/geojson/*`).
+- `output: "export"` mengekspor seluruh situs statis murni ke `web/out/` (`12` rute statis: 7 halaman publik, `_not-found` / `404.html`, `icon.svg`, `robots.txt`, `sitemap.xml`, ditambah `_headers`, `og-image.png`, `/images/*` berisi 7 gambar `.webp`, `/data/*` & `/data/derived/*`, serta `/geojson/*`).
 - `trailingSlash: true` menjaga konsistensi perutean direktori statis di Cloudflare Pages.
 - `images: { unoptimized: true }` karena tidak ada server runtime Image Optimization.
 - `pageExtensions` mengecualikan `*.dev.tsx` (seperti `app/ui-preview/page.dev.tsx`) secara otomatis dari production build.
@@ -38,10 +38,10 @@ Konfigurasi [web/next.config.ts](next.config.ts):
 
 ## 3. Alur Data & Integritas (`../data/` → `web/lib/data/` → `web/out/`)
 
-1. **Sumber Otoritatif Baca-Saja (`../data/`):** Dataset 225 observasi BPS (`lampung_insight_dataset.csv`) dan GeoJSON Wilkerstat 2025 Periode 1 tetap **read-only** dan dijaga oleh `43` baseline SHA-256 historis + `91` snapshot terlindungi.
+1. **Sumber Otoritatif Baca-Saja (`../data/`):** Dataset 225 observasi BPS (`lampung_insight_dataset.csv`, SHA-256 `fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe`) dan GeoJSON Wilkerstat 2025 Periode 1 tetap **read-only**. Gerbang 1 pada `scripts/validate-data.mjs` memverifikasi SHA-256 secara otomatis atas **14 berkas sumber & geospasial** di `../data/` sebelum setiap build produksi.
 2. **Pra-Build Pipeline (`npm.cmd run build`):** Menjalankan berurutan:
-   - `npm run data:prepare` (`scripts/prepare-data.mjs`) → mengompilasi 4 modul JSON DAL (`lib/data/generated/*.generated.json`) dan 4 aset unduhan publik (`public/data/*`, `public/geojson/*`) secara deterministik.
-   - `npm run analytics:compute` (`scripts/compute-derived-analytics.mjs`) → menghitung ulang metrik kesenjangan (CV/gap), konvergensi, tipologi 2025, dan korelasi Spearman eksak+midrank ke `lib/data/generated/derived-analytics.generated.json` serta `public/data/derived/`.
+   - `npm run data:prepare` (`scripts/prepare-data.mjs`) → mengompilasi 4 modul JSON DAL (`lib/data/generated/*.generated.json`) dan 4 aset unduhan publik inti (`public/data/*`, `public/geojson/*`) secara deterministik.
+   - `npm run analytics:compute` (`scripts/compute-derived-analytics.mjs`) → menghitung ulang metrik kesenjangan (CV/gap), konvergensi, tipologi 2025, dan korelasi Spearman eksak+midrank ke `lib/data/generated/derived-analytics.generated.json` serta 4 aset unduhan turunan di `public/data/derived/` (total **8** aset unduhan publik di `/metodologi/`).
    - `npm run data:validate` (`scripts/validate-data.mjs`) → menjalankan **8 gerbang validasi *fail-closed*** (menghentikan build bila ada 1 pun anomali integritas, skema, 225 observasi, duplikat, rentang, metadata, 45/45 GeoJSON, atau kebocoran aset).
    - `next build` → membangun situs statis ke `web/out/`.
    - `npm run audit:consistency` (`scripts/audit-html-consistency.mjs`) → mengaudit konsistensi angka lintas seluruh berkas HTML `web/out/`.
@@ -57,3 +57,19 @@ Karena `web/scripts/prepare-data.mjs` dan `validate-data.mjs` membaca sumber dar
 - **Environment Variable Wajib:** `NODE_VERSION=22`
 - **Environment Variable Opsional (Pasca-Domain Resmi):** `NEXT_PUBLIC_SITE_URL=https://<domain-produksi>` (mengaktifkan `metadataBase`, `canonical`, `og:image`, `sitemap.xml`, dan `Sitemap:` di `robots.txt` tanpa pernah membocorkan `localhost`)
 - **Keamanan (`web/public/_headers`):** HSTS, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, dan `Content-Security-Policy` (`default-src 'self'`, tanpa `'unsafe-eval'`, nol domain eksternal).
+
+---
+
+## 5. Arsitektur Asisten AI — *Compute-Before-Narrate* (`/api/ai`)
+
+Fitur **Tanya Data BPS** berjalan sebagai Cloudflare Pages Function terpisah di `../functions/api/ai.ts` yang memanggil mesin analitik bersama di `web/lib/ai/` dan klien UI di `web/components/ai/` serta `web/lib/ai-client/`. Seluruh angka dihitung secara deterministik dari 225 observasi BPS **sebelum** penyusunan narasi (*Compute-Before-Narrate*):
+
+1. **Lapisan Keamanan & Validasi (`functions/_lib/handler.ts`, `functions/_lib/security.ts`):**
+   - Hanya menerima HTTP `POST`, menegakkan pemeriksaan *same-origin* ketat (tanpa wildcard CORS), *rate limiting*, serta validasi muatan tertutup (maksimal body `8 KB`, pesan `600` karakter, dan `4` giliran riwayat).
+2. **Perutean Niat Deterministik (`web/lib/ai/intent-router.ts`):**
+   - Memetakan pertanyaan ke intent tertutup (*ranking*, tren, perbandingan, korelasi, konvergensi, kesenjangan, tipologi, metodologi). Permintaan di luar cakupan data BPS 2021–2025 langsung ditolak/diklarifikasi oleh `narrateRouteBoundary` dengan **0 panggilan LLM**.
+3. **Mesin Statistik Deterministik (`web/lib/ai/statistical-engine.ts`):**
+   - Menghitung seluruh fakta numerik (`AiAnalysisBundle`) langsung dari modul DAL tervalidasi dan analitik turunan (termasuk korelasi Pearson & Spearman desimal eksak + midrank).
+4. **Penyusunan Narasi Berjenjang & Verifikasi Numerik (`functions/_lib/providers.ts`, `web/lib/ai/numeric-verifier.ts`, `web/lib/ai/deterministic-narrator.ts`):**
+   - **Jalur Produksi Default (Deterministik):** Tanpa kunci API LLM di lingkungan Cloudflare, permintaan langsung dinarasikan oleh `narrateAnalysisBundle` (Tier 3) sehingga respons selalu cepat, terverifikasi, dan bebas halusinasi angka.
+   - **Jalur LLM Opsional (Jika Kunci Terpasang):** Tier 1 (Gemini) → verifikasi angka via `verifyNarrativeOrFallback` → jika gagal/melebihi batas waktu atau ditemukan angka di luar `AiAnalysisBundle`, mundur ke Tier 2 (Groq) + verifikasi → jika tetap gagal, otomatis jatuh ke Tier 3 (`deterministic-narrator.ts`).

@@ -1,7 +1,7 @@
 # Lampung Insight — Aplikasi Web (`web/`)
 
 **Identitas Produk:** Lampung Insight — *Independent Regional Data Visualization Platform*  
-**Status Rilis:** Implementasi Lengkap **Wave 4A–6B** (7 Rute Statis + 404 + Error Boundaries + `robots.txt`/`sitemap.xml`/`og-image.png`, 225 Observasi BPS, 14 Grafik Apache ECharts 6.1.0, Peta Koroplet Interaktif Leaflet 1.9.4 pada 15 Kabupaten/Kota, Pengujian Otomatis, Audit WCAG 2.2 AA, dan Paket Handoff Redesign)
+**Status Rilis:** Rilis Produksi (7 Rute Statis + 404 + Error Boundaries + `robots.txt`/`sitemap.xml`/`og-image.png`, 225 Observasi BPS, 18 Grafik Apache ECharts 6.1.0, Peta Koroplet Interaktif Leaflet 1.9.4 pada 15 Kabupaten/Kota, Panel Tanya Data BPS `/api/ai`, serta Pengujian Otomatis & Audit Aksesibilitas)
 
 ---
 
@@ -31,8 +31,8 @@ Jalankan seluruh perintah dari dalam direktori `web/`:
 |---|---|---|
 | `npm.cmd install` | Memasang dependensi sesuai `package-lock.json` | Instalasi reproduksibel |
 | `npm.cmd run dev` | `next dev` | Server pengembangan lokal di `http://localhost:3000` |
-| `npm.cmd run data:prepare` | `node scripts/prepare-data.mjs` | Mengompilasi 4 modul JSON DAL & 4 aset publik dari `../data/` |
-| `npm.cmd run analytics:compute` | `node scripts/compute-derived-analytics.mjs` | Menghitung ulang metrik turunan (CV, konvergensi, tipologi, Spearman eksak) |
+| `npm.cmd run data:prepare` | `node scripts/prepare-data.mjs` | Mengompilasi 4 modul JSON DAL & 4 aset publik inti dari `../data/` |
+| `npm.cmd run analytics:compute` | `node scripts/compute-derived-analytics.mjs` | Menghitung ulang metrik turunan (CV, konvergensi, tipologi, Spearman eksak) ke DAL & 4 aset di `public/data/derived/` |
 | `npm.cmd run data:validate` | `node scripts/validate-data.mjs` | Menjalankan 8 gerbang validasi pra-build *fail-closed* |
 | `npm.cmd run audit:consistency` | `node scripts/audit-html-consistency.mjs` | Memverifikasi konsistensi angka lintas seluruh halaman HTML `web/out/` |
 | `npm.cmd run test:data` | `node scripts/run-data-tests.mjs` | Menjalankan 21 tes integrasi data & penolakan data rusak |
@@ -40,11 +40,14 @@ Jalankan seluruh perintah dari dalam direktori `web/`:
 | `npm.cmd run test:coverage` | `vitest run --coverage` | Menjalankan unit/integration test + cakupan `lib/` (`≥ 80%`) |
 | `npm.cmd run test:e2e` | `playwright test tests/e2e` | Menjalankan E2E 7 rute, 6 viewport, CSP `_headers`, unduhan & simulasi gagal jaringan |
 | `npm.cmd run test:a11y` | `playwright test tests/a11y` | Menjalankan audit WCAG 2.2 AA (`@axe-core/playwright`), keyboard, 44px & *reduced motion* |
+| `npm.cmd run test:ai:live` | `node scripts/test-ai-live.mjs` | Menguji endpoint `/api/ai` terhadap target yang berjalan |
+| `npm.cmd run test:all` | `test:data && test:coverage && audit:consistency && test:e2e && test:a11y` | Menjalankan rangkaian pengujian otomatis lengkap |
 | `npm.cmd run audit:lighthouse` | `node scripts/run-lighthouse-audit.mjs` | Menjalankan audit Google Lighthouse Desktop & Mobile *Slow 4G* atas `web/out/` |
 | `npm.cmd run typecheck` | `tsc --noEmit` | Pemeriksaan TypeScript mode ketat (`web/`) |
 | `npm.cmd run typecheck:functions` | `tsc -p ../functions/tsconfig.json --noEmit` | Pemeriksaan TypeScript untuk Cloudflare Pages Functions (`../functions/`) |
 | `npm.cmd run lint` | `eslint .` | Pemeriksaan ESLint (*flat config*) |
 | `npm.cmd run build` | `data:prepare && analytics:compute && data:validate && next build && audit:consistency` | Membangun produksi & mengekspor situs statis ke `web/out/` |
+| `npm.cmd run build:functions` | `wrangler pages functions build ../functions ...` | Mengompilasi bundel Cloudflare Pages Functions (`../functions/`) |
 | `npm.cmd run check` | Rantai lengkap `prepare → analytics:compute → validate → test:data → coverage → typecheck → lint → build` | Gerbang kualitas menyeluruh sebelum rilis |
 
 ---
@@ -57,15 +60,15 @@ Jalankan seluruh perintah dari dalam direktori `web/`:
 - `/pendidikan/` — Rata-rata Lama Sekolah Metode Baru (`2021–2025`, `var_id 243`, 3 grafik ECharts)
 - `/kesehatan/` — Umur Harapan Hidup Saat Lahir LF SP2020 (`2021–2025`, `var_id 241`, 3 grafik ECharts)
 - `/peta-interaktif/` — Peta Koroplet Interaktif 15 Kabupaten/Kota (`2025`, Leaflet, Fisher–Jenks 5 kelas, zero basemap)
-- `/analisis-data/` — Kesenjangan Regional, Korelasi 75 Observasi & Uji Sensitivitas IQR (`−0,222 → +0,427`, 5 grafik ECharts)
-- `/metodologi/` — Transparansi Sumber BPS, Crosswalk Kode Wilayah, Kamus Data & Unduhan Publik (`0 KB` ECharts/Leaflet)
+- `/analisis-data/` — Kesenjangan Regional (CV & gap), Konvergensi 3 Indikator, Tipologi 2025, Korelasi 75 Observasi & Uji Sensitivitas IQR (`−0,222 → +0,427`, 9 grafik ECharts)
+- `/metodologi/` — Transparansi Sumber BPS, Crosswalk Kode Wilayah, Kamus Data & 8 Aset Unduhan Publik (`0 KB` ECharts/Leaflet)
 
 ### Direktori Utama
-- `app/` — 7 rute App Router + `layout.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `robots.ts`, `sitemap.ts`, `globals.css`, `icon.svg` (`app/ui-preview/page.dev.tsx` otomatis dikecualikan dari build produksi)
-- `components/` — `ui/`, `layout/`, `pages/`, `charts/` (ECharts), `maps/` (Leaflet)
-- `lib/` — `data/` (Read-only DAL & 8 Gates), `charts/`, `maps/`, `url/` (URL sync pembanding wilayah), `cn.ts`, `seo.ts`
-- `public/` — `_headers` (Cloudflare Pages HSTS/CSP/Cache-Control), `og-image.png`, `data/` (CSV, metadata publik, catatan metodologi), `geojson/` (`lampung_indicators_2025.geojson`)
-- `scripts/` — `prepare-data.mjs`, `validate-data.mjs`, `run-data-tests.mjs`, `serve-static-out.mjs`, `run-lighthouse-audit.mjs`
+- `app/` — 7 rute App Router + `layout.tsx`, `template.tsx`, `not-found.tsx`, `error.tsx`, `global-error.tsx`, `robots.ts`, `sitemap.ts`, `globals.css`, `icon.svg` (`app/ui-preview/page.dev.tsx` otomatis dikecualikan dari build produksi)
+- `components/` — `ui/`, `layout/`, `pages/`, `charts/` (ECharts), `maps/` (Leaflet), `ai/` (panel Tanya Data BPS)
+- `lib/` — `data/` (Read-only DAL & analitik turunan), `ai/` (mesin *Compute-Before-Narrate* deterministik), `ai-client/` (klien & konteks halaman `/api/ai`), `charts/`, `maps/`, `url/` (URL sync pembanding wilayah), `cn.ts`, `seo.ts`
+- `public/` — `_headers` (Cloudflare Pages HSTS/CSP/Cache-Control), `og-image.png`, `images/` (`7` gambar hero `.webp`), `data/` (`3` berkas inti + `derived/` berisi `4` berkas analitik turunan), `geojson/` (`lampung_indicators_2025.geojson`)
+- `scripts/` — `prepare-data.mjs`, `compute-derived-analytics.mjs`, `validate-data.mjs`, `audit-html-consistency.mjs`, `run-data-tests.mjs`, `serve-static-out.mjs`, `run-lighthouse-audit.mjs`, `test-ai-live.mjs`, `smoke-test-prod.mjs`
 - `tests/` — `data-integration.test.mjs`, `unit/`, `integration/`, `e2e/`, `a11y/`
 - `docs/` — Dokumentasi arsitektur, SOP pembaruan data BPS, panduan deployment Cloudflare Pages, dan operasional peta
 
