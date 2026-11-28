@@ -48,7 +48,7 @@ const SECTOR_HERO_CONFIG: Record<
   kemiskinan: {
     photo: {
       src: "/images/hero-kemiskinan-lampung.webp",
-      alt: "Lanskap persawahan padi dan perbukitan pedesaan Indonesia yang merepresentasikan mata pencaharian pertanian dan kondisi ekonomi wilayah",
+      alt: "Dokumentasi permukiman sederhana di sekitar jalur rel kereta api di Jakarta sebagai ilustrasi konteks sosial-ekonomi dan kesenjangan perkotaan di Indonesia",
       objectPosition: "object-center",
     },
     cta: { href: "#ringkasan-kpi", label: "Jelajahi Data" },
@@ -256,6 +256,29 @@ export function IndicatorDetailTemplate({
 
         <Section id="sumber-data" spacing="sm">
           <DataSourceNote indicatorId={indicatorId} />
+          {indicatorId === "kemiskinan" && (
+            <p className="mt-3 text-[11px] leading-relaxed text-li-muted">
+              Kredit foto tajuk: Hariadhi (
+              <a
+                href="https://commons.wikimedia.org/wiki/File:Jakarta_Slum.jpg"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-li-navy"
+              >
+                Wikimedia Commons
+              </a>
+              ,{" "}
+              <a
+                href="https://creativecommons.org/licenses/by-sa/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-li-navy"
+              >
+                CC BY-SA 4.0
+              </a>
+              , dipotong dan diubah menjadi WebP; lokasi dokumentasi: Jakarta).
+            </p>
+          )}
         </Section>
 
         <Divider />
