@@ -8,16 +8,16 @@
 
 ## 1. Spesifikasi Konfigurasi Build Cloudflare Pages
 
-Lampung Insight menggunakan **Next.js 16 Static HTML Export (`output: "export"`)** murni tanpa adapter Workers (`@cloudflare/next-on-pages` **tidak digunakan**).
+Lampung Insight menggunakan **Next.js 16 Static HTML Export (`output: "export"`)** ke `web/out/` dipadukan dengan **Cloudflare Pages Function** di `functions/api/ai.ts` untuk endpoint `POST /api/ai` (tanpa adapter `@cloudflare/next-on-pages`). Pada rilis produksi saat ini, `/api/ai` berjalan secara **deterministik** tanpa memerlukan kunci API; jalur narasi LLM opsional hanya aktif bila kunci server-side (`GEMINI_API_KEY` / `GROQ_API_KEY`) dikonfigurasi di Environment Variables Cloudflare Pages.
 
 | Parameter Cloudflare Pages | Nilai yang Ditetapkan | Catatan Teknis |
 |---|---|---|
-| **Framework Preset** | `None` / `Next.js (Static HTML Export)` | Menghasilkan berkas statis murni di `web/out/` |
-| **Root Directory (Wajib untuk Monorepo)** | *(kosong / root repo)* | Agar `web/scripts/prepare-data.mjs` dan `validate-data.mjs` dapat membaca sumber `../data/` relatif dari `web/` |
-| **Build Command** | `cd web && npm ci && npm run build` | Menjalankan otomatis: `data:prepare` → `data:validate` (8 Gates *fail-closed*) → `next build` |
-| **Build Output Directory** | `web/out` | Memuat 7 rute HTML, `404.html`, `robots.txt`, `sitemap.xml`, `og-image.png`, `_headers`, `_next/static/`, `data/`, `geojson/` |
-| **Environment Variable Wajib** | `NODE_VERSION=22` | Target **Node.js 22 LTS** (`.nvmrc = 22`, `engines.node >= 20.9.0`). **Nol variabel rahasia/API key.** |
-| **Environment Variable Opsional (Pasca-Domain)** | `NEXT_PUBLIC_SITE_URL=https://<domain-resmi>` | Diisi setelah domain produksi resmi ditetapkan; otomatis mengaktifkan `metadataBase`, `canonical`, `og:image`, 7 URL pada `sitemap.xml`, dan `Sitemap:` pada `robots.txt` (menolak `localhost`/placeholder) |
+| **Framework Preset** | `None` / `Next.js (Static HTML Export)` | Menghasilkan berkas statis di `web/out/` dan mendeteksi otomatis `functions/` di root repo |
+| **Root Directory (Wajib untuk Monorepo)** | *(kosong / root repo)* | Agar `web/scripts/prepare-data.mjs`, `analytics:compute`, `validate-data.mjs`, dan `functions/api/ai.ts` terbaca dari root monorepo |
+| **Build Command** | `cd web && npm ci && npm run build` | Menjalankan otomatis: `data:prepare` → `analytics:compute` → `data:validate` (8 Gates *fail-closed*) → `next build` → `audit:consistency` |
+| **Build Output Directory** | `web/out` | Memuat 7 rute HTML, `404.html`, `robots.txt`, `sitemap.xml`, `og-image.png`, `_headers`, `_next/static/`, `data/`, `data/derived/`, `geojson/` |
+| **Environment Variable Wajib** | `NODE_VERSION=22` | Target **Node.js 22 LTS** (`.nvmrc = 22`, `engines.node >= 20.9.0`). **Nol rahasia/API key wajib untuk mode deterministik.** |
+| **Environment Variable Opsional** | `NEXT_PUBLIC_SITE_URL=https://<domain-resmi>` | Mengaktifkan `metadataBase`, `canonical`, `og:image`, 7 URL pada `sitemap.xml`, dan `Sitemap:` pada `robots.txt` (menolak `localhost`/placeholder). Kunci `GEMINI_API_KEY` / `GROQ_API_KEY` bersifat opsional (tidak disertakan di repositori) |
 
 *(Alternatif bila memakai **Direct Upload** via Cloudflare Pages / Wrangler: jalankan `npm.cmd run check` secara lokal, verifikasi `web/out/`, lalu unggah langsung folder `web/out/`.)*
 

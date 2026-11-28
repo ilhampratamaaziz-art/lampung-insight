@@ -1,7 +1,7 @@
 # Fondasi Sistem Desain (`web/DESIGN_FOUNDATION.md`) — Lampung Insight
 
 **Versi Disinkronkan:** Swiss Editorial Redesign (diselaraskan 100% terhadap [web/app/globals.css](app/globals.css), [web/app/layout.tsx](app/layout.tsx), dan [web/components/ui/ScrollReveal.tsx](components/ui/ScrollReveal.tsx))  
-**Panduan Handoff:** Lihat [FRONTEND_REDESIGN_HANDOFF.md](../FRONTEND_REDESIGN_HANDOFF.md) untuk daftar kontrak terlindungi (data BPS, GeoJSON, Fisher–Jenks, URL state, dan gerbang validasi).
+**Rujukan Arsitektur & Proyek:** Lihat [README.md](../README.md) dan [web/ARCHITECTURE.md](ARCHITECTURE.md) untuk kontrak data BPS, GeoJSON, Fisher–Jenks, URL state, dan gerbang validasi.
 
 ---
 

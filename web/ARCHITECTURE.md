@@ -1,7 +1,7 @@
 # Arsitektur Aplikasi Web (`web/ARCHITECTURE.md`) — Lampung Insight
 
-**Versi Disinkronkan:** Wave 6B (selaras dengan implementasi lengkap Wave 4A–6B dan [DEPLOYMENT_READINESS_CLOUDFLARE_PAGES.md](docs/DEPLOYMENT_READINESS_CLOUDFLARE_PAGES.md))  
-**Panduan Handoff Designer:** Lihat [FRONTEND_REDESIGN_HANDOFF.md](../FRONTEND_REDESIGN_HANDOFF.md).
+**Versi Disinkronkan:** Rilis Produksi (selaras dengan Static Export Next.js 16, Cloudflare Pages Function `/api/ai`, dan [DEPLOYMENT_READINESS_CLOUDFLARE_PAGES.md](docs/DEPLOYMENT_READINESS_CLOUDFLARE_PAGES.md))  
+**Ringkasan Utama Proyek:** Lihat [README.md](../README.md) dan [web/DESIGN_FOUNDATION.md](DESIGN_FOUNDATION.md).
 
 ---
 
@@ -28,7 +28,7 @@ Konfigurasi [web/next.config.ts](next.config.ts):
 - `pageExtensions` mengecualikan `*.dev.tsx` (seperti `app/ui-preview/page.dev.tsx`) secara otomatis dari production build.
 
 **Batasan Arsitektur yang Tidak Boleh Dilanggar:**
-1. Dilarang membuat Route Handlers (`app/api/*`), Middleware runtime (`middleware.ts`), koneksi basis data, atau autentikasi server.
+1. Dilarang membuat Next.js Route Handlers (`app/api/*`), Middleware runtime (`middleware.ts`), koneksi basis data, atau autentikasi server di dalam `web/`. Endpoint `/api/ai` dikelola terpisah sebagai Cloudflare Pages Function pada `../functions/api/ai.ts` yang berjalan deterministik pada rilis produksi (tanpa memerlukan kunci API; jalur LLM opsional hanya aktif apabila kunci server-side dipasang di lingkungan Cloudflare).
 2. Pustaka browser (`Leaflet`, `ECharts`) wajib tetap berada di batas *client-only* dan **dilarang** dimuat pada `/metodologi/` (`0 KB` isolasi bundel teruji di E2E).
 3. Seluruh `<Link>` internal mempertahankan `prefetch={false}` agar tidak memicu 404 segmen RSC pada static export dengan `trailingSlash: true`.
 4. Header keamanan & cache dikelola secara terpusat di [web/public/_headers](public/_headers).
@@ -41,8 +41,10 @@ Konfigurasi [web/next.config.ts](next.config.ts):
 1. **Sumber Otoritatif Baca-Saja (`../data/`):** Dataset 225 observasi BPS (`lampung_insight_dataset.csv`) dan GeoJSON Wilkerstat 2025 Periode 1 tetap **read-only** dan dijaga oleh `43` baseline SHA-256 historis + `91` snapshot terlindungi.
 2. **Pra-Build Pipeline (`npm.cmd run build`):** Menjalankan berurutan:
    - `npm run data:prepare` (`scripts/prepare-data.mjs`) → mengompilasi 4 modul JSON DAL (`lib/data/generated/*.generated.json`) dan 4 aset unduhan publik (`public/data/*`, `public/geojson/*`) secara deterministik.
+   - `npm run analytics:compute` (`scripts/compute-derived-analytics.mjs`) → menghitung ulang metrik kesenjangan (CV/gap), konvergensi, tipologi 2025, dan korelasi Spearman eksak+midrank ke `lib/data/generated/derived-analytics.generated.json` serta `public/data/derived/`.
    - `npm run data:validate` (`scripts/validate-data.mjs`) → menjalankan **8 gerbang validasi *fail-closed*** (menghentikan build bila ada 1 pun anomali integritas, skema, 225 observasi, duplikat, rentang, metadata, 45/45 GeoJSON, atau kebocoran aset).
    - `next build` → membangun situs statis ke `web/out/`.
+   - `npm run audit:consistency` (`scripts/audit-html-consistency.mjs`) → mengaudit konsistensi angka lintas seluruh berkas HTML `web/out/`.
 
 ---
 

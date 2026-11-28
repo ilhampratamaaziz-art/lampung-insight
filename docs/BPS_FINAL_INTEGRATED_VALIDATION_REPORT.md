@@ -14,10 +14,10 @@ Pemeriksaan atas ketiga dataset individual sebelum dan sesudah penggabungan menu
 
 Laporan dan metadata berikut dibaca serta dibandingkan dengan data aktual:
 
-- [Laporan ekstraksi kemiskinan](archive/historical-reports/BPS_POVERTY_EXTRACTION_REPORT.md)
-- [Laporan ekstraksi RLS](archive/historical-reports/BPS_RLS_EXTRACTION_REPORT.md)
-- [Laporan ekstraksi UHH](archive/historical-reports/BPS_AHH_EXTRACTION_REPORT.md)
-- [Investigasi cross-check UHH](archive/historical-reports/BPS_AHH_CROSSCHECK_INVESTIGATION.md)
+- Laporan ekstraksi kemiskinan (`BPS_POVERTY_EXTRACTION_REPORT.md`, arsip kerja internal)
+- Laporan ekstraksi RLS (`BPS_RLS_EXTRACTION_REPORT.md`, arsip kerja internal)
+- Laporan ekstraksi UHH (`BPS_AHH_EXTRACTION_REPORT.md`, arsip kerja internal)
+- Investigasi cross-check UHH (`BPS_AHH_CROSSCHECK_INVESTIGATION.md`, arsip kerja internal)
 - `data/metadata.json`
 
 CSV indikator yang diperiksa:
@@ -124,7 +124,7 @@ Hash SHA-256 CSV indikator sebelum penggabungan dibandingkan kembali setelahnya;
 
 ## 8. Catatan dan masalah
 
-1. Sinkronisasi dokumentasi Wave 1.6 menyelaraskan metadata dan laporan ekstraksi UHH dengan tiga pembanding resmi berstatus **VERIFIED**. Rincian perubahan dan pemeriksaan integritas tercatat di [laporan sinkronisasi Wave 1.6](archive/waves/BPS_WAVE_1_6_DOCUMENTATION_SYNC_REPORT.md).
+1. Sinkronisasi dokumentasi Wave 1.6 menyelaraskan metadata dan laporan ekstraksi UHH dengan tiga pembanding resmi berstatus **VERIFIED** (catatan kerja historis `BPS_WAVE_1_6_DOCUMENTATION_SYNC_REPORT.md`).
 2. Tidak ditemukan masalah kelengkapan, duplikasi, nilai, satuan, metode, sumber per baris, atau integritas raw.
 
 ## 9. Kesimpulan akhir

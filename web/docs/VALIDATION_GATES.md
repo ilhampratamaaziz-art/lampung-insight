@@ -41,10 +41,10 @@ Seluruh persyaratan 8 gerbang pada `BPS_WAVE_3D3_DATA_CONTRACT.md` (termasuk par
 
 ## 4. Cara Menjalankan Secara Manual
 
-```powershell
-Set-Location C:\Users\LENOVO\Downloads\UIN2\lampung-insight\web
-npm.cmd run data:prepare
-npm.cmd run data:validate
+```bash
+cd web
+npm run data:prepare
+npm run data:validate
 ```
 
 Untuk keluaran JSON terstruktur (mis. integrasi CI):

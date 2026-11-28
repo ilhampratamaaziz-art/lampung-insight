@@ -388,7 +388,7 @@ describe("8 Fail-Closed Pre-Build Validation Gates (lib/data/validate-data.ts)",
       publicFilesInventory: [
         {
           relativePath: "data/kemiskinan_raw.json",
-          content: "BPS_API_KEY=secret123456 C:\\Users\\ADVAN\\secret data/raw/a.json",
+          content: "BPS_API_KEY=secret123456 C:\\Users\\example\\secret data/raw/a.json",
           sizeBytes: 50,
         },
       ],

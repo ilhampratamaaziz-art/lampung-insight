@@ -1,7 +1,7 @@
 # BPS FINAL SUBSTANCE AUDIT REPORT — LAMPUNG INSIGHT
 
 **Proyek:** Lampung Insight — Platform Dashboard Analitik Pembangunan Provinsi Lampung  
-**Lingkup Audit:** Final Substance Audit terhadap klaim analitik pada frontend (`web/`) dan laporan handoff ([BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md](BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md))  
+**Lingkup Audit:** Final Substance Audit terhadap klaim analitik pada frontend (`web/`) dan catatan handoff internal (`BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md`)  
 **Tanggal Audit:** 2026-11-27  
 **Status Akhir:** **PASS — SELURUH KLAIM TERVERIFIKASI & VALIDASI LULUS 100%**  
 **Sumber Otoritatif yang Diaudit (Read-Only, Tidak Diubah):**
@@ -19,7 +19,7 @@
 | 1 | **RLS — Gap Maksimum–Minimum (2021–2025)** | Gap tahunan: `3,89` (2021), `3,89` (2022), `3,89` (2023), **`3,80` (2024)**, dan kembali **`3,89` tahun (2025)**. Tidak konstan sepanjang 5 tahun karena sempat menyempit `0,09 tahun` pada 2024. | **TIDAK TEPAT** (*"tetap 3,89 tahun sepanjang 2021–2025"*, *"Gap tetap"*, *"stagnan"*) | **Direvisi menyeluruh** di seluruh frontend & laporan menjadi *"Gap maksimum–minimum RLS tercatat 3,89 tahun pada 2021 dan kembali 3,89 tahun pada 2025 (sempat menyempit ke 3,80 tahun pada 2024)"*. |
 | 2 | **UHH (LF SP2020) — Pelebaran Gap Tahunan** | Gap tahunan: **`1,33` (2021) → `1,36` (2022) → `1,43` (2023) → `1,53` (2024) → `1,70` tahun (2025)**. Terbukti meningkat ketat pada setiap tahun (`gap[t] > gap[t-1]` untuk seluruh 4 transisi tahunan). | **TERVERIFIKASI BENAR** | **Dipertahankan** dan diperkuat dengan pencantuman eksplisit kelima nilai gap tahunan (`1,33; 1,36; 1,43; 1,53; 1,70 tahun`) di konfigurasi insight, cerita analitik, peta, dan laporan. |
 | 3 | **Kemiskinan — Penurunan di Seluruh 15 Wilayah** | Seluruh **15/15 kabupaten/kota** mencatat nilai 2025 lebih rendah daripada 2021 (`delta` berkisar `−4,18 pp` di Pesawaran hingga `−1,60 pp` di Tulang Bawang Barat), bahkan menurun secara monoton pada setiap tahun (`2021 > 2022 > 2023 > 2024 > 2025` untuk 15/15 wilayah). | **TERVERIFIKASI BENAR** | **Dipertahankan** dan dilengkapi tabel bukti penuh 15 wilayah × 5 tahun di Bagian 2.3 di bawah. |
-| 4 | **Konsistensi Jumlah File Diubah pada Laporan Handoff** | Bagian 2.2 [BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md](BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md) sebelumnya bertajuk *(11 File)* tetapi mendaftar 12 item (11 file aplikasi + 1 file pengujian `web/tests/integration/components.test.tsx`). | **TIDAK KONSISTEN** | **Diperbaiki** dengan memisahkan secara eksplisit menjadi **Bagian 2.2 File Aplikasi yang Diubah (11 File)** dan **Bagian 2.3 File Pengujian yang Diubah (1 File)**, total 8 file baru + 11 file aplikasi + 1 file pengujian = 20 file di dalam `web/`. |
+| 4 | **Konsistensi Jumlah File Diubah pada Laporan Handoff** | Bagian 2.2 `BPS_COMPETITION_REDESIGN_HANDOFF_REPORT.md` sebelumnya bertajuk *(11 File)* tetapi mendaftar 12 item (11 file aplikasi + 1 file pengujian `web/tests/integration/components.test.tsx`). | **TIDAK KONSISTEN** | **Diperbaiki** dengan memisahkan secara eksplisit menjadi **Bagian 2.2 File Aplikasi yang Diubah (11 File)** dan **Bagian 2.3 File Pengujian yang Diubah (1 File)**, total 8 file baru + 11 file aplikasi + 1 file pengujian = 20 file di dalam `web/`. |
 
 ---
 

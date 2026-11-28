@@ -185,6 +185,8 @@ Kemiskinan–UHH negatif pada kedua ukuran di semua tahun: Pearson **−0,3645 s
 
 **Sumber:** [korelasi perubahan](../data/analysis/change_correlation.csv).
 
+> **Catatan Pembaruan Produksi:** Tabel di atas merekam keluaran arsip historis `data/analysis/change_correlation.csv` yang memakai pengurangan floating-point IEEE-754 tanpa penskalaan desimal. Pada aplikasi web produksi dan asisten analitik, korelasi Spearman perubahan dihitung dengan pengurangan desimal eksak berbasis 10 + *fractional midranks* (`−0,1234` untuk Kemiskinan–RLS, `+0,1541` untuk Kemiskinan–UHH, dan `−0,2962` untuk RLS–UHH). Rincian selengkapnya tersedia di [data/analysis/README.md](../data/analysis/README.md).
+
 Korelasi level tidak sama dengan korelasi perubahan: RLS–UHH positif dalam data level pooled dan tahunan, tetapi korelasi perubahan 2021–2025 negatif lemah. Pada Kemiskinan–UHH, pooled dan tahunan menunjukkan arah negatif, sedangkan korelasi perubahan bernilai positif lemah. Perubahan kemiskinan yang positif berarti angka kemiskinan naik. Semua pola ini bersifat deskriptif dan bukan bukti sebab-akibat.
 
 ### Sensitivitas Kemiskinan–RLS dan observasi ekstrem
@@ -250,7 +252,7 @@ Secara deskriptif, mean kemiskinan menurun, mean RLS meningkat, dan mean UHH LF 
 - [Dataset terpadu](../data/processed/lampung_insight_dataset.csv)
 - CSV indikator: [kemiskinan](../data/processed/kemiskinan_validation.csv), [RLS](../data/processed/rls_validation.csv), [UHH](../data/processed/ahh_validation.csv)
 - Metadata dan enam file raw tersimpan di `data/metadata.json` dan `data/raw/`.
-- Laporan prasyarat: [validasi terpadu Wave 1](BPS_FINAL_INTEGRATED_VALIDATION_REPORT.md), [sinkronisasi Wave 1.6](archive/waves/BPS_WAVE_1_6_DOCUMENTATION_SYNC_REPORT.md), [kesiapan Wave 2A](archive/historical-reports/BPS_EDA_READINESS_REPORT.md), [tren Wave 2B](archive/historical-reports/BPS_INDICATOR_TREND_ANALYSIS_REPORT.md), [perbandingan wilayah Wave 2C](archive/historical-reports/BPS_REGIONAL_COMPARISON_REPORT.md), dan [korelasi Wave 2D](archive/historical-reports/BPS_CORRELATION_ANALYSIS_REPORT.md).
+- Laporan prasyarat: [validasi terpadu Wave 1](BPS_FINAL_INTEGRATED_VALIDATION_REPORT.md), serta laporan kerja internal historis (`BPS_WAVE_1_6_DOCUMENTATION_SYNC_REPORT.md`, `BPS_EDA_READINESS_REPORT.md`, `BPS_INDICATOR_TREND_ANALYSIS_REPORT.md`, `BPS_REGIONAL_COMPARISON_REPORT.md`, dan `BPS_CORRELATION_ANALYSIS_REPORT.md`, yang diringkas utuh dalam dokumen ini dan tidak disertakan terpisah pada paket serah terima).
 
 ### Keluaran analisis yang mendukung sintesis
 

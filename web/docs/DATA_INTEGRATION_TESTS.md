@@ -40,7 +40,7 @@ Saat eksekusi pertama suite 14.2, uji negatif kebocoran path lokal mendeteksi ba
 
 ## 4. Cara Menjalankan
 
-```powershell
-Set-Location C:\Users\LENOVO\Downloads\UIN2\lampung-insight\web
-npm.cmd run test:data
+```bash
+cd web
+npm run test:data
 ```

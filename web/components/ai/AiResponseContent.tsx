@@ -107,7 +107,7 @@ function ComparisonTableCard({
         <div
           aria-hidden="true"
           data-testid="ai-table-scroll-fade"
-          className={`pointer-events-none absolute inset-y-0 right-0 w-6 bg-gradient-to-l from-li-surface/95 via-li-surface/55 to-transparent transition-opacity duration-150 motion-reduce:transition-none sm:hidden ${
+          className={`pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-li-surface/95 via-li-surface/55 to-transparent transition-opacity duration-150 motion-reduce:transition-none sm:hidden ${
             canScrollRight ? "opacity-100" : "opacity-0"
           }`}
         />

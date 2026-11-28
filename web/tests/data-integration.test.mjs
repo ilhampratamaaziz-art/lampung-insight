@@ -351,7 +351,7 @@ describe("14.2 Invalid dataset rejection (isolated in-memory negative fixtures)"
       publicFilesInventory: [
         {
           relativePath: "data/kemiskinan_2021_2023_raw.json",
-          content: '{"path":"C:\\\\Users\\\\LENOVO\\\\secret","BPS_API_KEY":"abcdef123456"}',
+          content: '{"path":"C:\\\\Users\\\\example\\\\secret","BPS_API_KEY":"abcdef123456"}',
           sizeBytes: 64,
         },
       ],

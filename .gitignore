@@ -15,24 +15,37 @@
 *credentials*.json
 *service-account*.json
 
+# Local Cloudflare Wrangler config overrides & state
+.wrangler/
+wrangler.jsonc
+wrangler.toml
+
 # Dependencies & Python virtual environments
 node_modules/
 .venv/
 __pycache__/
 *.py[cod]
+.pytest_cache/
 
-# Local Cloudflare Wrangler, Next.js build & static export outputs
-.wrangler/
+# Next.js build, static export & tooling caches
 web/.next/
 web/out/
+.cache/
+.turbo/
 *.tsbuildinfo
 next-env.d.ts
+web/AGENTS.md
 
-# Coverage, test & QA artifacts
+# Coverage, test, QA & local handoff archives
 coverage/
 playwright-report/
 test-results/
+WEBSITE_AUDIT_SCREENSHOTS/
+_CLEANUP_REVIEW/
+*.zip
 *.log
+*.tmp
+*.bak
 
 # OS artifacts
 .DS_Store

@@ -11,7 +11,7 @@
 - **UI & Tipe:** React `19.3.1`, TypeScript `5.9.3` (`strict: true`, `0` `any`), Tailwind CSS `4.3.5`, font lokal *self-hosted* (`Plus Jakarta Sans` & `Inter`)
 - **Visualisasi & GIS:** Apache ECharts `6.1.0` (*tree-shaken* `echarts/core`), Leaflet `1.9.4` (*client-only dynamic import*, SVG renderer, **nol tile basemap eksternal**)
 - **Data & Integritas:** Read-only Data Access Layer (`lib/data/`) berdasar dataset tervalidasi BPS (`225` observasi, `15` kabupaten/kota, `2021–2025`, `3` indikator) + `8` fail-closed pre-build validation gates (`scripts/validate-data.mjs`)
-- **Hosting Target:** Cloudflare Pages (Static Export `web/out/`), **nol backend runtime**, **nol basis data**, **nol analitik pengunjung v1**
+- **Hosting Target:** Cloudflare Pages (Static Export `web/out/` + Cloudflare Pages Function `../functions/api/ai.ts` untuk endpoint `/api/ai` yang berjalan deterministik pada rilis produksi tanpa kunci API wajib), **nol basis data**, **nol analitik pengunjung**
 
 ---
 
@@ -32,17 +32,20 @@ Jalankan seluruh perintah dari dalam direktori `web/`:
 | `npm.cmd install` | Memasang dependensi sesuai `package-lock.json` | Instalasi reproduksibel |
 | `npm.cmd run dev` | `next dev` | Server pengembangan lokal di `http://localhost:3000` |
 | `npm.cmd run data:prepare` | `node scripts/prepare-data.mjs` | Mengompilasi 4 modul JSON DAL & 4 aset publik dari `../data/` |
+| `npm.cmd run analytics:compute` | `node scripts/compute-derived-analytics.mjs` | Menghitung ulang metrik turunan (CV, konvergensi, tipologi, Spearman eksak) |
 | `npm.cmd run data:validate` | `node scripts/validate-data.mjs` | Menjalankan 8 gerbang validasi pra-build *fail-closed* |
+| `npm.cmd run audit:consistency` | `node scripts/audit-html-consistency.mjs` | Memverifikasi konsistensi angka lintas seluruh halaman HTML `web/out/` |
 | `npm.cmd run test:data` | `node scripts/run-data-tests.mjs` | Menjalankan 21 tes integrasi data & penolakan data rusak |
 | `npm.cmd run test:unit` | `vitest run` | Menjalankan unit & integration test (`tests/unit`, `tests/integration`) |
 | `npm.cmd run test:coverage` | `vitest run --coverage` | Menjalankan unit/integration test + cakupan `lib/` (`≥ 80%`) |
 | `npm.cmd run test:e2e` | `playwright test tests/e2e` | Menjalankan E2E 7 rute, 6 viewport, CSP `_headers`, unduhan & simulasi gagal jaringan |
 | `npm.cmd run test:a11y` | `playwright test tests/a11y` | Menjalankan audit WCAG 2.2 AA (`@axe-core/playwright`), keyboard, 44px & *reduced motion* |
 | `npm.cmd run audit:lighthouse` | `node scripts/run-lighthouse-audit.mjs` | Menjalankan audit Google Lighthouse Desktop & Mobile *Slow 4G* atas `web/out/` |
-| `npm.cmd run typecheck` | `tsc --noEmit` | Pemeriksaan TypeScript mode ketat |
+| `npm.cmd run typecheck` | `tsc --noEmit` | Pemeriksaan TypeScript mode ketat (`web/`) |
+| `npm.cmd run typecheck:functions` | `tsc -p ../functions/tsconfig.json --noEmit` | Pemeriksaan TypeScript untuk Cloudflare Pages Functions (`../functions/`) |
 | `npm.cmd run lint` | `eslint .` | Pemeriksaan ESLint (*flat config*) |
-| `npm.cmd run build` | `data:prepare && data:validate && next build` | Membangun produksi & mengekspor situs statis ke `web/out/` |
-| `npm.cmd run check` | Rantai lengkap `prepare → validate → test:data → coverage → typecheck → lint → build` | Gerbang kualitas menyeluruh sebelum rilis |
+| `npm.cmd run build` | `data:prepare && analytics:compute && data:validate && next build && audit:consistency` | Membangun produksi & mengekspor situs statis ke `web/out/` |
+| `npm.cmd run check` | Rantai lengkap `prepare → analytics:compute → validate → test:data → coverage → typecheck → lint → build` | Gerbang kualitas menyeluruh sebelum rilis |
 
 ---
 
