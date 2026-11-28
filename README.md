@@ -3,6 +3,7 @@
 **Platform Intelijen & Visualisasi Data Pembangunan Provinsi Lampung (2021–2025)**  
 Dikembangkan untuk **AI & Coding Dashboard Challenge 2026** — *"Data for Better Future: From Data to Insight, From Insight to Solution."*
 
+- **Tim Pengembang:** Tim **Trio Ombak** — **Universitas Teknokrat Indonesia**
 - **Situs Produksi:** https://lampung-insight.pages.dev/
 - **Status Independen:** Lampung Insight adalah platform analisis dan visualisasi data independen berbasis data resmi Badan Pusat Statistik (BPS). Platform ini bukan situs web resmi dan tidak berafiliasi dengan BPS atau instansi pemerintah.
 
@@ -100,6 +101,7 @@ lampung-insight/
 ### Prasyarat Lingkungan
 
 - **Node.js:** Minimum `>= 20.9.0` (target produksi **Node.js 22 LTS**, lihat [`web/.nvmrc`](web/.nvmrc)).
+  - *Catatan Pengujian Node:* Pengujian dan verifikasi build lokal dijalankan di **Node.js `v26.12.1`**, sedangkan target produksi adalah **Node.js 22 LTS** (`.nvmrc = 22`). Build lokal pada Node 22 belum dijalankan tersendiri karena Node 22 tidak terpasang pada mesin pengujian lokal.
 - **Package Manager:** `npm` (versi dependensi terkunci melalui `web/package-lock.json`).
 - **Catatan Windows PowerShell:** Apabila kebijakan eksekusi lokal memblokir `npm.ps1`, gunakan `npm.cmd` sebagai pengganti `npm`.
 
@@ -207,7 +209,8 @@ Asisten analitik **Tanya Data BPS** diimplementasikan dengan arsitektur *Compute
 
 ## 9. Penggunaan AI dalam Pengembangan
 
-Sesuai prinsip transparansi kompetisi, pengembangan proyek ini memanfaatkan bantuan alat AI **Google Antigravity** (agen pengembangan perangkat lunak berbasis model Gemini) pada tahap-tahap berikut:
+Sesuai prinsip transparansi kompetisi, pengembangan proyek ini memanfaatkan bantuan alat AI **Google Antigravity** (untuk *coding*, *debugging*, pengujian otomatis, penataan dokumentasi, dan perancangan kode analisis) serta **Claude** (untuk perencanaan dan peninjauan):
 
-- **Yang dibantu alat AI:** penulisan dan refaktor kode frontend/backend (`Next.js`, `TypeScript`, `ECharts`, `Leaflet`, `Cloudflare Pages Functions`), *debugging*, penulisan suite pengujian otomatis (`Vitest`, `Playwright`, audit konsistensi HTML & aksesibilitas WCAG), perancangan kode analisis turunan deterministik, serta penataan dokumentasi teknis.
+- **Yang dibantu alat AI:** perencanaan dan peninjauan teknis (Claude), serta penulisan dan refaktor kode frontend/backend (`Next.js`, `TypeScript`, `ECharts`, `Leaflet`, `Cloudflare Pages Functions`), *debugging*, penulisan suite pengujian otomatis (`Vitest`, `Playwright`, audit konsistensi HTML & aksesibilitas WCAG), perancangan kode analisis turunan deterministik, dan penataan dokumentasi teknis (Google Antigravity).
+- **Status Runtime Fitur "Tanya Data BPS":** Pada rilis produksi saat ini, fitur **Tanya Data BPS (`/api/ai`) berjalan sepenuhnya secara deterministik tanpa LLM** (seluruh jawaban dan angka dihitung langsung dari 225 observasi BPS oleh mesin statistik deterministik). Jalur narasi LLM opsional tidak aktif dan tidak memerlukan ataupun menyertakan kunci API.
 - **Yang TIDAK dilakukan alat AI:** alat AI **tidak pernah digunakan untuk membuat, memalsukan, mengisi nilai hilang, atau mengubah data BPS**. Seluruh 225 observasi diekstraksi langsung dari BPS Web API, diverifikasi silang dengan tabel/publikasi resmi BPS Provinsi Lampung, dikunci dengan hash SHA-256, dan divalidasi oleh 8 gerbang validasi *fail-closed* sebelum setiap build.
