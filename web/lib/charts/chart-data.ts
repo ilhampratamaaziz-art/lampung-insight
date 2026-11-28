@@ -379,12 +379,12 @@ export function buildCorrelationScatterData(): readonly CorrelationScatterChartD
       yUnit: "Tahun",
       xIndicatorId: "kemiskinan",
       yIndicatorId: "uhh",
-      pearsonLabel: "r = −0,436",
-      spearmanLabel: "ρ = −0,414",
+      pearsonLabel: "r = −0,4361",
+      spearmanLabel: "ρ = −0,4136",
       observationCount: povUhhPoints.length,
       iqrFlaggedCount: 0,
       interpretationNote:
-        "Menunjukkan asosiasi negatif deskriptif pada data level pooled: wilayah dengan persentase kemiskinan lebih tinggi cenderung memiliki UHH lebih rendah. Namun korelasi perubahan 2021–2025 bernilai positif lemah (+0,188).",
+        "Menunjukkan asosiasi negatif deskriptif pada data level pooled: wilayah dengan persentase kemiskinan lebih tinggi cenderung memiliki UHH lebih rendah. Namun korelasi perubahan 2021–2025 bernilai positif lemah (Pearson +0,1881; Spearman +0,1541).",
       points: povUhhPoints,
     },
     {
@@ -398,12 +398,12 @@ export function buildCorrelationScatterData(): readonly CorrelationScatterChartD
       yUnit: "Tahun",
       xIndicatorId: "rls",
       yIndicatorId: "uhh",
-      pearsonLabel: "r = +0,677",
-      spearmanLabel: "ρ = +0,541",
+      pearsonLabel: "r = +0,6765",
+      spearmanLabel: "ρ = +0,5405",
       observationCount: rlsUhhPoints.length,
       iqrFlaggedCount: 0,
       interpretationNote:
-        "Menunjukkan asosiasi positif deskriptif pada data level pooled dan tahunan, namun melemah pada uji sensitivitas IQR (+0,331) dan bernilai negatif lemah pada korelasi perubahan 2021–2025 (−0,276).",
+        "Menunjukkan asosiasi positif deskriptif pada data level pooled dan tahunan, namun melemah pada uji sensitivitas IQR (+0,3306) dan bernilai negatif lemah pada korelasi perubahan 2021–2025 (Pearson −0,2755; Spearman −0,2962).",
       points: rlsUhhPoints,
     },
     {
@@ -417,12 +417,12 @@ export function buildCorrelationScatterData(): readonly CorrelationScatterChartD
       yUnit: "Tahun",
       xIndicatorId: "kemiskinan",
       yIndicatorId: "rls",
-      pearsonLabel: "r = −0,222",
-      spearmanLabel: "ρ = +0,031",
+      pearsonLabel: "r = −0,2223",
+      spearmanLabel: "ρ = +0,0309",
       observationCount: povRlsPoints.length,
       iqrFlaggedCount: povRlsPoints.filter((p) => p.isIqrFlagged).length,
       interpretationNote:
-        "Hubungan lemah dan tidak konsisten antara Pearson (−0,222) dan Spearman (+0,031), serta sangat peka terhadap 10 observasi RLS perkotaan bertanda IQR (Bandar Lampung & Metro 2021–2025).",
+        "Hubungan lemah dan tidak konsisten antara Pearson (−0,2223) dan Spearman (+0,0309), serta sangat peka terhadap 10 observasi RLS perkotaan bertanda IQR (Bandar Lampung & Metro 2021–2025).",
       points: povRlsPoints,
     },
   ];

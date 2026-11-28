@@ -13,3 +13,4 @@ export * from "@/lib/data/queries";
 export * from "@/lib/data/statistics";
 export * from "@/lib/data/formatters";
 export * from "@/lib/data/validate-data";
+export * from "@/lib/data/derived-analytics";

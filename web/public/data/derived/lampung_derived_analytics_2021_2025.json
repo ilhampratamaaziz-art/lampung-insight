@@ -1,0 +1,1447 @@
+{
+  "datasetVersion": "v1.0.0-bps2021_2025-geo2025_1",
+  "sourceCsvSha256": "fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe",
+  "sourceObservationCount": 225,
+  "regionCount": 15,
+  "period": "2021–2025",
+  "attributionLabel": "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.",
+  "downloadLabel": "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+  "methodology": {
+    "stdDevDefinition": "population",
+    "stdDevFormula": "sigma = sqrt((1/N) * sum((x_i - mean)^2)), N = 15 seluruh kabupaten/kota Provinsi Lampung",
+    "cvFormula": "CV = (Simpangan Baku Populasi / Rata-rata) × 100%",
+    "spearmanTieHandling": "Peringkat rata-rata pecahan (fractional average ranks / midranks) setelah pengurangan desimal eksak berbasis 10, kemudian korelasi Pearson atas vektor peringkat.",
+    "convergenceChangeFormula": "Perubahan = Nilai 2025 − Nilai 2021",
+    "convergenceSampleSize": 15,
+    "typologyYear": 2025,
+    "typologyRules": {
+      "kemiskinan": "Nilai 2025 di atas median 15 kabupaten/kota (> median)",
+      "rls": "Nilai 2025 di bawah median 15 kabupaten/kota (< median)",
+      "uhh": "Nilai 2025 di bawah median 15 kabupaten/kota (< median)",
+      "exactMedianBoundaryNote": "Tipologi bersifat indikatif dan bergantung pada batas median 2025. Wilayah dengan nilai tepat sama dengan median tidak diklasifikasikan sebagai tertinggal pada dimensi tersebut."
+    },
+    "nonCausalityDisclaimer": "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan."
+  },
+  "disparity": {
+    "plainLanguageExplanation": "Angka ini membantu melihat apakah perbedaan kondisi antarwilayah semakin seragam atau semakin lebar.",
+    "indicators": {
+      "kemiskinan": {
+        "indicatorId": "kemiskinan",
+        "officialName": "Persentase Penduduk Miskin",
+        "plainLabel": "Penduduk miskin (%)",
+        "shortLabel": "Kemiskinan",
+        "unit": "%",
+        "changeUnit": "pp",
+        "preferredDirection": "lower",
+        "cv2021": 26.1928,
+        "cv2025": 27.8906,
+        "cvChange2021To2025": 1.6978,
+        "gap2021": 12.09,
+        "gap2025": 9.86,
+        "gapChange2021To2025": -2.23,
+        "cvTrend": "widened",
+        "gapTrend": "narrowed",
+        "plainLanguageSummary": "Selisih angka kemiskinan antara wilayah tertinggi dan terendah mengecil, tetapi perbedaan relatif terhadap rata-rata justru sedikit melebar.",
+        "technicalSummary": "Gap maksimum–minimum menyempit dari 12,09 pp (2021) menjadi 9,86 pp (2025), sedangkan koefisien variasi (CV) meningkat dari 26,19% menjadi 27,89% karena rata-rata kemiskinan turun lebih cepat daripada simpangan bakunya.",
+        "annual": [
+          {
+            "indicatorId": "kemiskinan",
+            "indicatorOfficialName": "Persentase Penduduk Miskin",
+            "plainLabel": "Penduduk miskin (%)",
+            "year": 2021,
+            "n": 15,
+            "mean": 12.147333,
+            "stdDevPopulation": 3.181726,
+            "cvPercent": 26.1928,
+            "min": 7.54,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 19.63,
+            "maxRegions": [
+              "Lampung Utara"
+            ],
+            "gapMaxMin": 12.09,
+            "unit": "%",
+            "changeUnit": "pp"
+          },
+          {
+            "indicatorId": "kemiskinan",
+            "indicatorOfficialName": "Persentase Penduduk Miskin",
+            "plainLabel": "Penduduk miskin (%)",
+            "year": 2022,
+            "n": 15,
+            "mean": 11.116667,
+            "stdDevPopulation": 3.081211,
+            "cvPercent": 27.717,
+            "min": 6.84,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 18.41,
+            "maxRegions": [
+              "Lampung Utara"
+            ],
+            "gapMaxMin": 11.57,
+            "unit": "%",
+            "changeUnit": "pp"
+          },
+          {
+            "indicatorId": "kemiskinan",
+            "indicatorOfficialName": "Persentase Penduduk Miskin",
+            "plainLabel": "Penduduk miskin (%)",
+            "year": 2023,
+            "n": 15,
+            "mean": 10.647333,
+            "stdDevPopulation": 2.900456,
+            "cvPercent": 27.2412,
+            "min": 6.73,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 17.17,
+            "maxRegions": [
+              "Lampung Utara"
+            ],
+            "gapMaxMin": 10.44,
+            "unit": "%",
+            "changeUnit": "pp"
+          },
+          {
+            "indicatorId": "kemiskinan",
+            "indicatorOfficialName": "Persentase Penduduk Miskin",
+            "plainLabel": "Penduduk miskin (%)",
+            "year": 2024,
+            "n": 15,
+            "mean": 10.188,
+            "stdDevPopulation": 2.844593,
+            "cvPercent": 27.921,
+            "min": 6.31,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 16.92,
+            "maxRegions": [
+              "Lampung Utara"
+            ],
+            "gapMaxMin": 10.61,
+            "unit": "%",
+            "changeUnit": "pp"
+          },
+          {
+            "indicatorId": "kemiskinan",
+            "indicatorOfficialName": "Persentase Penduduk Miskin",
+            "plainLabel": "Penduduk miskin (%)",
+            "year": 2025,
+            "n": 15,
+            "mean": 9.546,
+            "stdDevPopulation": 2.662437,
+            "cvPercent": 27.8906,
+            "min": 5.92,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 15.78,
+            "maxRegions": [
+              "Lampung Utara"
+            ],
+            "gapMaxMin": 9.86,
+            "unit": "%",
+            "changeUnit": "pp"
+          }
+        ]
+      },
+      "rls": {
+        "indicatorId": "rls",
+        "officialName": "Rata-rata Lama Sekolah (Metode Baru)",
+        "plainLabel": "Rata-rata lama sekolah (tahun)",
+        "shortLabel": "Rata-rata Lama Sekolah (RLS)",
+        "unit": "tahun",
+        "changeUnit": "tahun",
+        "preferredDirection": "higher",
+        "cv2021": 13.9913,
+        "cv2025": 12.8791,
+        "cvChange2021To2025": -1.1122,
+        "gap2021": 3.89,
+        "gap2025": 3.89,
+        "gapChange2021To2025": 0,
+        "cvTrend": "narrowed",
+        "gapTrend": "unchanged",
+        "plainLanguageSummary": "Sebaran lama sekolah secara umum sedikit lebih rapat dibanding 2021, tetapi jarak antara wilayah tertinggi dan terendah belum berubah.",
+        "technicalSummary": "Koefisien variasi (CV) turun bertahap dari 13,99% (2021) menjadi 12,88% (2025), sementara gap maksimum–minimum tercatat sama pada 3,89 tahun (2021) dan 3,89 tahun (2025; perubahan gap: 0,00 tahun).",
+        "annual": [
+          {
+            "indicatorId": "rls",
+            "indicatorOfficialName": "Rata-rata Lama Sekolah (Metode Baru)",
+            "plainLabel": "Rata-rata lama sekolah (tahun)",
+            "year": 2021,
+            "n": 15,
+            "mean": 8.183333,
+            "stdDevPopulation": 1.144952,
+            "cvPercent": 13.9913,
+            "min": 7.08,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 10.97,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 3.89,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "rls",
+            "indicatorOfficialName": "Rata-rata Lama Sekolah (Metode Baru)",
+            "plainLabel": "Rata-rata lama sekolah (tahun)",
+            "year": 2022,
+            "n": 15,
+            "mean": 8.268667,
+            "stdDevPopulation": 1.126238,
+            "cvPercent": 13.6205,
+            "min": 7.09,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 10.98,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 3.89,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "rls",
+            "indicatorOfficialName": "Rata-rata Lama Sekolah (Metode Baru)",
+            "plainLabel": "Rata-rata lama sekolah (tahun)",
+            "year": 2023,
+            "n": 15,
+            "mean": 8.339333,
+            "stdDevPopulation": 1.11434,
+            "cvPercent": 13.3625,
+            "min": 7.11,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 11,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 3.89,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "rls",
+            "indicatorOfficialName": "Rata-rata Lama Sekolah (Metode Baru)",
+            "plainLabel": "Rata-rata lama sekolah (tahun)",
+            "year": 2024,
+            "n": 15,
+            "mean": 8.396,
+            "stdDevPopulation": 1.102801,
+            "cvPercent": 13.1348,
+            "min": 7.21,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 11.01,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 3.8,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "rls",
+            "indicatorOfficialName": "Rata-rata Lama Sekolah (Metode Baru)",
+            "plainLabel": "Rata-rata lama sekolah (tahun)",
+            "year": 2025,
+            "n": 15,
+            "mean": 8.543333,
+            "stdDevPopulation": 1.100301,
+            "cvPercent": 12.8791,
+            "min": 7.3,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 11.19,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 3.89,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          }
+        ]
+      },
+      "uhh": {
+        "indicatorId": "uhh",
+        "officialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+        "plainLabel": "Umur harapan hidup (tahun)",
+        "shortLabel": "Umur Harapan Hidup (UHH)",
+        "unit": "tahun",
+        "changeUnit": "tahun",
+        "preferredDirection": "higher",
+        "cv2021": 0.4629,
+        "cv2025": 0.5847,
+        "cvChange2021To2025": 0.1218,
+        "gap2021": 1.33,
+        "gap2025": 1.7,
+        "gapChange2021To2025": 0.37,
+        "cvTrend": "widened",
+        "gapTrend": "widened",
+        "plainLanguageSummary": "Meskipun umur harapan hidup naik di seluruh kabupaten/kota, jarak antarwilayah melebar secara konsisten setiap tahun.",
+        "technicalSummary": "Baik gap maksimum–minimum (1,33 → 1,70 tahun, +0,37 tahun) maupun koefisien variasi (0,46% → 0,58% ) meningkat setiap tahun sepanjang 2021–2025.",
+        "annual": [
+          {
+            "indicatorId": "uhh",
+            "indicatorOfficialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+            "plainLabel": "Umur harapan hidup (tahun)",
+            "year": 2021,
+            "n": 15,
+            "mean": 73.718667,
+            "stdDevPopulation": 0.34123,
+            "cvPercent": 0.4629,
+            "min": 73.4,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 74.73,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 1.33,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "uhh",
+            "indicatorOfficialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+            "plainLabel": "Umur harapan hidup (tahun)",
+            "year": 2022,
+            "n": 15,
+            "mean": 73.896,
+            "stdDevPopulation": 0.348,
+            "cvPercent": 0.4709,
+            "min": 73.56,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 74.92,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 1.36,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "uhh",
+            "indicatorOfficialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+            "plainLabel": "Umur harapan hidup (tahun)",
+            "year": 2023,
+            "n": 15,
+            "mean": 74.073333,
+            "stdDevPopulation": 0.364887,
+            "cvPercent": 0.4926,
+            "min": 73.71,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 75.14,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 1.43,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "uhh",
+            "indicatorOfficialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+            "plainLabel": "Umur harapan hidup (tahun)",
+            "year": 2024,
+            "n": 15,
+            "mean": 74.290667,
+            "stdDevPopulation": 0.391075,
+            "cvPercent": 0.5264,
+            "min": 73.9,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 75.43,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 1.53,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          },
+          {
+            "indicatorId": "uhh",
+            "indicatorOfficialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+            "plainLabel": "Umur harapan hidup (tahun)",
+            "year": 2025,
+            "n": 15,
+            "mean": 74.617333,
+            "stdDevPopulation": 0.436294,
+            "cvPercent": 0.5847,
+            "min": 74.16,
+            "minRegions": [
+              "Mesuji"
+            ],
+            "max": 75.86,
+            "maxRegions": [
+              "Metro"
+            ],
+            "gapMaxMin": 1.7,
+            "unit": "tahun",
+            "changeUnit": "tahun"
+          }
+        ]
+      }
+    },
+    "rlsCityRegencyGap": [
+      {
+        "year": 2021,
+        "cityCount": 2,
+        "regencyCount": 13,
+        "cityMean": 10.96,
+        "regencyMean": 7.7562,
+        "cityMinusRegencyGap": 3.2038
+      },
+      {
+        "year": 2022,
+        "cityCount": 2,
+        "regencyCount": 13,
+        "cityMean": 10.97,
+        "regencyMean": 7.8531,
+        "cityMinusRegencyGap": 3.1169
+      },
+      {
+        "year": 2023,
+        "cityCount": 2,
+        "regencyCount": 13,
+        "cityMean": 10.985,
+        "regencyMean": 7.9323,
+        "cityMinusRegencyGap": 3.0527
+      },
+      {
+        "year": 2024,
+        "cityCount": 2,
+        "regencyCount": 13,
+        "cityMean": 11,
+        "regencyMean": 7.9954,
+        "cityMinusRegencyGap": 3.0046
+      },
+      {
+        "year": 2025,
+        "cityCount": 2,
+        "regencyCount": 13,
+        "cityMean": 11.15,
+        "regencyMean": 8.1423,
+        "cityMinusRegencyGap": 3.0077
+      }
+    ]
+  },
+  "correlations": {
+    "tieMethod": "Fractional average ranks (midranks) atas selisih desimal eksak berbasis 10; koefisien Spearman dihitung sebagai korelasi Pearson pada vektor peringkat.",
+    "pairs": [
+      {
+        "pairId": "kemiskinan-uhh",
+        "pairLabel": "Kemiskinan – UHH (LF SP2020)",
+        "indicatorA": "kemiskinan",
+        "indicatorB": "uhh",
+        "pooled": {
+          "n": 75,
+          "pearsonR": -0.436123,
+          "spearmanRho": -0.413628
+        },
+        "annual": [
+          {
+            "year": 2021,
+            "n": 15,
+            "pearsonR": -0.342436,
+            "spearmanRho": -0.171582
+          },
+          {
+            "year": 2022,
+            "n": 15,
+            "pearsonR": -0.348099,
+            "spearmanRho": -0.185714
+          },
+          {
+            "year": 2023,
+            "n": 15,
+            "pearsonR": -0.364544,
+            "spearmanRho": -0.228571
+          },
+          {
+            "year": 2024,
+            "n": 15,
+            "pearsonR": -0.362718,
+            "spearmanRho": -0.221429
+          },
+          {
+            "year": 2025,
+            "n": 15,
+            "pearsonR": -0.357904,
+            "spearmanRho": -0.239286
+          }
+        ],
+        "annualPearsonRange": {
+          "min": -0.3645,
+          "max": -0.3424
+        },
+        "annualSpearmanRange": {
+          "min": -0.2393,
+          "max": -0.1716
+        },
+        "change2021To2025": {
+          "n": 15,
+          "pearsonR": 0.188122,
+          "spearmanRho": 0.154123
+        },
+        "sensitivityIqr": {
+          "fullN": 75,
+          "sensitivityN": 73,
+          "excludedCount": 2,
+          "pearsonFull": -0.436123,
+          "pearsonSensitivity": -0.385488,
+          "spearmanFull": -0.413628,
+          "spearmanSensitivity": -0.37091
+        }
+      },
+      {
+        "pairId": "rls-uhh",
+        "pairLabel": "RLS (Metode Baru) – UHH (LF SP2020)",
+        "indicatorA": "rls",
+        "indicatorB": "uhh",
+        "pooled": {
+          "n": 75,
+          "pearsonR": 0.676533,
+          "spearmanRho": 0.540476
+        },
+        "annual": [
+          {
+            "year": 2021,
+            "n": 15,
+            "pearsonR": 0.825861,
+            "spearmanRho": 0.488372
+          },
+          {
+            "year": 2022,
+            "n": 15,
+            "pearsonR": 0.802101,
+            "spearmanRho": 0.419358
+          },
+          {
+            "year": 2023,
+            "n": 15,
+            "pearsonR": 0.782922,
+            "spearmanRho": 0.396783
+          },
+          {
+            "year": 2024,
+            "n": 15,
+            "pearsonR": 0.778004,
+            "spearmanRho": 0.353571
+          },
+          {
+            "year": 2025,
+            "n": 15,
+            "pearsonR": 0.803829,
+            "spearmanRho": 0.428571
+          }
+        ],
+        "annualPearsonRange": {
+          "min": 0.778,
+          "max": 0.8259
+        },
+        "annualSpearmanRange": {
+          "min": 0.3536,
+          "max": 0.4884
+        },
+        "change2021To2025": {
+          "n": 15,
+          "pearsonR": -0.275547,
+          "spearmanRho": -0.29623
+        },
+        "sensitivityIqr": {
+          "fullN": 75,
+          "sensitivityN": 65,
+          "excludedCount": 10,
+          "pearsonFull": 0.676533,
+          "pearsonSensitivity": 0.330592,
+          "spearmanFull": 0.540476,
+          "spearmanSensitivity": 0.341778
+        }
+      },
+      {
+        "pairId": "kemiskinan-rls",
+        "pairLabel": "Kemiskinan – RLS (Metode Baru)",
+        "indicatorA": "kemiskinan",
+        "indicatorB": "rls",
+        "pooled": {
+          "n": 75,
+          "pearsonR": -0.222299,
+          "spearmanRho": 0.030893
+        },
+        "annual": [
+          {
+            "year": 2021,
+            "n": 15,
+            "pearsonR": -0.195037,
+            "spearmanRho": 0.23235
+          },
+          {
+            "year": 2022,
+            "n": 15,
+            "pearsonR": -0.189857,
+            "spearmanRho": 0.186381
+          },
+          {
+            "year": 2023,
+            "n": 15,
+            "pearsonR": -0.196433,
+            "spearmanRho": 0.198392
+          },
+          {
+            "year": 2024,
+            "n": 15,
+            "pearsonR": -0.225945,
+            "spearmanRho": 0.160714
+          },
+          {
+            "year": 2025,
+            "n": 15,
+            "pearsonR": -0.205181,
+            "spearmanRho": 0.164286
+          }
+        ],
+        "annualPearsonRange": {
+          "min": -0.2259,
+          "max": -0.1899
+        },
+        "annualSpearmanRange": {
+          "min": 0.1607,
+          "max": 0.2324
+        },
+        "change2021To2025": {
+          "n": 15,
+          "pearsonR": -0.026117,
+          "spearmanRho": -0.123435
+        },
+        "sensitivityIqr": {
+          "fullN": 75,
+          "sensitivityN": 65,
+          "excludedCount": 10,
+          "pearsonFull": -0.222299,
+          "pearsonSensitivity": 0.427293,
+          "spearmanFull": 0.030893,
+          "spearmanSensitivity": 0.380012
+        }
+      }
+    ]
+  },
+  "convergence": {
+    "warning": "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan.",
+    "indicators": {
+      "kemiskinan": {
+        "indicatorId": "kemiskinan",
+        "officialName": "Persentase Penduduk Miskin",
+        "plainLabel": "Penduduk miskin (%)",
+        "shortLabel": "Kemiskinan",
+        "unit": "%",
+        "changeUnit": "pp",
+        "preferredDirection": "lower",
+        "n": 15,
+        "pearsonR": -0.7381,
+        "spearmanRho": -0.7964,
+        "warning": "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan.",
+        "patternLabel": "Indikasi pengejaran absolut (konvergensi deskriptif)",
+        "directionExplanation": "Untuk kemiskinan, penurunan nilai (perubahan negatif) berarti perbaikan. Korelasi negatif kuat antara tingkat kemiskinan 2021 dan perubahan 2021–2025 menunjukkan wilayah dengan kemiskinan awal lebih tinggi cenderung mengalami penurunan poin persentase yang lebih besar.",
+        "plainLanguageSummary": "Wilayah yang awalnya memiliki tingkat kemiskinan lebih tinggi pada 2021 cenderung mencatat penurunan poin persentase yang lebih besar hingga 2025, meski beban relatif wilayah tertinggi masih jauh di atas rata-rata.",
+        "cautionNote": "Penurunan poin persentase absolut lebih besar di wilayah awal tinggi belum berarti ketimpangan relatif hilang; CV kemiskinan pada 2025 justru tercatat 27,89% (naik dari 26,19% pada 2021).",
+        "points": [
+          {
+            "region": "Bandar Lampung",
+            "bpsCode": "1871",
+            "category": "Kota",
+            "value2021": 9.11,
+            "value2025": 6.95,
+            "change2021To2025": -2.16
+          },
+          {
+            "region": "Lampung Barat",
+            "bpsCode": "1801",
+            "category": "Kabupaten",
+            "value2021": 12.82,
+            "value2025": 9.93,
+            "change2021To2025": -2.89
+          },
+          {
+            "region": "Lampung Selatan",
+            "bpsCode": "1803",
+            "category": "Kabupaten",
+            "value2021": 14.19,
+            "value2025": 12.05,
+            "change2021To2025": -2.14
+          },
+          {
+            "region": "Lampung Tengah",
+            "bpsCode": "1805",
+            "category": "Kabupaten",
+            "value2021": 11.99,
+            "value2025": 9.59,
+            "change2021To2025": -2.4
+          },
+          {
+            "region": "Lampung Timur",
+            "bpsCode": "1804",
+            "category": "Kabupaten",
+            "value2021": 15.08,
+            "value2025": 12.15,
+            "change2021To2025": -2.93
+          },
+          {
+            "region": "Lampung Utara",
+            "bpsCode": "1806",
+            "category": "Kabupaten",
+            "value2021": 19.63,
+            "value2025": 15.78,
+            "change2021To2025": -3.85
+          },
+          {
+            "region": "Mesuji",
+            "bpsCode": "1811",
+            "category": "Kabupaten",
+            "value2021": 7.54,
+            "value2025": 5.92,
+            "change2021To2025": -1.62
+          },
+          {
+            "region": "Metro",
+            "bpsCode": "1872",
+            "category": "Kota",
+            "value2021": 8.93,
+            "value2025": 6.44,
+            "change2021To2025": -2.49
+          },
+          {
+            "region": "Pesawaran",
+            "bpsCode": "1809",
+            "category": "Kabupaten",
+            "value2021": 15.11,
+            "value2025": 10.93,
+            "change2021To2025": -4.18
+          },
+          {
+            "region": "Pesisir Barat",
+            "bpsCode": "1813",
+            "category": "Kabupaten",
+            "value2021": 14.81,
+            "value2025": 12.13,
+            "change2021To2025": -2.68
+          },
+          {
+            "region": "Pringsewu",
+            "bpsCode": "1810",
+            "category": "Kabupaten",
+            "value2021": 10.11,
+            "value2025": 7.6,
+            "change2021To2025": -2.51
+          },
+          {
+            "region": "Tanggamus",
+            "bpsCode": "1802",
+            "category": "Kabupaten",
+            "value2021": 11.81,
+            "value2025": 10.1,
+            "change2021To2025": -1.71
+          },
+          {
+            "region": "Tulang Bawang",
+            "bpsCode": "1808",
+            "category": "Kabupaten",
+            "value2021": 9.67,
+            "value2025": 7.54,
+            "change2021To2025": -2.13
+          },
+          {
+            "region": "Tulang Bawang Barat",
+            "bpsCode": "1812",
+            "category": "Kabupaten",
+            "value2021": 8.32,
+            "value2025": 6.72,
+            "change2021To2025": -1.6
+          },
+          {
+            "region": "Way Kanan",
+            "bpsCode": "1807",
+            "category": "Kabupaten",
+            "value2021": 13.09,
+            "value2025": 9.36,
+            "change2021To2025": -3.73
+          }
+        ]
+      },
+      "rls": {
+        "indicatorId": "rls",
+        "officialName": "Rata-rata Lama Sekolah (Metode Baru)",
+        "plainLabel": "Rata-rata lama sekolah (tahun)",
+        "shortLabel": "Rata-rata Lama Sekolah (RLS)",
+        "unit": "tahun",
+        "changeUnit": "tahun",
+        "preferredDirection": "higher",
+        "n": 15,
+        "pearsonR": -0.3533,
+        "spearmanRho": -0.1289,
+        "warning": "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan.",
+        "patternLabel": "Hubungan lemah / belum konklusif",
+        "directionExplanation": "Untuk Rata-rata Lama Sekolah, kenaikan nilai (perubahan positif) berarti perbaikan. Korelasi negatif lemah antara RLS 2021 dan kenaikan 2021–2025 tidak cukup kuat untuk menyimpulkan adanya pengejaran yang seragam di seluruh kabupaten/kota.",
+        "plainLanguageSummary": "Belum terlihat pola pengejaran lama sekolah yang kuat dan merata: kecepatan kenaikan pendidikan di kabupaten bervariasi sehingga jarak dengan dua kota belum banyak berubah.",
+        "cautionNote": "Pearson (-0,3533) dan Spearman (-0,1289) bernilai negatif lemah pada n = 15, sehingga hasilnya bersifat deskriptif dan tidak konklusif.",
+        "points": [
+          {
+            "region": "Bandar Lampung",
+            "bpsCode": "1871",
+            "category": "Kota",
+            "value2021": 10.95,
+            "value2025": 11.11,
+            "change2021To2025": 0.16
+          },
+          {
+            "region": "Lampung Barat",
+            "bpsCode": "1801",
+            "category": "Kabupaten",
+            "value2021": 8.07,
+            "value2025": 8.57,
+            "change2021To2025": 0.5
+          },
+          {
+            "region": "Lampung Selatan",
+            "bpsCode": "1803",
+            "category": "Kabupaten",
+            "value2021": 7.7,
+            "value2025": 7.98,
+            "change2021To2025": 0.28
+          },
+          {
+            "region": "Lampung Tengah",
+            "bpsCode": "1805",
+            "category": "Kabupaten",
+            "value2021": 7.59,
+            "value2025": 8.17,
+            "change2021To2025": 0.58
+          },
+          {
+            "region": "Lampung Timur",
+            "bpsCode": "1804",
+            "category": "Kabupaten",
+            "value2021": 7.77,
+            "value2025": 8.46,
+            "change2021To2025": 0.69
+          },
+          {
+            "region": "Lampung Utara",
+            "bpsCode": "1806",
+            "category": "Kabupaten",
+            "value2021": 8.34,
+            "value2025": 8.63,
+            "change2021To2025": 0.29
+          },
+          {
+            "region": "Mesuji",
+            "bpsCode": "1811",
+            "category": "Kabupaten",
+            "value2021": 7.08,
+            "value2025": 7.3,
+            "change2021To2025": 0.22
+          },
+          {
+            "region": "Metro",
+            "bpsCode": "1872",
+            "category": "Kota",
+            "value2021": 10.97,
+            "value2025": 11.19,
+            "change2021To2025": 0.22
+          },
+          {
+            "region": "Pesawaran",
+            "bpsCode": "1809",
+            "category": "Kabupaten",
+            "value2021": 7.71,
+            "value2025": 8.01,
+            "change2021To2025": 0.3
+          },
+          {
+            "region": "Pesisir Barat",
+            "bpsCode": "1813",
+            "category": "Kabupaten",
+            "value2021": 8.19,
+            "value2025": 8.76,
+            "change2021To2025": 0.57
+          },
+          {
+            "region": "Pringsewu",
+            "bpsCode": "1810",
+            "category": "Kabupaten",
+            "value2021": 8.39,
+            "value2025": 8.72,
+            "change2021To2025": 0.33
+          },
+          {
+            "region": "Tanggamus",
+            "bpsCode": "1802",
+            "category": "Kabupaten",
+            "value2021": 7.34,
+            "value2025": 7.63,
+            "change2021To2025": 0.29
+          },
+          {
+            "region": "Tulang Bawang",
+            "bpsCode": "1808",
+            "category": "Kabupaten",
+            "value2021": 7.55,
+            "value2025": 7.9,
+            "change2021To2025": 0.35
+          },
+          {
+            "region": "Tulang Bawang Barat",
+            "bpsCode": "1812",
+            "category": "Kabupaten",
+            "value2021": 7.39,
+            "value2025": 7.81,
+            "change2021To2025": 0.42
+          },
+          {
+            "region": "Way Kanan",
+            "bpsCode": "1807",
+            "category": "Kabupaten",
+            "value2021": 7.71,
+            "value2025": 7.91,
+            "change2021To2025": 0.2
+          }
+        ]
+      },
+      "uhh": {
+        "indicatorId": "uhh",
+        "officialName": "Umur Harapan Hidup Saat Lahir (UHH) (LF SP2020)",
+        "plainLabel": "Umur harapan hidup (tahun)",
+        "shortLabel": "Umur Harapan Hidup (UHH)",
+        "unit": "tahun",
+        "changeUnit": "tahun",
+        "preferredDirection": "higher",
+        "n": 15,
+        "pearsonR": 0.8533,
+        "spearmanRho": 0.9184,
+        "warning": "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan.",
+        "patternLabel": "Indikasi pelebaran jarak (divergensi deskriptif)",
+        "directionExplanation": "Untuk Umur Harapan Hidup, kenaikan nilai (perubahan positif) berarti perbaikan. Korelasi positif kuat antara UHH 2021 dan kenaikan 2021–2025 menunjukkan wilayah yang sudah memiliki UHH lebih tinggi pada 2021 justru memperoleh tambahan tahun hidup yang lebih besar.",
+        "plainLanguageSummary": "Wilayah dengan umur harapan hidup yang sudah tinggi pada 2021 justru bertambah lebih cepat dibanding wilayah dengan capaian awal rendah, sehingga kesenjangan kesehatan antarwilayah makin melebar.",
+        "cautionNote": "Baik Pearson (+0,8533) maupun Spearman (+0,9184) sejalan dengan melebarnya gap UHH dari 1,33 tahun (2021) menjadi 1,70 tahun (2025).",
+        "points": [
+          {
+            "region": "Bandar Lampung",
+            "bpsCode": "1871",
+            "category": "Kota",
+            "value2021": 74.14,
+            "value2025": 75.21,
+            "change2021To2025": 1.07
+          },
+          {
+            "region": "Lampung Barat",
+            "bpsCode": "1801",
+            "category": "Kabupaten",
+            "value2021": 73.47,
+            "value2025": 74.24,
+            "change2021To2025": 0.77
+          },
+          {
+            "region": "Lampung Selatan",
+            "bpsCode": "1803",
+            "category": "Kabupaten",
+            "value2021": 73.85,
+            "value2025": 74.84,
+            "change2021To2025": 0.99
+          },
+          {
+            "region": "Lampung Tengah",
+            "bpsCode": "1805",
+            "category": "Kabupaten",
+            "value2021": 73.82,
+            "value2025": 74.7,
+            "change2021To2025": 0.88
+          },
+          {
+            "region": "Lampung Timur",
+            "bpsCode": "1804",
+            "category": "Kabupaten",
+            "value2021": 73.56,
+            "value2025": 74.54,
+            "change2021To2025": 0.98
+          },
+          {
+            "region": "Lampung Utara",
+            "bpsCode": "1806",
+            "category": "Kabupaten",
+            "value2021": 73.54,
+            "value2025": 74.41,
+            "change2021To2025": 0.87
+          },
+          {
+            "region": "Mesuji",
+            "bpsCode": "1811",
+            "category": "Kabupaten",
+            "value2021": 73.4,
+            "value2025": 74.16,
+            "change2021To2025": 0.76
+          },
+          {
+            "region": "Metro",
+            "bpsCode": "1872",
+            "category": "Kota",
+            "value2021": 74.73,
+            "value2025": 75.86,
+            "change2021To2025": 1.13
+          },
+          {
+            "region": "Pesawaran",
+            "bpsCode": "1809",
+            "category": "Kabupaten",
+            "value2021": 73.5,
+            "value2025": 74.3,
+            "change2021To2025": 0.8
+          },
+          {
+            "region": "Pesisir Barat",
+            "bpsCode": "1813",
+            "category": "Kabupaten",
+            "value2021": 73.46,
+            "value2025": 74.21,
+            "change2021To2025": 0.75
+          },
+          {
+            "region": "Pringsewu",
+            "bpsCode": "1810",
+            "category": "Kabupaten",
+            "value2021": 73.98,
+            "value2025": 74.92,
+            "change2021To2025": 0.94
+          },
+          {
+            "region": "Tanggamus",
+            "bpsCode": "1802",
+            "category": "Kabupaten",
+            "value2021": 73.51,
+            "value2025": 74.39,
+            "change2021To2025": 0.88
+          },
+          {
+            "region": "Tulang Bawang",
+            "bpsCode": "1808",
+            "category": "Kabupaten",
+            "value2021": 73.47,
+            "value2025": 74.32,
+            "change2021To2025": 0.85
+          },
+          {
+            "region": "Tulang Bawang Barat",
+            "bpsCode": "1812",
+            "category": "Kabupaten",
+            "value2021": 73.62,
+            "value2025": 74.55,
+            "change2021To2025": 0.93
+          },
+          {
+            "region": "Way Kanan",
+            "bpsCode": "1807",
+            "category": "Kabupaten",
+            "value2021": 73.73,
+            "value2025": 74.61,
+            "change2021To2025": 0.88
+          }
+        ]
+      }
+    }
+  },
+  "typology2025": {
+    "referenceYear": 2025,
+    "regionCount": 15,
+    "medians": {
+      "kemiskinan": 9.59,
+      "rls": 8.17,
+      "uhh": 74.54
+    },
+    "counts": {
+      "threeDimensions": 2,
+      "exactlyTwoDimensions": 6,
+      "atLeastTwoDimensions": 8,
+      "oneDimension": 3,
+      "zeroDimensions": 4
+    },
+    "categories": {
+      "threeDimensions": [
+        "Pesawaran",
+        "Tanggamus"
+      ],
+      "exactlyTwoDimensions": [
+        "Lampung Barat",
+        "Lampung Selatan",
+        "Lampung Utara",
+        "Mesuji",
+        "Pesisir Barat",
+        "Tulang Bawang"
+      ],
+      "atLeastTwoDimensions": [
+        "Pesawaran",
+        "Tanggamus",
+        "Lampung Barat",
+        "Lampung Selatan",
+        "Lampung Utara",
+        "Mesuji",
+        "Pesisir Barat",
+        "Tulang Bawang"
+      ],
+      "oneDimension": [
+        "Lampung Timur",
+        "Tulang Bawang Barat",
+        "Way Kanan"
+      ],
+      "zeroDimensions": [
+        "Bandar Lampung",
+        "Lampung Tengah",
+        "Metro",
+        "Pringsewu"
+      ]
+    },
+    "regions": [
+      {
+        "region": "Pesawaran",
+        "bpsCode": "1809",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 10.93,
+        "rls2025": 8.01,
+        "uhh2025": 74.3,
+        "kemiskinanDeltaFromMedian": 1.34,
+        "rlsDeltaFromMedian": -0.16,
+        "uhhDeltaFromMedian": -0.24,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": true,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Pendidikan (RLS)",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 3,
+        "categoryKey": "three_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan pada tiga dimensi indikator"
+      },
+      {
+        "region": "Tanggamus",
+        "bpsCode": "1802",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 10.1,
+        "rls2025": 7.63,
+        "uhh2025": 74.39,
+        "kemiskinanDeltaFromMedian": 0.51,
+        "rlsDeltaFromMedian": -0.54,
+        "uhhDeltaFromMedian": -0.15,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": true,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Pendidikan (RLS)",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 3,
+        "categoryKey": "three_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan pada tiga dimensi indikator"
+      },
+      {
+        "region": "Lampung Barat",
+        "bpsCode": "1801",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 9.93,
+        "rls2025": 8.57,
+        "uhh2025": 74.24,
+        "kemiskinanDeltaFromMedian": 0.34,
+        "rlsDeltaFromMedian": 0.4,
+        "uhhDeltaFromMedian": -0.3,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": false,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Lampung Selatan",
+        "bpsCode": "1803",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 12.05,
+        "rls2025": 7.98,
+        "uhh2025": 74.84,
+        "kemiskinanDeltaFromMedian": 2.46,
+        "rlsDeltaFromMedian": -0.19,
+        "uhhDeltaFromMedian": 0.3,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": true,
+        "challengedUhh": false,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Pendidikan (RLS)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Lampung Utara",
+        "bpsCode": "1806",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 15.78,
+        "rls2025": 8.63,
+        "uhh2025": 74.41,
+        "kemiskinanDeltaFromMedian": 6.19,
+        "rlsDeltaFromMedian": 0.46,
+        "uhhDeltaFromMedian": -0.13,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": false,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Mesuji",
+        "bpsCode": "1811",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 5.92,
+        "rls2025": 7.3,
+        "uhh2025": 74.16,
+        "kemiskinanDeltaFromMedian": -3.67,
+        "rlsDeltaFromMedian": -0.87,
+        "uhhDeltaFromMedian": -0.38,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": true,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Pendidikan (RLS)",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Pesisir Barat",
+        "bpsCode": "1813",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 12.13,
+        "rls2025": 8.76,
+        "uhh2025": 74.21,
+        "kemiskinanDeltaFromMedian": 2.54,
+        "rlsDeltaFromMedian": 0.59,
+        "uhhDeltaFromMedian": -0.33,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": true,
+        "challengedRls": false,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Kemiskinan",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Tulang Bawang",
+        "bpsCode": "1808",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 7.54,
+        "rls2025": 7.9,
+        "uhh2025": 74.32,
+        "kemiskinanDeltaFromMedian": -2.05,
+        "rlsDeltaFromMedian": -0.27,
+        "uhhDeltaFromMedian": -0.22,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": true,
+        "challengedUhh": true,
+        "challengedDimensions": [
+          "Pendidikan (RLS)",
+          "Kesehatan (UHH)"
+        ],
+        "challengedCount": 2,
+        "categoryKey": "exactly_two_dimensions",
+        "categoryLabel": "Wilayah dengan tantangan tepat pada dua dimensi indikator"
+      },
+      {
+        "region": "Lampung Timur",
+        "bpsCode": "1804",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 12.15,
+        "rls2025": 8.46,
+        "uhh2025": 74.54,
+        "kemiskinanDeltaFromMedian": 2.56,
+        "rlsDeltaFromMedian": 0.29,
+        "uhhDeltaFromMedian": 0,
+        "onExactMedianDimensions": [
+          "Kesehatan (UHH)"
+        ],
+        "challengedKemiskinan": true,
+        "challengedRls": false,
+        "challengedUhh": false,
+        "challengedDimensions": [
+          "Kemiskinan"
+        ],
+        "challengedCount": 1,
+        "categoryKey": "one_dimension",
+        "categoryLabel": "Wilayah dengan tantangan pada satu dimensi indikator"
+      },
+      {
+        "region": "Tulang Bawang Barat",
+        "bpsCode": "1812",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 6.72,
+        "rls2025": 7.81,
+        "uhh2025": 74.55,
+        "kemiskinanDeltaFromMedian": -2.87,
+        "rlsDeltaFromMedian": -0.36,
+        "uhhDeltaFromMedian": 0.01,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": true,
+        "challengedUhh": false,
+        "challengedDimensions": [
+          "Pendidikan (RLS)"
+        ],
+        "challengedCount": 1,
+        "categoryKey": "one_dimension",
+        "categoryLabel": "Wilayah dengan tantangan pada satu dimensi indikator"
+      },
+      {
+        "region": "Way Kanan",
+        "bpsCode": "1807",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 9.36,
+        "rls2025": 7.91,
+        "uhh2025": 74.61,
+        "kemiskinanDeltaFromMedian": -0.23,
+        "rlsDeltaFromMedian": -0.26,
+        "uhhDeltaFromMedian": 0.07,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": true,
+        "challengedUhh": false,
+        "challengedDimensions": [
+          "Pendidikan (RLS)"
+        ],
+        "challengedCount": 1,
+        "categoryKey": "one_dimension",
+        "categoryLabel": "Wilayah dengan tantangan pada satu dimensi indikator"
+      },
+      {
+        "region": "Bandar Lampung",
+        "bpsCode": "1871",
+        "administrativeType": "Kota",
+        "kemiskinan2025": 6.95,
+        "rls2025": 11.11,
+        "uhh2025": 75.21,
+        "kemiskinanDeltaFromMedian": -2.64,
+        "rlsDeltaFromMedian": 2.94,
+        "uhhDeltaFromMedian": 0.67,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": false,
+        "challengedUhh": false,
+        "challengedDimensions": [],
+        "challengedCount": 0,
+        "categoryKey": "zero_dimensions",
+        "categoryLabel": "Tidak memenuhi kriteria ketertinggalan pada ketiga dimensi"
+      },
+      {
+        "region": "Lampung Tengah",
+        "bpsCode": "1805",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 9.59,
+        "rls2025": 8.17,
+        "uhh2025": 74.7,
+        "kemiskinanDeltaFromMedian": 0,
+        "rlsDeltaFromMedian": 0,
+        "uhhDeltaFromMedian": 0.16,
+        "onExactMedianDimensions": [
+          "Kemiskinan",
+          "Pendidikan (RLS)"
+        ],
+        "challengedKemiskinan": false,
+        "challengedRls": false,
+        "challengedUhh": false,
+        "challengedDimensions": [],
+        "challengedCount": 0,
+        "categoryKey": "zero_dimensions",
+        "categoryLabel": "Tidak memenuhi kriteria ketertinggalan pada ketiga dimensi"
+      },
+      {
+        "region": "Metro",
+        "bpsCode": "1872",
+        "administrativeType": "Kota",
+        "kemiskinan2025": 6.44,
+        "rls2025": 11.19,
+        "uhh2025": 75.86,
+        "kemiskinanDeltaFromMedian": -3.15,
+        "rlsDeltaFromMedian": 3.02,
+        "uhhDeltaFromMedian": 1.32,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": false,
+        "challengedUhh": false,
+        "challengedDimensions": [],
+        "challengedCount": 0,
+        "categoryKey": "zero_dimensions",
+        "categoryLabel": "Tidak memenuhi kriteria ketertinggalan pada ketiga dimensi"
+      },
+      {
+        "region": "Pringsewu",
+        "bpsCode": "1810",
+        "administrativeType": "Kabupaten",
+        "kemiskinan2025": 7.6,
+        "rls2025": 8.72,
+        "uhh2025": 74.92,
+        "kemiskinanDeltaFromMedian": -1.99,
+        "rlsDeltaFromMedian": 0.55,
+        "uhhDeltaFromMedian": 0.38,
+        "onExactMedianDimensions": [],
+        "challengedKemiskinan": false,
+        "challengedRls": false,
+        "challengedUhh": false,
+        "challengedDimensions": [],
+        "challengedCount": 0,
+        "categoryKey": "zero_dimensions",
+        "categoryLabel": "Tidak memenuhi kriteria ketertinggalan pada ketiga dimensi"
+      }
+    ]
+  }
+}
