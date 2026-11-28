@@ -23,7 +23,10 @@ import {
   APPROVED_EDA_REFERENCE,
   APPROVED_SENSITIVITY_FINDINGS,
 } from "@/config/approved-eda.config";
-import { MAIN_VERIFIED_INSIGHTS } from "@/config/insights-recommendations.config";
+import {
+  ACTION_RECOMMENDATIONS,
+  MAIN_VERIFIED_INSIGHTS,
+} from "@/config/insights-recommendations.config";
 import {
   buildAllRegionalGapsData,
   buildCorrelationScatterData,
@@ -687,8 +690,7 @@ export default function AnalisisDataPage() {
 
             <div className="flex flex-col gap-3 border-t border-li-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-li-secondary">
-                Ingin meninjau paket lengkap 3 Insight Terverifikasi dan 3
-                Rekomendasi Berbasis Bukti beserta wilayah sasaran prioritas?
+                {`Ingin meninjau paket lengkap ${MAIN_VERIFIED_INSIGHTS.length} Insight Terverifikasi dan ${ACTION_RECOMMENDATIONS.length} Rekomendasi Berbasis Bukti beserta wilayah sasaran prioritas?`}
               </p>
               <Link
                 href="/#insight-dan-solusi"

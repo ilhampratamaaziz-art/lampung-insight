@@ -28,7 +28,7 @@ export default function KemiskinanPage() {
         "Rata-rata tahunan pada ringkasan adalah rata-rata aritmetika sederhana atas 15 kabupaten/kota, bukan angka agregat resmi Provinsi Lampung berbobot jumlah penduduk.",
         "Penurunan persentase kemiskinan antar-tahun merupakan gambaran deskriptif data dan tidak secara otomatis membuktikan penyebab atau dampak kebijakan tertentu.",
       ]}
-      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, seluruh 15 kabupaten/kota mengalami penurunan persentase penduduk miskin antara tahun 2021 dan 2025. Posisi ekstrem tetap stabil sepanjang lima tahun pengamatan, sementara rentang maksimum–minimum (gap) antarwilayah menyempit secara keseluruhan."
+      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, seluruh 15 kabupaten/kota mengalami penurunan persentase penduduk miskin dengan rata-rata sederhana turun −2,60 poin persentase (12,15% menjadi 9,55%). Lampung Utara tetap tertinggi setiap tahun (15,78% pada 2025) dan Mesuji terendah (5,92%), dengan penurunan terbesar di Pesawaran (−4,18 pp) serta rentang maksimum–minimum (gap) menyempit 2,23 pp dari 12,09 pp (2021) menjadi 9,86 pp (2025)."
     />
   );
 }

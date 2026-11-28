@@ -33,7 +33,7 @@ export default function KesehatanPage() {
         "Rata-rata tahunan lintas 15 kabupaten/kota merupakan rata-rata sederhana dan berbeda dari angka agregat resmi Provinsi Lampung berbobot penduduk.",
         "Kenaikan nilai UHH di seluruh wilayah merupakan temuan deskriptif data dan tidak mengidentifikasi faktor penyebab kesehatan masyarakat tertentu secara kausal.",
       ]}
-      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, Umur Harapan Hidup Saat Lahir (LF SP2020) meningkat pada seluruh 15 kabupaten/kota selama 2021–2025. Rentang nilai antarwilayah relatif rapat, namun rentang maksimum–minimum (gap) tercatat melebar secara konsisten setiap tahun dalam periode ini."
+      regionalComparisonIntro="Berdasarkan analisis deskriptif tervalidasi periode 2021–2025, Umur Harapan Hidup Saat Lahir (LF SP2020) meningkat pada seluruh 15 kabupaten/kota dengan rata-rata sederhana naik +0,90 tahun (73,72 menjadi 74,62 tahun). Kota Metro bertahan tertinggi dan tumbuh paling cepat (+1,13 tahun ke 75,86 tahun), Mesuji terendah setiap tahun (74,16 tahun), Pesisir Barat tumbuh paling lambat (+0,75 tahun ke 74,21 tahun), dan rentang maksimum–minimum (gap) melebar setiap tahun dari 1,33 tahun (2021) menjadi 1,70 tahun (2025; +0,37 tahun)."
     />
   );
 }

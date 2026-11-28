@@ -145,6 +145,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
         "Lampung Timur (12,15%)",
         "Pesisir Barat (12,13%)",
         "Lampung Selatan (12,05%)",
+        "Tulang Bawang Barat (−1,60 pp)",
         "Pesawaran & Tanggamus (3 dimensi)",
       ],
       dataBasis:
@@ -201,7 +202,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       dataBasis:
         "Berdasarkan indikator Umur Harapan Hidup (tahun) 2021–2025, gap antarwilayah melebar setiap tahun (1,33 → 1,70 tahun), CV meningkat (0,46% → 0,58%), dan korelasi konvergensi menunjukkan kecenderungan divergensi deskriptif (Pearson +0,8533; Spearman +0,9184; n = 15).",
       actionDirection:
-        "Temuan ini dapat menjadi bahan pertimbangan sebagai indikator peringatan dini bagi akademisi dan perencana daerah untuk mengkaji pemerataan akses layanan kesehatan primer, kesehatan ibu-anak, serta sanitasi dasar di kabupaten pesisir barat dan timur-utara.",
+        "Temuan ini dapat menjadi bahan pertimbangan sebagai indikator peringatan dini bagi akademisi dan perencana daerah untuk mengkaji pemerataan akses layanan kesehatan primer, kesehatan ibu-anak, serta sanitasi dasar pada klaster posisi terendah, pertumbuhan terlambat, dan tantangan tiga dimensi (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, dan Tanggamus).",
       interpretationBoundary:
         "Perbedaan umur harapan hidup agregat bersifat deskriptif dan tidak membuktikan penyebab klinis tunggal maupun keberhasilan layanan tertentu.",
       supportingDataNote:
