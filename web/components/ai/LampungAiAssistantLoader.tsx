@@ -1,6 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
+import Image from "next/image";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -235,17 +236,15 @@ export function LampungAiAssistantLoader() {
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-6 shrink-0 items-center justify-center rounded-md bg-white/12"
+            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/95 p-0.5 shadow-li-1"
           >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
-              <path
-                d="M3.5 9.5L7.5 6.5L12 3.5L16.5 6.5L20.5 9.5L18.8 11H5.2L3.5 9.5Z"
-                fill="#F3CA7A"
-              />
-              <rect x="4.5" y="14.5" width="3.6" height="5.5" rx="0.9" fill="#76A9CE" />
-              <rect x="10.2" y="12.5" width="3.6" height="7.5" rx="0.9" fill="#FFFFFF" />
-              <rect x="15.9" y="13.5" width="3.6" height="6.5" rx="0.9" fill="#5CC4A3" />
-            </svg>
+            <Image
+              src="/images/lampung-insight-logo.png"
+              alt=""
+              width={24}
+              height={24}
+              className="size-full object-contain"
+            />
           </span>
           <span className="hidden text-left sm:flex sm:flex-col sm:leading-none">
             <span className="font-heading text-[12.5px] font-bold tracking-tight text-li-inverse">
