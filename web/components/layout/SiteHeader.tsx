@@ -28,16 +28,62 @@ export function SiteHeader({
   const pathname = usePathname();
   const currentPath = normalizePath(activePathOverride ?? pathname ?? "/");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [entered, setEntered] = useState(false);
+  const [isClosing, setIsClosing] = useState(false);
   const drawerId = useId();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerPanelRef = useRef<HTMLDivElement | null>(null);
   const wasOpenRef = useRef(false);
 
+  const drawerMounted = mobileOpen || isClosing;
+  const drawerVisible = mobileOpen && entered;
+
+  const openDrawer = () => {
+    setIsClosing(false);
+    setMobileOpen(true);
+  };
+
+  const closeDrawer = () => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setMobileOpen(false);
+    setEntered(false);
+    setIsClosing(!reduced);
+  };
+
   useEffect(() => {
-    if (mobileOpen) {
+    if (!mobileOpen) return undefined;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let raf2 = 0;
+    const raf1 = requestAnimationFrame(() => {
+      if (reduced) {
+        setEntered(true);
+        return;
+      }
+      raf2 = requestAnimationFrame(() => setEntered(true));
+    });
+    return () => {
+      cancelAnimationFrame(raf1);
+      if (raf2) cancelAnimationFrame(raf2);
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!isClosing) return undefined;
+    const timer = window.setTimeout(() => setIsClosing(false), 200);
+    return () => window.clearTimeout(timer);
+  }, [isClosing]);
+
+  useEffect(() => {
+    if (mobileOpen && drawerMounted) {
       wasOpenRef.current = true;
-      closeButtonRef.current?.focus();
+      const focusTimer = window.setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 20);
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
 
@@ -55,7 +101,10 @@ export function SiteHeader({
       const handleKeyDown = (event: KeyboardEvent) => {
         if (event.key === "Escape") {
           event.preventDefault();
+          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
           setMobileOpen(false);
+          setEntered(false);
+          setIsClosing(!reduced);
           return;
         }
         if (event.key === "Tab") {
@@ -81,17 +130,18 @@ export function SiteHeader({
       };
       document.addEventListener("keydown", handleKeyDown);
       return () => {
+        window.clearTimeout(focusTimer);
         document.body.style.overflow = prevOverflow;
         document.removeEventListener("keydown", handleKeyDown);
       };
     }
 
-    if (wasOpenRef.current) {
+    if (!mobileOpen && wasOpenRef.current) {
       wasOpenRef.current = false;
       menuButtonRef.current?.focus();
     }
     return undefined;
-  }, [mobileOpen]);
+  }, [mobileOpen, drawerMounted]);
 
   const isOnMapPage = currentPath === "/peta-interaktif";
 
@@ -217,31 +267,40 @@ export function SiteHeader({
               aria-label={
                 mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
               }
-              onClick={() => setMobileOpen((prev) => !prev)}
+              onClick={() => (mobileOpen ? closeDrawer() : openDrawer())}
               className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-li-border bg-li-surface px-3 text-sm font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-surface-muted lg:hidden"
             >
-              <svg
+              <span
                 aria-hidden="true"
-                width="20"
-                height="20"
-                viewBox="0 0 20 20"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
+                className="relative flex h-3.5 w-4 flex-col justify-between"
               >
-                <line x1="3" y1="5" x2="17" y2="5" />
-                <line x1="3" y1="10" x2="17" y2="10" />
-                <line x1="3" y1="15" x2="17" y2="15" />
-              </svg>
-              <span>Menu</span>
+                <span
+                  className={cn(
+                    "block h-[1.75px] w-full origin-center rounded-full bg-current transition-transform duration-200 ease-out",
+                    mobileOpen && "translate-y-6px rotate-45"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-[1.75px] w-full origin-center rounded-full bg-current transition-[opacity,transform] duration-150 ease-out",
+                    mobileOpen ? "scale-x-0 opacity-0" : "opacity-100"
+                  )}
+                />
+                <span
+                  className={cn(
+                    "block h-[1.75px] w-full origin-center rounded-full bg-current transition-transform duration-200 ease-out",
+                    mobileOpen && "-translate-y-6px -rotate-45"
+                  )}
+                />
+              </span>
+              <span>{mobileOpen ? "Tutup" : "Menu"}</span>
             </button>
           </div>
         </Container>
       </header>
 
       {/* Mobile Navigation Drawer */}
-      {mobileOpen && (
+      {drawerMounted && (
         <div
           className="fixed inset-0 z-50 lg:hidden"
           role="dialog"
@@ -250,13 +309,21 @@ export function SiteHeader({
           id={drawerId}
         >
           <div
-            className="fixed inset-0 bg-li-navy/45 backdrop-blur-[2px]"
+            className={cn(
+              "fixed inset-0 bg-li-navy/40 backdrop-blur-[3px] transition-opacity duration-200 ease-out",
+              drawerVisible ? "opacity-100" : "opacity-0"
+            )}
             aria-hidden="true"
-            onClick={() => setMobileOpen(false)}
+            onClick={closeDrawer}
           />
           <div
             ref={drawerPanelRef}
-            className="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col border-l border-li-border bg-li-surface shadow-li-3"
+            className={cn(
+              "fixed inset-x-3 top-[calc(var(--li-header-height)+0.5rem)] mx-auto flex max-h-[calc(100dvh-var(--li-header-height)-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-li-border bg-li-surface/94 shadow-li-3 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out",
+              drawerVisible
+                ? "translate-y-0 opacity-100"
+                : "-translate-y-3 opacity-0"
+            )}
           >
             <div className="flex h-18 items-center justify-between border-b border-li-divider px-5">
               <div>
@@ -271,7 +338,7 @@ export function SiteHeader({
                 ref={closeButtonRef}
                 type="button"
                 aria-label="Tutup menu navigasi"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeDrawer}
                 className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border text-li-navy hover:bg-li-surface-muted"
               >
                 <svg
@@ -292,14 +359,27 @@ export function SiteHeader({
 
             <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto p-4">
               <ul className="flex flex-col gap-1">
-                {items.map((item) => {
+                {items.map((item, idx) => {
                   const isActive =
                     item.status === "ready" &&
                     normalizePath(item.href) === currentPath;
+                  const itemAnimClass = cn(
+                    "transition-[opacity,transform] duration-200 ease-out",
+                    drawerVisible
+                      ? "translate-y-0 opacity-100"
+                      : "-translate-y-1.5 opacity-0"
+                  );
+                  const itemAnimStyle = {
+                    transitionDelay: drawerVisible ? `${idx * 30}ms` : "0ms",
+                  };
 
                   if (item.status === "planned") {
                     return (
-                      <li key={item.id}>
+                      <li
+                        key={item.id}
+                        style={itemAnimStyle}
+                        className={itemAnimClass}
+                      >
                         <div
                           aria-disabled="true"
                           data-target-href={item.href}
@@ -315,12 +395,16 @@ export function SiteHeader({
                   }
 
                   return (
-                    <li key={item.id}>
+                    <li
+                      key={item.id}
+                      style={itemAnimStyle}
+                      className={itemAnimClass}
+                    >
                       <Link
                         href={item.href}
                         prefetch={false}
                         aria-current={isActive ? "page" : undefined}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={closeDrawer}
                         className={cn(
                           "flex min-h-12 items-center justify-between rounded-xl px-3.5 text-sm transition-colors",
                           isActive

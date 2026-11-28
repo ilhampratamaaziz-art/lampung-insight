@@ -282,7 +282,7 @@ export function RegionalTypologySection({
                     <Link
                       href={`/peta-interaktif/?wilayah=${r.bpsCode}`}
                       prefetch={false}
-                      className="hover:text-li-blue-text hover:underline"
+                      className="inline-flex min-h-11 items-center py-1 hover:text-li-blue-text hover:underline"
                     >
                       {r.region}
                     </Link>{" "}

@@ -43,7 +43,6 @@ export default function PetaInteraktifPage() {
         contextLabel="Peta Koroplet Interaktif · Tahun Referensi 2025"
         accent="navy"
         compact
-        wide
         showYearBadge={false}
         heroArtwork={{
           src: "/images/hero-peta-lampung.webp",
@@ -64,7 +63,7 @@ export default function PetaInteraktifPage() {
       />
 
       {/* Primary Interactive Map Workspace — Above-the-Fold Focused */}
-      <Container width="wide">
+      <Container>
         <section
           id="kanvas-peta"
           aria-labelledby="kanvas-peta-heading"

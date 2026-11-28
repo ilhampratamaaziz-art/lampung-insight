@@ -38,7 +38,7 @@ export function FisherJenksLegend({
             <Link
               href="/metodologi/#klasifikasi-peta"
               prefetch={false}
-              className="font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+              className="inline-flex min-h-11 items-center font-semibold text-li-blue-text hover:text-li-navy hover:underline sm:min-h-7"
             >
               Pelajari metode →
             </Link>

@@ -146,109 +146,46 @@ function SectorIcon({ kind }: { readonly kind: IndicatorId | "peta" | "cakupan" 
  * Pure geometric editorial thumbnails for the 4 Data Exploration cards.
  * Crisp, data-aligned, zero external image requests, zero CLS.
  */
+const EXPLORATION_MEDIA: Record<
+  "peta" | "kemiskinan" | "rls" | "uhh",
+  { readonly src: string; readonly alt: string; readonly objectPosition?: string }
+> = {
+  peta: {
+    src: "/images/eksplorasi-peta-lampung.webp",
+    alt: "Tangkapan layar peta koroplet interaktif 15 kabupaten/kota Provinsi Lampung pada Lampung Insight",
+    objectPosition: "object-center",
+  },
+  kemiskinan: {
+    src: "/images/eksplorasi-kemiskinan.webp",
+    alt: "Dokumentasi permukiman padat di tepi saluran air di Jakarta sebagai ilustrasi konteks sosial-ekonomi",
+    objectPosition: "object-[50%_35%]",
+  },
+  rls: {
+    src: "/images/eksplorasi-pendidikan.webp",
+    alt: "Siswa SMA Xaverius Bandar Lampung di lingkungan sekolah",
+    objectPosition: "object-[50%_60%]",
+  },
+  uhh: {
+    src: "/images/eksplorasi-kesehatan.webp",
+    alt: "Fasilitas kesehatan Puskesmas Rawat Inap Kecamatan Sidomulyo, Kabupaten Lampung Selatan",
+    objectPosition: "object-center",
+  },
+};
+
 function ExplorationCardGraphic({
   kind,
 }: {
   readonly kind: "peta" | "kemiskinan" | "rls" | "uhh";
 }) {
-  if (kind === "peta") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 280 124"
-        className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-        fill="none"
-      >
-        <rect width="280" height="124" fill="#EAF2F9" />
-        <path d="M0 31H280M0 62H280M0 93H280M70 0V124M140 0V124M210 0V124" stroke="#CFE1F1" strokeWidth="0.75" />
-        {/* Stylized Lampung spatial polygon mosaic */}
-        <path d="M98 22L144 18L168 38L150 58L108 54L92 38Z" fill="#76A9CE" stroke="#FFFFFF" strokeWidth="1.5" />
-        <path d="M144 18L192 26L198 54L168 62L150 58L168 38Z" fill="#347EAE" stroke="#FFFFFF" strokeWidth="1.5" />
-        <path d="M108 54L150 58L168 62L162 88L124 92L102 74Z" fill="#174A78" stroke="#FFFFFF" strokeWidth="1.5" />
-        <path d="M168 62L198 54L204 82L184 102L162 88Z" fill="#102B4E" stroke="#FFFFFF" strokeWidth="1.5" />
-        <path d="M124 92L162 88L184 102L158 112L134 106Z" fill="#BBD5E8" stroke="#FFFFFF" strokeWidth="1.5" />
-        <circle cx="164" cy="78" r="4" fill="#F3CA7A" stroke="#102B4E" strokeWidth="1.5" />
-      </svg>
-    );
-  }
-  if (kind === "kemiskinan") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 280 124"
-        className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-        fill="none"
-      >
-        <rect width="280" height="124" fill="#EDF4FB" />
-        <path d="M24 98H256" stroke="#CFE1F1" strokeWidth="1" />
-        <path d="M24 68H256" stroke="#DCE8F4" strokeWidth="1" strokeDasharray="3 4" />
-        <path d="M24 38H256" stroke="#DCE8F4" strokeWidth="1" strokeDasharray="3 4" />
-        <path d="M36 34L90 46L144 58L198 68L244 82L244 98H36Z" fill="#347EAE" fillOpacity="0.16" />
-        <path d="M36 34L90 46L144 58L198 68L244 82" stroke="#174A78" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
-        {[
-          [36, 34],
-          [90, 46],
-          [144, 58],
-          [198, 68],
-          [244, 82],
-        ].map(([cx, cy]) => (
-          <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="4.2" fill="#174A78" stroke="#FFFFFF" strokeWidth="1.8" />
-        ))}
-      </svg>
-    );
-  }
-  if (kind === "rls") {
-    return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 280 124"
-        className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-        fill="none"
-      >
-        <rect width="280" height="124" fill="#ECF6F3" />
-        <path d="M24 98H256" stroke="#C5E4D9" strokeWidth="1" />
-        {[
-          { x: 40, h: 36, fill: "#9FD4C3" },
-          { x: 84, h: 46, fill: "#75BFA8" },
-          { x: 128, h: 54, fill: "#4BA98D" },
-          { x: 172, h: 64, fill: "#27856A" },
-          { x: 216, h: 74, fill: "#102B4E" },
-        ].map((bar) => (
-          <rect
-            key={bar.x}
-            x={bar.x}
-            y={98 - bar.h}
-            width="28"
-            height={bar.h}
-            rx="6"
-            fill={bar.fill}
-          />
-        ))}
-      </svg>
-    );
-  }
+  const media = EXPLORATION_MEDIA[kind];
   return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 280 124"
-      className="h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.03]"
-      fill="none"
-    >
-      <rect width="280" height="124" fill="#FBF6EA" />
-      <path d="M24 98H256" stroke="#EED9A8" strokeWidth="1" />
-      {[
-        { y: 34, x1: 66, x2: 226 },
-        { y: 54, x1: 82, x2: 214 },
-        { y: 74, x1: 96, x2: 204 },
-        { y: 92, x1: 110, x2: 192 },
-      ].map((row) => (
-        <g key={row.y}>
-          <line x1={row.x1} y1={row.y} x2={row.x2} y2={row.y} stroke="#D69A37" strokeWidth="2.5" strokeLinecap="round" />
-          <circle cx={row.x1} cy={row.y} r="4.5" fill="#76A9CE" stroke="#FFFFFF" strokeWidth="1.5" />
-          <circle cx={row.x2} cy={row.y} r="4.5" fill="#102B4E" stroke="#FFFFFF" strokeWidth="1.5" />
-        </g>
-      ))}
-    </svg>
+    <Image
+      src={media.src}
+      alt={media.alt}
+      width={800}
+      height={480}
+      className={`h-full w-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03] ${media.objectPosition ?? "object-center"}`}
+    />
   );
 }
 
@@ -752,7 +689,7 @@ export default function HomePage() {
                   prefetch={false}
                   className="group flex h-full flex-col overflow-hidden rounded-2xl border border-li-border bg-li-surface shadow-li-1 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-1 hover:border-li-blue hover:shadow-li-2"
                 >
-                  <div className="relative h-32 w-full overflow-hidden border-b border-li-border-soft">
+                  <div className="relative aspect-16/10 w-full overflow-hidden border-b border-li-border-soft bg-li-surface-muted">
                     <ExplorationCardGraphic kind={card.key} />
                   </div>
                   <div className="flex flex-1 flex-col justify-between p-5">
@@ -780,6 +717,27 @@ export default function HomePage() {
               </StaggerItem>
             ))}
           </StaggerGroup>
+          <p className="mt-3 text-[11px] leading-relaxed text-li-muted">
+            Kredit media: Peta koroplet dari tangkapan layar aplikasi Lampung Insight; foto Kemiskinan oleh Jonathan McIntosh (
+            <a
+              href="https://commons.wikimedia.org/wiki/File:Jakarta_slumlife31.JPG"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-li-navy"
+            >
+              Wikimedia Commons
+            </a>
+            ,{" "}
+            <a
+              href="https://creativecommons.org/licenses/by/2.0/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline hover:text-li-navy"
+            >
+              CC BY 2.0
+            </a>
+            , dipotong dan diubah menjadi WebP); foto Pendidikan (Tian x-way, Bandar Lampung) dan Kesehatan (Sidomulyo, Lampung Selatan) via Wikimedia Commons (CC BY-SA 4.0).
+          </p>
         </Section>
 
         <Divider />

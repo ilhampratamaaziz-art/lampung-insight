@@ -297,7 +297,7 @@ export default function AnalisisDataPage() {
                             ({latestYear}).
                           </p>
                           <details className="mt-2 text-[11px] text-li-secondary">
-                            <summary className="cursor-pointer font-medium text-li-blue-text hover:underline">
+                            <summary className="inline-flex min-h-11 cursor-pointer items-center py-1 font-medium text-li-blue-text hover:underline">
                               Detail presisi 6 desimal ({def.officialName})
                             </summary>
                             <p className="mt-1 tabular-nums">
