@@ -51,6 +51,19 @@ Seluruh angka dasar pada dataset utama bersumber dari **Badan Pusat Statistik (B
 
 - **Batas Geografis Peta 2025:** **Peta Wilayah Kerja Statistik (Wilkerstat) Tingkat Kabupaten/Kota 2025 Periode 1** dari BPS RI (`EPSG:4326`, `15` fitur `MultiPolygon`, tanpa simplifikasi geometri), digabungkan secara deterministik ke `45` nilai indikator tahun `2025` melalui kode wilayah 4 digit BPS (`1801`–`1813`, `1871`, `1872`).
 
+### Relevansi & Pemetaan SDGs / TPB (Konteks Analisis)
+
+Ketiga indikator resmi BPS dan analisis kesenjangan antarwilayah pada Lampung Insight memiliki relevansi tematik terhadap empat Tujuan Pembangunan Berkelanjutan (*Sustainable Development Goals* / TPB). Pemetaan di bawah membedakan secara eksplisit antara indikator yang mengukur dimensi secara langsung dan indikator yang berperan sebagai **proksi atau konteks analisis**:
+
+| Tujuan SDGs / TPB | Indikator / Analisis pada Lampung Insight | Peran dalam Pemetaan | Cakupan & Batas Interpretasi |
+|---|---|---|---|
+| **SDG 1 — Tanpa Kemiskinan** | Persentase Penduduk Miskin (`var_id=36`, Seri Maret) | **Ukuran langsung kemiskinan daerah (BPS)** | Mengukur proporsi penduduk dengan pengeluaran per kapita di bawah Garis Kemiskinan BPS di 15 kabupaten/kota; relevan dengan pemantauan kemiskinan daerah, namun tidak mencakup dimensi kemiskinan multidimensi atau seluruh target SDG 1. |
+| **SDG 3 — Kehidupan Sehat dan Sejahtera** | Umur Harapan Hidup Saat Lahir (`var_id=241`, LF SP2020) | **Proksi / konteks makro kesehatan penduduk** | Menggambarkan capaian derajat kesehatan dan kondisi mortalitas secara agregat; digunakan sebagai konteks makro, bukan indikator resmi tunggal untuk target spesifik SDG 3 (seperti kematian ibu/balita atau penyakit menular). |
+| **SDG 4 — Pendidikan Berkualitas** | Rata-rata Lama Sekolah Metode Baru (`var_id=243`, usia 25+) | **Proksi / konteks capaian pendidikan formal** | Menggambarkan akumulasi rata-rata tahun pendidikan formal penduduk dewasa; berperan sebagai proksi capaian pendidikan, bukan pengganti indikator resmi mutu pembelajaran, angka partisipasi, atau literasi pada target SDG 4. |
+| **SDG 10 — Berkurangnya Kesenjangan** | Analisis Kesenjangan Antarwilayah (CV, Gap Maks–Min, selisih kota–kabupaten, konvergensi, dan tipologi median 2025) | **Konteks analitis ketimpangan spasial** | Dihitung secara deskriptif oleh Lampung Insight dari 3 indikator BPS lintas 15 kabupaten/kota untuk memetakan disparitas wilayah, bukan indeks ketimpangan pendapatan (Gini) maupun indikator resmi SDG 10. |
+
+> **Batasan Klaim SDGs:** Pemetaan di atas disusun sebagai kerangka kontekstual untuk membantu pembaca dan pemangku kebijakan menghubungkan statistik daerah BPS dengan agenda pembangunan berkelanjutan. Lampung Insight **tidak mengklaim** bahwa indikator dan metrik turunan ini identik dengan seluruh metadata indikator resmi global/nasional TPB/SDGs, dan **tidak mengukur keseluruhan target SDGs**.
+
 ---
 
 ## 3. Struktur Folder
@@ -181,10 +194,13 @@ Perintah tersebut memperbarui [`web/lib/data/generated/derived-analytics.generat
 
 ## 6. Asisten "Tanya Data BPS" (`/api/ai`)
 
-Asisten analitik **Tanya Data BPS** diimplementasikan dengan arsitektur *Compute-Before-Narrate* pada `web/lib/ai/` dan Cloudflare Pages Function `functions/api/ai.ts`:
+Asisten analitik **Tanya Data BPS** diimplementasikan dengan arsitektur ***Compute-Before-Narrate*** pada `web/lib/ai/` dan Cloudflare Pages Function `functions/api/ai.ts`:
 
-- **Mode Produksi Saat Ini — Deterministik:** Pada rilis produksi `https://lampung-insight.pages.dev/`, asisten berjalan **sepenuhnya dalam mode deterministik** (`deterministic_fallback` untuk pertanyaan dalam cakupan 225 observasi BPS dan `scope_refusal` untuk pertanyaan di luar dataset/tahun 2021–2025). Seluruh angka dihitung langsung oleh mesin statistik deterministik tanpa mengarang data.
-- **Jalur Narasi LLM Opsional (Tidak Aktif Tanpa Kunci):** Kode backend menyediakan jalur narasi LLM opsional (Google Gemini primer dan Groq cadangan) yang tetap melewati verifikator numerik ketat (`verifyNarrativeOrFallback`). Jalur tersebut membutuhkan variabel lingkungan rahasia server-side (`GEMINI_API_KEY` dan/atau `GROQ_API_KEY`) yang **TIDAK disertakan** dalam repositori maupun paket serah terima ini. Lihat template kosong di [`.dev.vars.example`](.dev.vars.example).
+- **Provider Utama Produksi (`gemini-3.5-flash-lite`):** Pada rilis produksi `https://lampung-insight.pages.dev/`, setiap pertanyaan dalam cakupan dihitung terlebih dahulu secara deterministik dari 225 observasi BPS (`statistical-engine.ts`), lalu dinarasikan dalam Bahasa Indonesia oleh Google Gemini (`gemini-3.5-flash-lite`, `MAX_OUTPUT_TOKENS = 3072`, batas waktu `8.000 ms`).
+- **Verifikator Numerik Ketat (`verifyNarrativeOrFallback`):** Setiap narasi LLM wajib menyertakan klaim terstruktur yang diverifikasi ulang terhadap `AiAnalysisBundle` (kecocokan nilai, satuan, periode, wilayah, larangan klaim kausalitas, serta penelusuran seluruh angka literal prosa). Respons yang lolos dikirim dengan header `X-Lampung-AI-Provider: gemini`, `X-Lampung-AI-Mode: llm_grounded`, dan `X-Lampung-AI-Verified: true`.
+- **Fallback Deterministik Otomatis (`deterministic_fallback`):** Apabila provider utama gagal, melewati batas waktu, atau narasinya ditolak verifikator numerik (serta Tier 2 Groq opsional apabila `GROQ_API_KEY` dipasang), backend otomatis mundur ke narator deterministik berbasis 225 observasi BPS (`X-Lampung-AI-Mode: deterministic_fallback`).
+- **Zero-LLM Scope Guard:** Pertanyaan di luar cakupan dataset/tahun 2021–2025 (`scope_refusal`) maupun pertanyaan yang memerlukan klarifikasi (`clarification`) langsung ditangani oleh `intent-router.ts` secara deterministik dengan **0 panggilan LLM**.
+- **Lingkungan Lokal / Fork Tanpa Kunci API:** Rahasia server-side (`GEMINI_API_KEY` / `GROQ_API_KEY`) **tidak disertakan** dalam repositori maupun paket serah terima. Pada lingkungan lokal atau fork tanpa `.dev.vars` (lihat template kosong [`.dev.vars.example`](.dev.vars.example)), endpoint `/api/ai` tetap berjalan penuh menggunakan fallback deterministik tanpa memerlukan kunci API.
 
 ---
 
@@ -212,5 +228,5 @@ Asisten analitik **Tanya Data BPS** diimplementasikan dengan arsitektur *Compute
 Sesuai prinsip transparansi kompetisi, pengembangan proyek ini memanfaatkan bantuan alat AI **Google Antigravity** (untuk *coding*, *debugging*, pengujian otomatis, penataan dokumentasi, dan perancangan kode analisis) serta **Claude** (untuk perencanaan dan peninjauan):
 
 - **Yang dibantu alat AI:** perencanaan dan peninjauan teknis (Claude), serta penulisan dan refaktor kode frontend/backend (`Next.js`, `TypeScript`, `ECharts`, `Leaflet`, `Cloudflare Pages Functions`), *debugging*, penulisan suite pengujian otomatis (`Vitest`, `Playwright`, audit konsistensi HTML & aksesibilitas WCAG), perancangan kode analisis turunan deterministik, dan penataan dokumentasi teknis (Google Antigravity).
-- **Status Runtime Fitur "Tanya Data BPS":** Pada rilis produksi saat ini, fitur **Tanya Data BPS (`/api/ai`) berjalan sepenuhnya secara deterministik tanpa LLM** (seluruh jawaban dan angka dihitung langsung dari 225 observasi BPS oleh mesin statistik deterministik). Jalur narasi LLM opsional tidak aktif dan tidak memerlukan ataupun menyertakan kunci API.
+- **Status Runtime Fitur "Tanya Data BPS":** Pada rilis produksi `https://lampung-insight.pages.dev/`, fitur **Tanya Data BPS (`/api/ai`)** menerapkan arsitektur *Compute-Before-Narrate*: seluruh angka dihitung secara deterministik dari 225 observasi BPS sebelum dinarasikan oleh **Google Gemini (`gemini-3.5-flash-lite`)** dan diaudit oleh `numeric-verifier` (`llm_grounded`), dengan fallback deterministik otomatis apabila provider gagal atau ditolak verifikator, serta **0 panggilan LLM** untuk `scope_refusal` dan `clarification`. Pada lingkungan lokal/fork tanpa kunci API server-side, fitur ini tetap berjalan aman dalam mode fallback deterministik.
 - **Yang TIDAK dilakukan alat AI:** alat AI **tidak pernah digunakan untuk membuat, memalsukan, mengisi nilai hilang, atau mengubah data BPS**. Seluruh 225 observasi diekstraksi langsung dari BPS Web API, diverifikasi silang dengan tabel/publikasi resmi BPS Provinsi Lampung, dikunci dengan hash SHA-256, dan divalidasi oleh 8 gerbang validasi *fail-closed* sebelum setiap build.

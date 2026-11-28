@@ -11,7 +11,7 @@
 - **UI & Tipe:** React `19.3.1`, TypeScript `5.9.3` (`strict: true`, `0` `any`), Tailwind CSS `4.3.5`, font lokal *self-hosted* (`Plus Jakarta Sans` & `Inter`)
 - **Visualisasi & GIS:** Apache ECharts `6.1.0` (*tree-shaken* `echarts/core`), Leaflet `1.9.4` (*client-only dynamic import*, SVG renderer, **nol tile basemap eksternal**)
 - **Data & Integritas:** Read-only Data Access Layer (`lib/data/`) berdasar dataset tervalidasi BPS (`225` observasi, `15` kabupaten/kota, `2021–2025`, `3` indikator) + `8` fail-closed pre-build validation gates (`scripts/validate-data.mjs`)
-- **Hosting Target:** Cloudflare Pages (Static Export `web/out/` + Cloudflare Pages Function `../functions/api/ai.ts` untuk endpoint `/api/ai` yang berjalan deterministik pada rilis produksi tanpa kunci API wajib), **nol basis data**, **nol analitik pengunjung**
+- **Hosting Target:** Cloudflare Pages (Static Export `web/out/` + Cloudflare Pages Function `../functions/api/ai.ts` untuk endpoint `/api/ai` berarsitektur *Compute-Before-Narrate* dengan provider utama produksi Gemini `gemini-3.5-flash-lite` + `numeric-verifier`, fallback deterministik otomatis saat provider gagal/ditolak/tanpa kunci API di lokal, dan 0 panggilan LLM untuk `scope_refusal`/`clarification`), **nol basis data**, **nol analitik pengunjung**
 
 ---
 

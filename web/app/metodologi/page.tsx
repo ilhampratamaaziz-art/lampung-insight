@@ -116,6 +116,42 @@ const INDICATOR_EXPLANATIONS: Record<
   },
 };
 
+const SDG_RELEVANCE_MAPPING = [
+  {
+    goal: "SDG 1",
+    title: "Tanpa Kemiskinan",
+    indicator: "Persentase Penduduk Miskin (var_id 36, Seri Maret)",
+    role: "Ukuran langsung kemiskinan daerah (BPS)",
+    badgeVariant: "primary" as const,
+    note: "Mengukur proporsi penduduk di bawah Garis Kemiskinan BPS pada 15 kabupaten/kota; relevan dengan pemantauan kemiskinan daerah, namun tidak mencakup dimensi kemiskinan multidimensi atau seluruh target SDG 1.",
+  },
+  {
+    goal: "SDG 3",
+    title: "Kehidupan Sehat dan Sejahtera",
+    indicator: "Umur Harapan Hidup Saat Lahir (var_id 241, LF SP2020)",
+    role: "Proksi / konteks makro kesehatan",
+    badgeVariant: "neutral" as const,
+    note: "Menggambarkan capaian derajat kesehatan dan kondisi mortalitas penduduk secara agregat; berperan sebagai konteks makro, bukan indikator resmi tunggal target spesifik SDG 3.",
+  },
+  {
+    goal: "SDG 4",
+    title: "Pendidikan Berkualitas",
+    indicator: "Rata-rata Lama Sekolah Metode Baru (var_id 243, usia 25+)",
+    role: "Proksi / konteks capaian pendidikan",
+    badgeVariant: "neutral" as const,
+    note: "Menggambarkan akumulasi rata-rata tahun pendidikan formal penduduk dewasa; berperan sebagai proksi capaian pendidikan, bukan indikator resmi mutu pembelajaran atau seluruh target SDG 4.",
+  },
+  {
+    goal: "SDG 10",
+    title: "Berkurangnya Kesenjangan",
+    indicator:
+      "Analisis Kesenjangan Antarwilayah (CV, Gap Maks–Min, Konvergensi & Tipologi 2025)",
+    role: "Konteks analitis ketimpangan spasial",
+    badgeVariant: "neutral" as const,
+    note: "Dihitung secara deskriptif oleh Lampung Insight dari 3 indikator BPS untuk memetakan disparitas antar kabupaten/kota, bukan indeks Gini maupun indikator resmi SDG 10.",
+  },
+] as const;
+
 const GLOSSARY_TERMS = [
   {
     term: "var_id",
@@ -210,6 +246,7 @@ export default function MetodologiPage() {
         items={[
           { href: "#sumber-data", label: "Sumber BPS & Sitasi" },
           { href: "#definisi-tiga-indikator", label: "Definisi Indikator" },
+          { href: "#pemetaan-sdgs", label: "Pemetaan SDGs" },
           { href: "#cakupan-geografis", label: "Wilkerstat 2025" },
           { href: "#metodologi-validasi", label: "8 Gerbang Validasi" },
           { href: "#analisis-turunan", label: "Analisis Turunan" },
@@ -304,6 +341,55 @@ export default function MetodologiPage() {
               );
             })}
           </div>
+        </Section>
+
+        {/* SDGs / TPB Contextual Mapping */}
+        <Section
+          id="pemetaan-sdgs"
+          title="Relevansi & Pemetaan SDGs / TPB (Konteks Analisis)"
+          description="Keterkaitan tematik antara indikator resmi BPS serta analisis kesenjangan Lampung Insight terhadap Tujuan Pembangunan Berkelanjutan (SDGs/TPB), dengan pembedaan jelas antara pengukuran langsung dan proksi/konteks analisis."
+          spacing="sm"
+        >
+          <Card accent="navy" padding="lg" className="space-y-4">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {SDG_RELEVANCE_MAPPING.map((item) => (
+                <div
+                  key={item.goal}
+                  className="rounded-xl border border-li-border-soft bg-li-canvas p-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <Badge variant={item.badgeVariant}>{item.goal}</Badge>
+                      <h3 className="font-heading text-sm font-bold text-li-navy">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="text-[11px] font-semibold text-li-blue-text">
+                      {item.role}
+                    </span>
+                  </div>
+                  <p className="mt-2 text-xs font-semibold text-li-navy">
+                    {item.indicator}
+                  </p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-li-secondary">
+                    {item.note}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <Alert
+              variant="info"
+              title="Batasan Klaim Pemetaan SDGs / TPB"
+            >
+              Pemetaan ini disusun sebagai konteks analitis agar pembaca dan
+              pengambil kebijakan dapat menghubungkan data daerah BPS dengan
+              kerangka pembangunan berkelanjutan. Lampung Insight{" "}
+              <strong>tidak mengklaim</strong> bahwa indikator dan metrik
+              turunan di atas merupakan daftar resmi indikator metadata
+              SDGs/TPB secara menyeluruh, dan{" "}
+              <strong>tidak mengukur keseluruhan target SDGs</strong>.
+            </Alert>
+          </Card>
         </Section>
 
         <Divider />
