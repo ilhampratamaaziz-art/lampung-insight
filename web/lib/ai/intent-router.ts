@@ -107,6 +107,11 @@ const UNSUPPORTED_VARIABLE_RULES: readonly RegexRule[] = [
     label: "Upah / UMK / UMR",
     pattern: /\b(?:umk|umr|ump|upah\s+minimum)\b/i,
   },
+  {
+    label: "Harga Pangan / Komoditas",
+    pattern:
+      /\b(?:harga\s+(?:beras|pangan|bahan\s+pokok|cabai|minyak|gula|daging|telur|pasar|komoditas)|sembako)\b/i,
+  },
 ];
 
 const UNSUPPORTED_GRANULARITY_RULES: readonly RegexRule[] = [

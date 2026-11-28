@@ -2316,7 +2316,7 @@ export function buildEvidenceRecommendations(
           requiredExternalData: Object.freeze([
             "Data kemiskinan dan kesejahteraan sosial mikro tingkat kecamatan/desa (mis. DTKS / Regsosek)",
             "Struktur sektor ketenagakerjaan lokal dan garis kemiskinan spesifik daerah",
-            "Rincian realisasi anggaran perlindungan sosial dan APBD daerah",
+            "Cakupan dan keterjangkauan program perlindungan sosial daerah",
           ]),
           evidenceIds: Object.freeze(signalEvidenceIds),
         })
@@ -2333,7 +2333,7 @@ export function buildEvidenceRecommendations(
           targetRegions: Object.freeze(
             priorityEntries.map((e) => formatTargetRegionEntry(e, indicatorId))
           ),
-          dataBasis: `Rata-rata sederhana RLS 2025 adalah ${formatIndicatorValue(ranking.simpleMean, indicatorId)} dengan gap maksimum–minimum ${formatIdNumber(ranking.gap!, 2)} Tahun antara klaster perkotaan (>11 Tahun) dan kabupaten terbawah.`,
+          dataBasis: `Rata-rata sederhana RLS 2025 adalah ${formatIndicatorValue(ranking.simpleMean, indicatorId)}. Gap lama sekolah tertinggi–terendah tetap ${formatIdNumber(ranking.gap!, 2)} tahun (2021 dan 2025; perubahan gap: 0,00 tahun), sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun; CV 13,99% ke 12,88%).`,
           suggestedInvestigationAreas: Object.freeze([
             "Kaji akses pendidikan kesetaraan (Paket B/C) bagi penduduk usia 25 tahun ke atas yang menjadi basis perhitungan RLS.",
             "Evaluasi transisi jenjang SMP ke SMA/SMK dan pisahkan pelaporan capaian pendidikan antara kategori Kota dan Kabupaten.",

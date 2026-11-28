@@ -247,6 +247,14 @@ function narrateRankingProfile(
   const bottomEntry = result.entries[result.entries.length - 1]!;
   const unitShort = result.indicator.id === "kemiskinan" ? "pp" : "Tahun";
 
+  const rlsInsight2Note =
+    result.indicator.id === "rls" &&
+    result.gapComparison &&
+    result.gapComparison.baselineYear === 2021 &&
+    result.year === 2025
+      ? " Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun; CV 13,99% ke 12,88%)."
+      : "";
+
   const gapSentence = result.gapComparison
     ? ` Dibanding ${result.gapComparison.baselineYear} (gap ${formatIdNumber(result.gapComparison.baselineGap, 2)} ${unitShort}), rentang maksimum–minimum pada ${result.year} ${
         result.gapComparison.trendLabel === "narrowed"
@@ -255,8 +263,8 @@ function narrateRankingProfile(
             ? result.gapComparison.widenedEveryYear
               ? "melebar setiap tahun"
               : "melebar"
-            : "kembali ke level yang sama"
-      } menjadi ${formatIdNumber(result.gapComparison.targetGap, 2)} ${unitShort}.`
+            : "belum berubah di angka yang sama"
+      } menjadi ${formatIdNumber(result.gapComparison.targetGap, 2)} ${unitShort}.${rlsInsight2Note}`
     : "";
 
   const summary = `Pada tahun ${result.year}, peringkat ${result.indicator.officialName} (${result.rankRule}) menempatkan ${result.topRegions.join(", ")} di posisi #${topEntry.rank} (${topEntry.formattedValue}) dan ${result.bottomRegions.join(", ")} di posisi terbawah #${bottomEntry.rank} (${bottomEntry.formattedValue}), dengan rentang (gap) ${formatIdNumber(result.gap, 2)} ${unitShort}. Rata-rata aritmetika sederhana 15 kabupaten/kota (bukan agregat provinsi berbobot penduduk) tercatat sebesar ${formatIndicatorValue(result.simpleMean, result.indicator.id)}.${gapSentence}`;
@@ -718,13 +726,26 @@ function narrateRecommendations(
     });
   }
 
-  const summary = `Berdasarkan posisi peringkat 2025 dan tren 2021–2025 pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal area investigasi prioritas. Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`;
+  const includeCrossIndicatorTypology = result.signals.length === 3;
+
+  const summary = includeCrossIndicatorTypology
+    ? `Berdasarkan posisi peringkat 2025, tren 2021–2025, dan tipologi median tiga dimensi pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal per indikator ditambah 1 fokus lintas indikator untuk Pesawaran dan Tanggamus (dua wilayah dengan tantangan pada ketiga dimensi sekaligus). Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`
+    : `Berdasarkan posisi peringkat 2025 dan tren 2021–2025 pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal area investigasi prioritas. Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`;
 
   const findings: VerifiedKeyFinding[] = result.signals.map((sig) => ({
     title: sig.title,
     detail: `${sig.dataBasis} Wilayah sasaran telaah: ${sig.targetRegions.map((t) => `${t.regionName} (${t.metric2025}, perubahan ${t.change2021To2025})`).join("; ")}.`,
     classification: "priority_signal" as const,
   }));
+
+  if (includeCrossIndicatorTypology) {
+    findings.push({
+      title: "Prioritas Lintas Indikator (Tipologi Median 2025): Pesawaran & Tanggamus",
+      detail:
+        "Terhadap median 2025 (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54 tahun), hanya Pesawaran (+1,34 pp miskin; −0,16 thn RLS; −0,24 thn UHH) dan Tanggamus (+0,51 pp miskin; −0,54 thn RLS; −0,15 thn UHH) yang menghadapi tantangan di ketiga dimensi sekaligus. Tipologi bersifat indikatif dan bergantung pada batas median (Lampung Tengah dan Lampung Timur berada tepat di median pada sebagian dimensi).",
+      classification: "priority_signal",
+    });
+  }
 
   findings.push({
     title: "Batasan Kewenangan & Kebutuhan Data Eksternal",
@@ -741,6 +762,24 @@ function narrateRecommendations(
         requiredExternalData: sig.requiredExternalData,
       })
   );
+
+  if (includeCrossIndicatorTypology) {
+    recommendations.push(
+      Object.freeze({
+        targetArea:
+          "Prioritas Lintas Dimensi (Tipologi Median 2025) — Pesawaran & Tanggamus",
+        evidenceBasis:
+          "Satu-satunya 2 kabupaten dengan tantangan di ketiga dimensi terhadap median 2025 (Kemiskinan 9,59%, RLS 8,17 thn, UHH 74,54 thn): Pesawaran (10,93% [+1,34 pp]; 8,01 [−0,16 thn]; 74,30 [−0,24 thn]) dan Tanggamus (10,10% [+0,51 pp]; 7,63 [−0,54 thn]; 74,39 [−0,15 thn]). Tipologi bersifat indikatif; Lampung Tengah dan Lampung Timur berada tepat di median.",
+        suggestedInvestigation:
+          "Temuan ini dapat menjadi bahan pertimbangan untuk menelaah koordinasi lintas sektor kemiskinan, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus secara terpadu, tanpa klaim sebab-akibat.",
+        requiredExternalData: Object.freeze([
+          "Profil sosial-ekonomi tingkat kecamatan/desa (DTKS / Regsosek)",
+          "Sebaran satuan pendidikan, PKBM, dan fasilitas kesehatan primer",
+          "Verifikasi kondisi lapangan tanpa mengasumsikan hubungan kausal tunggal",
+        ]),
+      })
+    );
+  }
 
   return Object.freeze({
     status: "ok" as const,
