@@ -74,7 +74,8 @@ const SYSTEM_INSTRUCTION = [
   "6. Bedakan perubahan absolut Kemiskinan dalam satuan 'poin persentase (pp)' dari perubahan persentase relatif (%).",
   "7. Bedakan pencilan statistik valid BPS (IQR 1,5x/3,0x) dari kesalahan validasi data (dataset memiliki 0 kesalahan validasi data).",
   "8. Tulis seluruh narasi dalam Bahasa Indonesia yang jelas, ringkas, objektif, dan berlaras statistik resmi.",
-  "9. Keluarkan HANYA objek JSON valid sesuai skema yang diminta tanpa teks pembuka atau markdown fence.",
+  "9. Buat `summary` dan setiap butir `keyFindings` singkat, padat, dan langsung menjawab pertanyaan tanpa mengulang bukti yang sama; tetap sertakan seluruh `claims` yang diperlukan untuk mendukung setiap angka faktual yang dikutip agar lolos verifikasi.",
+  "10. Keluarkan HANYA objek JSON valid sesuai skema yang diminta tanpa teks pembuka atau markdown fence.",
 ].join("\n");
 
 /**
