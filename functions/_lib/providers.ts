@@ -39,6 +39,7 @@ export type ProviderCallResult =
       readonly ok: false;
       readonly provider: "gemini" | "groq";
       readonly model: string;
+      readonly httpStatus?: number;
       readonly errorCode:
         | "PROVIDER_TIMEOUT"
         | "PROVIDER_HTTP_ERROR"
@@ -373,6 +374,7 @@ export async function callGeminiNarrator(options: {
       ok: false,
       provider: "gemini",
       model,
+      httpStatus: response.status,
       errorCode: "PROVIDER_RATE_LIMITED",
     };
   }
@@ -382,6 +384,7 @@ export async function callGeminiNarrator(options: {
       ok: false,
       provider: "gemini",
       model,
+      httpStatus: response.status,
       errorCode: "PROVIDER_HTTP_ERROR",
     };
   }
@@ -533,6 +536,7 @@ export async function callGroqNarrator(options: {
       ok: false,
       provider: "groq",
       model,
+      httpStatus: response.status,
       errorCode: "PROVIDER_RATE_LIMITED",
     };
   }
@@ -542,6 +546,7 @@ export async function callGroqNarrator(options: {
       ok: false,
       provider: "groq",
       model,
+      httpStatus: response.status,
       errorCode: "PROVIDER_HTTP_ERROR",
     };
   }

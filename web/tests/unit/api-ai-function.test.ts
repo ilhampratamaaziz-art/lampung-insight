@@ -603,5 +603,130 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       expect(scrubbed).not.toContain(FAKE_GEMINI_KEY);
       expect(scrubbed).not.toContain(FAKE_GROQ_KEY);
     });
+
+    it("logs safe structured diagnostics on Gemini HTTP 403/429 failures without leaking secrets or request payloads", async () => {
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        const sensitiveMessage = "Berapa kemiskinan Lampung Utara tahun 2025?";
+        const env: AiFunctionEnv = {
+          GEMINI_API_KEY: FAKE_GEMINI_KEY,
+        };
+
+        // Case A: HTTP 403 Forbidden from Gemini (upstream body intentionally echoes secret)
+        const fetch403 = vi.fn<FetchLike>().mockResolvedValue(
+          new Response(
+            JSON.stringify({
+              error: {
+                code: 403,
+                message: `API key ${FAKE_GEMINI_KEY} rejected`,
+              },
+            }),
+            { status: 403, headers: { "Content-Type": "application/json" } }
+          )
+        );
+
+        const res403 = await handleAiRequest(
+          makePostRequest({ message: sensitiveMessage }),
+          env,
+          { fetchImpl: fetch403 }
+        );
+        expect(res403.status).toBe(200);
+        expect(res403.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+        expect(res403.headers.get("X-Lampung-AI-Mode")).toBe(
+          "deterministic_fallback"
+        );
+
+        expect(warnSpy).toHaveBeenCalledTimes(1);
+        const log403Raw = String(warnSpy.mock.calls[0]?.[0] ?? "");
+        const log403 = JSON.parse(log403Raw) as Record<string, unknown>;
+        expect(log403).toEqual({
+          event: "lampung_ai_provider_fallback",
+          provider: "gemini",
+          model: DEFAULT_GEMINI_MODEL,
+          httpStatus: 403,
+          errorCategory: "PROVIDER_HTTP_ERROR",
+        });
+        expect(log403Raw).not.toContain(FAKE_GEMINI_KEY);
+        expect(log403Raw).not.toContain("x-goog-api-key");
+        expect(log403Raw).not.toContain("Authorization");
+        expect(log403Raw).not.toContain("Lampung Utara");
+
+        warnSpy.mockClear();
+
+        // Case B: HTTP 429 Rate Limited from Gemini
+        const fetch429 = vi.fn<FetchLike>().mockResolvedValue(
+          new Response("Rate limit exceeded", { status: 429 })
+        );
+        const res429 = await handleAiRequest(
+          makePostRequest({ message: sensitiveMessage }),
+          env,
+          { fetchImpl: fetch429 }
+        );
+        expect(res429.status).toBe(200);
+        expect(warnSpy).toHaveBeenCalledTimes(1);
+        const log429 = JSON.parse(
+          String(warnSpy.mock.calls[0]?.[0] ?? "")
+        ) as Record<string, unknown>;
+        expect(log429).toEqual({
+          event: "lampung_ai_provider_fallback",
+          provider: "gemini",
+          model: DEFAULT_GEMINI_MODEL,
+          httpStatus: 429,
+          errorCategory: "PROVIDER_RATE_LIMITED",
+        });
+      } finally {
+        warnSpy.mockRestore();
+      }
+    });
+
+    it("logs VERIFICATION_REJECTED with issue codes only when numeric verifier rejects Gemini output", async () => {
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      try {
+        const hallucinated = buildValidLampungUtaraCandidate(
+          "Persentase Penduduk Miskin Kabupaten Lampung Utara tahun 2025 adalah 99,99% berdasarkan estimasi."
+        );
+        const fetch200 = vi
+          .fn<FetchLike>()
+          .mockResolvedValue(makeGeminiSuccessResponse(hallucinated));
+
+        const res = await handleAiRequest(
+          makePostRequest({
+            message: "Berapa kemiskinan Lampung Utara tahun 2025?",
+          }),
+          { GEMINI_API_KEY: FAKE_GEMINI_KEY },
+          { fetchImpl: fetch200 }
+        );
+
+        expect(res.status).toBe(200);
+        expect(res.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+        expect(res.headers.get("X-Lampung-AI-Mode")).toBe(
+          "deterministic_fallback"
+        );
+
+        expect(warnSpy).toHaveBeenCalledTimes(1);
+        const logRaw = String(warnSpy.mock.calls[0]?.[0] ?? "");
+        const parsed = JSON.parse(logRaw) as {
+          event: string;
+          provider: string;
+          model: string;
+          httpStatus: number;
+          errorCategory: string;
+          verificationIssueCodes?: string[];
+        };
+        expect(parsed.event).toBe("lampung_ai_provider_fallback");
+        expect(parsed.provider).toBe("gemini");
+        expect(parsed.model).toBe(DEFAULT_GEMINI_MODEL);
+        expect(parsed.httpStatus).toBe(200);
+        expect(parsed.errorCategory).toBe("VERIFICATION_REJECTED");
+        expect(parsed.verificationIssueCodes).toContain(
+          "UNGROUNDED_PROSE_NUMBER"
+        );
+        expect(logRaw).not.toContain(FAKE_GEMINI_KEY);
+        expect(logRaw).not.toContain("99,99");
+        expect(logRaw).not.toContain("Lampung Utara");
+      } finally {
+        warnSpy.mockRestore();
+      }
+    });
   });
 });

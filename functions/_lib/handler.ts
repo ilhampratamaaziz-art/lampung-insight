@@ -20,10 +20,12 @@ import {
   narrateRouteBoundary,
 } from "../../web/lib/ai/deterministic-narrator";
 import { verifyNarrativeOrFallback } from "../../web/lib/ai/numeric-verifier";
+import type { ClaimVerificationIssue } from "../../web/lib/ai/types";
 import {
   callGeminiNarrator,
   callGroqNarrator,
   type FetchLike,
+  type ProviderCallResult,
 } from "./providers";
 import {
   checkRateLimit,
@@ -39,6 +41,35 @@ export interface AiHandlerDependencies {
   readonly geminiTimeoutMs?: number;
   readonly groqTimeoutMs?: number;
   readonly nowMs?: () => number;
+}
+
+type ProviderDiagnosticCategory =
+  | Extract<ProviderCallResult, { readonly ok: false }>["errorCode"]
+  | "VERIFICATION_REJECTED";
+
+/**
+ * Emits a strictly allowlisted diagnostic log entry when a provider fails or
+ * its narrative is rejected by the numeric verifier. Never logs API keys,
+ * auth headers, request bodies, user prompts, or raw model responses.
+ */
+function logProviderDiagnostic(entry: {
+  readonly provider: "gemini" | "groq";
+  readonly model: string;
+  readonly httpStatus: number | null;
+  readonly errorCategory: ProviderDiagnosticCategory;
+  readonly verificationIssueCodes?: readonly ClaimVerificationIssue["code"][];
+}): void {
+  const payload = {
+    event: "lampung_ai_provider_fallback",
+    provider: entry.provider,
+    model: entry.model,
+    httpStatus: entry.httpStatus,
+    errorCategory: entry.errorCategory,
+    ...(entry.verificationIssueCodes && entry.verificationIssueCodes.length > 0
+      ? { verificationIssueCodes: [...new Set(entry.verificationIssueCodes)] }
+      : {}),
+  };
+  console.warn(JSON.stringify(payload));
 }
 
 export async function handleAiRequest(
@@ -140,6 +171,20 @@ export async function handleAiRequest(
             "X-Lampung-AI-Verified": "true",
           });
         }
+        logProviderDiagnostic({
+          provider: geminiResult.provider,
+          model: geminiResult.model,
+          httpStatus: 200,
+          errorCategory: "VERIFICATION_REJECTED",
+          verificationIssueCodes: verification.issues.map((i) => i.code),
+        });
+      } else {
+        logProviderDiagnostic({
+          provider: geminiResult.provider,
+          model: geminiResult.model,
+          httpStatus: geminiResult.httpStatus ?? null,
+          errorCategory: geminiResult.errorCode,
+        });
       }
     }
 
@@ -167,6 +212,20 @@ export async function handleAiRequest(
             "X-Lampung-AI-Verified": "true",
           });
         }
+        logProviderDiagnostic({
+          provider: groqResult.provider,
+          model: groqResult.model,
+          httpStatus: 200,
+          errorCategory: "VERIFICATION_REJECTED",
+          verificationIssueCodes: verification.issues.map((i) => i.code),
+        });
+      } else {
+        logProviderDiagnostic({
+          provider: groqResult.provider,
+          model: groqResult.model,
+          httpStatus: groqResult.httpStatus ?? null,
+          errorCategory: groqResult.errorCode,
+        });
       }
     }
 
