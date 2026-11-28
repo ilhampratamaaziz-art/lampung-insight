@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   useCallback,
   useEffect,
@@ -396,25 +397,18 @@ export function LampungAiPanel({
         <header className="shrink-0 border-b border-li-divider bg-li-surface/98 px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              {/* Restrained geometric Siger-Data emblem matching SiteHeader */}
+              {/* Lampung Insight Siger-Data emblem matching SiteHeader */}
               <span
                 aria-hidden="true"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-li-navy text-li-inverse shadow-li-1"
+                className="inline-flex size-9 shrink-0 items-center justify-center"
               >
-                <svg
-                  width="19"
-                  height="19"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  <path
-                    d="M3.5 9.5L7.5 6.5L12 3.5L16.5 6.5L20.5 9.5L18.8 11H5.2L3.5 9.5Z"
-                    fill="#F3CA7A"
-                  />
-                  <rect x="4.5" y="14.5" width="3.6" height="5.5" rx="0.9" fill="#76A9CE" />
-                  <rect x="10.2" y="12.5" width="3.6" height="7.5" rx="0.9" fill="#FFFFFF" />
-                  <rect x="15.9" y="13.5" width="3.6" height="6.5" rx="0.9" fill="#5CC4A3" />
-                </svg>
+                <Image
+                  src="/images/lampung-insight-logo.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-9 object-contain"
+                />
               </span>
               <div className="min-w-0">
                 <h2

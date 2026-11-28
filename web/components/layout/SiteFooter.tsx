@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   OFFICIAL_BPS_SOURCES,
@@ -21,17 +22,15 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
             <div className="inline-flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-li-1 ring-1 ring-white/20"
               >
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path
-                    d="M3.5 9.5L7.5 6.5L12 3.5L16.5 6.5L20.5 9.5L18.8 11H5.2L3.5 9.5Z"
-                    fill="#F3CA7A"
-                  />
-                  <rect x="4.5" y="14.5" width="3.6" height="5.5" rx="0.9" fill="#76A9CE" />
-                  <rect x="10.2" y="12.5" width="3.6" height="7.5" rx="0.9" fill="#FFFFFF" />
-                  <rect x="15.9" y="13.5" width="3.6" height="6.5" rx="0.9" fill="#5CC4A3" />
-                </svg>
+                <Image
+                  src="/images/lampung-insight-logo.png"
+                  alt=""
+                  width={36}
+                  height={36}
+                  className="size-full object-contain"
+                />
               </span>
               <div>
                 <p className="font-heading text-lg leading-tight font-bold text-white">

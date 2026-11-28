@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
@@ -112,23 +113,16 @@ export function SiteHeader({
             >
               <span
                 aria-hidden="true"
-                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl bg-li-navy text-li-inverse shadow-li-1 transition-transform duration-200 group-hover:scale-[1.03]"
+                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-[1.03]"
               >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                >
-                  {/* Stylized Lampung Siger crown peak + rising statistical bars */}
-                  <path
-                    d="M3.5 9.5L7.5 6.5L12 3.5L16.5 6.5L20.5 9.5L18.8 11H5.2L3.5 9.5Z"
-                    fill="#F3CA7A"
-                  />
-                  <rect x="4.5" y="14.5" width="3.6" height="5.5" rx="0.9" fill="#76A9CE" />
-                  <rect x="10.2" y="12.5" width="3.6" height="7.5" rx="0.9" fill="#FFFFFF" />
-                  <rect x="15.9" y="13.5" width="3.6" height="6.5" rx="0.9" fill="#5CC4A3" />
-                </svg>
+                <Image
+                  src="/images/lampung-insight-logo.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  priority
+                  className="size-10 object-contain"
+                />
               </span>
               <span className="flex flex-col justify-center">
                 <span className="font-heading text-[1.05rem] leading-tight font-extrabold tracking-tight text-li-navy transition-colors duration-150 group-hover:text-li-blue-text">
