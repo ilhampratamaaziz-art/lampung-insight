@@ -1,9 +1,18 @@
-# Preserve exact byte-level provenance for authoritative BPS datasets,
-# validation files, metadata, geospatial layers, and generated/public data assets.
+# Preserve exact byte-level provenance for all 91 protected baseline files
+# (BPS datasets, validation files, metadata, geospatial layers, static scripts,
+# generated/public data assets, headers, and validation engine).
 # Disabling Git text EOL conversion (`-text`) prevents Windows `core.autocrlf=true`
-# from mutating CRLF/LF line endings on check-in or check-out, guaranteeing
-# byte-identical SHA-256 integrity across Windows local dev and Cloudflare Linux builds.
+# from mutating CRLF/LF line endings on check-in, check-out, or `git archive`,
+# guaranteeing 91/91 byte-identical SHA-256 integrity across all platforms.
 data/** -text
+scripts/** -text
 web/public/data/** -text
 web/public/geojson/** -text
+web/public/_headers -text
 web/lib/data/generated/** -text
+web/lib/data/validate-data.ts -text
+web/scripts/prepare-data.mjs -text
+web/scripts/run-data-tests.mjs -text
+web/scripts/run-lighthouse-audit.mjs -text
+web/scripts/serve-static-out.mjs -text
+web/scripts/validate-data.mjs -text
