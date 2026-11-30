@@ -63,22 +63,38 @@ function useScrollReveal(
     }
 
     let revealed = false;
+    let armed = false;
     let rafArmId: number | null = null;
     let rafScrollId: number | null = null;
+    let failsafeTimerId: number | null = null;
+    let observer: IntersectionObserver | null = null;
+
+    const cleanupListeners = () => {
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("li:welcome-exit", onWelcomeReady);
+      window.removeEventListener("li:welcome-complete", onWelcomeReady);
+      if (failsafeTimerId !== null) {
+        window.clearTimeout(failsafeTimerId);
+        failsafeTimerId = null;
+      }
+    };
 
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       setState("visible");
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cleanupListeners();
     };
 
     const checkPosition = () => {
       if (revealed) return;
       const rect = node.getBoundingClientRect();
-      // Reveal once element enters the lower 92% of viewport OR has already been scrolled past above
+      // Reveal once element enters the lower 94% of viewport OR has already been scrolled past above
       if (rect.top <= window.innerHeight * 0.94) {
         reveal();
       }
@@ -92,41 +108,63 @@ function useScrollReveal(
       });
     };
 
-    rafArmId = window.requestAnimationFrame(() => {
-      if (!revealed) {
-        if (node.getBoundingClientRect().top <= window.innerHeight * 0.94) {
-          revealed = true;
-          return;
-        }
-        setState("hidden");
-      }
-    });
+    const armReveal = () => {
+      if (armed || revealed) return;
+      armed = true;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (
-            entry.isIntersecting ||
-            entry.boundingClientRect.top <= window.innerHeight * 0.94
-          ) {
+      rafArmId = window.requestAnimationFrame(() => {
+        if (!revealed) {
+          if (node.getBoundingClientRect().top <= window.innerHeight * 0.94) {
             reveal();
-            break;
+            return;
           }
+          setState("hidden");
         }
-      },
-      { threshold, rootMargin }
-    );
+      });
 
-    observer.observe(node);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+      observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (
+              entry.isIntersecting ||
+              entry.boundingClientRect.top <= window.innerHeight * 0.94
+            ) {
+              reveal();
+              break;
+            }
+          }
+        },
+        { threshold, rootMargin }
+      );
+
+      observer.observe(node);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
+    };
+
+    const onWelcomeReady = () => {
+      window.removeEventListener("li:welcome-exit", onWelcomeReady);
+      window.removeEventListener("li:welcome-complete", onWelcomeReady);
+      if (failsafeTimerId !== null) {
+        window.clearTimeout(failsafeTimerId);
+        failsafeTimerId = null;
+      }
+      armReveal();
+    };
+
+    // Coordinate cleanly with OpeningWelcomeOverlay: defer arming while overlay covers screen
+    if (document.documentElement.dataset.liWelcome === "active") {
+      window.addEventListener("li:welcome-exit", onWelcomeReady);
+      window.addEventListener("li:welcome-complete", onWelcomeReady);
+      failsafeTimerId = window.setTimeout(onWelcomeReady, 4600);
+    } else {
+      armReveal();
+    }
 
     return () => {
       if (rafArmId !== null) window.cancelAnimationFrame(rafArmId);
       if (rafScrollId !== null) window.cancelAnimationFrame(rafScrollId);
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      cleanupListeners();
     };
   }, [threshold, rootMargin]);
 

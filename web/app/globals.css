@@ -535,52 +535,71 @@
 }
 
 .li-page-transition {
-  animation: liPageEnter 300ms var(--li-ease-out) both;
+  animation: liPageEnter 340ms var(--li-ease-out) both;
 }
 
 .li-hero-enter {
-  animation: liHeroRise 740ms var(--li-ease-out) both;
+  animation: liHeroRise 740ms var(--li-ease-out) 120ms both;
 }
 
 .li-hero-eyebrow {
-  animation: liHeroRiseFade 640ms var(--li-ease-out) 40ms both;
+  animation: liHeroRiseFade 640ms var(--li-ease-out) 80ms both;
 }
 
 .li-hero-heading {
-  animation: liHeroRise 760ms var(--li-ease-out) 0ms both;
+  animation: liHeroRise 780ms var(--li-ease-out) 130ms both;
 }
 
 .li-hero-desc {
-  animation: liHeroRiseFade 740ms var(--li-ease-out) 140ms both;
+  animation: liHeroRiseFade 740ms var(--li-ease-out) 230ms both;
 }
 
 .li-hero-actions {
-  animation: liHeroRiseFade 720ms var(--li-ease-out) 250ms both;
+  animation: liHeroRiseFade 720ms var(--li-ease-out) 330ms both;
 }
 
 .li-hero-meta {
-  animation: liHeroRiseFade 700ms var(--li-ease-out) 350ms both;
+  animation: liHeroRiseFade 700ms var(--li-ease-out) 420ms both;
 }
 
 .li-hero-media {
-  animation: liHeroMediaReveal 820ms var(--li-ease-out) 0ms both;
+  animation: liHeroMediaReveal 840ms var(--li-ease-out) 140ms both;
 }
 
 .li-hero-backdrop {
-  animation: liHeroBackdropReveal 880ms var(--li-ease-out) 0ms both;
+  animation: liHeroBackdropReveal 920ms var(--li-ease-out) 0ms both;
 }
 
 .li-hero-card-0 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 260ms both;
+  animation: liHeroCardRise 720ms var(--li-ease-out) 380ms both;
 }
 .li-hero-card-1 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 360ms both;
+  animation: liHeroCardRise 720ms var(--li-ease-out) 480ms both;
 }
 .li-hero-card-2 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 460ms both;
+  animation: liHeroCardRise 720ms var(--li-ease-out) 580ms both;
 }
 .li-hero-card-3 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 560ms both;
+  animation: liHeroCardRise 720ms var(--li-ease-out) 680ms both;
+}
+
+/* Hold hero choreography cleanly while Opening Welcome covers the viewport;
+   the exact instant Opening Welcome exits, every hero animation plays live from frame 0. */
+html[data-li-welcome="active"] .li-hero-enter,
+html[data-li-welcome="active"] .li-hero-eyebrow,
+html[data-li-welcome="active"] .li-hero-heading,
+html[data-li-welcome="active"] .li-hero-desc,
+html[data-li-welcome="active"] .li-hero-actions,
+html[data-li-welcome="active"] .li-hero-meta,
+html[data-li-welcome="active"] .li-hero-media,
+html[data-li-welcome="active"] .li-hero-backdrop,
+html[data-li-welcome="active"] .li-hero-card-0,
+html[data-li-welcome="active"] .li-hero-card-1,
+html[data-li-welcome="active"] .li-hero-card-2,
+html[data-li-welcome="active"] .li-hero-card-3 {
+  animation: none !important;
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
 }
 
 /* =========================================================
@@ -662,7 +681,9 @@
 }
 
 /* =========================================================
-   Opening Welcome Experience (Once per Browser Session)
+   Opening Welcome Experience (Cinematic Lampung Scene)
+   Timeline: 0-0.5s Sky -> 0.5-1.0s Landscape & Tapis -> 1.0-1.5s Character
+   -> 1.5-2.8s Natural Wave -> 2.0-3.0s Brand/Title/Subtitle -> 3.25s Exit
    ========================================================= */
 .li-welcome-overlay {
   display: none;
@@ -677,32 +698,436 @@ html[data-li-welcome="exiting"] .li-welcome-overlay {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 34%, #ffffff 0%, #eaf2f9 55%, #dce8f5 100%);
-  animation: liWelcomeFadeIn 240ms var(--li-ease-out) both;
+  background-color: #eaf2f9;
+  animation: liWelcomeOverlayIn 420ms var(--li-ease-out) both;
 }
 
 html[data-li-welcome="exiting"] .li-welcome-overlay {
   opacity: 0;
-  transform: scale(1.015);
+  transform: scale(1.025);
   pointer-events: none;
-  transition: opacity 380ms var(--li-ease-out), transform 380ms var(--li-ease-out);
+  transition: opacity 520ms var(--li-ease-out), transform 520ms var(--li-ease-out);
 }
 
-.li-welcome-bg-pattern {
+html[data-li-welcome="exiting"] .li-welcome-stage {
+  opacity: 0;
+  transform: translate3d(0, -14px, 0) scale(0.97);
+  transition: opacity 340ms var(--li-ease-out), transform 380ms var(--li-ease-out);
+}
+
+.li-welcome-scene {
   position: absolute;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-image:
-    radial-gradient(circle at 18% 22%, rgba(214, 154, 55, 0.14), transparent 42%),
-    radial-gradient(circle at 82% 76%, rgba(40, 106, 155, 0.14), transparent 45%);
 }
 
-@keyframes liWelcomeFadeIn {
+/* Layer 1: Sky Gradient, Warm Golden Sun & Subtle Light Rays (0 - 0.5s) */
+.li-welcome-sky {
+  position: absolute;
+  inset: -4%;
+  background: linear-gradient(
+    180deg,
+    #133a63 0%,
+    #286a9b 24%,
+    #6eb1d6 52%,
+    #dbeaf6 76%,
+    #f9ebd0 100%
+  );
+  animation: liWelcomeSkySettle 1.4s var(--li-ease-out) both;
+}
+
+.li-welcome-sun-glow {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: min(92vw, 760px);
+  height: min(92vw, 760px);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(255, 240, 184, 0.72) 0%,
+    rgba(243, 202, 122, 0.34) 34%,
+    rgba(118, 169, 206, 0.12) 64%,
+    transparent 76%
+  );
+  animation: liWelcomeSunPulse 3.6s ease-in-out infinite alternate;
+}
+
+.li-welcome-light-rays {
+  position: absolute;
+  inset: -10%;
+  background: conic-gradient(
+    from 215deg at 50% 60%,
+    transparent 0deg,
+    rgba(255, 244, 204, 0.2) 14deg,
+    transparent 28deg,
+    transparent 52deg,
+    rgba(255, 244, 204, 0.16) 66deg,
+    transparent 82deg,
+    transparent 125deg,
+    rgba(255, 244, 204, 0.18) 140deg,
+    transparent 158deg,
+    transparent 360deg
+  );
+  animation: liWelcomeRaysDrift 3.8s ease-in-out both;
+}
+
+.li-welcome-landscape-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.li-welcome-foreground-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 64% 62% at 50% 50%,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(245, 248, 252, 0.42) 55%,
+    rgba(234, 242, 249, 0.14) 100%
+  );
+}
+
+/* Layer 2-6: Landscape Depth & Ambient Motion (0.5 - 1.0s) */
+.li-welcome-cloud-a {
+  animation: liWelcomeCloudDriftA 9s ease-in-out infinite alternate;
+}
+.li-welcome-cloud-b {
+  animation: liWelcomeCloudDriftB 11s ease-in-out infinite alternate;
+}
+
+.li-welcome-layer-mountains {
+  animation: liWelcomeLayerRise 780ms var(--li-ease-out) 380ms both;
+}
+
+.li-welcome-layer-bay {
+  animation: liWelcomeLayerRise 820ms var(--li-ease-out) 520ms both;
+}
+
+.li-welcome-water-a {
+  animation: liWelcomeWaterSwayA 3.4s ease-in-out infinite alternate;
+}
+
+.li-welcome-water-b {
+  animation: liWelcomeWaterSwayB 4.1s ease-in-out infinite alternate;
+}
+
+.li-welcome-layer-tapis {
+  animation: liWelcomeFadeSoft 760ms var(--li-ease-out) 640ms both;
+}
+
+/* Layer 7: Restrained Floating Golden Particles */
+.li-welcome-particles {
+  position: absolute;
+  inset: 0;
+}
+
+.li-welcome-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #fff6cf 0%, #f3ca7a 55%, rgba(214, 154, 55, 0) 100%);
+  opacity: 0;
+  animation-name: liWelcomeParticleFloat;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Character Entrance (1.0 - 1.5s) & Multi-Joint Natural Motion (1.5 - 2.9s) */
+.li-welcome-character {
+  animation: liWelcomeCharEnter 640ms cubic-bezier(0.22, 0.85, 0.32, 1) 920ms both;
+}
+
+.li-welcome-body-sway {
+  transform-box: view-box;
+  transform-origin: 160px 320px;
+  animation: liWelcomeBodySway 1.6s ease-in-out 1380ms 2 both;
+}
+
+.li-welcome-head-group {
+  transform-box: view-box;
+  transform-origin: 160px 170px;
+  animation: liWelcomeHeadTilt 1.65s ease-in-out 1380ms 2 both;
+}
+
+.li-welcome-eyes-blink {
+  transform-box: view-box;
+  transform-origin: 160px 132px;
+  animation: liWelcomeEyesBlink 3.4s ease-in-out 0ms 1 both;
+}
+
+.li-welcome-wave-arm {
+  transform-box: view-box;
+  transform-origin: 202px 194px;
+  animation: liWelcomeWaveArm 0.78s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1420ms 2 both;
+}
+
+.li-welcome-wave-forearm {
+  transform-box: view-box;
+  transform-origin: 248px 168px;
+  animation: liWelcomeWaveForearm 0.78s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1480ms 2 both;
+}
+
+.li-welcome-wave-hand {
+  transform-box: view-box;
+  transform-origin: 274px 128px;
+  animation: liWelcomeWaveHand 0.78s ease-in-out 1540ms 2 both;
+}
+
+.li-welcome-tapis-sway {
+  transform-box: view-box;
+  transform-origin: 130px 195px;
+  animation: liWelcomeTapisSway 1.6s ease-in-out 1420ms 2 both;
+}
+
+/* Staggered Brand, Title, Subtitle (2.0 - 2.65s) & Early Accessible Skip */
+.li-welcome-logo {
+  animation: liWelcomeRise 400ms var(--li-ease-out) 1900ms both;
+}
+
+.li-welcome-title {
+  animation: liWelcomeRise 420ms var(--li-ease-out) 2060ms both;
+}
+
+.li-welcome-subtitle {
+  animation: liWelcomeRise 400ms var(--li-ease-out) 2220ms both;
+}
+
+.li-welcome-skip {
+  animation: liWelcomeRise 420ms var(--li-ease-out) 550ms both;
+}
+
+@keyframes liWelcomeOverlayIn {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes liWelcomeSkySettle {
+  from {
+    opacity: 0.4;
+    transform: scale(1.06);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes liWelcomeSunPulse {
+  from {
+    opacity: 0.72;
+    transform: translate(-50%, -50%) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.05);
+  }
+}
+
+@keyframes liWelcomeRaysDrift {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.04);
+  }
+  45% {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 0.65;
+    transform: rotate(3deg) scale(1);
+  }
+}
+
+@keyframes liWelcomeCloudDriftA {
+  from {
+    transform: translate3d(-16px, 0, 0);
+  }
+  to {
+    transform: translate3d(22px, -3px, 0);
+  }
+}
+
+@keyframes liWelcomeCloudDriftB {
+  from {
+    transform: translate3d(18px, 0, 0);
+  }
+  to {
+    transform: translate3d(-18px, 2px, 0);
+  }
+}
+
+@keyframes liWelcomeLayerRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(1.025);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liWelcomeFadeSoft {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.26;
+  }
+}
+
+@keyframes liWelcomeWaterSwayA {
+  from {
+    transform: translate3d(-10px, 0, 0);
+  }
+  to {
+    transform: translate3d(12px, 0, 0);
+  }
+}
+
+@keyframes liWelcomeWaterSwayB {
+  from {
+    transform: translate3d(10px, 0, 0);
+  }
+  to {
+    transform: translate3d(-12px, 0, 0);
+  }
+}
+
+@keyframes liWelcomeParticleFloat {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.75);
+  }
+  28% {
+    opacity: 0.82;
+  }
+  72% {
+    opacity: 0.65;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(8px, -28px, 0) scale(1.1);
+  }
+}
+
+@keyframes liWelcomeCharEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liWelcomeBodySway {
+  0%,
+  100% {
+    transform: rotate(0deg) translate3d(0, 0, 0);
+  }
+  30% {
+    transform: rotate(-1.3deg) translate3d(-1px, -2px, 0);
+  }
+  65% {
+    transform: rotate(1.1deg) translate3d(1px, -1px, 0);
+  }
+}
+
+@keyframes liWelcomeHeadTilt {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  28% {
+    transform: rotate(-3.2deg);
+  }
+  66% {
+    transform: rotate(2.1deg);
+  }
+}
+
+@keyframes liWelcomeEyesBlink {
+  0%,
+  52%,
+  57%,
+  78%,
+  83%,
+  100% {
+    transform: scaleY(1);
+  }
+  54.5%,
+  80.5% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes liWelcomeWaveArm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-11deg);
+  }
+  52% {
+    transform: rotate(7deg);
+  }
+  78% {
+    transform: rotate(-9deg);
+  }
+}
+
+@keyframes liWelcomeWaveForearm {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  22% {
+    transform: rotate(-14deg);
+  }
+  52% {
+    transform: rotate(12deg);
+  }
+  78% {
+    transform: rotate(-12deg);
+  }
+}
+
+@keyframes liWelcomeWaveHand {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(9deg);
+  }
+  80% {
+    transform: rotate(-8deg);
+  }
+}
+
+@keyframes liWelcomeTapisSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(0.9deg);
+  }
+  75% {
+    transform: rotate(-0.7deg);
   }
 }
 
@@ -715,70 +1140,6 @@ html[data-li-welcome="exiting"] .li-welcome-overlay {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
-}
-
-@keyframes liWelcomeWaveArm {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  20% {
-    transform: rotate(-16deg);
-  }
-  45% {
-    transform: rotate(11deg);
-  }
-  70% {
-    transform: rotate(-14deg);
-  }
-  88% {
-    transform: rotate(7deg);
-  }
-}
-
-@keyframes liWelcomeWaveHand {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-  25% {
-    transform: rotate(-12deg);
-  }
-  50% {
-    transform: rotate(10deg);
-  }
-  75% {
-    transform: rotate(-10deg);
-  }
-}
-
-.li-welcome-character {
-  animation: liWelcomeRise 320ms var(--li-ease-out) 40ms both;
-}
-
-.li-welcome-wave-arm {
-  transform-box: view-box;
-  transform-origin: 202px 194px;
-  animation: liWelcomeWaveArm 0.85s cubic-bezier(0.45, 0.05, 0.55, 0.95) 140ms 2 both;
-}
-
-.li-welcome-wave-hand {
-  transform-box: view-box;
-  transform-origin: 250px 168px;
-  animation: liWelcomeWaveHand 0.85s ease-in-out 140ms 2 both;
-}
-
-.li-welcome-logo {
-  animation: liWelcomeRise 280ms var(--li-ease-out) 160ms both;
-}
-
-.li-welcome-title {
-  animation: liWelcomeRise 300ms var(--li-ease-out) 260ms both;
-}
-
-.li-welcome-subtitle,
-.li-welcome-skip {
-  animation: liWelcomeRise 280ms var(--li-ease-out) 360ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
