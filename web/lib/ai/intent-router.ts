@@ -27,6 +27,7 @@ import type {
   AnalysisType,
   ClarificationReason,
   ClarificationRouteResult,
+  GreetingRouteResult,
   IntentRouteResult,
   OutOfScopeReason,
   OutOfScopeRouteResult,
@@ -130,6 +131,122 @@ const FORECAST_RULES: readonly RegexRule[] = [
     pattern: /\b(?:prediksi|ramal|ramalan|forecast|proyeksi\s+tahun|tahun\s+depan|masa\s+depan|akan\s+menjadi)\b/i,
   },
 ];
+
+const GENERAL_OUT_OF_SCOPE_RULES: readonly RegexRule[] = [
+  {
+    label: "politik / pemerintahan umum",
+    pattern:
+      /\b(?:presiden|wakil\s+presiden|menteri|kabinet|dpr|mpr|pilpres|pemilu|pilkada|partai|politik)\b/i,
+  },
+  {
+    label: "cuaca / bencana alam umum",
+    pattern:
+      /\b(?:cuaca|prakiraan\s+cuaca|suhu\s+udara|hujan|gempa|bmkg)\b/i,
+  },
+  {
+    label: "hiburan / olahraga / kuliner",
+    pattern:
+      /\b(?:film|musik|lagu|lirik|artis|selebriti|sepak\s+bola|bola|olahraga|skor\s+pertandingan|resep|masakan|kuliner)\b/i,
+  },
+  {
+    label: "pemrograman / teknologi umum",
+    pattern:
+      /\b(?:python|javascript|typescript|react|next\.js|html|css|sql|coding|koding|kode\s+program|buatkan\s+program)\b/i,
+  },
+  {
+    label: "keuangan / pasar modal umum",
+    pattern:
+      /\b(?:bitcoin|kripto|crypto|saham|ihsg|kurs|nilai\s+tukar|dollar|emas|harga\s+emas)\b/i,
+  },
+  {
+    label: "tugas kreatif non-analitik",
+    pattern:
+      /\b(?:puisi|sajak|cerpen|pantun|novel|dongeng|buatkan\s+lagu|karangan|pidato)\b/i,
+  },
+  {
+    label: "pengetahuan umum / geografi luar",
+    pattern:
+      /\b(?:ibu\s+kota\s+(?!provinsi\s+lampung|lampung\b)[a-z]+|penemu|planet|galaksi|sejarah\s+dunia)\b/i,
+  },
+];
+
+const METHODOLOGY_TOPIC_PATTERN =
+  /\b(?:fisher[\s-]*jenks|jenks|metodologi|metode\s+(?:pengolahan|pengukuran|penghitungan|perhitungan|baru)|penghitungan|perhitungan|pengukuran|cara\s+(?:menghitung|mengukur|pengukuran|hitung|ukur)|diukur|dihitung|menghitung|mengukur|definisi|wilkerstat|geojson|gvf|sumber\s+data|validasi\s+data|pembobotan|arti\s+tipologi)\b/i;
+
+const SCOPE_BOUNDARY_REFUSAL_MESSAGE =
+  "Maaf, saya dirancang khusus untuk membantu analisis data pembangunan Provinsi Lampung. Saya belum dapat menjawab pertanyaan di luar cakupan Lampung Insight. Kamu bisa bertanya tentang kemiskinan, pendidikan, kesehatan, atau perbandingan kondisi kabupaten/kota di Lampung.";
+
+function matchPureGreeting(normalized: string): GreetingRouteResult | null {
+  const cleaned = normalized.replace(/[!?.,]+$/g, "").trim();
+  const addresseeSuffix = "(?:[,\\s]+(?:lampung\\s+insight|ai|asisten|bot|kak|min))?";
+
+  const timeMatch = cleaned.match(
+    new RegExp(`^(?:halo+|hai+)[,\\s]+selamat\\s+(pagi|siang|sore|malam)${addresseeSuffix}$|^selamat\\s+(pagi|siang|sore|malam)${addresseeSuffix}$`, "i")
+  );
+  if (timeMatch) {
+    const tod = (timeMatch[1] ?? timeMatch[2] ?? "pagi").toLowerCase() as
+      | "pagi"
+      | "siang"
+      | "sore"
+      | "malam";
+    return Object.freeze({
+      status: "greeting" as const,
+      greetingKind: "time_of_day" as const,
+      greetingLead: `Selamat ${tod}`,
+      timeOfDayLabel: tod,
+    });
+  }
+
+  const howAreYouMatch = cleaned.match(
+    new RegExp(`^(?:halo+|hai+)?[,\\s]*apa\\s+kabar${addresseeSuffix}$`, "i")
+  );
+  if (howAreYouMatch) {
+    return Object.freeze({
+      status: "greeting" as const,
+      greetingKind: "how_are_you" as const,
+      greetingLead: cleaned.startsWith("halo") ? "Halo" : "Hai",
+    });
+  }
+
+  if (
+    new RegExp(`^assalamu['’]?alaikum(?:\\s+warahmatullahi\\s+wabarakatuh)?${addresseeSuffix}$`, "i").test(
+      cleaned
+    )
+  ) {
+    return Object.freeze({
+      status: "greeting" as const,
+      greetingKind: "salam" as const,
+      greetingLead: "Waalaikumsalam",
+    });
+  }
+
+  if (
+    new RegExp(`^(?:terima\\s+kasih|makasih|thanks|thank\\s+you)(?:\\s+banyak)?${addresseeSuffix}$`, "i").test(
+      cleaned
+    )
+  ) {
+    return Object.freeze({
+      status: "greeting" as const,
+      greetingKind: "thanks" as const,
+      greetingLead: "Sama-sama",
+    });
+  }
+
+  const simpleMatch = cleaned.match(
+    new RegExp(`^(halo+|hai+|hello+|hi+|hey+|permisi)${addresseeSuffix}$`, "i")
+  );
+  if (simpleMatch) {
+    const rawWord = (simpleMatch[1] ?? "Halo").toLowerCase();
+    const lead = rawWord.startsWith("hai") || rawWord.startsWith("hi") ? "Hai" : "Halo";
+    return Object.freeze({
+      status: "greeting" as const,
+      greetingKind: "general" as const,
+      greetingLead: lead,
+    });
+  }
+
+  return null;
+}
 
 const KNOWN_NON_LAMPUNG_REGIONS: readonly string[] = [
   "jakarta",
@@ -482,6 +599,13 @@ export function routeUserQuery(
     );
   }
 
+  // 0. Deterministic Greeting Handler (handles pure greetings cleanly with 0 LLM calls;
+  // compound queries like "Halo, berapa kemiskinan di Lampung?" proceed to normal routing)
+  const greetingMatch = matchPureGreeting(normalized);
+  if (greetingMatch) {
+    return greetingMatch;
+  }
+
   // 1. Extract scope violations and canonical entities deterministically
   const prohibitedSeries = collectRuleMatches(normalized, PROHIBITED_SERIES_RULES);
   const unsupportedVariables = collectRuleMatches(
@@ -493,6 +617,10 @@ export function routeUserQuery(
     UNSUPPORTED_GRANULARITY_RULES
   );
   const forecastSignals = collectRuleMatches(normalized, FORECAST_RULES);
+  const generalOutOfScopeSignals = collectRuleMatches(
+    normalized,
+    GENERAL_OUT_OF_SCOPE_RULES
+  );
 
   const { regions, maskedText } = extractRegionsLongestFirst(normalized);
   const unknownRegionMentions = detectUnknownRegions(maskedText);
@@ -508,7 +636,7 @@ export function routeUserQuery(
       normalized
     );
   const causationRequested =
-    /\b(?:menyebabkan|penyebab|sebab[\s-]+akibat|kausal|kausalitas|berdampak\s+langsung|membuktikan\s+pengaruh|efektivitas\s+kebijakan)\b/i.test(
+    /\b(?:menyebabkan|penyebab|sebab[\s-]+akibat|kausal|kausalitas|berdampak\s+langsung|membuktikan\s+pengaruh|efektivitas\s+kebijakan|faktor\s+penyebab|mengapa|kenapa)\b/i.test(
       normalized
     );
 
@@ -520,6 +648,7 @@ export function routeUserQuery(
     unsupportedVariables: Object.freeze([
       ...prohibitedSeries,
       ...unsupportedVariables,
+      ...generalOutOfScopeSignals,
     ]),
     unsupportedGranularity: Object.freeze(unsupportedGranularity),
     unknownRegionMentions: Object.freeze(unknownRegionMentions),
@@ -528,7 +657,20 @@ export function routeUserQuery(
     causationRequested,
   });
 
-  // 2. FAIL-CLOSED SCOPE GUARD (executed BEFORE intent routing — never reinterprets unsupported queries)
+  // 2. FAIL-CLOSED SCOPE GUARD (executed BEFORE intent routing — never reinterprets unsupported or mixed queries)
+  if (generalOutOfScopeSignals.length > 0) {
+    return buildOutOfScopeResult(
+      "out_of_domain_topic",
+      generalOutOfScopeSignals,
+      entities,
+      SCOPE_BOUNDARY_REFUSAL_MESSAGE,
+      [
+        "Berapa persentase kemiskinan Kota Bandar Lampung pada tahun 2025?",
+        "Bagaimana perbandingan RLS dan UHH di 15 kabupaten/kota Lampung?",
+        "Apa wilayah prioritas berdasarkan analisis data Lampung Insight?",
+      ]
+    );
+  }
   if (prohibitedSeries.length > 0) {
     return buildOutOfScopeResult(
       "prohibited_series_substitution",
@@ -651,7 +793,7 @@ export function routeUserQuery(
       normalized
     );
   const isRecommendationQuery =
-    /\b(?:rekomendasi|prioritas|intervensi|kebijakan|solusi|saran|fokus\s+pembangunan|tindak\s+lanjut|perlu\s+perhatian|perlu\s+ditangani)\b/i.test(
+    /\b(?:rekomendasi|prioritas|intervensi|kebijakan|solusi|saran|fokus\s+pembangunan|tindak\s+lanjut|perlu\s+perhatian|perlu\s+ditangani|tipologi)\b/i.test(
       normalized
     );
   const isComparisonQuery =
@@ -671,7 +813,43 @@ export function routeUserQuery(
       normalized
     );
 
-  // Rule 1: Relationship Analysis
+  // Rule 0 (Priority): Verified Methodology / Concept Guide (when user asks how metrics/methods work,
+  // not a numeric lookup, ranking, trend, or year comparison)
+  const asksQuantitativeData =
+    /\b(?:berapa|nilai|angka|peringkat|ranking|rank|tertinggi|terendah|terbaik|terburuk|tren|trend|perkembangan|perubahan|bandingkan|perbandingan|komparasi)\b/i.test(
+      normalized
+    ) ||
+    validYears.length > 0 ||
+    regions.length > 0;
+
+  if (METHODOLOGY_TOPIC_PATTERN.test(normalized) && !asksQuantitativeData) {
+    if (/fisher[\s-]*jenks|jenks|wilkerstat|geojson|gvf/i.test(normalized)) {
+      return Object.freeze({
+        status: "methodology_guide" as const,
+        topic: "fisher_jenks" as const,
+      });
+    }
+    if (/arti\s+tipologi/i.test(normalized)) {
+      return Object.freeze({
+        status: "methodology_guide" as const,
+        topic: "typology" as const,
+      });
+    }
+    if (indicators.length >= 1) {
+      return Object.freeze({
+        status: "methodology_guide" as const,
+        topic: "indicator_methodology" as const,
+        indicatorId: indicators[0]!,
+        indicatorIds: Object.freeze([...indicators]),
+      });
+    }
+    return Object.freeze({
+      status: "methodology_guide" as const,
+      topic: "general_methodology" as const,
+    });
+  }
+
+  // Rule 1: Relationship Analysis & Conceptual Non-Causality
   if (isRelationshipQuery) {
     if (indicators.length === 2) {
       return Object.freeze({
@@ -681,6 +859,16 @@ export function routeUserQuery(
         entities: effectiveEntities,
         normalizedQuery: normalized,
         confidence: "high" as const,
+      });
+    }
+    if (
+      indicators.length === 0 &&
+      (causationRequested ||
+        /\b(?:dua\s+indikator|antar[\s-]+indikator|konsep|prinsip)\b/i.test(normalized))
+    ) {
+      return Object.freeze({
+        status: "methodology_guide" as const,
+        topic: "causality" as const,
       });
     }
     if (indicators.length === 1) {
@@ -751,8 +939,25 @@ export function routeUserQuery(
     });
   }
 
-  // Rule 4: Regional Comparison
-  if (isComparisonQuery || regions.length >= 2) {
+  // Rule 4: Regional Comparison (or Cross-Indicator / Multi-Year Provincial Comparison when no regions named)
+  if (isComparisonQuery && regions.length === 0 && indicators.length === 2) {
+    return Object.freeze({
+      status: "routed" as const,
+      intent: "relationship_analysis" as const,
+      analysisType: "relationship_analysis" as const,
+      entities: effectiveEntities,
+      normalizedQuery: normalized,
+      confidence: "high" as const,
+    });
+  }
+
+  const isProvincialYearComparison =
+    isComparisonQuery &&
+    regions.length === 0 &&
+    indicators.length === 1 &&
+    validYears.length >= 2;
+
+  if ((isComparisonQuery && !isProvincialYearComparison) || regions.length >= 2) {
     if (effectiveRegions.length < 2) {
       return buildClarificationResult(
         "insufficient_comparison_regions",
@@ -877,7 +1082,39 @@ export function routeUserQuery(
     });
   }
 
-  // Fallback for genuinely ambiguous queries (never guess!)
+  // Catch general trivia / unrelated questions that lack any Lampung Insight domain keywords
+  const hasDomainSignal =
+    indicators.length > 0 ||
+    regions.length > 0 ||
+    validYears.length > 0 ||
+    wantsSimpleMean ||
+    wantsAllRegions ||
+    isRelationshipQuery ||
+    isAnomalyQuery ||
+    isRecommendationQuery ||
+    isComparisonQuery ||
+    isRankingQuery ||
+    isTrendQuery ||
+    isDataLookupQuery ||
+    /\b(?:lampung|bantu|analisis|data|wilayah|kabupaten|kota|indikator|peta|grafik|tabel)\b/i.test(
+      normalized
+    );
+
+  if (!hasDomainSignal) {
+    return buildOutOfScopeResult(
+      "out_of_domain_topic",
+      ["topik di luar cakupan Lampung Insight"],
+      entities,
+      SCOPE_BOUNDARY_REFUSAL_MESSAGE,
+      [
+        "Berapa tingkat kemiskinan Kota Bandar Lampung tahun 2025?",
+        "Bandingkan RLS Kota Metro dan Kabupaten Mesuji tahun 2025.",
+        "Apa insight utama dan rekomendasi prioritas di Lampung?",
+      ]
+    );
+  }
+
+  // Fallback for genuinely ambiguous domain-related queries (never guess!)
   return buildClarificationResult(
     "ambiguous_intent",
     null,

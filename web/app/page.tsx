@@ -351,6 +351,10 @@ export default function HomePage() {
           HERO SECTION — Luminous Swiss Editorial Banner (Reference-Aligned)
          ================================================================ */}
       <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
+        <span className="sr-only">
+          Latar visual menampilkan Menara Siger dan lanskap Teluk Lampung, Provinsi Lampung.
+        </span>
+
         {/* Desktop Full-Bleed Architectural Lampung Background Image */}
         <div
           aria-hidden="true"
@@ -368,10 +372,31 @@ export default function HomePage() {
           <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/65 to-transparent" />
         </div>
 
-        <Container className="relative z-10 pb-14 pt-10 md:pb-20 md:pt-14 lg:pb-24 lg:pt-16">
+        {/* Mobile & Tablet Unified Atmospheric Lampung Background Image */}
+        <div
+          aria-hidden="true"
+          className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-87.5 md:inset-0 md:h-auto lg:hidden"
+        >
+          <Image
+            src="/images/hero-lampung-siger.webp"
+            alt=""
+            width={1200}
+            height={670}
+            priority
+            className="h-full w-full object-cover object-[78%_48%] md:object-right"
+          />
+          {/* Mobile: top-right Siger horizon seamlessly melts leftward and downward into readable luminous mist */}
+          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC]/94 via-[#F5F8FC]/76 via-52% to-[#F5F8FC]/18 md:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/78 to-transparent md:hidden" />
+          {/* Tablet (md): unified right-bleed composition aligned with desktop */}
+          <div className="hidden md:block md:absolute md:inset-0 md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/90 md:via-50% md:to-[#F5F8FC]/12" />
+          <div className="hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-24 md:bg-linear-to-t md:from-[#F5F8FC] md:via-[#F5F8FC]/70 md:to-transparent" />
+        </div>
+
+        <Container className="relative z-10 pb-14 pt-12 sm:pt-14 md:pb-20 md:pt-14 lg:pb-24 lg:pt-16">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Editorial Headline, Supporting Copy & Primary Actions */}
-            <div className="lg:col-span-6">
+            <div className="md:max-w-[60%] lg:col-span-6 lg:max-w-none">
               <h1 className="li-hero-heading li-hero-title text-balance">
                 Memahami Kesenjangan Pembangunan di Seluruh Lampung
               </h1>
@@ -423,20 +448,6 @@ export default function HomePage() {
                 </strong>{" "}
                 kab/kota ({regencyCount} kabupaten, {cityCount} kota)
               </p>
-            </div>
-
-            {/* Mobile & Tablet Framed Lampung Editorial Visual */}
-            <div className="li-hero-media lg:hidden">
-              <div className="overflow-hidden rounded-2xl border border-li-border bg-li-surface shadow-li-2">
-                <Image
-                  src="/images/hero-lampung-siger.webp"
-                  alt="Menara Siger dan lanskap Teluk Lampung, Provinsi Lampung"
-                  width={1200}
-                  height={670}
-                  priority
-                  className="aspect-video w-full object-cover object-right"
-                />
-              </div>
             </div>
           </div>
         </Container>

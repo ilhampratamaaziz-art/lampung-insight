@@ -21,3 +21,4 @@ export {
   type SiteFooterProps,
 } from "./SiteFooter";
 export { BackToTopButton } from "./BackToTopButton";
+export { OpeningWelcomeOverlay } from "./OpeningWelcomeOverlay";

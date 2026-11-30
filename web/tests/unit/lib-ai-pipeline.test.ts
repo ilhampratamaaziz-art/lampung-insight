@@ -153,6 +153,14 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
           query: "Prediksi kemiskinan Lampung tahun depan",
           expectedReason: "forecast_or_prediction",
         },
+        {
+          query: "Siapa presiden Indonesia sekarang?",
+          expectedReason: "out_of_domain_topic",
+        },
+        {
+          query: "Berikan data pengangguran Lampung tahun 2025.",
+          expectedReason: "unsupported_variable",
+        },
       ];
 
       for (const tc of cases) {
@@ -202,6 +210,191 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       expect(noIndAnom.status).toBe("clarification_required");
       if (noIndAnom.status === "clarification_required") {
         expect(noIndAnom.reason).toBe("missing_indicator");
+      }
+    });
+
+    it("handles pure greetings deterministically without bypassing substantive greeting+question queries", () => {
+      const kasusA = routeUserQuery("Halo");
+      expect(kasusA.status).toBe("greeting");
+      if (kasusA.status === "greeting") {
+        const resp = narrateRouteBoundary(kasusA);
+        expect(resp.status).toBe("ok");
+        expect(resp.mode).toBe("deterministic_primary");
+        expect(resp.summary).toBe(
+          "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Provinsi Lampung?"
+        );
+      }
+
+      const kasusB = routeUserQuery("Hai, apa kabar?");
+      expect(kasusB.status).toBe("greeting");
+      if (kasusB.status === "greeting") {
+        const resp = narrateRouteBoundary(kasusB);
+        expect(resp.summary).toBe(
+          "Hai! Saya siap membantu kamu mengeksplorasi data Lampung. Ada yang ingin dibahas?"
+        );
+      }
+
+      const kasusC = routeUserQuery("Selamat malam");
+      expect(kasusC.status).toBe("greeting");
+      if (kasusC.status === "greeting") {
+        const resp = narrateRouteBoundary(kasusC);
+        expect(resp.summary).toBe(
+          "Selamat malam! Silakan tanyakan apa pun seputar data Lampung Insight."
+        );
+      }
+
+      const kasusD = routeUserQuery("Halo, saya mau tahu kemiskinan di Lampung.");
+      expect(kasusD.status).toBe("routed");
+
+      const kasusLookup = routeUserQuery("Halo, berapa kemiskinan Bandar Lampung tahun 2025?");
+      expect(kasusLookup.status).toBe("routed");
+      if (kasusLookup.status === "routed") {
+        expect(kasusLookup.analysisType).toBe("exact_metric");
+      }
+    });
+
+    it("refuses mixed domain + out-of-scope queries fail-closed (M-01)", () => {
+      const mixedCases = [
+        "Berapa kemiskinan Bandar Lampung 2025 dan siapa presiden Indonesia sekarang?",
+        "Selain RLS Lampung, berapa harga emas hari ini?",
+        "Buatkan puisi cinta tentang kemiskinan Lampung Utara.",
+        "Buatkan cerpen tentang pendidikan Lampung.",
+        "Berapa UHH Lampung dan berapa harga Bitcoin hari ini?",
+      ];
+      for (const q of mixedCases) {
+        const res = routeUserQuery(q);
+        expect(res.status, `Mixed query: ${q}`).toBe("out_of_scope");
+      }
+    });
+
+    it("prioritizes methodology guide without breaking quantitative data queries (M-02)", () => {
+      const methQueries = [
+        { q: "Jelaskan metodologi penghitungan kemiskinan.", topic: "indicator_methodology" },
+        { q: "Bagaimana BPS menghitung tingkat kemiskinan?", topic: "indicator_methodology" },
+        { q: "Jelaskan metode pengukuran RLS.", topic: "indicator_methodology" },
+        { q: "Bagaimana UHH dihitung?", topic: "indicator_methodology" },
+        { q: "Apa metodologi indikator kemiskinan Lampung?", topic: "indicator_methodology" },
+        { q: "Apa metode Fisher–Jenks?", topic: "fisher_jenks" },
+        { q: "Apa arti tipologi pembangunan?", topic: "typology" },
+      ] as const;
+      for (const tc of methQueries) {
+        const res = routeUserQuery(tc.q);
+        expect(res.status, `Methodology: ${tc.q}`).toBe("methodology_guide");
+        if (res.status === "methodology_guide") {
+          expect(res.topic).toBe(tc.topic);
+          const resp = narrateRouteBoundary(res);
+          expect(resp.status).toBe("ok");
+          expect(resp.mode).toBe("deterministic_primary");
+        }
+      }
+
+      const dataExact = routeUserQuery("Berapa tingkat kemiskinan Mesuji tahun 2025?");
+      expect(dataExact.status).toBe("routed");
+      if (dataExact.status === "routed") expect(dataExact.analysisType).toBe("exact_metric");
+
+      const dataRank = routeUserQuery("Kabupaten mana dengan kemiskinan tertinggi tahun 2025?");
+      expect(dataRank.status).toBe("routed");
+      if (dataRank.status === "routed") expect(dataRank.analysisType).toBe("ranking_profile");
+
+      const dataTrendCmp = routeUserQuery("Bandingkan nilai RLS Lampung tahun 2021 dan 2025.");
+      expect(dataTrendCmp.status).toBe("routed");
+      if (dataTrendCmp.status === "routed") expect(dataTrendCmp.analysisType).toBe("regional_trend");
+    });
+
+    it("tailors multi-indicator methodology answers strictly to requested indicators (LOW-03)", () => {
+      // 1 indicator
+      const single = routeUserQuery("Jelaskan metodologi RLS.");
+      expect(single.status).toBe("methodology_guide");
+      if (single.status === "methodology_guide") {
+        expect(single.topic).toBe("indicator_methodology");
+        expect(single.indicatorIds).toEqual(["rls"]);
+        const resp = narrateRouteBoundary(single);
+        expect(resp.summary).toContain("var_id=243");
+        expect(resp.summary).not.toContain("Kemiskinan");
+        expect(resp.summary).not.toContain("UHH");
+      }
+
+      // 2 indicators: RLS & UHH -> must NOT leak Kemiskinan
+      const rlsUhh = routeUserQuery("Bagaimana metodologi RLS dan UHH?");
+      expect(rlsUhh.status).toBe("methodology_guide");
+      if (rlsUhh.status === "methodology_guide") {
+        expect(rlsUhh.topic).toBe("indicator_methodology");
+        expect(rlsUhh.indicatorIds).toEqual(["rls", "uhh"]);
+        const resp = narrateRouteBoundary(rlsUhh);
+        const fullText = [
+          resp.summary,
+          ...resp.keyFindings.map((f) => `${f.title} ${f.detail}`),
+          ...resp.followUpSuggestions,
+        ].join(" ");
+        expect(fullText).toContain("var_id=243");
+        expect(fullText).toContain("var_id=241");
+        expect(fullText).toContain("Tahun");
+        expect(fullText).not.toContain("var_id=36");
+        expect(fullText).not.toContain("Kemiskinan");
+      }
+
+      // 2 indicators: Kemiskinan & RLS -> must NOT leak UHH
+      const povRls = routeUserQuery("Jelaskan cara pengukuran kemiskinan dan RLS.");
+      expect(povRls.status).toBe("methodology_guide");
+      if (povRls.status === "methodology_guide") {
+        expect(povRls.topic).toBe("indicator_methodology");
+        expect(povRls.indicatorIds).toEqual(["kemiskinan", "rls"]);
+        const resp = narrateRouteBoundary(povRls);
+        const fullText = [
+          resp.summary,
+          ...resp.keyFindings.map((f) => `${f.title} ${f.detail}`),
+          ...resp.followUpSuggestions,
+        ].join(" ");
+        expect(fullText).toContain("var_id=36");
+        expect(fullText).toContain("var_id=243");
+        expect(fullText).not.toContain("var_id=241");
+        expect(fullText).not.toContain("UHH");
+      }
+
+      // 3 indicators
+      const allThree = routeUserQuery("Jelaskan metodologi kemiskinan, RLS, dan UHH.");
+      expect(allThree.status).toBe("methodology_guide");
+      if (allThree.status === "methodology_guide") {
+        expect(allThree.topic).toBe("indicator_methodology");
+        expect(allThree.indicatorIds).toEqual(["kemiskinan", "rls", "uhh"]);
+        const resp = narrateRouteBoundary(allThree);
+        expect(resp.summary).toContain("var_id=36");
+        expect(resp.summary).toContain("var_id=243");
+        expect(resp.summary).toContain("var_id=241");
+      }
+
+      // General methodology without naming specific indicators
+      const general = routeUserQuery("Bagaimana metodologi dan validasi data Lampung Insight?");
+      expect(general.status).toBe("methodology_guide");
+      if (general.status === "methodology_guide") {
+        expect(general.topic).toBe("general_methodology");
+        const resp = narrateRouteBoundary(general);
+        expect(resp.status).toBe("ok");
+        expect(resp.mode).toBe("deterministic_primary");
+      }
+    });
+
+    it("handles conceptual non-causality and provincial two-indicator comparisons cleanly (L-01)", () => {
+      const nonCausal = routeUserQuery(
+        "Mengapa hubungan dua indikator tidak otomatis membuktikan sebab-akibat?"
+      );
+      expect(nonCausal.status).toBe("methodology_guide");
+      if (nonCausal.status === "methodology_guide") {
+        expect(nonCausal.topic).toBe("causality");
+        const resp = narrateRouteBoundary(nonCausal);
+        expect(resp.summary).toContain("tidak membuktikan hubungan sebab-akibat");
+      }
+
+      const indCmp = routeUserQuery("Bandingkan kemiskinan dan RLS di Lampung.");
+      expect(indCmp.status).toBe("routed");
+      if (indCmp.status === "routed") {
+        expect(indCmp.analysisType).toBe("relationship_analysis");
+      }
+
+      const rel = routeUserQuery("Bagaimana hubungan kemiskinan dan pendidikan di Lampung?");
+      expect(rel.status).toBe("routed");
+      if (rel.status === "routed") {
+        expect(rel.analysisType).toBe("relationship_analysis");
       }
     });
   });
@@ -301,7 +494,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
         expect(oosResp.mode).toBe("scope_refusal");
       }
 
-      const clarRoute = routeUserQuery("Halo");
+      const clarRoute = routeUserQuery("Data Metro tahun 2025");
       expect(clarRoute.status).toBe("clarification_required");
       if (clarRoute.status === "clarification_required") {
         const clarResp = narrateRouteBoundary(clarRoute);

@@ -523,7 +523,8 @@ export type OutOfScopeReason =
   | "unknown_region"
   | "forecast_or_prediction"
   | "prohibited_series_substitution"
-  | "unsupported_relationship_pair";
+  | "unsupported_relationship_pair"
+  | "out_of_domain_topic";
 
 export type ClarificationReason =
   | "empty_query"
@@ -559,10 +560,31 @@ export interface ClarificationRouteResult {
   readonly clarifyingQuestions: readonly string[];
 }
 
+export interface GreetingRouteResult {
+  readonly status: "greeting";
+  readonly greetingKind: "general" | "how_are_you" | "time_of_day" | "salam" | "thanks";
+  readonly greetingLead: string;
+  readonly timeOfDayLabel?: "pagi" | "siang" | "sore" | "malam";
+}
+
+export interface MethodologyGuideRouteResult {
+  readonly status: "methodology_guide";
+  readonly topic:
+    | "fisher_jenks"
+    | "general_methodology"
+    | "typology"
+    | "indicator_methodology"
+    | "causality";
+  readonly indicatorId?: IndicatorId;
+  readonly indicatorIds?: readonly IndicatorId[];
+}
+
 export type IntentRouteResult =
   | RoutedIntentResult
   | OutOfScopeRouteResult
-  | ClarificationRouteResult;
+  | ClarificationRouteResult
+  | GreetingRouteResult
+  | MethodologyGuideRouteResult;
 
 /* ==========================================================================
  * Narrator & Structured Numeric Verifier Contracts

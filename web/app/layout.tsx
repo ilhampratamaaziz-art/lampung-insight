@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import "@/app/globals.css";
 import {
   BackToTopButton,
+  OpeningWelcomeOverlay,
   SiteFooter,
   SiteHeader,
   SkipLink,
@@ -59,14 +60,23 @@ interface RootLayoutProps {
   readonly children: ReactNode;
 }
 
+const WELCOME_PREPAINT_SCRIPT = `(function(){try{var s=/(?:^|;\\s*)li_welcome_seen=1/.test(document.cookie)||sessionStorage.getItem('li_welcome_seen')==='1';var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!s&&!r){document.documentElement.dataset.liWelcome='active';document.cookie='li_welcome_seen=1; Path=/; SameSite=Lax';try{sessionStorage.setItem('li_welcome_seen','1');}catch(e){}}}catch(e){}})();`;
+
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html
       lang="id"
       data-scroll-behavior="smooth"
       className={`${plusJakartaSans.variable} ${inter.variable}`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: WELCOME_PREPAINT_SCRIPT }}
+        />
+      </head>
       <body className="flex min-h-screen flex-col bg-li-canvas font-sans text-li-text antialiased">
+        <OpeningWelcomeOverlay />
         <SkipLink />
         <SiteHeader />
         <main

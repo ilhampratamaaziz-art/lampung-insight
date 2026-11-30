@@ -270,7 +270,7 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       expect(fetchSpy).not.toHaveBeenCalled();
 
       const clarRes = await handleAiRequest(
-        makePostRequest({ message: "Halo" }),
+        makePostRequest({ message: "Data Metro tahun 2025" }),
         env,
         { fetchImpl: fetchSpy }
       );
@@ -278,6 +278,80 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       const clarBody = (await clarRes.json()) as AiVerifiedResponse;
       expect(clarBody.status).toBe("clarification_required");
       expect(fetchSpy).not.toHaveBeenCalled();
+
+      const greetRes = await handleAiRequest(
+        makePostRequest({ message: "Halo" }),
+        env,
+        { fetchImpl: fetchSpy }
+      );
+      expect(greetRes.status).toBe(200);
+      const greetBody = (await greetRes.json()) as AiVerifiedResponse;
+      expect(greetBody.status).toBe("ok");
+      expect(greetBody.mode).toBe("deterministic_primary");
+      expect(greetBody.summary).toContain("Halo!");
+      expect(fetchSpy).not.toHaveBeenCalled();
+
+      const nonDomainRes = await handleAiRequest(
+        makePostRequest({ message: "Siapa presiden Indonesia sekarang?" }),
+        env,
+        { fetchImpl: fetchSpy }
+      );
+      expect(nonDomainRes.status).toBe(200);
+      const nonDomainBody = (await nonDomainRes.json()) as AiVerifiedResponse;
+      expect(nonDomainBody.status).toBe("out_of_scope");
+      expect(nonDomainBody.mode).toBe("scope_refusal");
+      expect(nonDomainBody.summary).toContain("Lampung Insight");
+      expect(fetchSpy).not.toHaveBeenCalled();
+
+      const morningRes = await handleAiRequest(
+        makePostRequest({ message: "Selamat pagi" }),
+        env,
+        { fetchImpl: fetchSpy }
+      );
+      expect(morningRes.status).toBe(200);
+      const morningBody = (await morningRes.json()) as AiVerifiedResponse;
+      expect(morningBody.status).toBe("ok");
+      expect(morningBody.summary).toContain("Selamat pagi!");
+
+      const unempRes = await handleAiRequest(
+        makePostRequest({ message: "Berikan data pengangguran Lampung tahun 2025." }),
+        env,
+        { fetchImpl: fetchSpy }
+      );
+      expect(unempRes.status).toBe(200);
+      const unempBody = (await unempRes.json()) as AiVerifiedResponse;
+      expect(unempBody.status).toBe("out_of_scope");
+
+      const apbdRes = await handleAiRequest(
+        makePostRequest({ message: "Berapa anggaran APBD pendidikan untuk Mesuji tahun 2025?" }),
+        env,
+        { fetchImpl: fetchSpy }
+      );
+      expect(apbdRes.status).toBe(200);
+      const apbdBody = (await apbdRes.json()) as AiVerifiedResponse;
+      expect(apbdBody.status).toBe("out_of_scope");
+      expect(fetchSpy).not.toHaveBeenCalled();
+
+      const greetedLookupRes = await handleAiRequest(
+        makePostRequest({ message: "Halo, berapa kemiskinan Bandar Lampung tahun 2025?" }),
+        {},
+        { fetchImpl: fetchSpy }
+      );
+      expect(greetedLookupRes.status).toBe(200);
+      const greetedLookupBody = (await greetedLookupRes.json()) as AiVerifiedResponse;
+      expect(greetedLookupBody.status).toBe("ok");
+      expect(greetedLookupBody.summary).toContain("6,95%");
+      expect(greetedLookupBody.evidence.length).toBeGreaterThan(0);
+
+      const rlsProvinceRes = await handleAiRequest(
+        makePostRequest({ message: "Berapa RLS Lampung tahun 2025?" }),
+        {},
+        { fetchImpl: fetchSpy }
+      );
+      expect(rlsProvinceRes.status).toBe(200);
+      const rlsProvinceBody = (await rlsProvinceRes.json()) as AiVerifiedResponse;
+      expect(rlsProvinceBody.status).toBe("ok");
+      expect(rlsProvinceBody.evidence.length).toBeGreaterThan(0);
     });
 
     it("falls back cleanly to Phase 2A deterministic narrator when no API keys are configured", async () => {

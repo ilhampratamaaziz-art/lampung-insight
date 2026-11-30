@@ -11,6 +11,8 @@
  * - Explicitly frames recommendations as suggested areas of further investigation with required external data.
  */
 
+import { INDICATOR_DEFINITIONS } from "@/lib/data/constants";
+import { APPROVED_EDA_REFERENCE } from "@/config/approved-eda.config";
 import { formatIdNumber, formatIndicatorValue } from "@/lib/data/formatters";
 import { buildProvenanceMetadata } from "@/lib/ai/statistical-engine";
 import type {
@@ -20,6 +22,8 @@ import type {
   ClarificationRouteResult,
   EvidenceRecommendationsResult,
   ExactMetricResult,
+  GreetingRouteResult,
+  MethodologyGuideRouteResult,
   OutOfScopeRouteResult,
   RankingProfileResult,
   RegionalComparisonResult,
@@ -836,12 +840,218 @@ export function narrateAnalysisBundle(
 }
 
 /**
- * Generates a structured Indonesian response for `out_of_scope` or
- * `clarification_required` route outcomes without invoking any statistical computation or LLM.
+ * Generates a structured Indonesian response for non-routed outcomes (`greeting`,
+ * `methodology_guide`, `out_of_scope`, or `clarification_required`) without invoking
+ * any upstream LLM call.
  */
 export function narrateRouteBoundary(
-  route: OutOfScopeRouteResult | ClarificationRouteResult
+  route:
+    | OutOfScopeRouteResult
+    | ClarificationRouteResult
+    | GreetingRouteResult
+    | MethodologyGuideRouteResult
 ): AiVerifiedResponse {
+  if (route.status === "greeting") {
+    let summary: string;
+    if (route.greetingKind === "time_of_day") {
+      summary = `${route.greetingLead}! Silakan tanyakan apa pun seputar data Lampung Insight.`;
+    } else if (route.greetingKind === "how_are_you") {
+      summary = `${route.greetingLead}! Saya siap membantu kamu mengeksplorasi data Lampung. Ada yang ingin dibahas?`;
+    } else if (route.greetingKind === "salam") {
+      summary =
+        "Waalaikumsalam! Saya siap membantu kamu menelusuri data kemiskinan, pendidikan (RLS), dan kesehatan (UHH) Provinsi Lampung periode 2021–2025.";
+    } else if (route.greetingKind === "thanks") {
+      summary =
+        "Sama-sama! Jika masih ada indikator atau perbandingan kabupaten/kota Lampung yang ingin ditelusuri, silakan tanyakan kembali.";
+    } else {
+      summary =
+        "Halo! Ada yang ingin kamu ketahui tentang data dan kondisi pembangunan Provinsi Lampung?";
+    }
+
+    return Object.freeze({
+      status: "ok" as const,
+      capability: "data_assistant" as const,
+      mode: "deterministic_primary" as const,
+      summary,
+      keyFindings: Object.freeze([]),
+      evidence: Object.freeze([]),
+      provenance: buildProvenanceMetadata(),
+      followUpSuggestions: Object.freeze([
+        "Berapa tingkat kemiskinan Kota Bandar Lampung tahun 2025?",
+        "Bagaimana tren Rata-rata Lama Sekolah (RLS) Lampung 2021–2025?",
+        "Bandingkan kondisi Mesuji dan Lampung Utara tahun 2025.",
+      ]),
+    });
+  }
+
+  if (route.status === "methodology_guide") {
+    if (route.topic === "indicator_methodology") {
+      const requestedIds =
+        route.indicatorIds && route.indicatorIds.length > 0
+          ? route.indicatorIds
+          : route.indicatorId
+            ? [route.indicatorId]
+            : [];
+
+      if (requestedIds.length === 1) {
+        const def = INDICATOR_DEFINITIONS[requestedIds[0]!];
+        return Object.freeze({
+          status: "ok" as const,
+          capability: "data_assistant" as const,
+          mode: "deterministic_primary" as const,
+          summary: `Indikator ${def.officialName} (BPS Domain ${def.bpsDomainId}, var_id=${def.bpsVariableId}, satuan ${def.displayUnit}) menggunakan seri resmi: ${def.methodology}`,
+          keyFindings: Object.freeze([
+            {
+              title: `Metodologi & Periode Referensi (${def.shortLabel})`,
+              detail: `Periode referensi: ${def.referencePeriod}. Arah interpretasi: ${def.preferredDirection === "lower" ? "nilai lebih rendah menunjukkan capaian lebih baik" : "nilai lebih tinggi menunjukkan capaian lebih baik"}. ${APPROVED_EDA_REFERENCE.simpleMeanNotice}`,
+              classification: "scope_boundary" as const,
+            },
+            {
+              title: "Seri yang Dilarang Dicampur & Batasan",
+              detail: `Demi konsistensi seri 2021–2025, dataset melarang pencampuran dengan: ${def.prohibitedSubstitutions.join(", ")}. Lampung Insight menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
+              classification: "scope_boundary" as const,
+            },
+          ]),
+          evidence: Object.freeze([]),
+          provenance: buildProvenanceMetadata(),
+          followUpSuggestions: Object.freeze([
+            `Berapa ${def.shortLabel} tertinggi dan terendah pada tahun 2025?`,
+            `Bagaimana tren ${def.shortLabel} rata-rata 15 kabupaten/kota periode 2021–2025?`,
+          ]),
+        });
+      }
+
+      if (requestedIds.length >= 2) {
+        const defs = requestedIds.map((id) => INDICATOR_DEFINITIONS[id]);
+        const labels = defs.map(
+          (d) => `${d.officialName} (BPS Domain ${d.bpsDomainId}, var_id=${d.bpsVariableId}, satuan ${d.displayUnit})`
+        );
+        const joinedLabels =
+          labels.length === 2
+            ? `${labels[0]} dan ${labels[1]}`
+            : `${labels.slice(0, -1).join(", ")}, serta ${labels[labels.length - 1]!}`;
+        const seriesNotes = defs.map((d) => `${d.shortLabel}: ${d.methodology}`);
+        return Object.freeze({
+          status: "ok" as const,
+          capability: "data_assistant" as const,
+          mode: "deterministic_primary" as const,
+          summary: `Lampung Insight menggunakan seri resmi BPS untuk ${joinedLabels} — ${seriesNotes.join(" ")}`,
+          keyFindings: Object.freeze([
+            ...defs.map((def) => ({
+              title: `Metodologi & Batasan — ${def.shortLabel}`,
+              detail: `Periode referensi: ${def.referencePeriod}; satuan: ${def.displayUnit} (BPS Domain ${def.bpsDomainId}, var_id=${def.bpsVariableId}). Arah interpretasi: ${def.preferredDirection === "lower" ? "nilai lebih rendah lebih baik" : "nilai lebih tinggi lebih baik"}. Seri terlarang dicampur: ${def.prohibitedSubstitutions.join(", ")}.`,
+              classification: "scope_boundary" as const,
+            })),
+            {
+              title: "Konvensi Agregat & Ruang Lingkup",
+              detail: `${APPROVED_EDA_REFERENCE.simpleMeanNotice} Lampung Insight menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
+              classification: "scope_boundary" as const,
+            },
+          ]),
+          evidence: Object.freeze([]),
+          provenance: buildProvenanceMetadata(),
+          followUpSuggestions: Object.freeze([
+            `Bandingkan ${defs[0]!.shortLabel} dan ${defs[1]!.shortLabel} di Provinsi Lampung.`,
+            `Bagaimana tren ${defs[0]!.shortLabel} rata-rata 15 kabupaten/kota periode 2021–2025?`,
+          ]),
+        });
+      }
+    }
+
+    if (route.topic === "typology") {
+      return Object.freeze({
+        status: "ok" as const,
+        capability: "data_assistant" as const,
+        mode: "deterministic_primary" as const,
+        summary:
+          "Tipologi pembangunan 2025 adalah pengelompokan indikatif berbasis batas nilai tengah (median) 15 kabupaten/kota pada masing-masing indikator (Kemiskinan > 9,59%, RLS < 8,17 tahun, UHH < 74,54 tahun), bukan indeks komposit dan bukan penetapan kebijakan resmi.",
+        keyFindings: Object.freeze([
+          {
+            title: "Aturan Klasifikasi Tipologi Median 2025",
+            detail:
+              "Setiap wilayah dihitung jumlah dimensinya yang berada pada sisi tantangan relatif terhadap median 2025 (0, 1, 2, atau 3 dimensi). Batas ketat '>' / '<' berarti wilayah tepat di median (misalnya Lampung Tengah pada Kemiskinan & RLS, Lampung Timur pada UHH) tidak masuk kelompok tantangan pada dimensi tersebut.",
+            classification: "scope_boundary" as const,
+          },
+          {
+            title: "Kegunaan & Batas Interpretasi",
+            detail:
+              "Tipologi membantu memetakan wilayah dengan tantangan serempak (Pesawaran & Tanggamus pada ketiga dimensi 2025), namun tetap bersifat deskriptif dan sensitif terhadap kedekatan nilai dengan median.",
+            classification: "scope_boundary" as const,
+          },
+        ]),
+        evidence: Object.freeze([]),
+        provenance: buildProvenanceMetadata(),
+        followUpSuggestions: Object.freeze([
+          "Apa rekomendasi prioritas lintas dimensi untuk Pesawaran dan Tanggamus?",
+          "Tampilkan peringkat Kemiskinan 15 kabupaten/kota tahun 2025.",
+        ]),
+      });
+    }
+
+    if (route.topic === "causality") {
+      return Object.freeze({
+        status: "ok" as const,
+        capability: "relationship_analysis" as const,
+        mode: "deterministic_primary" as const,
+        summary: `${APPROVED_EDA_REFERENCE.causationDisclaimer} Hubungan statistik deskriptif (Pearson maupun Spearman) hanya mengukur arah dan kekuatan keterkaitan antarvariabel pada data agregat 2021–2025.`,
+        keyFindings: Object.freeze([
+          {
+            title: "Mengapa Korelasi Tidak Membuktikan Kausalitas",
+            detail:
+              "Data observasional agregat kabupaten/kota tidak mengendalikan faktor pengganggu eksternal (seperti struktur ekonomi daerah, kondisi geografis kota vs kabupaten, maupun akses fasilitas), serta memiliki risiko pembalikan arah korelasi akibat klaster ekstrem (terbukti pada uji sensitivitas IQR Kemiskinan–RLS).",
+            classification: "scope_boundary" as const,
+          },
+          {
+            title: "Keterbatasan Ukuran Sampel & p-value Nominal",
+            detail: APPROVED_EDA_REFERENCE.pValueLimitation,
+            classification: "scope_boundary" as const,
+          },
+        ]),
+        evidence: Object.freeze([]),
+        provenance: buildProvenanceMetadata(),
+        followUpSuggestions: Object.freeze([
+          "Analisis hubungan Kemiskinan dan RLS beserta uji sensitivitas IQR.",
+          "Analisis hubungan Kemiskinan dan UHH periode 2021–2025.",
+        ]),
+      });
+    }
+
+    const isFisherJenks = route.topic === "fisher_jenks";
+    const summary = isFisherJenks
+      ? "Peta interaktif Lampung Insight menggunakan klasifikasi Fisher–Jenks 5 kelas (optimal natural breaks) atas batas resmi BPS Wilkerstat 2025 Periode 1 untuk 15 kabupaten/kota."
+      : "Lampung Insight mengolah 225 observasi resmi BPS Provinsi Lampung (15 kabupaten/kota × 5 tahun 2021–2025 × 3 indikator: Kemiskinan Seri Maret var_id=36, RLS Metode Baru var_id=243, dan UHH LF SP2020 var_id=241) dengan validasi 8 gerbang pra-build.";
+
+    return Object.freeze({
+      status: "ok" as const,
+      capability: "data_assistant" as const,
+      mode: "deterministic_primary" as const,
+      summary,
+      keyFindings: Object.freeze([
+        {
+          title: isFisherJenks
+            ? "Klasifikasi Spasial Fisher–Jenks 5 Kelas"
+            : "Integritas Dataset & Seri Resmi BPS",
+          detail: isFisherJenks
+            ? "Klasifikasi membagi 15 kabupaten/kota ke dalam 5 kelas (K1–K5) dengan meminimalkan varians dalam kelas dan menguji Goodness of Variance Fit (GVF: Kemiskinan 0,9815; RLS 0,9932; UHH 0,9753). Geometri peta mengacu pada batas pemetaan statistik BPS Wilkerstat 2025 Periode 1 (bukan penetapan batas hukum/administrasi daerah)."
+            : "Seluruh seri dijaga konsistensinya tanpa mencampur Kemiskinan September, RLS metode lama (var_id=44), HLS, maupun UHH SP2010 (var_id=43). Rata-rata tahunan memakai rata-rata aritmetika sederhana 15 kabupaten/kota (bukan agregat provinsi berbobot penduduk).",
+          classification: "scope_boundary" as const,
+        },
+        {
+          title: "Analisis Statistik Turunan & Batasan",
+          detail:
+            "Analisis ketimpangan memakai Gap Maks–Min dan Koefisien Variasi (CV), konvergensi & korelasi menggunakan Pearson dan Spearman eksak (fractional midranks) beserta uji sensitivitas IQR, serta tipologi 2025 memakai ambang median per dimensi. Seluruhnya bersifat deskriptif dan tidak membuktikan sebab-akibat.",
+          classification: "scope_boundary" as const,
+        },
+      ]),
+      evidence: Object.freeze([]),
+      provenance: buildProvenanceMetadata(),
+      followUpSuggestions: Object.freeze([
+        "Analisis hubungan Kemiskinan dan RLS beserta uji sensitivitas IQR.",
+        "Apa insight utama dan rekomendasi prioritas di Lampung?",
+      ]),
+    });
+  }
+
   if (route.status === "out_of_scope") {
     return Object.freeze({
       status: "out_of_scope" as const,
