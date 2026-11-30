@@ -10,6 +10,8 @@ export interface PageIntroHeroPhoto {
   readonly src: string;
   readonly alt: string;
   readonly objectPosition?: string;
+  readonly tabletObjectPosition?: string;
+  readonly mobileObjectPosition?: string;
 }
 
 export interface PageIntroHeroArtwork {
@@ -18,6 +20,8 @@ export interface PageIntroHeroArtwork {
   /** "backdrop" for compact wide right-bleed hero (Peta Interaktif); "split" for 50/50 editorial showcase (Analisis Data, Metodologi). */
   readonly layout?: "backdrop" | "split";
   readonly objectPosition?: string;
+  readonly tabletObjectPosition?: string;
+  readonly mobileObjectPosition?: string;
 }
 
 export interface PageIntroCtaLink {
@@ -103,11 +107,38 @@ export function PageIntro({
           <div className="absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-[#F5F8FC]/75 to-transparent" />
         </div>
 
+        {/* Mobile & Tablet Unified Atmospheric Sector Photograph Backdrop */}
         <div
-          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-7 md:px-6 md:py-10 lg:px-8 lg:py-12`}
+          aria-hidden="true"
+          className="li-hero-backdrop pointer-events-none absolute inset-0 lg:hidden"
+        >
+          <Image
+            src={heroPhoto.src}
+            alt=""
+            width={1080}
+            height={608}
+            priority
+            className={cn(
+              "h-full w-full object-cover",
+              heroPhoto.mobileObjectPosition ?? heroPhoto.objectPosition ?? "object-center",
+              heroPhoto.tabletObjectPosition ?? "md:object-center"
+            )}
+          />
+          {/* Mobile: legible directional mist keeping upper-right subject silhouette present */}
+          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC]/95 via-[#F5F8FC]/80 via-52% to-[#F5F8FC]/14 md:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/75 to-transparent md:hidden" />
+          {/* Tablet (md): luminous editorial right-bleed feather */}
+          <div className="hidden md:block md:absolute md:inset-0 md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/90 md:via-52% md:to-[#F5F8FC]/16" />
+          <div className="hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-20 md:bg-linear-to-t md:from-[#F5F8FC] md:via-[#F5F8FC]/70 md:to-transparent" />
+        </div>
+
+        <span className="sr-only">{heroPhoto.alt}</span>
+
+        <div
+          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-8 md:px-6 md:py-10 lg:px-8 lg:py-12`}
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-6">
+            <div className="md:max-w-[64%] lg:col-span-6 lg:max-w-none">
               {breadcrumb && breadcrumb.length > 0 && (
                 <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-3" />
               )}
@@ -148,23 +179,6 @@ export function PageIntro({
                 {actions}
               </div>
             </div>
-
-            {/* Mobile & Tablet Clean Framed Sector Photograph */}
-            <div className="li-hero-media lg:hidden">
-              <div className="overflow-hidden rounded-2xl border border-li-border bg-li-surface shadow-li-2">
-                <Image
-                  src={heroPhoto.src}
-                  alt={heroPhoto.alt}
-                  width={1080}
-                  height={608}
-                  priority
-                  className={cn(
-                    "aspect-video w-full object-cover",
-                    heroPhoto.objectPosition ?? "object-center"
-                  )}
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
@@ -177,14 +191,15 @@ export function PageIntro({
     if (heroArtwork.layout === "backdrop" || compact) {
       return (
         <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-          {/* Desktop Full-Bleed Right-Side 3D Geographical Illustration (Uncropped & Seamlessly Blended) */}
+          {/* Desktop Full-Bleed Right-Side 3D Geographical Illustration */}
           <div
+            aria-hidden="true"
             className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] items-center justify-end pr-4 lg:flex xl:w-[58%] xl:pr-8"
           >
             <div className="li-hero-art-blend relative h-full w-full max-w-[660px]">
               <Image
                 src={heroArtwork.src}
-                alt={heroArtwork.alt}
+                alt=""
                 width={1280}
                 height={720}
                 priority
@@ -196,11 +211,37 @@ export function PageIntro({
             </div>
           </div>
 
+          {/* Mobile & Tablet Unified 3D Map Backdrop (keeps interactive map high on mobile too) */}
           <div
-            className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-4 md:px-6 md:py-5 lg:px-8 lg:py-6`}
+            aria-hidden="true"
+            className="li-hero-backdrop pointer-events-none absolute inset-0 lg:hidden"
+          >
+            <div className="li-hero-art-blend relative h-full w-full">
+              <Image
+                src={heroArtwork.src}
+                alt=""
+                width={1280}
+                height={720}
+                priority
+                className={cn(
+                  "h-full w-full object-cover md:object-contain",
+                  heroArtwork.mobileObjectPosition ?? "object-[76%_35%]",
+                  heroArtwork.tabletObjectPosition ?? "md:object-right"
+                )}
+              />
+            </div>
+            <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC]/95 via-[#F5F8FC]/80 via-52% to-[#F5F8FC]/14 md:hidden" />
+            <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/72 to-transparent md:hidden" />
+            <div className="hidden md:block md:absolute md:inset-0 md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/88 md:via-50% md:to-[#F5F8FC]/16" />
+          </div>
+
+          <span className="sr-only">{heroArtwork.alt}</span>
+
+          <div
+            className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-6 md:px-6 md:py-6 lg:px-8 lg:py-6`}
           >
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
-              <div className="lg:col-span-6 xl:col-span-6">
+              <div className="md:max-w-[64%] lg:col-span-6 lg:max-w-none xl:col-span-6">
                 {breadcrumb && breadcrumb.length > 0 && (
                   <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-2" />
                 )}
@@ -240,34 +281,45 @@ export function PageIntro({
                   </div>
                 )}
               </div>
-
-              {/* Tablet & Mobile Seamless Compact 3D Geographical Banner */}
-              <div className="li-hero-media lg:hidden">
-                <div className="li-hero-art-blend relative mx-auto max-w-xl overflow-hidden rounded-2xl">
-                  <Image
-                    src={heroArtwork.src}
-                    alt={heroArtwork.alt}
-                    width={1280}
-                    height={720}
-                    priority
-                    className="h-44 w-full object-contain object-center sm:h-56"
-                  />
-                </div>
-              </div>
             </div>
           </div>
         </section>
       );
     }
 
-    // 2B. Expansive 50/50 Split Soft-3D Editorial Showcase (Analisis Data, Metodologi)
+    // 2B. Expansive 50/50 Split Soft-3D Editorial Showcase on Desktop + Unified Atmospheric Backdrop on Mobile/Tablet (Analisis Data, Metodologi)
     return (
       <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
+        {/* Mobile & Tablet Unified Atmospheric 3D Artwork Backdrop */}
         <div
-          className={`mx-auto w-full ${containerWidth} px-4 py-7 md:px-6 md:py-10 lg:px-8 lg:py-12`}
+          aria-hidden="true"
+          className="li-hero-backdrop pointer-events-none absolute inset-0 lg:hidden"
+        >
+          <div className="li-hero-art-blend relative h-full w-full">
+            <Image
+              src={heroArtwork.src}
+              alt=""
+              width={1200}
+              height={675}
+              priority
+              className={cn(
+                "h-full w-full object-cover",
+                heroArtwork.mobileObjectPosition ?? "object-[68%_28%]",
+                heroArtwork.tabletObjectPosition ?? "md:object-right"
+              )}
+            />
+          </div>
+          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC]/96 via-[#F5F8FC]/82 via-54% to-[#F5F8FC]/18 md:hidden" />
+          <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/78 to-transparent md:hidden" />
+          <div className="hidden md:block md:absolute md:inset-0 md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/90 md:via-52% md:to-[#F5F8FC]/18" />
+          <div className="hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-20 md:bg-linear-to-t md:from-[#F5F8FC] md:via-[#F5F8FC]/70 md:to-transparent" />
+        </div>
+
+        <div
+          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-8 md:px-6 md:py-10 lg:px-8 lg:py-12`}
         >
           <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6">
+            <div className="md:max-w-[64%] lg:col-span-6 lg:max-w-none">
               {breadcrumb && breadcrumb.length > 0 && (
                 <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-3" />
               )}
@@ -290,7 +342,7 @@ export function PageIntro({
                 {title}
               </h1>
 
-              <p className="li-hero-desc mt-3.5 max-w-xl li-body-lg text-li-secondary">
+              <p className="li-hero-desc mt-3.5 max-w-xl li-body-lg text-li-text lg:text-li-secondary">
                 {description}
               </p>
 
@@ -309,7 +361,8 @@ export function PageIntro({
               </div>
             </div>
 
-            <div className="li-hero-media lg:col-span-6">
+            {/* Desktop 50/50 Soft-3D Showcase */}
+            <div className="li-hero-media hidden lg:block lg:col-span-6">
               <div className="li-hero-art-blend relative overflow-hidden rounded-3xl">
                 <Image
                   src={heroArtwork.src}

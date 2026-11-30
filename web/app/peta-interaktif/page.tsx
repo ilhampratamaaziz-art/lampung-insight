@@ -49,6 +49,7 @@ export default function PetaInteraktifPage() {
           alt: "Ilustrasi kartografi 3D isometrik peta Provinsi Lampung dengan batas wilayah kabupaten/kota, penanda lokasi, dan panel antarmuka pemetaan bernuansa biru-putih",
           layout: "backdrop",
           objectPosition: "object-right",
+          mobileObjectPosition: "object-[68%_32%]",
         }}
         actions={
           <Badge variant="primary">

@@ -5,40 +5,51 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LampungWelcomeCharacter } from "@/components/layout/LampungWelcomeCharacter";
 import { LampungWelcomeScene } from "@/components/layout/LampungWelcomeScene";
 
-const WELCOME_HOLD_MS = 3250;
 const WELCOME_EXIT_MS = 520;
 
 export const WELCOME_EXIT_EVENT = "li:welcome-exit";
 export const WELCOME_COMPLETE_EVENT = "li:welcome-complete";
 
 /**
- * Cinematic Opening Welcome experience coordinated with homepage entrance and
- * ScrollReveal animations.
+ * Interactive Cinematic Opening Welcome experience coordinated with homepage
+ * entrance and ScrollReveal animations.
  *
- * Visit lifecycle (controlled pre-paint in `<head>` via `layout.tsx`):
- * - Appears on genuine new visits (first entry, new tab, closed & reopened tab,
- *   or returning after leaving the site).
- * - Never replays on internal SPA navigation, same-origin link navigation,
- *   page refresh (`reload`), or browser back/forward (`back_forward` / BFCache).
- * - Immediately bypassed under `prefers-reduced-motion: reduce` or JS disabled.
- *
- * Entrance coordination:
- * - While `html[data-li-welcome="active"]`, hero entrance animations are held cleanly.
- * - On exit (`closeOverlay` via timeline end, skip button, or Escape), switches
- *   `data-li-welcome="exiting"` and dispatches `li:welcome-exit`, releasing the
- *   hero choreography and ScrollReveal automatically without requiring refresh.
+ * Lifecycle guarantees:
+ * - Never auto-dismisses on a timer; remains interactive with continuous
+ *   ambient & natural character motion until the visitor activates "Masuk ke Beranda"
+ *   (click, Enter/Space, or Escape).
+ * - Immediately bypassed when JS is disabled (CSS default `display: none`).
+ * - Respects `prefers-reduced-motion: reduce` by rendering a static welcome screen
+ *   with a working CTA button and zero waiting/transition lag.
+ * - Guards against double transitions via `exitingRef` & disabled button state.
+ * - On exit, switches `data-li-welcome="exiting"` and dispatches `li:welcome-exit`,
+ *   immediately starting homepage hero choreography and arming ScrollReveal.
  */
 export function OpeningWelcomeOverlay() {
   const [dismissed, setDismissed] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
   const exitingRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
 
   const closeOverlay = useCallback(() => {
     if (exitingRef.current) return;
     exitingRef.current = true;
+    setIsExiting(true);
 
     const root = document.documentElement;
     if (!root.dataset.liWelcome) {
+      setDismissed(true);
+      window.dispatchEvent(new CustomEvent(WELCOME_EXIT_EVENT));
+      window.dispatchEvent(new CustomEvent(WELCOME_COMPLETE_EVENT));
+      return;
+    }
+
+    const reducedMotion =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reducedMotion) {
+      delete document.documentElement.dataset.liWelcome;
       setDismissed(true);
       window.dispatchEvent(new CustomEvent(WELCOME_EXIT_EVENT));
       window.dispatchEvent(new CustomEvent(WELCOME_COMPLETE_EVENT));
@@ -82,10 +93,7 @@ export function OpeningWelcomeOverlay() {
     };
     document.addEventListener("keydown", handleKeyDown);
 
-    const holdTimer = window.setTimeout(closeOverlay, WELCOME_HOLD_MS);
-
     return () => {
-      window.clearTimeout(holdTimer);
       if (exitTimerRef.current !== null) {
         window.clearTimeout(exitTimerRef.current);
       }
@@ -110,7 +118,7 @@ export function OpeningWelcomeOverlay() {
       {/* Layered Cinematic Lampung Environment */}
       <LampungWelcomeScene />
 
-      {/* Center Stage: Character + Brand + Title + Skip */}
+      {/* Center Stage: Character + Brand + Title + Enter CTA */}
       <div className="li-welcome-stage relative z-10 flex w-full max-w-lg flex-col items-center px-5 text-center sm:px-6">
         {/* Character Stage: Lampung Siger Woman Waving Naturally */}
         <div className="li-welcome-character w-52 sm:w-64 md:w-72">
@@ -118,7 +126,7 @@ export function OpeningWelcomeOverlay() {
         </div>
 
         {/* Official Lampung Insight Logo Badge */}
-        <div className="li-welcome-logo mt-1 flex items-center gap-2.5 rounded-full border border-white/80 bg-white/92 px-4 py-1.5 shadow-li-2 backdrop-blur-sm">
+        <div className="li-welcome-logo mt-1 flex items-center gap-2.5 rounded-full border border-white/80 bg-white/94 px-4 py-1.5 shadow-li-2 backdrop-blur-sm">
           <Image
             src="/images/lampung-insight-logo.png"
             alt="Logo Lampung Insight"
@@ -136,15 +144,16 @@ export function OpeningWelcomeOverlay() {
         <h2 className="li-welcome-title mt-3.5 font-heading text-2xl leading-tight font-extrabold tracking-tight text-li-navy text-balance sm:text-[1.85rem]">
           Selamat Datang di Lampung Insight
         </h2>
-        <p className="li-welcome-subtitle mt-1.5 max-w-md text-xs leading-relaxed font-medium text-li-navy/85 sm:text-sm">
+        <p className="li-welcome-subtitle mt-1.5 max-w-md text-xs leading-relaxed font-medium text-li-navy/90 sm:text-sm">
           Data untuk Memahami Lampung, Insight untuk Masa Depan.
         </p>
 
-        {/* Accessible Instant Skip Control (visible early so users never feel trapped) */}
+        {/* Primary Interactive Control to Enter Website */}
         <button
           type="button"
           onClick={closeOverlay}
-          className="li-welcome-skip mt-5 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-li-navy/15 bg-white/94 px-5 text-xs font-semibold text-li-navy shadow-li-2 backdrop-blur-sm transition-[background-color,border-color,transform] duration-150 hover:border-li-navy hover:bg-white active:scale-[0.98]"
+          disabled={isExiting}
+          className="li-welcome-skip mt-5 inline-flex min-h-12 cursor-pointer items-center gap-2.5 rounded-full border border-li-navy/15 bg-white px-6 text-sm font-semibold text-li-navy shadow-li-2 backdrop-blur-sm transition-[background-color,border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-li-navy hover:bg-li-soft-blue hover:shadow-li-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-navy active:scale-[0.975] disabled:cursor-default disabled:opacity-80"
         >
           <span>Masuk ke Beranda</span>
           <span aria-hidden="true">→</span>

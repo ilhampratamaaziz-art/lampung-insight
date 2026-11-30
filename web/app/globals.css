@@ -771,7 +771,7 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
     transparent 158deg,
     transparent 360deg
   );
-  animation: liWelcomeRaysDrift 3.8s ease-in-out both;
+  animation: liWelcomeRaysDrift 6.5s ease-in-out infinite alternate;
 }
 
 .li-welcome-landscape-svg {
@@ -792,12 +792,12 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   );
 }
 
-/* Layer 2-6: Landscape Depth & Ambient Motion (0.5 - 1.0s) */
+/* Layer 2-6: Landscape Depth (intro once) & Continuous Ambient Motion */
 .li-welcome-cloud-a {
-  animation: liWelcomeCloudDriftA 9s ease-in-out infinite alternate;
+  animation: liWelcomeCloudDriftA 11s ease-in-out infinite alternate;
 }
 .li-welcome-cloud-b {
-  animation: liWelcomeCloudDriftB 11s ease-in-out infinite alternate;
+  animation: liWelcomeCloudDriftB 14s ease-in-out infinite alternate;
 }
 
 .li-welcome-layer-mountains {
@@ -809,11 +809,11 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 }
 
 .li-welcome-water-a {
-  animation: liWelcomeWaterSwayA 3.4s ease-in-out infinite alternate;
+  animation: liWelcomeWaterSwayA 3.6s ease-in-out infinite alternate;
 }
 
 .li-welcome-water-b {
-  animation: liWelcomeWaterSwayB 4.1s ease-in-out infinite alternate;
+  animation: liWelcomeWaterSwayB 4.3s ease-in-out infinite alternate;
 }
 
 .li-welcome-layer-tapis {
@@ -836,68 +836,68 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   animation-iteration-count: infinite;
 }
 
-/* Character Entrance (1.0 - 1.5s) & Multi-Joint Natural Motion (1.5 - 2.9s) */
+/* Character Intro (once) & Continuous Natural Multi-Joint Loops */
 .li-welcome-character {
-  animation: liWelcomeCharEnter 640ms cubic-bezier(0.22, 0.85, 0.32, 1) 920ms both;
+  animation: liWelcomeCharEnter 640ms cubic-bezier(0.22, 0.85, 0.32, 1) 880ms both;
 }
 
 .li-welcome-body-sway {
   transform-box: view-box;
   transform-origin: 160px 320px;
-  animation: liWelcomeBodySway 1.6s ease-in-out 1380ms 2 both;
+  animation: liWelcomeBodySway 3.2s ease-in-out 1350ms infinite;
 }
 
 .li-welcome-head-group {
   transform-box: view-box;
   transform-origin: 160px 170px;
-  animation: liWelcomeHeadTilt 1.65s ease-in-out 1380ms 2 both;
+  animation: liWelcomeHeadTilt 3.8s ease-in-out 1400ms infinite;
 }
 
 .li-welcome-eyes-blink {
   transform-box: view-box;
   transform-origin: 160px 132px;
-  animation: liWelcomeEyesBlink 3.4s ease-in-out 0ms 1 both;
+  animation: liWelcomeEyesBlink 4.6s ease-in-out 1200ms infinite;
 }
 
 .li-welcome-wave-arm {
   transform-box: view-box;
   transform-origin: 202px 194px;
-  animation: liWelcomeWaveArm 0.78s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1420ms 2 both;
+  animation: liWelcomeWaveArm 3.2s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1380ms infinite;
 }
 
 .li-welcome-wave-forearm {
   transform-box: view-box;
   transform-origin: 248px 168px;
-  animation: liWelcomeWaveForearm 0.78s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1480ms 2 both;
+  animation: liWelcomeWaveForearm 3.2s cubic-bezier(0.42, 0.04, 0.58, 0.96) 1450ms infinite;
 }
 
 .li-welcome-wave-hand {
   transform-box: view-box;
   transform-origin: 274px 128px;
-  animation: liWelcomeWaveHand 0.78s ease-in-out 1540ms 2 both;
+  animation: liWelcomeWaveHand 3.2s ease-in-out 1510ms infinite;
 }
 
 .li-welcome-tapis-sway {
   transform-box: view-box;
   transform-origin: 130px 195px;
-  animation: liWelcomeTapisSway 1.6s ease-in-out 1420ms 2 both;
+  animation: liWelcomeTapisSway 3.4s ease-in-out 1420ms infinite;
 }
 
-/* Staggered Brand, Title, Subtitle (2.0 - 2.65s) & Early Accessible Skip */
+/* Staggered Brand, Title, Subtitle & Interactive CTA (intro plays once and stays visible) */
 .li-welcome-logo {
-  animation: liWelcomeRise 400ms var(--li-ease-out) 1900ms both;
+  animation: liWelcomeRise 420ms var(--li-ease-out) 1450ms both;
 }
 
 .li-welcome-title {
-  animation: liWelcomeRise 420ms var(--li-ease-out) 2060ms both;
+  animation: liWelcomeRise 460ms var(--li-ease-out) 1650ms both;
 }
 
 .li-welcome-subtitle {
-  animation: liWelcomeRise 400ms var(--li-ease-out) 2220ms both;
+  animation: liWelcomeRise 440ms var(--li-ease-out) 1850ms both;
 }
 
 .li-welcome-skip {
-  animation: liWelcomeRise 420ms var(--li-ease-out) 550ms both;
+  animation: liWelcomeRise 420ms var(--li-ease-out) 750ms both;
 }
 
 @keyframes liWelcomeOverlayIn {
@@ -932,16 +932,17 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 }
 
 @keyframes liWelcomeRaysDrift {
-  from {
-    opacity: 0;
-    transform: rotate(-4deg) scale(1.04);
+  0% {
+    opacity: 0.45;
+    transform: rotate(-3deg) scale(1.03);
   }
-  45% {
+  50% {
     opacity: 0.85;
+    transform: rotate(2deg) scale(1);
   }
-  to {
-    opacity: 0.65;
-    transform: rotate(3deg) scale(1);
+  100% {
+    opacity: 0.55;
+    transform: rotate(-2deg) scale(1.02);
   }
 }
 
@@ -1031,103 +1032,115 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 
 @keyframes liWelcomeBodySway {
   0%,
+  72%,
   100% {
     transform: rotate(0deg) translate3d(0, 0, 0);
   }
-  30% {
-    transform: rotate(-1.3deg) translate3d(-1px, -2px, 0);
+  18% {
+    transform: rotate(-1.2deg) translate3d(-1px, -2px, 0);
   }
-  65% {
-    transform: rotate(1.1deg) translate3d(1px, -1px, 0);
+  44% {
+    transform: rotate(1deg) translate3d(1px, -1px, 0);
   }
 }
 
 @keyframes liWelcomeHeadTilt {
   0%,
+  75%,
   100% {
     transform: rotate(0deg);
   }
-  28% {
-    transform: rotate(-3.2deg);
+  20% {
+    transform: rotate(-3deg);
   }
-  66% {
-    transform: rotate(2.1deg);
+  48% {
+    transform: rotate(2deg);
   }
 }
 
 @keyframes liWelcomeEyesBlink {
   0%,
-  52%,
-  57%,
-  78%,
-  83%,
+  88%,
+  96%,
   100% {
     transform: scaleY(1);
   }
-  54.5%,
-  80.5% {
+  92% {
     transform: scaleY(0.08);
   }
 }
 
 @keyframes liWelcomeWaveArm {
   0%,
+  66%,
   100% {
     transform: rotate(0deg);
   }
-  22% {
+  14% {
     transform: rotate(-11deg);
   }
-  52% {
-    transform: rotate(7deg);
+  30% {
+    transform: rotate(6deg);
   }
-  78% {
+  46% {
     transform: rotate(-9deg);
+  }
+  58% {
+    transform: rotate(4deg);
   }
 }
 
 @keyframes liWelcomeWaveForearm {
   0%,
+  66%,
   100% {
     transform: rotate(0deg);
   }
-  22% {
+  14% {
     transform: rotate(-14deg);
   }
-  52% {
-    transform: rotate(12deg);
+  30% {
+    transform: rotate(11deg);
   }
-  78% {
+  46% {
     transform: rotate(-12deg);
+  }
+  58% {
+    transform: rotate(8deg);
   }
 }
 
 @keyframes liWelcomeWaveHand {
   0%,
+  66%,
   100% {
     transform: rotate(0deg);
   }
-  25% {
+  16% {
     transform: rotate(-10deg);
   }
-  55% {
+  32% {
     transform: rotate(9deg);
   }
-  80% {
+  48% {
     transform: rotate(-8deg);
+  }
+  60% {
+    transform: rotate(6deg);
   }
 }
 
 @keyframes liWelcomeTapisSway {
   0%,
+  74%,
   100% {
     transform: rotate(0deg);
   }
-  40% {
-    transform: rotate(0.9deg);
+  25% {
+    transform: rotate(0.85deg);
   }
-  75% {
-    transform: rotate(-0.7deg);
+  52% {
+    transform: rotate(-0.65deg);
   }
 }
 
@@ -1143,7 +1156,37 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .li-welcome-overlay {
+  .li-welcome-overlay,
+  .li-welcome-stage,
+  .li-welcome-sky,
+  .li-welcome-sun-glow,
+  .li-welcome-light-rays,
+  .li-welcome-cloud-a,
+  .li-welcome-cloud-b,
+  .li-welcome-layer-mountains,
+  .li-welcome-layer-bay,
+  .li-welcome-water-a,
+  .li-welcome-water-b,
+  .li-welcome-layer-tapis,
+  .li-welcome-character,
+  .li-welcome-body-sway,
+  .li-welcome-head-group,
+  .li-welcome-eyes-blink,
+  .li-welcome-wave-arm,
+  .li-welcome-wave-forearm,
+  .li-welcome-wave-hand,
+  .li-welcome-tapis-sway,
+  .li-welcome-logo,
+  .li-welcome-title,
+  .li-welcome-subtitle,
+  .li-welcome-skip {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .li-welcome-particle {
     display: none !important;
   }
 

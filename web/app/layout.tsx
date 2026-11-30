@@ -60,7 +60,7 @@ interface RootLayoutProps {
   readonly children: ReactNode;
 }
 
-const WELCOME_PREPAINT_SCRIPT = `(function(){try{document.cookie='li_welcome_seen=; Path=/; Max-Age=0; SameSite=Lax';var r=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(r)return;var nav=performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var navType=nav?nav.type:'navigate';var seen=false;try{seen=sessionStorage.getItem('li_visit_active')==='1';}catch(e){}var ref=document.referrer||'';var sameOriginRef=false;try{sameOriginRef=Boolean(ref)&&new URL(ref).origin===window.location.origin;}catch(e){}var isNewVisit=navType!=='reload'&&navType!=='back_forward'&&(!seen||!sameOriginRef);if(isNewVisit){document.documentElement.dataset.liWelcome='active';}try{sessionStorage.setItem('li_visit_active','1');}catch(e){}}catch(e){}})();`;
+const WELCOME_PREPAINT_SCRIPT = `(function(){try{document.cookie='li_welcome_seen=; Path=/; Max-Age=0; SameSite=Lax';var nav=performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var navType=nav?nav.type:'navigate';var seen=false;try{seen=sessionStorage.getItem('li_visit_active')==='1';}catch(e){}var ref=document.referrer||'';var sameOriginRef=false;try{sameOriginRef=Boolean(ref)&&new URL(ref).origin===window.location.origin;}catch(e){}var isNewVisit=navType!=='reload'&&navType!=='back_forward'&&(!seen||!sameOriginRef);if(isNewVisit){document.documentElement.dataset.liWelcome='active';}try{sessionStorage.setItem('li_visit_active','1');}catch(e){}}catch(e){}})();`;
 
 export default function RootLayout({ children }: RootLayoutProps) {
   return (

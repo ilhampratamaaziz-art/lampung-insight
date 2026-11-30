@@ -66,7 +66,6 @@ function useScrollReveal(
     let armed = false;
     let rafArmId: number | null = null;
     let rafScrollId: number | null = null;
-    let failsafeTimerId: number | null = null;
     let observer: IntersectionObserver | null = null;
 
     const cleanupListeners = () => {
@@ -78,10 +77,6 @@ function useScrollReveal(
       window.removeEventListener("resize", onScroll);
       window.removeEventListener("li:welcome-exit", onWelcomeReady);
       window.removeEventListener("li:welcome-complete", onWelcomeReady);
-      if (failsafeTimerId !== null) {
-        window.clearTimeout(failsafeTimerId);
-        failsafeTimerId = null;
-      }
     };
 
     const reveal = () => {
@@ -145,10 +140,6 @@ function useScrollReveal(
     const onWelcomeReady = () => {
       window.removeEventListener("li:welcome-exit", onWelcomeReady);
       window.removeEventListener("li:welcome-complete", onWelcomeReady);
-      if (failsafeTimerId !== null) {
-        window.clearTimeout(failsafeTimerId);
-        failsafeTimerId = null;
-      }
       armReveal();
     };
 
@@ -156,7 +147,6 @@ function useScrollReveal(
     if (document.documentElement.dataset.liWelcome === "active") {
       window.addEventListener("li:welcome-exit", onWelcomeReady);
       window.addEventListener("li:welcome-complete", onWelcomeReady);
-      failsafeTimerId = window.setTimeout(onWelcomeReady, 4600);
     } else {
       armReveal();
     }
