@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { dismissOpeningWelcomeIfActive } from "../helpers/welcome";
 
 const ALL_SEVEN_ROUTES = [
   "/",
@@ -148,6 +149,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
       page.on("request", onReq);
 
       await page.goto(route, { waitUntil: "networkidle" });
+      await dismissOpeningWelcomeIfActive(page);
       const launcher = page.getByTestId("ai-assistant-launcher");
       await expect(launcher, `Launcher visible on ${route}`).toBeVisible();
 
@@ -237,6 +239,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     });
 
     await page.goto("/kemiskinan/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     const urlBeforeOpen = page.url();
 
     // Verify BackToTopButton does not overlap launcher when scrolled down
@@ -394,6 +397,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     });
 
     await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.getByTestId("ai-assistant-launcher").click();
     const dialog = page.getByTestId("ai-assistant-dialog");
     await expect(dialog).toBeVisible();
@@ -471,6 +475,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     });
 
     await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
 
     const launcher = page.getByTestId("ai-assistant-launcher");
     await expect(launcher).toBeVisible();

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { dismissOpeningWelcomeIfActive } from "../helpers/welcome";
 
 const ROUTES = [
   "/",
@@ -20,6 +21,7 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
     await page.setViewportSize({ width: 1440, height: 900 });
     for (const route of ROUTES) {
       await page.goto(route, { waitUntil: "networkidle" });
+      await dismissOpeningWelcomeIfActive(page);
       if (route === "/peta-interaktif/") {
         await page.locator("#kanvas-peta").scrollIntoViewIfNeeded();
         await expect(page.locator("path[data-region-code]")).toHaveCount(15);
@@ -98,8 +100,13 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
     // 1. Mobile drawer open at 375x812
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.getByRole("button", { name: /Buka menu navigasi/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
+    await page.waitForFunction(() => {
+      const dlg = document.querySelector('[role="dialog"]');
+      return Boolean(dlg && Number.parseFloat(getComputedStyle(dlg).opacity || "0") >= 0.99);
+    });
     const drawerAxe = await new AxeBuilder({ page })
       .withTags(WCAG_TAGS)
       .analyze();
@@ -112,6 +119,7 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
     // 2. Selected region + Table tab on /peta-interaktif/
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/peta-interaktif/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.locator("#kanvas-peta").scrollIntoViewIfNeeded();
     await expect(page.locator("path[data-region-code]")).toHaveCount(15);
     await page.getByRole("button", { name: "Metro", exact: true }).click();
@@ -134,6 +142,7 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
 
     // Skip link keyboard test on Homepage
     await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.keyboard.press("Tab");
     const activeHref = await page.evaluate(
       () => document.activeElement?.getAttribute("href") ?? ""
@@ -147,11 +156,13 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
 
     // Verify no hover-only chart data on /kemiskinan/ (3 charts -> 3 accessible <details> tables)
     await page.goto("/kemiskinan/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.locator("#visualisasi-tren").scrollIntoViewIfNeeded();
     await expect(page.locator("figure details table")).toHaveCount(3);
 
     // Verify map keyboard Escape resets region selection + map controls >= 44x44px
     await page.goto("/peta-interaktif/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.locator("#kanvas-peta").scrollIntoViewIfNeeded();
     await expect(page.locator("path[data-region-code]")).toHaveCount(15);
     await page.getByRole("button", { name: "Metro", exact: true }).click();
@@ -179,6 +190,7 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
     // Mobile 375px menu button >= 44x44px + strict Tab/Shift+Tab focus trap + Escape focus restore
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     const menuBtn = page.getByRole("button", { name: /Buka menu navigasi/i });
     const menuRect = await menuBtn.boundingBox();
     expect(menuRect?.width ?? 0).toBeGreaterThanOrEqual(44);

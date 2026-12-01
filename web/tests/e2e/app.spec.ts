@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { dismissOpeningWelcomeIfActive } from "../helpers/welcome";
 
 const ROUTES = [
   { path: "/", expectedCharts: 0, expectMap: false },
@@ -15,8 +16,10 @@ const RESPONSIVE_VIEWPORTS = [
   { name: "laptop-1280", width: 1280, height: 800 },
   { name: "tablet-portrait-768", width: 768, height: 1024 },
   { name: "tablet-landscape-1024", width: 1024, height: 768 },
+  { name: "mobile-360", width: 360, height: 780 },
   { name: "mobile-375", width: 375, height: 812 },
   { name: "mobile-390", width: 390, height: 844 },
+  { name: "mobile-430", width: 430, height: 932 },
 ] as const;
 
 const PUBLIC_DOWNLOADS = [
@@ -61,6 +64,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await page.setViewportSize({ width: 1440, height: 900 });
       const response = await page.goto(route.path, { waitUntil: "networkidle" });
       expect(response?.status()).toBe(200);
+      await dismissOpeningWelcomeIfActive(page);
 
       // Verify security headers injected from web/out/_headers
       const headers = response?.headers() ?? {};
@@ -154,6 +158,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
     // 1. /kemiskinan/ — year selector + accessible <details> table + Seri Maret methodology
     await page.goto("/kemiskinan/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await expect(page.getByText(/Seri Maret/i).first()).toBeVisible();
     await page.locator("#visualisasi-tren").scrollIntoViewIfNeeded();
     await expect(page.locator("details").first()).toBeVisible();
@@ -171,6 +176,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
     // 2. /analisis-data/ — sensitivity numbers & non-causality warning & Spearman toggle
     await page.goto("/analisis-data/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await expect(page.getByText(/sebab-akibat|kausalitas/i).first()).toBeVisible();
     await expect(page.getByText(/\u22120,222/).first()).toBeVisible();
     await expect(page.getByText(/\+0,427/).first()).toBeVisible();
@@ -186,6 +192,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
     // 3. /peta-interaktif/ — 15 polygons, indicator switch, Metro quick-select, 2024 disabled notice, Wilkerstat disclaimer
     await page.goto("/peta-interaktif/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.getByTestId("map-viewport").scrollIntoViewIfNeeded();
     await expect(page.locator("path[data-region-code]")).toHaveCount(15);
     await expect(page.getByText(/Wilkerstat 2025 Periode 1/i).first()).toBeVisible();
@@ -214,12 +221,14 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await page.goto("/peta-interaktif/?wilayah=9999&indikator=bad", {
       waitUntil: "networkidle",
     });
+    await dismissOpeningWelcomeIfActive(page);
     await page.getByTestId("map-viewport").scrollIntoViewIfNeeded();
     await expect(page.getByText(/tidak dikenali/i)).toBeVisible();
     await expect(page.locator("path[data-region-code]")).toHaveCount(15);
 
     // 4. Deep-links from /pendidikan/ and /kesehatan/ tables + 2-way URL sync + Browser Back/Forward
     await page.goto("/pendidikan/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.locator('#tabel-data a[href*="1872"]').first().click();
     await page.waitForURL(/\/peta-interaktif\/\?wilayah=1872&indikator=pendidikan/);
     await expect(page.locator("path[data-region-code]")).toHaveCount(15);
@@ -250,6 +259,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await page.goto("/analisis-data/?utm_test=1&wilayah=1871,1872#pembanding-wilayah", {
       waitUntil: "networkidle",
     });
+    await dismissOpeningWelcomeIfActive(page);
     const compSec = page.locator("#pembanding-wilayah");
     await expect(compSec.getByText("Bandar Lampung").first()).toBeVisible();
     await expect(compSec.getByText("Metro").first()).toBeVisible();
@@ -266,6 +276,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await page.goto("/analisis-data/?wilayah=9999#pembanding-wilayah", {
       waitUntil: "networkidle",
     });
+    await dismissOpeningWelcomeIfActive(page);
     await expect(compSec.getByText(/tidak dikenali/i)).toBeVisible();
     await expect(compSec.getByText("Metro").first()).toBeVisible();
   });
@@ -278,6 +289,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       route.abort("failed")
     );
     await page.goto("/peta-interaktif/", { waitUntil: "domcontentloaded" });
+    await dismissOpeningWelcomeIfActive(page);
     await page.getByTestId("map-viewport").scrollIntoViewIfNeeded();
     await expect(
       page.getByRole("button", { name: /Muat Ulang Peta/i })
@@ -290,10 +302,12 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
   test("responsive QA across all 6 required viewports (0px horizontal overflow + mobile drawer)", async ({
     page,
   }) => {
+    test.setTimeout(120_000);
     for (const vp of RESPONSIVE_VIEWPORTS) {
       await page.setViewportSize({ width: vp.width, height: vp.height });
       for (const route of ROUTES) {
         await page.goto(route.path, { waitUntil: "networkidle" });
+        await dismissOpeningWelcomeIfActive(page);
         if (route.expectMap) {
           await page.getByTestId("map-viewport").scrollIntoViewIfNeeded();
           await expect(page.locator("path[data-region-code]")).toHaveCount(15);
@@ -308,9 +322,12 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       }
     }
 
-    // Verify Mobile Navigation Drawer open & Escape close at 375x812
+    // Verify Opening Welcome enters Homepage cleanly & Mobile Navigation Drawer open/Escape close at 375x812
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/", { waitUntil: "networkidle" });
+    await expect(page.getByTestId("opening-welcome-overlay")).toBeVisible();
+    await dismissOpeningWelcomeIfActive(page, { clickButton: true });
+    await expect(page.getByTestId("opening-welcome-overlay")).toHaveCount(0);
     const menuBtn = page.getByRole("button", { name: /Buka menu navigasi/i });
     await menuBtn.click();
     await expect(page.getByRole("dialog")).toBeVisible();

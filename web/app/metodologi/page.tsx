@@ -234,7 +234,7 @@ export default function MetodologiPage() {
           src: "/images/hero-metodologi-lampung.webp",
           alt: "Ilustrasi 3D editorial proses riset dan metodologi statistik berupa papan dokumen diagram alur kerja, daftar periksa validasi, buku referensi, basis data, dan lensa pembesar bernuansa biru-putih",
           layout: "split",
-          mobileObjectPosition: "object-[62%_30%]",
+          mobileObjectPosition: "object-top-right",
         }}
         ctaLink={{ href: "#sumber-data", label: "Pelajari Metodologi" }}
         breadcrumb={[

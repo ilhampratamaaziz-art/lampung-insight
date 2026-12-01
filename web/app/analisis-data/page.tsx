@@ -201,7 +201,7 @@ export default function AnalisisDataPage() {
           src: "/images/hero-analisis-lampung.webp",
           alt: "Ilustrasi 3D editorial dasbor analitik statistik berlapis dengan grafik batang, kurva tren, diagram donat, panel kaca transparan, dan lensa pembesar bernuansa biru-putih",
           layout: "split",
-          mobileObjectPosition: "object-[68%_32%]",
+          mobileObjectPosition: "object-top-right",
         }}
         ctaLink={{ href: "#kesenjangan-antarwilayah", label: "Lihat Analisis Kesenjangan" }}
         breadcrumb={[
