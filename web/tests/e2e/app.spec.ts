@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator } from "@playwright/test";
 import { dismissOpeningWelcomeIfActive } from "../helpers/welcome";
 
 const ROUTES = [
@@ -32,6 +32,183 @@ const PUBLIC_DOWNLOADS = [
   "/data/derived/lampung_tipologi_wilayah_2025.csv",
   "/data/derived/lampung_derived_analytics_2021_2025.json",
 ] as const;
+
+type InteractionCompletion =
+  | { readonly attr: readonly [name: string, value: string] }
+  | { readonly figureHeadingIncludes: string }
+  | { readonly svgFillSelector: string };
+
+interface BrowserPerfProbe {
+  startAt: number;
+  settledAt: number;
+  cleanup: () => void;
+}
+
+/**
+ * Polls via Playwright Locator (avoiding stale ElementHandles) until the control
+ * is connected, enclosing reveal animations have settled, and any parent chart
+ * canvas is mounted.
+ */
+async function waitForControlSettled(target: Locator): Promise<void> {
+  await expect
+    .poll(
+      () =>
+        target.evaluate((el) => {
+          if (!el.isConnected) return false;
+          for (let p = el.parentElement; p; p = p.parentElement) {
+            if (p.hasAttribute("data-reveal-state") || p.hasAttribute("data-stagger-item")) {
+              const running = p
+                .getAnimations({ subtree: false })
+                .some((a) => a.playState === "running");
+              if (running || Number.parseFloat(getComputedStyle(p).opacity || "1") < 0.99) {
+                return false;
+              }
+            }
+          }
+          const figure = el.closest("figure");
+          const canvas = figure?.querySelector("canvas");
+          return !figure || Boolean(canvas && canvas.width > 0 && canvas.height > 0);
+        }),
+      { timeout: 10_000 }
+    )
+    .toBe(true);
+}
+
+/**
+ * Measures real browser-side interaction latency (`performance.now()`) from in-page
+ * event start through the specified DOM completion signal until the next
+ * `requestAnimationFrame` callback runs (which does not prove browser paint completion).
+ *
+ * Scope note:
+ * - `attr` / `figureHeadingIncludes` measure React UI state commit + next `rAF` callback,
+ *   NOT asynchronous ECharts `<canvas>` rendering/animation completion (which runs in
+ *   a passive `useEffect` with no DOM completion signal).
+ * - `svgFillSelector` measures Leaflet SVG polygon `fill` attribute updates across all
+ *   matched paths + next `rAF` callback.
+ *
+ * Cleans up listeners (`AbortController`), `MutationObserver`, pending `rAF`, and
+ * `window` registry entries on every exit path (success, failure, or timeout).
+ */
+async function measureBrowserInteractionMs(
+  target: Locator,
+  performAction: () => Promise<void>,
+  expected: InteractionCompletion
+): Promise<number> {
+  const page = target.page();
+  await waitForControlSettled(target);
+
+  const probeKey = `__liPerfProbe_${Math.random().toString(36).slice(2)}`;
+  await target.evaluate(
+    (el, { key, completion }) => {
+      const registry = window as unknown as Record<string, BrowserPerfProbe | undefined>;
+      let observeNode: Element | null = el;
+      let observeInit: MutationObserverInit;
+      let isComplete: () => boolean;
+
+      if ("attr" in completion) {
+        const [attrName, attrValue] = completion.attr;
+        observeInit = { attributes: true, attributeFilter: [attrName] };
+        isComplete = () => el.getAttribute(attrName) === attrValue;
+      } else if ("figureHeadingIncludes" in completion) {
+        const heading = el.closest("figure")?.querySelector("h3") ?? null;
+        observeNode = heading;
+        observeInit = { childList: true, characterData: true, subtree: true };
+        isComplete = () => Boolean(heading?.textContent?.includes(completion.figureHeadingIncludes));
+      } else {
+        const paths = Array.from(document.querySelectorAll(completion.svgFillSelector));
+        const initialFills = paths.map((p) => p.getAttribute("fill") ?? "");
+        observeNode = paths[0]?.closest("svg") ?? null;
+        observeInit = { attributes: true, attributeFilter: ["fill"], subtree: true };
+        isComplete = () =>
+          paths.length > 0 &&
+          paths.every((p, idx) => {
+            const nextFill = p.getAttribute("fill") ?? "";
+            return nextFill.length > 0 && nextFill !== initialFills[idx];
+          });
+      }
+
+      if (!observeNode) {
+        throw new Error("Expected completion target node was not found in DOM.");
+      }
+      if (isComplete()) {
+        throw new Error("Expected UI state was already satisfied before interaction.");
+      }
+
+      const controller = new AbortController();
+      let finalized = false;
+      let rafId: number | null = null;
+      let observer: MutationObserver | null = null;
+
+      const entry: BrowserPerfProbe = {
+        startAt: 0,
+        settledAt: 0,
+        cleanup: () => {
+          controller.abort();
+          observer?.disconnect();
+          if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
+          delete registry[key];
+        },
+      };
+      registry[key] = entry;
+
+      const checkCompletion = () => {
+        if (finalized || entry.startAt === 0 || !isComplete()) return;
+        finalized = true;
+        controller.abort();
+        observer?.disconnect();
+        rafId = requestAnimationFrame(() => {
+          rafId = null;
+          entry.settledAt = performance.now();
+        });
+      };
+
+      const markStart = () => {
+        if (entry.startAt === 0) entry.startAt = performance.now();
+      };
+
+      const opts: AddEventListenerOptions = { capture: true, signal: controller.signal };
+      el.addEventListener("pointerdown", markStart, opts);
+      el.addEventListener("click", () => { markStart(); Promise.resolve().then(checkCompletion); }, opts);
+      el.addEventListener("change", () => { markStart(); Promise.resolve().then(checkCompletion); }, opts);
+
+      observer = new MutationObserver(checkCompletion);
+      observer.observe(observeNode, observeInit);
+    },
+    { key: probeKey, completion: expected }
+  );
+
+  try {
+    await performAction();
+    await page.waitForFunction(
+      (key) => {
+        const entry = (window as unknown as Record<string, BrowserPerfProbe | undefined>)[key];
+        return Boolean(entry && entry.settledAt > 0);
+      },
+      probeKey,
+      { timeout: 5_000 }
+    );
+
+    const elapsedMs = await page.evaluate((key) => {
+      const entry = (window as unknown as Record<string, BrowserPerfProbe | undefined>)[key];
+      if (!entry || entry.startAt <= 0 || entry.settledAt < entry.startAt) return -1;
+      return Number((entry.settledAt - entry.startAt).toFixed(2));
+    }, probeKey);
+
+    if (elapsedMs < 0) {
+      throw new Error(`Browser performance probe "${probeKey}" captured invalid timestamps.`);
+    }
+    return elapsedMs;
+  } finally {
+    await page
+      .evaluate((key) => {
+        (window as unknown as Record<string, BrowserPerfProbe | undefined>)[key]?.cleanup();
+      }, probeKey)
+      .catch(() => {});
+  }
+}
 
 test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactions & Responsive QA", () => {
   test("all 7 routes render cleanly under strict _headers CSP with 0 console/page errors and strict bundle isolation", async ({
@@ -168,9 +345,14 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       .first();
     await expect(yearSelect).toBeVisible();
     await yearSelect.scrollIntoViewIfNeeded();
-    const t0 = Date.now();
-    await yearSelect.selectOption("2021");
-    const yearSwitchMs = Date.now() - t0;
+    // Measures chart heading DOM update (`(2021)`) until the next `requestAnimationFrame`
+    // callback runs (not ECharts `<canvas>` passive-effect tween or browser paint completion).
+    const yearSwitchMs = await measureBrowserInteractionMs(
+      yearSelect,
+      () => yearSelect.selectOption("2021").then(() => undefined),
+      { figureHeadingIncludes: "(2021)" }
+    );
+    expect(yearSwitchMs).toBeGreaterThan(0);
     expect(yearSwitchMs).toBeLessThan(200);
     await expect(yearSelect).toHaveValue("2021");
 
@@ -184,10 +366,15 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     const spearmanBtn = page.getByRole("button", { name: /Spearman/i });
     await expect(spearmanBtn).toBeVisible();
     await spearmanBtn.scrollIntoViewIfNeeded();
-    const t1 = Date.now();
-    await spearmanBtn.click();
-    const toggleMs = Date.now() - t1;
-    expect(toggleMs).toBeLessThan(200);
+    // SensitivityDumbbellChart updates ECharts `<canvas>` via passive `useEffect` with no
+    // DOM completion signal; measures UI state update (`aria-pressed="true"`) until the next `rAF` callback runs.
+    const spearmanStateUpdateMs = await measureBrowserInteractionMs(
+      spearmanBtn,
+      () => spearmanBtn.click(),
+      { attr: ["aria-pressed", "true"] }
+    );
+    expect(spearmanStateUpdateMs).toBeGreaterThan(0);
+    expect(spearmanStateUpdateMs).toBeLessThan(200);
     await expect(spearmanBtn).toHaveAttribute("aria-pressed", "true");
 
     // 3. /peta-interaktif/ — 15 polygons, indicator switch, Metro quick-select, 2024 disabled notice, Wilkerstat disclaimer
@@ -199,10 +386,19 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
     const rlsBtn = page.getByRole("button", { name: /Pendidikan — RLS/i });
     await rlsBtn.scrollIntoViewIfNeeded();
-    const t2 = Date.now();
-    await rlsBtn.click();
-    const mapSwitchMs = Date.now() - t2;
+    // LeafletMapCanvas updates all 15 SVG polygons' `fill` attribute in DOM when switching
+    // from Kemiskinan (blue palette) to RLS (green palette); measures all 15 `fill` updates + next `rAF` callback.
+    const mapSwitchMs = await measureBrowserInteractionMs(
+      rlsBtn,
+      () => rlsBtn.click(),
+      { svgFillSelector: "path[data-region-code]" }
+    );
+    expect(mapSwitchMs).toBeGreaterThan(0);
     expect(mapSwitchMs).toBeLessThan(200);
+    await expect(rlsBtn).toHaveAttribute("aria-pressed", "true");
+    console.info(
+      `[e2e-perf] yearSwitch=${yearSwitchMs}ms, spearmanStateUpdate=${spearmanStateUpdateMs}ms, mapSwitch=${mapSwitchMs}ms`
+    );
 
     await page.getByRole("button", { name: "Metro", exact: true }).click();
     const detailPanel = page.locator('[aria-live="polite"]').first();
