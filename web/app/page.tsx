@@ -19,6 +19,7 @@ import {
   type QuickRegionProfile,
 } from "@/components/pages";
 import { APPROVED_EDA_REFERENCE } from "@/config/approved-eda.config";
+import { SITE_IDENTITY } from "@/config/site.config";
 import {
   compareYears,
   formatIdNumber,
@@ -38,11 +39,13 @@ import type { IndicatorId } from "@/types/data.types";
 import type { IndicatorAccent } from "@/types/ui.types";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Beranda — Platform Visualisasi Data Pembangunan Lampung",
+  title: "Beranda — Satu Provinsi, 15 Realitas",
   description:
-    "Jelajahi data resmi BPS tentang kemiskinan, pendidikan (RLS), dan kesehatan (UHH) pada 15 kabupaten/kota di Provinsi Lampung periode 2021–2025 secara transparan dan independen.",
+    "Interactive Regional Development Dashboard berbasis data resmi BPS untuk menganalisis kesenjangan kemiskinan, pendidikan (RLS), dan kesehatan (UHH) pada 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
   pathname: "/",
   keywords: [
+    "Satu Provinsi 15 Realitas",
+    "Interactive Regional Development Dashboard",
     "kemiskinan Lampung",
     "rata-rata lama sekolah Lampung",
     "umur harapan hidup Lampung",
@@ -395,25 +398,36 @@ export default function HomePage() {
 
         <Container className="relative z-10 pb-14 pt-12 sm:pt-14 md:pb-20 md:pt-14 lg:pb-24 lg:pt-16">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            {/* Editorial Headline, Supporting Copy & Primary Actions */}
+            {/* Editorial Brand Category, Primary Headline, Copy & Dashboard Actions */}
             <div className="md:max-w-[60%] lg:col-span-6 lg:max-w-none">
-              <h1 className="li-hero-heading li-hero-title text-balance">
-                Memahami Kesenjangan Pembangunan di Seluruh Lampung
-              </h1>
-
-              <p className="li-hero-desc mt-5 max-w-xl text-base leading-relaxed text-li-text sm:text-lg">
-                Platform analisis independen berbasis data resmi BPS untuk
-                membaca arah kemiskinan, pendidikan, dan kesehatan pada 15
-                kabupaten/kota Provinsi Lampung periode {firstYear}–{latestYear}.
+              <p className="li-hero-eyebrow mb-4 inline-flex max-w-full items-center gap-2 rounded-xl border border-li-info-border bg-li-soft-blue/90 px-3 py-1 text-[11px] leading-snug font-semibold text-li-navy shadow-li-0 sm:rounded-full sm:text-xs">
+                <span
+                  aria-hidden="true"
+                  className="size-1.5 shrink-0 rounded-full bg-li-navy"
+                />
+                <span>
+                  {SITE_IDENTITY.name} · {SITE_IDENTITY.category}
+                </span>
               </p>
 
-              <div className="li-hero-actions mt-7 flex flex-wrap items-center gap-3">
+              <h1 className="li-hero-heading li-hero-title text-balance">
+                {SITE_IDENTITY.headline}
+              </h1>
+
+              <p className="li-hero-desc mt-4 max-w-xl text-base leading-relaxed text-li-text sm:text-lg">
+                Dashboard analitik independen berbasis data resmi BPS untuk membaca
+                arah dan kesenjangan kemiskinan, pendidikan (RLS), serta kesehatan
+                (UHH) di {summary.regionCount} kabupaten/kota Provinsi Lampung
+                periode {firstYear}–{latestYear}.
+              </p>
+
+              <div className="li-hero-actions mt-6 flex flex-wrap items-center gap-3">
                 <Link
                   href="/analisis-data/#kesenjangan-antarwilayah"
                   prefetch={false}
                   className="li-pressable inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-li-navy px-6 text-sm font-semibold text-li-inverse shadow-li-2 hover:bg-li-navy-hover"
                 >
-                  <span>Baca Analisis Kesenjangan</span>
+                  <span>Jelajahi Dashboard Analisis</span>
                   <svg
                     aria-hidden="true"
                     width="16"
@@ -942,7 +956,7 @@ export default function HomePage() {
         <Section
           id="insight-dan-solusi"
           title="Dari Data ke Insight, Dari Insight ke Solusi"
-          description="Sintesis temuan utama pembangunan Provinsi Lampung 2021–2025 beserta rekomendasi prioritas berbasis bukti data BPS tervalidasi."
+          description={`Selaras tema "${SITE_IDENTITY.competitionTheme}" — sintesis temuan utama pembangunan Provinsi Lampung ${firstYear}–${latestYear} beserta rekomendasi prioritas berbasis bukti data BPS tervalidasi.`}
           spacing="md"
           animate={false}
         >

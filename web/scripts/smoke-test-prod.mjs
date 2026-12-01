@@ -28,7 +28,8 @@ const ROUTES = [
   {
     path: "/",
     mustContain: [
-      "Memahami Kesenjangan Pembangunan di Seluruh Lampung",
+      "Satu Provinsi, 15 Realitas.",
+      "Interactive Regional Development Dashboard",
       "Pertanyaan Analisis",
       "Mesuji 5,92%",
       "Lampung Utara 15,78%",

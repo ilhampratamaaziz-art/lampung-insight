@@ -103,9 +103,24 @@ test.describe("Wave 4G Accessibility — WCAG 2.2 AA (axe-core, Keyboard, Touch 
     await dismissOpeningWelcomeIfActive(page);
     await page.getByRole("button", { name: /Buka menu navigasi/i }).click();
     await expect(page.getByRole("dialog")).toBeVisible();
+    // Wait until backdrop, drawer panel, and all staggered menu items finish fade-in & transforms
     await page.waitForFunction(() => {
       const dlg = document.querySelector('[role="dialog"]');
-      return Boolean(dlg && Number.parseFloat(getComputedStyle(dlg).opacity || "0") >= 0.99);
+      if (!dlg) return false;
+      const targets = [
+        dlg,
+        ...Array.from(dlg.querySelectorAll(":scope > div, nav li, nav a")),
+      ];
+      const allOpaque = targets.every(
+        (el) => Number.parseFloat(getComputedStyle(el).opacity || "0") >= 0.99
+      );
+      const runningAnims =
+        typeof dlg.getAnimations === "function"
+          ? dlg
+              .getAnimations({ subtree: true })
+              .filter((anim) => anim.playState === "running")
+          : [];
+      return allOpaque && runningAnims.length === 0;
     });
     const drawerAxe = await new AxeBuilder({ page })
       .withTags(WCAG_TAGS)

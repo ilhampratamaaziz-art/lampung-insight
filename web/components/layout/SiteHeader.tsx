@@ -179,7 +179,7 @@ export function SiteHeader({
                   {SITE_IDENTITY.name}
                 </span>
                 <span className="hidden text-[11px] leading-tight font-medium text-li-secondary xl:block">
-                  Data Provinsi Lampung
+                  Regional Development Dashboard
                 </span>
                 <span className="sr-only"> — Kembali ke Beranda</span>
               </span>

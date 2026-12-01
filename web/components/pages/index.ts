@@ -7,11 +7,6 @@ export {
   type PageIntroCtaLink,
 } from "./PageIntro";
 export {
-  LampungGeoHeroVisual,
-  AnalysisHeroVisual,
-  MethodologyHeroVisual,
-} from "./PageHeroVisuals";
-export {
   SectionJumpNav,
   type SectionJumpNavProps,
   type SectionJumpItem,

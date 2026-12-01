@@ -145,7 +145,7 @@ export function OpeningWelcomeOverlay() {
           Selamat Datang di Lampung Insight
         </h2>
         <p className="li-welcome-subtitle mt-1.5 max-w-md text-xs leading-relaxed font-medium text-li-navy/90 sm:text-sm">
-          Data untuk Memahami Lampung, Insight untuk Masa Depan.
+          Satu Provinsi, 15 Realitas. Data untuk Memahami Lampung, Insight untuk Masa Depan.
         </p>
 
         {/* Primary Interactive Control to Enter Website */}
