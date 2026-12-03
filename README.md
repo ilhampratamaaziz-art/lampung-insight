@@ -1,11 +1,12 @@
 # Lampung Insight
 
-**Platform Intelijen & Visualisasi Data Pembangunan Provinsi Lampung (2021–2025)**  
+**Interactive Regional Development Dashboard — Satu Provinsi, 15 Realitas. (2021–2025)**  
 Dikembangkan untuk **AI & Coding Dashboard Challenge 2026** — *"Data for Better Future: From Data to Insight, From Insight to Solution."*
 
+- **Subtema Kompetisi:** **Sosial dan Kependudukan** — *Lampung Insight mengangkat subtema Sosial dan Kependudukan dengan fokus pada analisis kesejahteraan masyarakat di Provinsi Lampung melalui indikator kemiskinan, pendidikan, dan kesehatan.*
 - **Tim Pengembang:** Tim **Trio Ombak** — **Universitas Teknokrat Indonesia**
 - **Situs Produksi:** https://lampung-insight.pages.dev/
-- **Status Independen:** Lampung Insight adalah platform analisis dan visualisasi data independen berbasis data resmi Badan Pusat Statistik (BPS). Platform ini bukan situs web resmi dan tidak berafiliasi dengan BPS atau instansi pemerintah.
+- **Status Independen:** Lampung Insight adalah Interactive Regional Development Dashboard independen berbasis data resmi Badan Pusat Statistik (BPS). Platform ini bukan situs web resmi dan tidak berafiliasi dengan BPS atau instansi pemerintah.
 
 ---
 

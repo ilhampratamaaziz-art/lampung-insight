@@ -54,6 +54,12 @@ export const metadata: Metadata = {
         }
       : {}),
   },
+  twitter: {
+    card: verifiedSiteUrl ? "summary_large_image" : "summary",
+    title: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.subtitle}`,
+    description: SITE_IDENTITY.mandatoryFooterDescription,
+    ...(verifiedSiteUrl ? { images: [`${verifiedSiteUrl}${OG_IMAGE_PATH}`] } : {}),
+  },
 };
 
 interface RootLayoutProps {

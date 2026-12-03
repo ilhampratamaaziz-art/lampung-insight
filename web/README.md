@@ -1,6 +1,7 @@
 # Lampung Insight — Aplikasi Web (`web/`)
 
-**Identitas Produk:** Lampung Insight — *Independent Regional Data Visualization Platform*  
+**Identitas Produk:** Lampung Insight — *Interactive Regional Development Dashboard* (*"Satu Provinsi, 15 Realitas."*)  
+**Subtema Kompetisi:** **Sosial dan Kependudukan** (*AI & Coding Dashboard Challenge 2026* — *"Data for Better Future: From Data to Insight, From Insight to Solution."*)  
 **Status Rilis:** Rilis Produksi (7 Rute Statis + 404 + Error Boundaries + `robots.txt`/`sitemap.xml`/`og-image.png`, 225 Observasi BPS, 18 Grafik Apache ECharts 6.1.0, Peta Koroplet Interaktif Leaflet 1.9.4 pada 15 Kabupaten/Kota, Panel Tanya Data BPS `/api/ai`, serta Pengujian Otomatis & Audit Aksesibilitas)
 
 ---

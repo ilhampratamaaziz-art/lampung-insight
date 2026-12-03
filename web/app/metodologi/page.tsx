@@ -36,10 +36,11 @@ import type { IndicatorAccent } from "@/types/ui.types";
 export const metadata: Metadata = buildPageMetadata({
   title: "Metodologi, Sumber Data & Unduhan Publik",
   description:
-    "Dokumentasi sumber resmi BPS Provinsi Lampung, definisi 3 indikator (var_id 36, 243, 241), cakupan Wilkerstat 2025, 8 gerbang validasi pra-build, klasifikasi peta Fisher–Jenks, keterbatasan data, dan berkas unduhan publik.",
+    "Dokumentasi metodologi analisis kesejahteraan masyarakat di 15 kabupaten/kota Provinsi Lampung periode 2021–2025: sumber resmi BPS (var_id 36, 243, 241), Wilkerstat 2025, 8 gerbang validasi, klasifikasi Fisher–Jenks, dan unduhan publik.",
   pathname: "/metodologi/",
   keywords: [
     "metodologi Lampung Insight",
+    "kesejahteraan masyarakat Lampung",
     "sumber data BPS Lampung",
     "validasi data BPS",
     "klasifikasi Fisher-Jenks",
@@ -285,6 +286,40 @@ export default function MetodologiPage() {
               {metadata.platformIdentity.nonAffiliationNotice}{" "}
               {provenance.sourceAttribution}
             </p>
+
+            <div className="mt-5 rounded-xl border border-li-border-soft bg-li-canvas p-4 sm:p-5">
+              <h3 className="li-h4">Tentang Dimensi Analisis</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-li-text">
+                Lampung Insight menganalisis kesejahteraan masyarakat melalui
+                tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan.
+                Analisis dilakukan terhadap 15 kabupaten/kota di Provinsi
+                Lampung selama periode 2021–2025 untuk memperlihatkan perbedaan
+                kondisi dan kesenjangan pembangunan antardaerah. Hasil analisis
+                merupakan bahan pertimbangan awal berbasis data BPS, bukan
+                keputusan kebijakan resmi.
+              </p>
+              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                <li>
+                  <strong className="font-semibold text-li-navy">
+                    Kemiskinan (Persentase Penduduk Miskin):
+                  </strong>{" "}
+                  menggambarkan dimensi kesejahteraan ekonomi penduduk di
+                  tingkat kabupaten/kota.
+                </li>
+                <li>
+                  <strong className="font-semibold text-li-navy">
+                    Pendidikan (Rata-rata Lama Sekolah / RLS):
+                  </strong>{" "}
+                  menggambarkan capaian pendidikan penduduk.
+                </li>
+                <li>
+                  <strong className="font-semibold text-li-navy">
+                    Kesehatan (Umur Harapan Hidup / UHH):
+                  </strong>{" "}
+                  menggambarkan dimensi kesehatan dan kualitas hidup masyarakat.
+                </li>
+              </ul>
+            </div>
 
             <h3 className="mt-6 li-h4">Rujukan Resmi BPS Terverifikasi</h3>
             <ul className="mt-3 space-y-2.5 text-sm">

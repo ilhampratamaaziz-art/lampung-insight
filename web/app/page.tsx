@@ -41,11 +41,12 @@ import type { IndicatorAccent } from "@/types/ui.types";
 export const metadata: Metadata = buildPageMetadata({
   title: "Beranda — Satu Provinsi, 15 Realitas",
   description:
-    "Interactive Regional Development Dashboard berbasis data resmi BPS untuk menganalisis kesenjangan kemiskinan, pendidikan (RLS), dan kesehatan (UHH) pada 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
+    "Interactive Regional Development Dashboard berbasis data resmi BPS untuk menganalisis kesejahteraan masyarakat melalui indikator kemiskinan, pendidikan (RLS), dan kesehatan (UHH) di 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
   pathname: "/",
   keywords: [
     "Satu Provinsi 15 Realitas",
     "Interactive Regional Development Dashboard",
+    "kesejahteraan masyarakat Lampung",
     "kemiskinan Lampung",
     "rata-rata lama sekolah Lampung",
     "umur harapan hidup Lampung",
@@ -400,7 +401,7 @@ export default function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Editorial Brand Category, Primary Headline, Copy & Dashboard Actions */}
             <div className="md:max-w-[60%] lg:col-span-6 lg:max-w-none">
-              <p className="li-hero-eyebrow mb-4 inline-flex max-w-full items-center gap-2 rounded-xl border border-li-info-border bg-li-soft-blue/90 px-3 py-1 text-[11px] leading-snug font-semibold text-li-navy shadow-li-0 sm:rounded-full sm:text-xs">
+              <p className="li-hero-eyebrow mb-4 inline-flex max-w-full items-center gap-2 rounded-xl border border-li-info-border bg-li-soft-blue px-3 py-1 text-[11px] leading-snug font-semibold text-li-navy shadow-li-0 sm:rounded-full sm:text-xs">
                 <span
                   aria-hidden="true"
                   className="size-1.5 shrink-0 rounded-full bg-li-navy"
@@ -419,6 +420,10 @@ export default function HomePage() {
                 arah dan kesenjangan kemiskinan, pendidikan (RLS), serta kesehatan
                 (UHH) di {summary.regionCount} kabupaten/kota Provinsi Lampung
                 periode {firstYear}–{latestYear}.
+              </p>
+
+              <p className="li-hero-desc mt-3 max-w-xl border-l-2 border-li-warning-border pl-3 text-xs leading-relaxed font-semibold text-li-navy sm:text-sm">
+                {SITE_IDENTITY.competitionSubtheme}
               </p>
 
               <div className="li-hero-actions mt-6 flex flex-wrap items-center gap-3">
@@ -956,7 +961,7 @@ export default function HomePage() {
         <Section
           id="insight-dan-solusi"
           title="Dari Data ke Insight, Dari Insight ke Solusi"
-          description={`Selaras tema "${SITE_IDENTITY.competitionTheme}" — sintesis temuan utama pembangunan Provinsi Lampung ${firstYear}–${latestYear} beserta rekomendasi prioritas berbasis bukti data BPS tervalidasi.`}
+          description={`Sintesis temuan utama kesejahteraan masyarakat Provinsi Lampung ${firstYear}–${latestYear} (kemiskinan, pendidikan, dan kesehatan) beserta rekomendasi prioritas berbasis bukti data BPS tervalidasi.`}
           spacing="md"
           animate={false}
         >
