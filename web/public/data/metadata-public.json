@@ -3,8 +3,8 @@
   "datasetVersion": "v1.0.0-bps2021_2025-geo2025_1",
   "platformIdentity": {
     "name": "Lampung Insight",
-    "subtitle": "Independent Regional Data Visualization Platform",
-    "status": "Independent public regional data visualization platform",
+    "subtitle": "Interactive Regional Development Dashboard",
+    "status": "Interactive Regional Development Dashboard independen",
     "nonAffiliationNotice": "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah."
   },
   "studyArea": "Provinsi Lampung, Indonesia",
@@ -280,8 +280,8 @@
       "description": "Ringkasan sumber BPS, definisi variabel, batasan metodologi, penyangkalan batas geografis, dan panduan sitasi untuk pengguna publik.",
       "yearCoverage": "2021–2025",
       "recordOrFeatureCount": null,
-      "sha256": "1c4d45082708452acf202735c65ebf569b4ba58b0986af744595b4d4f4182ad8",
-      "sizeBytes": 3236
+      "sha256": "d2be66b96170c0fb47cbcda5b48d9d63f0b2aa2967b7e632678b2a554c50870f",
+      "sizeBytes": 3230
     }
   ]
 }

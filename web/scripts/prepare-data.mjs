@@ -577,8 +577,8 @@ export function prepareData(options = {}) {
     datasetVersion: DATASET_VERSION,
     platformIdentity: {
       name: "Lampung Insight",
-      subtitle: "Independent Regional Data Visualization Platform",
-      status: "Independent public regional data visualization platform",
+      subtitle: "Interactive Regional Development Dashboard",
+      status: "Interactive Regional Development Dashboard independen",
       nonAffiliationNotice:
         "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah.",
     },

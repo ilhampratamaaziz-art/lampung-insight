@@ -1,6 +1,6 @@
 # Sumber Data dan Metodologi — Lampung Insight
 
-**Identitas Platform:** Lampung Insight — Independent Regional Data Visualization Platform  
+**Identitas Platform:** Lampung Insight — Interactive Regional Development Dashboard  
 **Versi Dataset:** `v1.0.0-bps2021_2025-geo2025_1`  
 **Cakupan Wilayah:** 15 Kabupaten/Kota di Provinsi Lampung (13 Kabupaten dan 2 Kota)  
 **Cakupan Tahun:** 2021–2025 (225 observasi)  
