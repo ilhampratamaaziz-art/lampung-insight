@@ -7,6 +7,7 @@ export type SectionSpacing = "sm" | "md" | "lg";
 export interface SectionHeaderProps {
   readonly id?: string;
   readonly title: string;
+  readonly technicalNote?: string;
   readonly description?: string;
   readonly action?: ReactNode;
   readonly className?: string;
@@ -15,6 +16,7 @@ export interface SectionHeaderProps {
 export function SectionHeader({
   id,
   title,
+  technicalNote,
   description,
   action,
   className,
@@ -30,6 +32,11 @@ export function SectionHeader({
         <h2 id={id} className="li-h2 text-balance">
           {title}
         </h2>
+        {technicalNote && (
+          <p className="mt-1 text-xs font-medium text-li-secondary">
+            {technicalNote}
+          </p>
+        )}
         {description && (
           <p className="mt-2 li-body text-li-secondary">{description}</p>
         )}
@@ -42,6 +49,7 @@ export function SectionHeader({
 export interface SectionProps {
   readonly id?: string;
   readonly title?: string;
+  readonly technicalNote?: string;
   readonly description?: string;
   readonly action?: ReactNode;
   readonly spacing?: SectionSpacing;
@@ -61,6 +69,7 @@ const SPACING_CLASSES: Record<SectionSpacing, string> = {
 export function Section({
   id,
   title,
+  technicalNote,
   description,
   action,
   spacing = "md",
@@ -78,6 +87,7 @@ export function Section({
       <SectionHeader
         id={headingId}
         title={title ?? ""}
+        technicalNote={technicalNote}
         description={description}
         action={action}
       />

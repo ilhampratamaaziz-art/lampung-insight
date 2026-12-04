@@ -226,7 +226,8 @@ export default function AnalisisDataPage() {
         {/* 1. Unified Trend & Regional Gap Summary (2021–2025) */}
         <Section
           id="ringkasan-tren"
-          title={`Ringkasan Temuan Utama, Tren & Gap (${firstYear}–${latestYear})`}
+          title="Bagaimana Tren Umum dan Selisih Antarwilayah Lampung (2021–2025)?"
+          technicalNote="Ringkasan Temuan Utama, Tren & Gap (Maksimum–Minimum, 2021–2025)."
           description="Sepanjang 2021–2025, rata-rata 15 wilayah membaik di seluruh sektor: kemiskinan turun dari 12,15% ke 9,55%, lama sekolah naik dari 8,18 ke 8,54 tahun, dan umur harapan hidup naik dari 73,72 ke 74,62 tahun. Ringkasan deskriptif dari 225 observasi data resmi BPS."
           spacing="md"
           animate={false}
@@ -364,7 +365,8 @@ export default function AnalisisDataPage() {
         {/* 2. Disparity Analysis (CV & Gap 2021–2025) — Tugas 2A */}
         <Section
           id="kesenjangan-antarwilayah"
-          title="Analisis Kesenjangan Antarwilayah (2021–2025)"
+          title="Seberapa Jauh Perbedaan Antarwilayah Berubah?"
+          technicalNote="Analisis Kesenjangan Antarwilayah (Gap & Koefisien Variasi/CV, 2021–2025)."
           description="Perbedaan nilai tertinggi dan terendah untuk kemiskinan menyempit (12,09 ke 9,86 poin persentase), untuk lama sekolah bertahan di 3,89 tahun, sedangkan untuk umur harapan hidup melebar setiap tahun (1,33 ke 1,70 tahun). Perbandingan selisih nilai dan koefisien variasi (CV = simpangan baku populasi / rata-rata × 100%)."
           spacing="md"
           animate={false}
@@ -423,7 +425,8 @@ export default function AnalisisDataPage() {
         {/* 3. Descriptive Convergence Analysis (2021 vs 2025−2021, n=15) — Tugas 2B */}
         <Section
           id="analisis-konvergensi"
-          title="Analisis Konvergensi Deskriptif (Nilai Awal 2021 vs Perubahan 2021–2025)"
+          title="Apakah Daerah yang Awalnya Tertinggal Menyusul?"
+          technicalNote="Analisis Konvergensi Deskriptif (Nilai Awal 2021 vs Perubahan 2021–2025, n = 15 wilayah)."
           description="Secara deskriptif pada 15 wilayah (bukan hubungan sebab-akibat), daerah dengan kemiskinan lebih tinggi pada 2021 cenderung turun lebih besar hingga 2025, lama sekolah belum menunjukkan pola mengejar ketertinggalan yang jelas, sedangkan daerah dengan umur harapan hidup awal lebih tinggi justru bertambah lebih cepat (Metro +1,13 tahun vs Pesisir Barat +0,75 tahun)."
           spacing="md"
           animate={false}
@@ -436,7 +439,8 @@ export default function AnalisisDataPage() {
         {/* 4. 2025 Three-Dimension Median Typology — Tugas 2C */}
         <Section
           id="tipologi-wilayah"
-          title="Tipologi Wilayah 2025 Berdasarkan Median Tiga Dimensi"
+          title="Wilayah Mana yang Tertinggal di Beberapa Dimensi?"
+          technicalNote="Tipologi Wilayah 2025 Berdasarkan Nilai Tengah (Median) Tiga Dimensi."
           description="Berdasarkan nilai tengah (median) 2025, hanya Pesawaran dan Tanggamus yang menghadapi tantangan di ketiga dimensi sekaligus, diikuti 6 wilayah lain pada dua dimensi—seluruhnya dikelompokkan terpisah tanpa membuat skor gabungan."
           spacing="md"
           animate={false}
@@ -462,7 +466,8 @@ export default function AnalisisDataPage() {
         {/* 6. Interactive Analytical Visualizations (Gap, Correlation & IQR) */}
         <Section
           id="visualisasi-analitik"
-          title="Visualisasi Interaktif Gap, Korelasi & Uji Nilai Ekstrem"
+          title="Grafik Perbedaan Antarwilayah dan Keterkaitan Antarsektor"
+          technicalNote="Visualisasi Interaktif Gap, Korelasi (75 Data Gabungan), & Uji Nilai Ekstrem (Aturan IQR)."
           description="Grafik berikut menampilkan selisih antarwilayah serta keterkaitan antarsektor 2021–2025 secara deskriptif (bukan hubungan sebab-akibat); pemisahan sementara Bandar Lampung dan Metro membalik arah hubungan statistik kemiskinan dan lama sekolah. Seluruh data diolah dari 225 observasi data resmi BPS tanpa garis regresi."
           spacing="md"
           animate={false}
@@ -479,7 +484,8 @@ export default function AnalisisDataPage() {
         {/* Correlation & Sensitivity Summary */}
         <Section
           id="ringkasan-korelasi"
-          title="Ringkasan Korelasi Antarindikator & Uji Nilai Ekstrem"
+          title="Apakah Kemiskinan, Pendidikan, dan Kesehatan Saling Berkaitan?"
+          technicalNote="Ringkasan Korelasi Antarindikator (75 Data Gabungan, Tahunan, & Perubahan) & Uji Nilai Ekstrem (IQR)."
           description="Menyajikan perbandingan korelasi seluruh data gabungan (n = 75), rentang korelasi tahunan (n = 15), korelasi perubahan 2021–2025 (n = 15), serta uji pengaruh wilayah bernilai ekstrem (IQR)."
           spacing="md"
         >

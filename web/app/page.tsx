@@ -477,6 +477,29 @@ export default function HomePage() {
           FLOATING WHITE KPI OVERVIEW STRIP (4 Real BPS Statistics Cards)
          ================================================================ */}
       <Container className="relative z-20 -mt-8 md:-mt-12">
+        <section
+          aria-labelledby="tentang-dashboard-heading"
+          className="mb-4 rounded-2xl border border-li-border bg-li-surface/96 px-5 py-4 shadow-li-2 backdrop-blur-xs"
+        >
+          <h2
+            id="tentang-dashboard-heading"
+            className="font-heading text-xs font-bold uppercase tracking-wide text-li-blue-text"
+          >
+            Tentang Dashboard ini
+          </h2>
+          <p className="mt-1.5 text-xs leading-relaxed text-li-text sm:text-sm">
+            Lampung Insight adalah dashboard publik independen (bukan situs
+            resmi BPS) yang menyajikan data kesejahteraan masyarakat Provinsi
+            Lampung pada 15 kabupaten/kota periode 2021–2025 dari sumber resmi
+            Badan Pusat Statistik (BPS). Dashboard ini disusun untuk warga,
+            jurnalis, peneliti, dan perencana daerah yang ingin memahami
+            perkembangan kemiskinan, pendidikan, dan kesehatan antardaerah
+            secara terbuka. Di sini Anda dapat melihat peta wilayah tahun 2025,
+            membandingkan capaian antarwilayah, dan membaca temuan utama beserta
+            rujukan awalnya.
+          </p>
+        </section>
+
         <div
           aria-label="Ringkasan statistik utama Provinsi Lampung tahun 2025"
           className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"

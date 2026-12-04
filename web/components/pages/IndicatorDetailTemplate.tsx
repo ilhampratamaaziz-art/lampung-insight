@@ -152,7 +152,8 @@ export function IndicatorDetailTemplate({
         {/* Interactive ECharts Visualizations — Keep animate=false so ECharts containers measure full dimensions cleanly */}
         <Section
           id="visualisasi-tren"
-          title="Visualisasi Tren, Perbandingan Wilayah & Gap"
+          title="Bagaimana Perkembangan dari Tahun ke Tahun dan Selisih Antarwilayah?"
+          technicalNote="Visualisasi Tren, Perbandingan Wilayah & Gap (Maksimum–Minimum, 2021–2025)."
           description="Grafik interaktif disajikan dari data resmi BPS, lengkap dengan tabel data yang dapat dibuka dan keterangan angka berbahasa Indonesia."
           spacing="sm"
           animate={false}
