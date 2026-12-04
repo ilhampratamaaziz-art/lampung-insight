@@ -30,7 +30,7 @@ Aset geospasial `lampung_indicators_2025.geojson` menggunakan **Peta Wilayah Ker
 
 ## 4. Keterbatasan dan Tata Kelola Data
 
-- Dataset pada rilis ini bersifat statis (snapshot tervalidasi 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.
+- Dataset pada rilis ini bersifat statis (snapshot data resmi BPS 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.
 - Nilai asli BPS dipertahankan tanpa pembulatan ulang, tanpa normalisasi, dan tanpa pengisian nilai hilang menjadi nol.
 - Rata-rata lintas 15 kabupaten/kota pada analisis deskriptif merupakan rata-rata sederhana (tidak otomatis berbobot jumlah penduduk provinsi).
 - Pengamatan korelasi antarindikator bersifat deskriptif dan tidak membuktikan hubungan sebab-akibat.

@@ -596,7 +596,7 @@ export function prepareData(options = {}) {
     extractionDate: sourceMetadata.collection_date ?? "2026-11-25",
     validationStatus: "LOLOS",
     updatePolicyNotice:
-      "Dataset pada rilis ini bersifat statis (snapshot tervalidasi 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.",
+      "Dataset pada rilis ini bersifat statis (snapshot data resmi BPS 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.",
     sourceAttribution:
       "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). Lampung Insight adalah platform visualisasi data independen.",
     geographicDisclaimer: WILKERSTAT_BOUNDARY_DISCLAIMER,
@@ -786,7 +786,7 @@ export function prepareData(options = {}) {
         format: "CSV",
         publicPath: "/data/lampung_insight_dataset.csv",
         description:
-          "Dataset terproses dan tervalidasi berisi 225 observasi (15 kabupaten/kota × 5 tahun × 3 indikator BPS) dengan skema 6 kolom baku.",
+          "Dataset terproses dari data resmi BPS berisi 225 observasi (15 kabupaten/kota × 5 tahun × 3 indikator BPS) dengan skema 6 kolom baku.",
         yearCoverage: "2021–2025",
         recordOrFeatureCount: records.length,
         sha256: csvSha256,
