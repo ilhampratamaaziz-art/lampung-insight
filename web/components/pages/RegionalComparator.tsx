@@ -186,17 +186,24 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
 
   const toggleRegion = useCallback(
     (code: RegionCode) => {
-      const nextCodes = selectedCodes.includes(code)
+      const isSelected = selectedCodes.includes(code);
+      if (isSelected && selectedCodes.length <= 1) {
+        return;
+      }
+      const nextCodes = isSelected
         ? selectedCodes.filter((c) => c !== code)
         : selectedCodes.length >= 4
           ? [...selectedCodes.slice(1), code]
           : [...selectedCodes, code];
       updateSelectedCodes(nextCodes);
+      if (!isSelected && selectedCodes.length < 4 && nextCodes.length === 4) {
+        setPickerOpen(false);
+      }
     },
     [selectedCodes, updateSelectedCodes]
   );
 
-  const showRegionPicker = pickerOpen || selectedRegions.length < 2;
+  const showRegionPicker = pickerOpen;
 
   return (
     <Card padding="lg" accent="navy" className="space-y-4">
@@ -255,12 +262,15 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
           >
             {showRegionPicker
               ? "Tutup Daftar Wilayah"
-              : `Ubah Wilayah (${regions.length})`}
+              : `Ubah Wilayah (${selectedRegions.length} dipilih)`}
           </button>
           {selectedRegions.length > 0 && (
             <button
               type="button"
-              onClick={() => updateSelectedCodes([])}
+              onClick={() => {
+                updateSelectedCodes([]);
+                setPickerOpen(true);
+              }}
               className="li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-semibold text-li-secondary hover:text-li-navy"
             >
               Kosongkan
