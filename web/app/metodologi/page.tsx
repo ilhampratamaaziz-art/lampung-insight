@@ -23,6 +23,7 @@ import {
   getDataProvenance,
   getGeographicProvenance,
   getKnownLimitations,
+  getPublicDownloadCatalog,
   getPublicMetadata,
 } from "@/lib/data";
 import {
@@ -36,7 +37,7 @@ import type { IndicatorAccent } from "@/types/ui.types";
 export const metadata: Metadata = buildPageMetadata({
   title: "Metodologi, Sumber Data & Unduhan Publik",
   description:
-    "Dokumentasi metodologi analisis kesejahteraan masyarakat di 15 kabupaten/kota Provinsi Lampung periode 2021–2025: sumber resmi BPS (var_id 36, 243, 241), Wilkerstat 2025, 8 gerbang validasi, klasifikasi Fisher–Jenks, dan unduhan publik.",
+    "Dokumentasi metodologi analisis kesejahteraan masyarakat di 15 kabupaten/kota Provinsi Lampung periode 2021–2025: sumber resmi BPS (var_id 36, 243, 241), Wilkerstat 2025, 8 tahap pemeriksaan data, klasifikasi Fisher–Jenks, dan unduhan publik.",
   pathname: "/metodologi/",
   keywords: [
     "metodologi Lampung Insight",
@@ -50,52 +51,52 @@ export const metadata: Metadata = buildPageMetadata({
 
 const VALIDATION_GATES_OVERVIEW = [
   {
-    gate: "Gate 1",
-    name: "Integritas Berkas & Sumber",
+    gate: "Tahap 1",
+    name: "Keaslian Berkas & Sumber",
     description:
-      "Memastikan seluruh berkas sumber otoritatif tersedia, terbaca, dan cocok terhadap sidik jari kriptografis (SHA-256) baseline tanpa substitusi sumber.",
+      "Memastikan seluruh berkas sumber resmi BPS tersedia, terbaca, dan cocok persis dengan berkas asli tanpa penggantian sumber.",
   },
   {
-    gate: "Gate 2",
-    name: "Integritas Skema",
+    gate: "Tahap 2",
+    name: "Kerapian Kolom & Format",
     description:
-      "Memverifikasi 6 kolom kanonik baku (kabupaten_kota, tahun, indikator, nilai, satuan, sumber), kelengkapan sel non-kosong, dan ketepatan tipe data.",
+      "Memeriksa 6 kolom baku (kabupaten_kota, tahun, indikator, nilai, satuan, sumber), kelengkapan sel non-kosong, dan ketepatan tipe data.",
   },
   {
-    gate: "Gate 3",
-    name: "Integritas Observasi",
+    gate: "Tahap 3",
+    name: "Kelengkapan Observasi",
     description:
       "Memastikan jumlah tepat 225 observasi yang mencakup 15 kabupaten/kota, 5 tahun (2021–2025), 3 indikator resmi BPS, dan tepat 75 observasi per indikator.",
   },
   {
-    gate: "Gate 4",
-    name: "Keunikan & Kelengkapan",
+    gate: "Tahap 4",
+    name: "Keunikan & Pencocokan Silang",
     description:
-      "Menolak duplikasi kombinasi (kabupaten_kota, tahun, indikator), memastikan 0 kombinasi hilang, serta memeriksa paritas silang terhadap CSV validasi individual.",
+      "Menolak data ganda pada kombinasi (kabupaten_kota, tahun, indikator), memastikan 0 kombinasi hilang, serta mencocokkan nilai dengan berkas pembanding tiap indikator.",
   },
   {
-    gate: "Gate 5",
-    name: "Integritas Numerik & Domain",
+    gate: "Tahap 5",
+    name: "Kewajaran Angka & Satuan",
     description:
-      "Memastikan seluruh nilai numerik terhingga, persentase kemiskinan berada dalam 0–100%, tahun bilangan bulat tidak melebihi tahun berjalan, dan satuan konsisten per indikator.",
+      "Memastikan seluruh nilai numerik lengkap, persentase kemiskinan berada dalam 0–100%, tahun bilangan bulat tidak melebihi tahun berjalan, dan satuan konsisten per indikator.",
   },
   {
-    gate: "Gate 6",
-    name: "Integritas Metadata & Provenance",
+    gate: "Tahap 6",
+    name: "Kelengkapan Rujukan BPS",
     description:
-      "Memastikan setiap baris memuat referensi sumber BPS (domain 1800 dan var_id resmi), menjaga metodologi LF SP2020 pada UHH, serta kelengkapan atribusi publik.",
+      "Memastikan setiap baris memuat referensi sumber BPS (domain 1800 dan var_id resmi), menjaga kesesuaian seri SP2020 pada UHH, serta kelengkapan atribusi publik.",
   },
   {
-    gate: "Gate 7",
-    name: "Integritas Geografis",
+    gate: "Tahap 7",
+    name: "Kecocokan Peta & Wilayah",
     description:
-      "Memverifikasi 15 fitur MultiPolygon Wilkerstat 2025 Periode 1, kesesuaian crosswalk kode 4 digit BPS, 45 kecocokan nilai 2025, dan penyangkalan batas statistik.",
+      "Memeriksa 15 batas wilayah Wilkerstat 2025 Periode 1, kesesuaian pencocokan kode 4 digit BPS, 45 kecocokan nilai 2025, dan keterangan batas pemetaan statistik.",
   },
   {
-    gate: "Gate 8",
-    name: "Integritas Aset Publik & Build",
+    gate: "Tahap 8",
+    name: "Keamanan Aset Unduhan",
     description:
-      "Memverifikasi kesamaan CSV publik dengan sumber, ketiadaan injeksi formula spreadsheet, ketiadaan berkas internal/rahasia pada aset publik, serta reprodusibilitas build statis.",
+      "Memeriksa kesamaan CSV publik dengan sumber asli, keamanan format spreadsheet, ketiadaan berkas internal atau rahasia pada aset publik, serta konsistensi tampilan situs.",
   },
 ] as const;
 
@@ -210,10 +211,10 @@ const GLOSSARY_TERMS = [
       "Peta batas administrasi statistik yang diterbitkan BPS untuk keperluan survei dan sensus (di platform ini menggunakan Wilkerstat 2025 Periode 1). Batas ini dipakai khusus untuk penyajian statistik, bukan penegasan hukum batas wilayah resmi.",
   },
   {
-    term: "Gate (Gerbang Validasi)",
+    term: "Pemeriksaan Mutu Data",
     plainTitle: "Pemeriksaan Mutu Otomatis Sebelum Publikasi",
     explanation:
-      "Delapan lapis pemeriksaan otomatis yang memastikan berkas sumber asli BPS utuh, jumlah observasi tepat 225, tidak ada duplikasi atau nilai rusak, peta cocok dengan data, dan berkas unduhan aman. Jika satu gerbang gagal, proses build langsung dihentikan.",
+      "Delapan lapis pemeriksaan otomatis yang memastikan berkas sumber asli BPS utuh, jumlah observasi tepat 225, tidak ada duplikasi atau nilai rusak, peta cocok dengan data, dan berkas unduhan aman. Jika satu tahap gagal, pembaruan halaman situs otomatis dihentikan.",
   },
   {
     term: "Fisher-Jenks",
@@ -265,13 +266,14 @@ export default function MetodologiPage() {
   const indicatorProvenances = getAllIndicatorProvenance();
   const geoProvenance = getGeographicProvenance();
   const limitations = getKnownLimitations();
+  const publicDownloadAssets = getPublicDownloadCatalog();
   const mapClassificationData = buildInteractiveMap2025Data();
 
   return (
     <>
       <PageIntro
         title="Metodologi & Sumber Data"
-        description="Penjelasan transparan mengenai sumber resmi Badan Pusat Statistik (BPS), definisi indikator, cakupan geografis Wilkerstat 2025, delapan gerbang validasi pra-build, metode visualisasi dan klasifikasi Fisher–Jenks, keterbatasan data, serta akses unduhan publik."
+        description="Penjelasan terbuka mengenai sumber resmi Badan Pusat Statistik (BPS), definisi indikator, cakupan peta 2025, delapan tahap pemeriksaan data sebelum diterbitkan, metode grafik dan klasifikasi Fisher–Jenks, keterbatasan data, serta akses unduhan publik."
         contextLabel={`Versi Dataset: ${metadata.datasetVersion}`}
         accent="navy"
         heroArtwork={{
@@ -293,7 +295,7 @@ export default function MetodologiPage() {
           { href: "#definisi-tiga-indikator", label: "Definisi Indikator" },
           { href: "#pemetaan-sdgs", label: "Pemetaan SDGs" },
           { href: "#cakupan-geografis", label: "Wilkerstat 2025" },
-          { href: "#metodologi-validasi", label: "8 Gerbang Validasi" },
+          { href: "#metodologi-validasi", label: "8 Tahap Pemeriksaan" },
           { href: "#analisis-turunan", label: "Analisis Turunan" },
           { href: "#glosarium-istilah", label: "Glosarium" },
           { href: "#klasifikasi-peta", label: "Klasifikasi Fisher–Jenks" },
@@ -313,7 +315,7 @@ export default function MetodologiPage() {
           <Card accent="navy" padding="lg">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="success">
-                Status Validasi: {provenance.validationStatus}
+                Status Data: Lengkap &amp; Konsisten
               </Badge>
               <Badge variant="neutral">
                 Tanggal Ekstraksi Sumber:{" "}
@@ -333,13 +335,12 @@ export default function MetodologiPage() {
             <div className="mt-5 rounded-xl border border-li-border-soft bg-li-canvas p-4 sm:p-5">
               <h3 className="li-h4">Tentang Dimensi Analisis</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-li-text">
-                Lampung Insight menganalisis kesejahteraan masyarakat melalui
-                tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan.
-                Analisis dilakukan terhadap 15 kabupaten/kota di Provinsi
-                Lampung selama periode 2021–2025 untuk memperlihatkan perbedaan
-                kondisi dan kesenjangan pembangunan antardaerah. Hasil analisis
-                merupakan bahan pertimbangan awal berbasis data BPS, bukan
-                keputusan kebijakan resmi.
+                Dashboard ini menyajikan gambaran kesejahteraan masyarakat melalui
+                tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan, di 15
+                kabupaten/kota Provinsi Lampung selama periode 2021–2025.
+                Ringkasan ini disusun untuk memperlihatkan perbedaan kondisi dan
+                kesenjangan antardaerah sebagai rujukan awal dari data BPS,
+                bukan keputusan resmi.
               </p>
               <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-li-secondary sm:text-sm">
                 <li>
@@ -364,7 +365,7 @@ export default function MetodologiPage() {
               </ul>
             </div>
 
-            <h3 className="mt-6 li-h4">Rujukan Resmi BPS Terverifikasi</h3>
+            <h3 className="mt-6 li-h4">Rujukan Resmi BPS</h3>
             <ul className="mt-3 space-y-2.5 text-sm">
               {indicatorProvenances.map((ind) => (
                 <li
@@ -532,11 +533,11 @@ export default function MetodologiPage() {
           </Card>
         </Section>
 
-        {/* Eight Validation Gates */}
+        {/* Eight Validation Stages */}
         <Section
           id="metodologi-validasi"
-          title="Metodologi Validasi: Delapan Gerbang Pra-Build (Fail-Closed)"
-          description="Sebelum aplikasi dibangun dan diekspor secara statis, delapan gerbang validasi otomatis memeriksa keutuhan seluruh data. Kegagalan pada satu gerbang langsung menghentikan proses build."
+          title="Pemeriksaan Mutu Data: Delapan Tahap Sebelum Publikasi"
+          description="Sebelum halaman situs diterbitkan, delapan tahap pemeriksaan otomatis mengecek keutuhan seluruh data. Kegagalan pada satu tahap langsung menghentikan penerbitan situs."
           spacing="md"
           animate={false}
           animateHeader
@@ -567,22 +568,22 @@ export default function MetodologiPage() {
         <Section
           id="mesin-visualisasi"
           title="Metodologi Visualisasi Statistik (Apache ECharts)"
-          description="Seluruh grafik statistik interaktif pada halaman Kemiskinan, Pendidikan, Kesehatan, dan Analisis Data dirender di sisi klien menggunakan Apache ECharts 6.1.0 berbasis modul selektif (tree-shaken)."
+          description="Seluruh grafik statistik interaktif pada halaman Kemiskinan, Pendidikan, Kesehatan, dan Analisis Data ditampilkan langsung di peramban menggunakan Apache ECharts 6.1.0."
           spacing="sm"
         >
           <Card accent="navy" padding="lg">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">Apache ECharts 6.1.0 (Canvas)</Badge>
-              <Badge variant="neutral">Sumber Data: Dataset Tervalidasi BPS</Badge>
+              <Badge variant="neutral">Sumber Data: Data Resmi BPS</Badge>
               <Badge variant="success">Alternatif Tabel Aksesibel</Badge>
             </div>
             <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-li-text">
               <li>
                 <strong>Keterlacakan Sumber Tunggal:</strong> Seluruh seri titik,
-                garis, batang, dan diagram pencar disusun secara deterministik
-                dari 225 observasi BPS tervalidasi. Perhitungan tampilan pada
-                komponen visualisasi bersifat eksplorasi deskriptif dan bukan
-                rilis statistik resmi tambahan dari BPS.
+                garis, batang, dan diagram pencar disusun langsung dari 225
+                observasi data resmi BPS. Perhitungan tampilan pada komponen
+                visualisasi bersifat eksplorasi deskriptif dan bukan rilis
+                statistik resmi tambahan dari BPS.
               </li>
               <li>
                 <strong>Definisi Agregasi Grafik Tren:</strong> Garis tren
@@ -620,7 +621,7 @@ export default function MetodologiPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">Fisher–Jenks Natural Breaks (k = 5)</Badge>
               <Badge variant="neutral">Referensi Peta: 2025</Badge>
-              <Badge variant="neutral">Leaflet SVG · Tanpa Basemap Eksternal</Badge>
+              <Badge variant="neutral">Peta Vektor SVG · Tanpa Peta Latar Eksternal</Badge>
             </div>
 
             <div className="space-y-2.5 text-sm leading-relaxed text-li-text">
@@ -784,7 +785,7 @@ export default function MetodologiPage() {
         <Section
           id="analisis-turunan"
           title="Metodologi Analisis Turunan Lampung Insight (Kesenjangan, Konvergensi & Tipologi)"
-          description="Seluruh perhitungan analitik tambahan dihitung secara deterministik dari 225 observasi BPS tervalidasi dan disimpan terpisah dari CSV sumber asli BPS."
+          description="Seluruh perhitungan analitik tambahan dihitung langsung dari 225 observasi data resmi BPS dan disimpan terpisah dari CSV sumber asli BPS."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-4">
@@ -928,10 +929,43 @@ export default function MetodologiPage() {
         <Section
           id="unduhan-publik"
           title="Unduhan Data & Dokumentasi Publik"
-          description="Seluruh berkas sumber resmi BPS di bawah telah melewati sanitasi dan verifikasi integritas Gate 8, disajikan terpisah dari data turunan hasil perhitungan Lampung Insight."
+          description="Seluruh berkas sumber resmi BPS di bawah telah diperiksa kelengkapan serta keamanannya (Tahap 8), dan disajikan terpisah dari data turunan hasil perhitungan Lampung Insight."
           spacing="md"
         >
           <DataDownloadLinks includeDerived />
+
+          <details className="mt-5 rounded-2xl border border-li-border bg-li-surface shadow-li-1">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-xs font-bold text-li-navy select-none transition-colors hover:bg-li-canvas sm:px-5 sm:text-sm">
+              <span>Kode verifikasi berkas (SHA-256)</span>
+              <span aria-hidden="true" className="text-xs font-semibold text-li-secondary">
+                ▾
+              </span>
+            </summary>
+            <div className="space-y-3 border-t border-li-border-soft px-4 py-3.5 sm:px-5">
+              <p className="text-xs leading-relaxed text-li-secondary">
+                Kode unik ini digunakan untuk memastikan berkas yang Anda unduh
+                sama persis dengan berkas sumber dan tidak rusak atau berubah
+                saat pengunduhan.
+              </p>
+              <ul className="divide-y divide-li-border-soft text-xs">
+                {publicDownloadAssets
+                  .filter((asset) => Boolean(asset.sha256))
+                  .map((asset) => (
+                    <li key={asset.id} className="py-2">
+                      <p className="font-semibold text-li-navy">
+                        {asset.title}{" "}
+                        <span className="font-normal text-li-secondary">
+                          ({asset.publicPath})
+                        </span>
+                      </p>
+                      <code className="mt-0.5 block break-all text-[11px] text-li-secondary">
+                        {asset.sha256}
+                      </code>
+                    </li>
+                  ))}
+              </ul>
+            </div>
+          </details>
         </Section>
 
         <Section spacing="sm">

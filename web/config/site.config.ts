@@ -7,7 +7,7 @@ export const SITE_IDENTITY = {
   competitionSubtheme: "Sosial dan Kependudukan",
   subtitle: "Interactive Regional Development Dashboard",
   mandatoryFooterDescription:
-    "Lampung Insight merupakan Interactive Regional Development Dashboard independen untuk eksplorasi dan visualisasi data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) menggunakan data resmi dari Badan Pusat Statistik (BPS).",
+    "Interactive Regional Development Dashboard independen untuk melihat data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) dari sumber resmi Badan Pusat Statistik (BPS).",
   nonAffiliationNotice:
     "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah.",
   privacyNotice:
@@ -15,7 +15,7 @@ export const SITE_IDENTITY = {
   copyrightNotice:
     "© 2026 Lampung Insight — Interactive Regional Development Dashboard.",
   platformScopeNotice:
-    "Platform dashboard analisis data publik independen untuk memahami kesejahteraan masyarakat di Provinsi Lampung melalui data resmi. Untuk permintaan atau verifikasi data resmi, rujuk langsung portal BPS Provinsi Lampung.",
+    "Dashboard publik independen untuk memahami kesejahteraan masyarakat di Provinsi Lampung melalui data resmi. Untuk permintaan atau konfirmasi data resmi, rujuk langsung portal BPS Provinsi Lampung.",
   dataContextSummary:
     "Sumber data utama: Badan Pusat Statistik (BPS) Provinsi Lampung · Platform independen (bukan data real-time).",
 } as const;

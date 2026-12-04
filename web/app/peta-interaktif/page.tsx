@@ -40,7 +40,7 @@ export default function PetaInteraktifPage() {
       <PageIntro
         title="Peta Interaktif Pembangunan Provinsi Lampung"
         description="Eksplorasi spasial Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020) pada 15 kabupaten/kota Provinsi Lampung menggunakan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1."
-        contextLabel="Peta Koroplet Interaktif · Tahun Referensi 2025"
+        contextLabel="Peta Interaktif · Tahun Referensi 2025"
         accent="navy"
         compact
         showYearBadge={false}
@@ -71,7 +71,7 @@ export default function PetaInteraktifPage() {
           className="li-hero-enter py-4 md:py-5"
         >
           <h2 id="kanvas-peta-heading" className="sr-only">
-            Peta Koroplet 15 Kabupaten/Kota Provinsi Lampung (
+            Peta Sebaran Wilayah 15 Kabupaten/Kota Provinsi Lampung (
             {geoSummary.referenceYear})
           </h2>
           <InteractiveMapExplorer data={mapData} />
@@ -84,7 +84,7 @@ export default function PetaInteraktifPage() {
         {/* Geographic Asset Specifications */}
         <Section
           id="cakupan-geografis"
-          title="Spesifikasi Aset Geospasial Tervalidasi"
+          title="Cakupan & Spesifikasi Peta"
           spacing="md"
           animate={false}
           animateHeader
@@ -153,7 +153,7 @@ export default function PetaInteraktifPage() {
         <Section
           id="ringkasan-spasial-2025"
           title={`Tabel Referensi Lengkap Nilai Indikator pada Fitur Geografis ${geoSummary.referenceYear}`}
-          description="Seluruh 45 nilai berikut dibaca langsung dari atribut tergabung GeoJSON 2025 tervalidasi menggunakan crosswalk kode 4 digit BPS."
+          description="Seluruh 45 nilai berikut dibaca langsung dari atribut data peta tahun 2025 menggunakan pencocokan kode wilayah 4 digit BPS."
           spacing="sm"
         >
           <div className="space-y-2.5">

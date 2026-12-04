@@ -53,7 +53,7 @@ import type { IndicatorAccent } from "@/types/ui.types";
 export const metadata: Metadata = buildPageMetadata({
   title: "Analisis Data Pembangunan Lampung (2021–2025)",
   description:
-    "Sintesis analisis tervalidasi (2021–2025) tentang tren indikator, kesenjangan (gap) antarwilayah, korelasi antarindikator, serta uji sensitivitas IQR di 15 kabupaten/kota Provinsi Lampung.",
+    "Ringkasan analisis deskriptif (2021–2025) tentang tren indikator, selisih (gap) antarwilayah, korelasi antarindikator, serta uji nilai ekstrem (IQR) di 15 kabupaten/kota Provinsi Lampung.",
   pathname: "/analisis-data/",
   keywords: [
     "analisis data Lampung",
@@ -194,8 +194,8 @@ export default function AnalisisDataPage() {
     <>
       <PageIntro
         title="Analisis Data Pembangunan Lampung"
-        description={`Sintesis deskriptif atas 225 observasi BPS tervalidasi untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji sensitivitas, serta insight dan rekomendasi berbasis data.`}
-        contextLabel={`Sintesis Analitik Tervalidasi · ${firstYear}–${latestYear}`}
+        description={`Ringkasan deskriptif atas 225 observasi data resmi BPS untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji nilai ekstrem, serta insight dan rekomendasi.`}
+        contextLabel={`Ringkasan Analisis · ${firstYear}–${latestYear}`}
         accent="navy"
         heroArtwork={{
           src: "/images/hero-analisis-lampung.webp",
@@ -217,7 +217,7 @@ export default function AnalisisDataPage() {
           { href: "#analisis-konvergensi", label: "Konvergensi (n=15)" },
           { href: "#tipologi-wilayah", label: "Tipologi 2025" },
           { href: "#pembanding-wilayah", label: "Pembanding Wilayah" },
-          { href: "#visualisasi-analitik", label: "Korelasi & IQR" },
+          { href: "#visualisasi-analitik", label: "Korelasi & Uji Nilai Ekstrem" },
           { href: "#unduhan-data-turunan", label: "Unduh Data Turunan" },
         ]}
       />
@@ -227,7 +227,7 @@ export default function AnalisisDataPage() {
         <Section
           id="ringkasan-tren"
           title={`Ringkasan Temuan Utama, Tren & Gap (${firstYear}–${latestYear})`}
-          description="Perubahan rata-rata aritmetika sederhana lintas 15 kabupaten/kota sekaligus pergerakan selisih maksimum–minimum (gap) dari 225 observasi BPS tervalidasi."
+          description="Perubahan rata-rata sederhana lintas 15 kabupaten/kota sekaligus pergerakan selisih tertinggi–terendah (gap) dari 225 observasi data resmi BPS."
           spacing="md"
           animate={false}
           animateHeader
@@ -462,8 +462,8 @@ export default function AnalisisDataPage() {
         {/* 6. Interactive Analytical Visualizations (Gap, Correlation & IQR) */}
         <Section
           id="visualisasi-analitik"
-          title="Visualisasi Interaktif Gap, Korelasi & Uji Sensitivitas"
-          description="Seluruh grafik berikut dirender dengan Apache ECharts dari 225 observasi BPS tervalidasi dan koefisien analisis deskriptif 2021–2025 tanpa garis regresi maupun klaim sebab-akibat."
+          title="Visualisasi Interaktif Gap, Korelasi & Uji Nilai Ekstrem"
+          description="Seluruh grafik di bawah diolah dari 225 observasi data resmi BPS dan angka deskriptif 2021–2025 tanpa garis regresi maupun klaim sebab-akibat."
           spacing="md"
           animate={false}
         >
@@ -479,8 +479,8 @@ export default function AnalisisDataPage() {
         {/* Correlation & Sensitivity Summary */}
         <Section
           id="ringkasan-korelasi"
-          title="Ringkasan Korelasi Antarindikator & Uji Sensitivitas"
-          description="Menyajikan perbandingan korelasi level pooled (n = 75), rentang korelasi lintas bagian tahunan (n = 15), korelasi perubahan 2021–2025 (n = 15), serta uji sensitivitas terhadap observasi bertanda IQR."
+          title="Ringkasan Korelasi Antarindikator & Uji Nilai Ekstrem"
+          description="Menyajikan perbandingan korelasi seluruh data gabungan (n = 75), rentang korelasi tahunan (n = 15), korelasi perubahan 2021–2025 (n = 15), serta uji pengaruh wilayah bernilai ekstrem (IQR)."
           spacing="md"
         >
           <div className="space-y-6">
@@ -514,8 +514,8 @@ export default function AnalisisDataPage() {
             >
               <table className="w-full min-w-200 border-collapse text-left text-sm">
                 <caption className="border-b border-li-border-soft bg-li-canvas px-5 py-3.5 text-left text-xs font-semibold text-li-navy">
-                  Ringkasan Korelasi Antarindikator (Sumber: Analisis Statistik
-                  Tervalidasi atas Dataset BPS Provinsi Lampung 2021–2025)
+                  Ringkasan Korelasi Antarindikator (Sumber: Data Resmi BPS
+                  Provinsi Lampung 2021–2025)
                 </caption>
                 <thead>
                   <tr className="border-b border-li-border bg-li-surface-muted text-xs font-semibold text-li-navy">
@@ -574,7 +574,7 @@ export default function AnalisisDataPage() {
             <Card padding="lg" accent="navy">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="li-h3">
-                  Uji Sensitivitas Terhadap Observasi Bertanda IQR
+                  Uji Pengaruh Wilayah Bernilai Ekstrem (Aturan IQR)
                 </h3>
                 <Badge variant="warning">
                   Dataset Utama Tetap Mempertahankan Seluruh 225 Observasi
@@ -691,7 +691,7 @@ export default function AnalisisDataPage() {
 
             <div className="flex flex-col gap-3 border-t border-li-border-soft pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-li-secondary">
-                {`Ingin meninjau paket lengkap ${MAIN_VERIFIED_INSIGHTS.length} Insight Terverifikasi dan ${ACTION_RECOMMENDATIONS.length} Rekomendasi Berbasis Bukti beserta wilayah sasaran prioritas?`}
+                {`Ingin meninjau paket lengkap ${MAIN_VERIFIED_INSIGHTS.length} Temuan Utama dan ${ACTION_RECOMMENDATIONS.length} Rekomendasi beserta wilayah sasaran prioritas?`}
               </p>
               <Link
                 href="/#insight-dan-solusi"
@@ -720,11 +720,11 @@ export default function AnalisisDataPage() {
           <Card accent="navy" padding="md" className="mb-4">
             <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
               <div>
-                <h2 className="li-h3">Transparansi Metodologi &amp; Validasi</h2>
+                <h2 className="li-h3">Transparansi Metodologi &amp; Pemeriksaan Data</h2>
                 <p className="mt-1 text-sm text-li-secondary">
-                  Pelajari sumber resmi BPS, definisi variabel, 8 gerbang
-                  validasi pra-build, dan seluruh keterbatasan data pada halaman
-                  Metodologi.
+                  Pelajari sumber resmi BPS, definisi variabel, 8 tahap
+                  pemeriksaan mutu data, dan seluruh keterbatasan data pada
+                  halaman Metodologi.
                 </p>
               </div>
               <Link

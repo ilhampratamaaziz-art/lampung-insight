@@ -95,8 +95,8 @@ const INDICATOR_CARD_META: Readonly<
     href: "/kesehatan/",
     plainLabel: "Umur harapan hidup (tahun)",
     shortDescription:
-      "Perkiraan rata-rata lama hidup sejak lahir berdasarkan mortalitas wilayah berbasis LF SP2020.",
-    methodologyTag: "LF SP2020 · Data resmi BPS",
+      "Perkiraan rata-rata lama hidup sejak lahir berdasarkan mortalitas wilayah (metode SP2020).",
+    methodologyTag: "Metode SP2020 · Data resmi BPS",
     sparkStroke: "#D69A37",
     iconBg: "bg-li-amber-soft",
     iconFg: "text-li-amber-text",
@@ -156,7 +156,7 @@ const EXPLORATION_MEDIA: Record<
 > = {
   peta: {
     src: "/images/eksplorasi-peta-lampung.webp",
-    alt: "Tangkapan layar peta koroplet interaktif 15 kabupaten/kota Provinsi Lampung pada Lampung Insight",
+    alt: "Tangkapan layar peta sebaran wilayah interaktif 15 kabupaten/kota Provinsi Lampung pada Lampung Insight",
     objectPosition: "object-center",
   },
   kemiskinan: {
@@ -311,8 +311,8 @@ export default function HomePage() {
       href: "/peta-interaktif/",
       title: "Peta Interaktif",
       description:
-        "Visualisasi spasial koroplet 15 kabupaten/kota Provinsi Lampung dengan klasifikasi Fisher–Jenks 5 kelas.",
-      previewMetric: `Wilkerstat ${latestYear} · 15 Wilayah`,
+        "Peta sebaran warna 15 kabupaten/kota Provinsi Lampung dengan pengelompokan 5 kelas.",
+      previewMetric: `Peta ${latestYear} · 15 Wilayah`,
     },
     {
       key: "kemiskinan" as const,
@@ -341,7 +341,7 @@ export default function HomePage() {
       href: "/kesehatan/",
       title: "Kesehatan",
       description:
-        "Perkembangan Umur Harapan Hidup Saat Lahir (LF SP2020) dan dinamika kesenjangan kesehatan daerah.",
+        "Perkembangan Umur Harapan Hidup Saat Lahir (SP2020) dan dinamika selisih antarwilayah.",
       previewMetric:
         uhhSummary?.minRec && uhhSummary?.maxRec
           ? `${latestYear}: ${formatIdNumber(uhhSummary.minRec.nilai, 2)}–${formatIndicatorValue(uhhSummary.maxRec.nilai, "uhh", uhhSummary.maxRec.rawValuePrecision)}`
@@ -416,10 +416,10 @@ export default function HomePage() {
               </h1>
 
               <p className="li-hero-desc mt-4 max-w-xl text-base leading-relaxed text-li-text sm:text-lg">
-                Dashboard analitik independen berbasis data resmi BPS untuk membaca
-                arah dan kesenjangan kemiskinan, pendidikan (RLS), serta kesehatan
-                (UHH) di {summary.regionCount} kabupaten/kota Provinsi Lampung
-                periode {firstYear}–{latestYear}.
+                Ringkasan independen dari data resmi BPS untuk membaca arah dan
+                kesenjangan kemiskinan, pendidikan (RLS), serta kesehatan (UHH)
+                di {summary.regionCount} kabupaten/kota Provinsi Lampung periode{" "}
+                {firstYear}–{latestYear}.
               </p>
 
               <p className="li-hero-desc mt-3 max-w-xl border-l-2 border-li-warning-border pl-3 text-xs leading-relaxed font-semibold text-li-navy sm:text-sm">
@@ -457,7 +457,8 @@ export default function HomePage() {
               </div>
 
               <p className="li-hero-meta mt-6 text-xs font-medium text-li-secondary tabular-nums">
-                Data resmi BPS tervalidasi ({firstYear}–{latestYear}) ·{" "}
+                Data resmi BPS sudah diperiksa kelengkapan dan konsistensinya (
+                {firstYear}–{latestYear}) ·{" "}
                 <strong className="font-semibold text-li-navy">
                   {summary.totalObservations}
                 </strong>{" "}
@@ -553,7 +554,7 @@ export default function HomePage() {
               <p className="mt-1 text-xs font-semibold text-li-blue-text tabular-nums">
                 {summary.totalObservations} observasi ·{" "}
                 <span className="font-normal text-li-secondary">
-                  8 gerbang lolos
+                  8 tahap pemeriksaan
                 </span>
               </p>
             </div>
@@ -566,8 +567,7 @@ export default function HomePage() {
           penduduk); teks perubahan hijau menandakan perbaikan (kemiskinan turun
           dalam satuan <strong className="font-semibold text-li-navy">pp</strong>
           /persentase poin; RLS &amp; UHH naik dalam tahun), dan seluruh hasil
-          merupakan bahan pertimbangan awal berbasis data BPS, bukan keputusan
-          resmi.{" "}
+          merupakan rujukan awal dari data BPS, bukan keputusan resmi.{" "}
           <Link
             href="/metodologi/#keterbatasan-data"
             prefetch={false}
@@ -672,14 +672,14 @@ export default function HomePage() {
               <p className="max-w-3xl text-sm leading-relaxed text-li-secondary">
                 Disusun bagi warga, jurnalis, peneliti, dan perencana daerah di
                 Provinsi Lampung agar pola perbedaan antarwilayah dapat dibaca
-                secara jernih, terverifikasi, dan bebas klaim berlebihan.
+                secara jernih, bersumber dari BPS, dan bebas klaim berlebihan.
               </p>
             </div>
 
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4 text-xs leading-relaxed text-li-text">
                 <p className="font-heading text-xs font-bold uppercase tracking-wide text-li-blue-text">
-                  1. Arah Kesenjangan 2021–2025 (Gap &amp; CV)
+                  1. Perubahan Selisih Antarwilayah 2021–2025 (Gap &amp; CV)
                 </p>
                 <p className="mt-1.5">
                   Selisih tertinggi–terendah penduduk miskin menyempit dari{" "}
@@ -780,7 +780,7 @@ export default function HomePage() {
         <Section
           id="eksplorasi-data"
           title="Eksplorasi Data"
-          description="Telusuri temuan utama dari berbagai dimensi pembangunan Provinsi Lampung — mulai dari peta koroplet spasial hingga indikator sektoral."
+          description="Telusuri temuan utama dari berbagai dimensi pembangunan Provinsi Lampung — mulai dari peta sebaran wilayah hingga rincian per sektor."
           spacing="md"
           animate={false}
           animateHeader
@@ -822,7 +822,7 @@ export default function HomePage() {
             ))}
           </StaggerGroup>
           <p className="mt-3 text-[11px] leading-relaxed text-li-muted">
-            Kredit media: Peta koroplet dari tangkapan layar aplikasi Lampung Insight; foto Kemiskinan oleh Jonathan McIntosh (
+            Kredit media: Peta sebaran wilayah dari tangkapan layar aplikasi Lampung Insight; foto Kemiskinan oleh Jonathan McIntosh (
             <a
               href="https://commons.wikimedia.org/wiki/File:Jakarta_slumlife31.JPG"
               target="_blank"
@@ -852,7 +852,7 @@ export default function HomePage() {
         <Section
           id="ringkasan-indikator"
           title="Dashboard Sektoral"
-          description={`Analisis mendalam per sektor pembangunan lintas ${summary.regionCount} kabupaten/kota periode ${firstYear}–${latestYear} berdasarkan dataset BPS tervalidasi.`}
+          description={`Rincian perkembangan tiap sektor lintas ${summary.regionCount} kabupaten/kota periode ${firstYear}–${latestYear} dari data resmi BPS.`}
           action={
             <Link
               href="/analisis-data/"
@@ -1035,7 +1035,7 @@ export default function HomePage() {
         <Section
           id="insight-dan-solusi"
           title="Dari Data ke Insight, Dari Insight ke Solusi"
-          description={`Sintesis temuan utama kesejahteraan masyarakat Provinsi Lampung ${firstYear}–${latestYear} (kemiskinan, pendidikan, dan kesehatan) beserta rekomendasi prioritas berbasis bukti data BPS tervalidasi.`}
+          description={`Sintesis temuan utama kesejahteraan masyarakat Provinsi Lampung ${firstYear}–${latestYear} (kemiskinan, pendidikan, dan kesehatan) beserta rekomendasi prioritas dari data resmi BPS.`}
           spacing="md"
           animate={false}
         >
