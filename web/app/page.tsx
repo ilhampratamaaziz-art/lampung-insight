@@ -669,6 +669,12 @@ export default function HomePage() {
                 pendidikan, kesehatan) menyempit atau melebar pada 2021–2025,
                 dan wilayah mana yang tertinggal di ketiga dimensi sekaligus?
               </h2>
+              <p className="max-w-3xl text-sm font-medium leading-relaxed text-li-navy">
+                Antara 2021 dan 2025, selisih kemiskinan antardaerah menyempit
+                (12,09 ke 9,86 poin persentase), selisih lama sekolah
+                tertinggi–terendah bertahan di 3,89 tahun, dan selisih umur
+                harapan hidup melebar (1,33 ke 1,70 tahun).
+              </p>
               <p className="max-w-3xl text-sm leading-relaxed text-li-secondary">
                 Disusun bagi warga, jurnalis, peneliti, dan perencana daerah di
                 Provinsi Lampung agar pola perbedaan antarwilayah dapat dibaca

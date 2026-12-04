@@ -511,7 +511,7 @@ export default function MetodologiPage() {
                   Aturan Penggabungan
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
-                  Crosswalk kode 4 digit BPS (1801–1872)
+                  Pencocokan kode 4 digit BPS (1801–1872)
                 </dd>
               </div>
             </dl>
@@ -567,13 +567,13 @@ export default function MetodologiPage() {
         {/* Visualization Engine */}
         <Section
           id="mesin-visualisasi"
-          title="Metodologi Visualisasi Statistik (Apache ECharts)"
-          description="Seluruh grafik statistik interaktif pada halaman Kemiskinan, Pendidikan, Kesehatan, dan Analisis Data ditampilkan langsung di peramban menggunakan Apache ECharts 6.1.0."
+          title="Metodologi Penyajian Grafik Statistik"
+          description="Seluruh grafik pada halaman Kemiskinan, Pendidikan, Kesehatan, dan Analisis Data disajikan interaktif dan dilengkapi tabel angka."
           spacing="sm"
         >
           <Card accent="navy" padding="lg">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="primary">Apache ECharts 6.1.0 (Canvas)</Badge>
+              <Badge variant="primary">Grafik Interaktif</Badge>
               <Badge variant="neutral">Sumber Data: Data Resmi BPS</Badge>
               <Badge variant="success">Alternatif Tabel Aksesibel</Badge>
             </div>
@@ -621,7 +621,7 @@ export default function MetodologiPage() {
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">Fisher–Jenks Natural Breaks (k = 5)</Badge>
               <Badge variant="neutral">Referensi Peta: 2025</Badge>
-              <Badge variant="neutral">Peta Vektor SVG · Tanpa Peta Latar Eksternal</Badge>
+              <Badge variant="neutral">Peta Offline · Tanpa Peta Latar Eksternal</Badge>
             </div>
 
             <div className="space-y-2.5 text-sm leading-relaxed text-li-text">

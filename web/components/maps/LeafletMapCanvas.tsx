@@ -257,7 +257,7 @@ export default function LeafletMapCanvas({
       const msg =
         err instanceof Error
           ? err.message
-          : "Gagal menginisialisasi kanvas peta Leaflet.";
+          : "Gagal memuat peta interaktif.";
       window.requestAnimationFrame(() => {
         if (!cancelled) {
           setErrorMessage(msg);

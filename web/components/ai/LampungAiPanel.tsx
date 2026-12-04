@@ -524,7 +524,7 @@ export function LampungAiPanel({
                     Umur Harapan Hidup (Tahun)
                   </strong>{" "}
                   pada 15 kabupaten/kota periode 2021–2025. Seluruh angka
-                  dihitung secara deterministik dari data resmi BPS.
+                  dihitung langsung dari data resmi BPS.
                 </p>
                 <p className="mt-2 rounded-lg bg-li-soft-blue/70 px-2.5 py-1.5 text-[11.5px] text-li-blue-text">
                   {pageContextView.contextSummary}

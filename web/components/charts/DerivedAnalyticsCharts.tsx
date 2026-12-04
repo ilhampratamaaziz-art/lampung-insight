@@ -283,7 +283,7 @@ export function DisparityCvGapChart({ derived }: DisparityCvGapChartProps) {
       sourceAttribution={`${derived.attributionLabel} Basis sumber: BPS Provinsi Lampung (225 observasi data resmi BPS, 2021–2025).`}
       contextualNote="Penting: Penurunan CV atau gap tidak otomatis berarti seluruh wilayah sejahtera atau membaik. Kemiskinan, lama sekolah, dan umur harapan hidup memiliki satuan serta arah interpretasi yang berbeda sehingga tidak digabung menjadi satu skor tunggal."
       accessibleSummary={`CV Kemiskinan bergerak dari ${formatChartNumber(kem.cv2021, 2)}% (2021) ke ${formatChartNumber(kem.cv2025, 2)}% (2025) meski gap menyempit ${formatChartNumber(kem.gap2021, 2)} → ${formatChartNumber(kem.gap2025, 2)} pp; CV RLS turun dari ${formatChartNumber(rls.cv2021, 2)}% ke ${formatChartNumber(rls.cv2025, 2)}% sementara gap tetap ${formatChartNumber(rls.gap2025, 2)} tahun; CV UHH naik tiap tahun dari ${formatChartNumber(uhh.cv2021, 2)}% ke ${formatChartNumber(uhh.cv2025, 2)}% seiring pelebaran gap ${formatChartNumber(uhh.gap2021, 2)} → ${formatChartNumber(uhh.gap2025, 2)} tahun.`}
-      accessibleTableLabel="Lihat tabel lengkap rata-rata, simpangan baku, CV, dan gap 2021–2025 (tersedia tanpa JavaScript)"
+      accessibleTableLabel="Lihat tabel lengkap rata-rata, simpangan baku, CV, dan gap 2021–2025"
       controls={
         <div
           role="group"

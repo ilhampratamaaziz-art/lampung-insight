@@ -67,8 +67,8 @@ export function ChartContainer({
         {accessibleTable && (
           <noscript>
             <p className="mt-2 rounded-lg border border-li-info-border bg-li-info-bg px-3.5 py-2.5 text-xs text-li-info-fg">
-              Kanvas grafik interaktif memerlukan JavaScript. Seluruh data
-              pendukung tetap tersedia pada tabel di bawah ini.
+              Grafik interaktif belum dapat ditampilkan. Seluruh data tetap dapat
+              dibaca pada tabel di bawah.
             </p>
           </noscript>
         )}

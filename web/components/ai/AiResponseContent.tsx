@@ -158,7 +158,7 @@ function getModeBadge(
     };
   }
   return {
-    label: "Analisis Deterministik BPS",
+    label: "Analisis Langsung Data BPS",
     className: "border-li-success-border bg-li-success-bg text-li-success-fg",
   };
 }

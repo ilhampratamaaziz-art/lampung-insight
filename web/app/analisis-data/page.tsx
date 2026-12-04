@@ -227,7 +227,7 @@ export default function AnalisisDataPage() {
         <Section
           id="ringkasan-tren"
           title={`Ringkasan Temuan Utama, Tren & Gap (${firstYear}–${latestYear})`}
-          description="Perubahan rata-rata sederhana lintas 15 kabupaten/kota sekaligus pergerakan selisih tertinggi–terendah (gap) dari 225 observasi data resmi BPS."
+          description="Sepanjang 2021–2025, rata-rata 15 wilayah membaik di seluruh sektor: kemiskinan turun dari 12,15% ke 9,55%, lama sekolah naik dari 8,18 ke 8,54 tahun, dan umur harapan hidup naik dari 73,72 ke 74,62 tahun. Ringkasan deskriptif dari 225 observasi data resmi BPS."
           spacing="md"
           animate={false}
           animateHeader
@@ -365,7 +365,7 @@ export default function AnalisisDataPage() {
         <Section
           id="kesenjangan-antarwilayah"
           title="Analisis Kesenjangan Antarwilayah (2021–2025)"
-          description="Mengukur perbedaan antar 15 kabupaten/kota menggunakan selisih tertinggi–terendah (gap absolut) sekaligus koefisien variasi (CV = simpangan baku populasi / rata-rata × 100%) agar pola relatif dan absolut terbaca utuh."
+          description="Perbedaan nilai tertinggi dan terendah untuk kemiskinan menyempit (12,09 ke 9,86 poin persentase), untuk lama sekolah bertahan di 3,89 tahun, sedangkan untuk umur harapan hidup melebar setiap tahun (1,33 ke 1,70 tahun). Perbandingan selisih nilai dan koefisien variasi (CV = simpangan baku populasi / rata-rata × 100%)."
           spacing="md"
           animate={false}
         >
@@ -424,7 +424,7 @@ export default function AnalisisDataPage() {
         <Section
           id="analisis-konvergensi"
           title="Analisis Konvergensi Deskriptif (Nilai Awal 2021 vs Perubahan 2021–2025)"
-          description="Memeriksa secara deskriptif apakah kabupaten/kota dengan posisi awal lebih tertinggal pada 2021 mencatat perbaikan lebih besar hingga 2025 pada masing-masing indikator secara terpisah (n = 15 wilayah)."
+          description="Secara deskriptif pada 15 wilayah (bukan hubungan sebab-akibat), daerah dengan kemiskinan lebih tinggi pada 2021 cenderung turun lebih besar hingga 2025, lama sekolah belum menunjukkan pola mengejar ketertinggalan yang jelas, sedangkan daerah dengan umur harapan hidup awal lebih tinggi justru bertambah lebih cepat (Metro +1,13 tahun vs Pesisir Barat +0,75 tahun)."
           spacing="md"
           animate={false}
         >
@@ -437,7 +437,7 @@ export default function AnalisisDataPage() {
         <Section
           id="tipologi-wilayah"
           title="Tipologi Wilayah 2025 Berdasarkan Median Tiga Dimensi"
-          description="Mengelompokkan 15 kabupaten/kota berdasarkan perbandingan transparan terhadap median 2025 pada masing-masing dimensi (kemiskinan, lama sekolah, dan umur harapan hidup) tanpa membuat skor gabungan."
+          description="Berdasarkan nilai tengah (median) 2025, hanya Pesawaran dan Tanggamus yang menghadapi tantangan di ketiga dimensi sekaligus, diikuti 6 wilayah lain pada dua dimensi—seluruhnya dikelompokkan terpisah tanpa membuat skor gabungan."
           spacing="md"
           animate={false}
         >
@@ -463,7 +463,7 @@ export default function AnalisisDataPage() {
         <Section
           id="visualisasi-analitik"
           title="Visualisasi Interaktif Gap, Korelasi & Uji Nilai Ekstrem"
-          description="Seluruh grafik di bawah diolah dari 225 observasi data resmi BPS dan angka deskriptif 2021–2025 tanpa garis regresi maupun klaim sebab-akibat."
+          description="Grafik berikut menampilkan selisih antarwilayah serta keterkaitan antarsektor 2021–2025 secara deskriptif (bukan hubungan sebab-akibat); pemisahan sementara Bandar Lampung dan Metro membalik arah hubungan statistik kemiskinan dan lama sekolah. Seluruh data diolah dari 225 observasi data resmi BPS tanpa garis regresi."
           spacing="md"
           animate={false}
         >

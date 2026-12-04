@@ -77,6 +77,15 @@ const SECTOR_HERO_CONFIG: Record<
   },
 };
 
+const SECTOR_KPI_PLAIN_SUMMARY: Readonly<Record<IndicatorId, string>> = {
+  kemiskinan:
+    "Pada 2025, rata-rata kemiskinan 15 wilayah berada di 9,55% (turun dari 12,15% pada 2021), terendah di Mesuji (5,92%) dan tertinggi di Lampung Utara (15,78%).",
+  rls:
+    "Pada 2025, rata-rata lama sekolah 15 wilayah mencapai 8,54 tahun (naik dari 8,18 tahun pada 2021), dari 7,30 tahun di Mesuji hingga 11,19 tahun di Kota Metro.",
+  uhh:
+    "Pada 2025, rata-rata umur harapan hidup 15 wilayah mencapai 74,62 tahun (naik dari 73,72 tahun pada 2021), dari 74,16 tahun di Mesuji hingga 75,86 tahun di Kota Metro.",
+};
+
 export function IndicatorDetailTemplate({
   indicatorId,
   routeHref,
@@ -95,6 +104,7 @@ export function IndicatorDetailTemplate({
   const regionalData = buildRegionalComparisonData(indicatorId);
   const gapData = buildRegionalGapData(indicatorId);
   const heroVisual = SECTOR_HERO_CONFIG[indicatorId];
+  const kpiPlainSummary = SECTOR_KPI_PLAIN_SUMMARY[indicatorId];
 
   return (
     <>
@@ -127,7 +137,7 @@ export function IndicatorDetailTemplate({
         <Section
           id="ringkasan-kpi"
           title="Ringkasan Indikator Terbaru"
-          description="Seluruh angka ringkasan dihitung langsung dari data resmi BPS menggunakan tahun terbaru yang tersedia."
+          description={`${kpiPlainSummary} Seluruh angka ringkasan dihitung langsung dari data resmi BPS menggunakan tahun terbaru yang tersedia.`}
           spacing="md"
           animate={false}
           animateHeader
