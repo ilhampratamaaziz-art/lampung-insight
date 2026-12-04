@@ -46,7 +46,7 @@ interface MapNoticeState {
 const HISTORICAL_YEAR_NOTICE: MapNoticeState = {
   title: "Cakupan Peta Geospasial — Referensi Tahun 2025",
   message:
-    "Peta interaktif ini menggunakan data geospasial tervalidasi (BPS Wilkerstat 2025 Periode 1) untuk tahun 2025 saja. Cakupan batas geografis historis 2021–2024 belum tersedia di peta; data historis 2021–2024 tersedia lengkap pada grafik dan tabel di halaman Indikator serta Analisis Data.",
+    "Peta interaktif ini menggunakan data batas wilayah resmi BPS (BPS Wilkerstat 2025 Periode 1) untuk tahun 2025 saja. Cakupan batas geografis historis 2021–2024 belum tersedia di peta; data historis 2021–2024 tersedia lengkap pada grafik dan tabel di halaman Indikator serta Analisis Data.",
 };
 
 const INVALID_URL_NOTICE: MapNoticeState = {

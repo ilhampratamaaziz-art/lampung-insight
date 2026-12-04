@@ -72,7 +72,7 @@ export function DataDownloadLinks({
                 Lampung Insight dari data BPS, bukan rilis resmi BPS.
               </p>
             </div>
-            <Badge variant="primary">Data Turunan Terverifikasi</Badge>
+            <Badge variant="primary">Hasil Olahan Independen</Badge>
           </div>
 
           <Stack gap="sm">

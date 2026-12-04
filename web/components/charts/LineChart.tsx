@@ -258,7 +258,7 @@ export function IndicatorTrendChart({
             ? "Garis yang bergerak naik menandakan perbaikan (Rata-rata Lama Sekolah bertambah dalam satuan tahun)."
             : "Garis yang bergerak naik menandakan perbaikan (Umur Harapan Hidup bertambah dalam satuan tahun)."
       }
-      sourceAttribution={`${data.sourceLabel}. Nilai dihitung dari 75 observasi tervalidasi.`}
+      sourceAttribution={`${data.sourceLabel}. Nilai dihitung dari 75 observasi data resmi BPS.`}
       contextualNote="Rata-rata aritmetika dari 15 kabupaten/kota, bukan angka agregat resmi tingkat provinsi. Garis putus-putus menandai rata-rata 15 wilayah; garis utuh menandai kabupaten/kota yang dipilih."
       accessibleSummary={accessibleSummary}
       accessibleTableLabel={`Lihat tabel ringkasan tren tahunan ${data.shortLabel} (${data.periodLabel})`}

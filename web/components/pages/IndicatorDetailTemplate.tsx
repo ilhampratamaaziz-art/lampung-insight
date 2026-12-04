@@ -127,7 +127,7 @@ export function IndicatorDetailTemplate({
         <Section
           id="ringkasan-kpi"
           title="Ringkasan Indikator Terbaru"
-          description="Seluruh angka ringkasan dihitung secara programatis dari dataset BPS tervalidasi menggunakan tahun observasi terbaru yang tersedia."
+          description="Seluruh angka ringkasan dihitung langsung dari data resmi BPS menggunakan tahun terbaru yang tersedia."
           spacing="md"
           animate={false}
           animateHeader
@@ -143,7 +143,7 @@ export function IndicatorDetailTemplate({
         <Section
           id="visualisasi-tren"
           title="Visualisasi Tren, Perbandingan Wilayah & Gap"
-          description="Seluruh grafik interaktif dirender menggunakan Apache ECharts dari dataset BPS tervalidasi, dilengkapi alternatif tabel aksesibel dan tooltip lokal Indonesia."
+          description="Grafik interaktif disajikan dari data resmi BPS, lengkap dengan tabel data yang dapat dibuka dan keterangan angka berbahasa Indonesia."
           spacing="sm"
           animate={false}
           animateHeader
@@ -179,8 +179,8 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="perbandingan-wilayah"
-          title="Ringkasan Perbandingan Antarwilayah (Temuan Analisis Tervalidasi)"
-          description="Disarikan dari analisis eksplorasi data tervalidasi periode 2021–2025 tanpa membentuk peringkat gabungan atau klaim sebab-akibat."
+          title="Ringkasan Perbandingan Antarwilayah (2021–2025)"
+          description="Disarikan dari data resmi BPS periode 2021–2025 tanpa membentuk peringkat gabungan atau klaim sebab-akibat."
           spacing="sm"
         >
           <Card padding="lg" accent={accent}>
@@ -251,7 +251,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="unduhan-data"
-          title="Unduh Dataset Tervalidasi"
+          title="Unduh Dataset Resmi BPS"
           spacing="sm"
         >
           <DataDownloadLinks

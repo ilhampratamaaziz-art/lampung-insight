@@ -214,7 +214,7 @@ export function AiResponseContent({
         </span>
         {response.evidence.length > 0 && (
           <span className="inline-flex items-center rounded-md border border-li-border-soft bg-li-canvas px-2 py-0.5 text-[11px] font-medium text-li-secondary tabular-nums">
-            {response.evidence.length} bukti terverifikasi
+            {response.evidence.length} data rujukan BPS
           </span>
         )}
       </div>
@@ -264,7 +264,7 @@ export function AiResponseContent({
       {response.comparisonTable && response.comparisonTable.rows.length > 0 ? (
         <div className="space-y-1.5">
           <p className="text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
-            Bukti Angka Terverifikasi
+            Data Rujukan BPS
           </p>
           <ComparisonTableCard table={response.comparisonTable} />
         </div>
@@ -272,7 +272,7 @@ export function AiResponseContent({
         response.evidence.length > 0 && (
           <div className="space-y-1.5">
             <p className="text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
-              Bukti Angka Terverifikasi
+              Data Rujukan BPS
             </p>
             <div className="flex flex-wrap gap-1.5">
               {response.evidence.slice(0, 4).map((ev) => (
@@ -350,7 +350,7 @@ export function AiResponseContent({
           {response.evidence.length > 0 && (
             <div>
               <p className="font-semibold text-li-navy">
-                Rujukan Nilai Terverifikasi
+                Rujukan Data BPS
               </p>
               <ul className="mt-1.5 space-y-1">
                 {response.evidence.slice(0, 8).map((ev) => (
@@ -404,7 +404,7 @@ export function AiResponseContent({
           </ul>
         ) : (
           <p className="mt-0.5">
-            Seluruh angka berasal dari 225 observasi BPS tervalidasi dan
+            Seluruh angka berasal dari 225 observasi data resmi BPS dan
             bersifat deskriptif (tidak membuktikan sebab-akibat).
           </p>
         )}

@@ -227,7 +227,7 @@ export function RegionalComparisonChart({
     return (
       <ChartEmptyState
         title={`Data tahun ${selectedYear} tidak tersedia`}
-        description="Pilih tahun dalam cakupan tervalidasi (2021–2025)."
+        description="Pilih tahun dalam cakupan data (2021–2025)."
       />
     );
   }

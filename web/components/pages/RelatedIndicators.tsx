@@ -48,7 +48,7 @@ const ALL_DESTINATIONS: readonly RelatedDestination[] = [
     label: "Analisis Data",
     category: "Analisis Lintas Indikator",
     summary:
-      "Temuan tren, gap antarwilayah, korelasi, dan uji sensitivitas tervalidasi.",
+      "Temuan tren, selisih antarwilayah, korelasi, dan pengujian nilai ekstrem.",
     accent: "navy",
   },
   {
@@ -56,7 +56,7 @@ const ALL_DESTINATIONS: readonly RelatedDestination[] = [
     label: "Metodologi",
     category: "Transparansi Data",
     summary:
-      "Sumber BPS, definisi variabel, 8 gerbang validasi, keterbatasan, dan unduhan.",
+      "Sumber BPS, definisi variabel, 8 tahap pemeriksaan data, keterbatasan, dan unduhan.",
     accent: "navy",
   },
 ];

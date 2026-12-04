@@ -29,7 +29,7 @@ export function IndicatorDefinition({
           <Badge variant="neutral">Kode Indikator: {def.id}</Badge>
           <Badge variant="neutral">BPS var_id={def.bpsVariableId}</Badge>
         </div>
-        <Badge variant="success">Cross-check Resmi: Terverifikasi</Badge>
+        <Badge variant="success">Sumber: Tabel Resmi BPS</Badge>
       </div>
 
       <h3 className="mt-4 li-h3">{def.officialName}</h3>

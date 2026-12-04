@@ -151,9 +151,9 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       dataBasis:
         "Berdasarkan indikator Penduduk Miskin (%) 2021–2025 dan tipologi median 2025, empat kabupaten tetap di atas 12% (Lampung Utara tertinggi setiap tahun), Tulang Bawang Barat mencatat penurunan paling lambat (−1,60 pp dibanding Pesawaran −4,18 pp), sementara Pesawaran dan Tanggamus memenuhi kriteria tantangan pada ketiga dimensi indikator sekaligus.",
       actionDirection:
-        "Temuan ini dapat menjadi bahan pertimbangan bagi perencana pembangunan daerah dan peneliti untuk memprioritaskan pemetaan kondisi mikro tingkat kecamatan/desa, meninjau karakteristik mata pencaharian lokal pada klaster kemiskinan tinggi, serta mempelajari faktor kontekstual di balik penurunan lebih cepat di Pesawaran.",
+        "Temuan ini berguna sebagai rujukan awal untuk memetakan kondisi kemiskinan tingkat kecamatan/desa, meninjau mata pencaharian lokal pada klaster beban tinggi, dan mempelajari faktor pendukung penurunan lebih cepat di Pesawaran.",
       interpretationBoundary:
-        "Temuan ini berfungsi sebagai bahan pertimbangan prioritas wilayah berbasis data deskriptif, bukan penetapan kebijakan resmi dan tidak dapat memperkirakan keberhasilan program tanpa evaluasi lanjutan.",
+        "Temuan ini menjadi rujukan awal prioritas wilayah berbasis data deskriptif, bukan keputusan resmi dan tidak dapat memprediksi hasil program tanpa evaluasi lanjutan.",
       supportingDataNote:
         "Penetapan rencana operasional di lapangan memerlukan data pendukung di luar dataset ini, seperti data kemiskinan tingkat kecamatan/desa, struktur lapangan kerja lokal, dan cakupan perlindungan sosial.",
     },
@@ -177,7 +177,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       dataBasis:
         "Berdasarkan indikator Rata-rata Lama Sekolah (tahun) 2021–2025, gap maksimum–minimum tetap 3,89 tahun (perubahan gap: 0,00 tahun), selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun (sebaran relatif/CV 13,99% → 12,88%), belum tampak pola mengejar ketertinggalan yang jelas antarwilayah (korelasi konvergensi: Pearson −0,3533; Spearman −0,1289), dan 6 kabupaten masih berada di bawah 8,00 tahun pada 2025.",
       actionDirection:
-        "Temuan ini dapat menjadi bahan pertimbangan untuk menyajikan pemantauan pendidikan daerah secara terpisah antara kota dan kabupaten, serta meninjau akses pendidikan kesetaraan penduduk dewasa (usia 25+) dan transisi jenjang menengah di 6 kabupaten dengan lama sekolah di bawah 8 tahun.",
+        "Pemantauan pendidikan sebaiknya disajikan terpisah antara kota dan kabupaten, disertai peninjauan akses pendidikan kesetaraan penduduk dewasa (usia 25+) serta kelanjutan jenjang menengah di 6 kabupaten dengan lama sekolah di bawah 8 tahun.",
       interpretationBoundary:
         "Rata-rata lama sekolah tidak mengukur kualitas pengajaran di kelas dan korelasi pendidikan–kemiskinan tidak membuktikan efektivitas intervensi tunggal.",
       supportingDataNote:
@@ -202,7 +202,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       dataBasis:
         "Berdasarkan indikator Umur Harapan Hidup (tahun) 2021–2025, gap antarwilayah melebar setiap tahun (1,33 → 1,70 tahun), sebaran relatif (CV) naik (0,46% → 0,58%), dan pola antarwilayah menunjukkan jarak antardaerah cenderung melebar (divergensi deskriptif: Pearson +0,8533; Spearman +0,9184; n = 15).",
       actionDirection:
-        "Temuan ini dapat menjadi bahan pertimbangan sebagai indikator peringatan dini bagi akademisi dan perencana daerah untuk mengkaji pemerataan akses layanan kesehatan primer, kesehatan ibu-anak, serta sanitasi dasar pada klaster posisi terendah, pertumbuhan terlambat, dan tantangan tiga dimensi (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, dan Tanggamus).",
+        "Temuan ini menjadi sinyal awal untuk meninjau pemerataan layanan kesehatan dasar, kesehatan ibu-anak, dan sanitasi di wilayah dengan capaian terendah, kenaikan lambat, serta tantangan tiga dimensi (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, dan Tanggamus).",
       interpretationBoundary:
         "Perbedaan umur harapan hidup agregat bersifat deskriptif dan tidak membuktikan penyebab klinis tunggal maupun keberhasilan layanan tertentu.",
       supportingDataNote:
@@ -224,9 +224,9 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       dataBasis:
         "Dihitung oleh Lampung Insight dari data BPS 2025 terhadap median 15 kabupaten/kota (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54 tahun): hanya Pesawaran dan Tanggamus memenuhi kriteria tantangan pada ketiga dimensi sekaligus. Namun selisih Pesawaran pada RLS (−0,16 tahun) dan Tanggamus pada UHH (−0,15 tahun) cukup tipis dari median, sementara Lampung Tengah (tepat di median kemiskinan 9,59% dan RLS 8,17 tahun) serta Lampung Timur (tepat di median UHH 74,54 tahun) tidak masuk kategori tantangan pada dimensi tersebut.",
       actionDirection:
-        "Temuan ini dapat menjadi bahan pertimbangan bagi perencana daerah dan peneliti untuk menelaah koordinasi lintas sektor ekonomi, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus secara bersamaan, sambil tetap memantau 6 kabupaten tantangan dua dimensi (Lampung Barat, Lampung Selatan, Lampung Utara, Mesuji, Pesisir Barat, Tulang Bawang).",
+        "Penanganan lintas sektor ekonomi, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus perlu dilihat bersamaan, sambil tetap memantau 6 kabupaten dengan tantangan dua dimensi (Lampung Barat, Lampung Selatan, Lampung Utara, Mesuji, Pesisir Barat, Tulang Bawang).",
       interpretationBoundary:
-        "Tipologi ini bersifat indikatif, bergantung pada pemilihan batas median 2025 (bukan indeks komposit dan bukan penetapan kebijakan resmi), tidak membuktikan hubungan sebab-akibat antarindikator, dan tidak memuat estimasi biaya maupun anggaran.",
+        "Pengelompokan ini hanya gambaran awal berdasarkan nilai tengah (median) 2025—bukan skor gabungan atau keputusan resmi, tidak membuktikan sebab-akibat antarindikator, dan tidak memuat perhitungan anggaran.",
       supportingDataNote:
         "Penetapan intervensi lintas sektor di Pesawaran dan Tanggamus memerlukan data pendukung di luar dataset ini, seperti profil sosial-ekonomi tingkat kecamatan/desa, akses layanan pendidikan kesetaraan dan fasilitas kesehatan primer, serta verifikasi lapangan.",
     },

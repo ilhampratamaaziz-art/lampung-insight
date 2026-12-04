@@ -87,7 +87,7 @@ export function DataTable({ indicatorId, caption }: DataTableProps) {
     };
   });
 
-  const sourceFooterText = `Sumber: Badan Pusat Statistik (BPS) Provinsi Lampung (domain ${def.bpsDomainId}, var_id ${def.bpsVariableId}). Nilai ditampilkan sesuai presisi desimal asli dataset tervalidasi tanpa pembulatan ulang pada lapisan data.`;
+  const sourceFooterText = `Sumber: Badan Pusat Statistik (BPS) Provinsi Lampung (domain ${def.bpsDomainId}, var_id ${def.bpsVariableId}). Nilai ditampilkan sesuai presisi desimal asli data resmi BPS tanpa pembulatan ulang.`;
 
   return (
     <InteractiveDataTable

@@ -139,9 +139,8 @@ export function InsightsAndRecommendations({
               Bahan Pertimbangan Berbasis Bukti (Dari Insight ke Solusi)
             </h3>
             <p className="mt-1 max-w-2xl text-sm text-li-secondary">
-              Disusun sebagai bahan pertimbangan perencanaan berbasis indikator
-              dan wilayah sasaran 2021–2025 tanpa klaim kebijakan resmi atau
-              hubungan sebab-akibat.
+              Disusun sebagai rujukan awal berbasis indikator dan wilayah sasaran
+              2021–2025, bukan keputusan resmi maupun bukti sebab-akibat.
             </p>
           </div>
           <Badge variant="success">
@@ -234,12 +233,12 @@ export function InsightsAndRecommendations({
           variant="info"
           title="Kejujuran Metodologis: Batas Bukti Dataset 3 Indikator"
         >
-          Seluruh uraian di atas merupakan bahan pertimbangan berbasis pola
-          deskriptif BPS 2021–2025, bukan keputusan atau rekomendasi kebijakan
-          resmi pemerintah daerah maupun BPS. Perancangan program operasional
-          dan analisis kausalitas berada di luar cakupan tiga indikator ini dan
-          memerlukan data pendukung tambahan (seperti data tingkat kecamatan,
-          sebaran fasilitas pendidikan, serta rasio layanan kesehatan).
+          Seluruh uraian di atas merupakan rujukan awal berbasis data deskriptif
+          BPS 2021–2025, bukan keputusan resmi pemerintah daerah maupun BPS.
+          Perancangan program operasional dan analisis kausalitas berada di
+          luar cakupan tiga indikator ini dan memerlukan data pendukung
+          tambahan (seperti data tingkat kecamatan, sebaran fasilitas pendidikan,
+          serta rasio layanan kesehatan).
         </Alert>
       </div>
     </div>

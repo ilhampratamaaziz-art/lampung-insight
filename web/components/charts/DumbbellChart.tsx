@@ -419,7 +419,7 @@ export function SensitivityDumbbellChart({
         left: 0,
         orient: isCompact ? "vertical" : "horizontal",
         itemGap: isCompact ? 6 : 16,
-        data: ["Dataset Utama (Penuh)", "Uji Sensitivitas Sementara (Tanpa IQR)"],
+        data: ["Dataset Utama (Penuh)", "Tanpa Nilai Ekstrem (IQR)"],
         textStyle: {
           color: CHART_COLORS.textPrimary,
           fontFamily: CHART_FONT_FAMILY,
@@ -458,7 +458,7 @@ export function SensitivityDumbbellChart({
           return [
             `<div style="font-weight:700;color:${CHART_COLORS.navy};margin-bottom:4px;">${escapeTooltipHtml(it.pair)} (${label})</div>`,
             `<div>Dataset Utama (n=${it.mainN}): <strong>${mVal > 0 ? "+" : ""}${formatChartNumber(mVal, 3)}</strong></div>`,
-            `<div>Uji Sensitivitas (n=${it.sensitivityN}, −${it.excludedCount} IQR): <strong>${sVal > 0 ? "+" : ""}${formatChartNumber(sVal, 3)}</strong></div>`,
+            `<div>Tanpa IQR (n=${it.sensitivityN}, −${it.excludedCount} IQR): <strong>${sVal > 0 ? "+" : ""}${formatChartNumber(sVal, 3)}</strong></div>`,
             `<div style="margin-top:4px;color:${CHART_COLORS.textSecondary};">${escapeTooltipHtml(it.explanation)}</div>`,
           ].join("");
         },
@@ -537,7 +537,7 @@ export function SensitivityDumbbellChart({
           z: 5,
         },
         {
-          name: "Uji Sensitivitas Sementara (Tanpa IQR)",
+          name: "Tanpa Nilai Ekstrem (IQR)",
           type: "scatter",
           symbol: "diamond",
           symbolSize: 14,
@@ -559,21 +559,21 @@ export function SensitivityDumbbellChart({
 
   return (
     <ChartContainer
-      title="Uji Sensitivitas Korelasi: Dataset Utama vs Pengecualian Sementara Observasi IQR"
-      subtitle="Membandingkan koefisien korelasi pada seluruh 75 observasi (lingkaran biru tua) terhadap uji sensitivitas sementara saat observasi bertanda IQR dikecualikan (belah ketupat amber)."
+      title="Pengaruh Nilai Ekstrem (IQR) terhadap Arah Korelasi"
+      subtitle="Membandingkan korelasi seluruh 75 data wilayah-tahun (lingkaran biru tua) dengan kondisi ketika data bertanda nilai ekstrem (IQR) dipisahkan sementara (belah ketupat amber)."
       unitLabel="Koefisien (−1 s.d. +1)"
-      periodLabel="2021–2025 (Pooled)"
-      methodBadge="Uji Sensitivitas · Aturan 1,5 IQR"
+      periodLabel="2021–2025 (75 Data Gabungan)"
+      methodBadge="Uji Nilai Ekstrem · Aturan 1,5 IQR"
       accent="navy"
       readingGuide="Koefisien mendekati +1 berarti dua indikator cenderung bergerak searah, mendekati −1 berarti berlawanan arah, dan mendekati 0 berarti lemah (bukan sebab-akibat)."
-      sourceAttribution="BPS Provinsi Lampung & analisis sensitivitas korelasi tervalidasi (2021–2025)."
-      contextualNote="Temuan kunci: mengecualikan sementara 10 observasi RLS bertanda IQR (Bandar Lampung & Metro 2021–2025) mengubah Pearson Kemiskinan–RLS dari −0,222 menjadi +0,427. Dataset utama TIDAK diubah dan tetap mempertahankan seluruh 75 observasi; uji sensitivitas bukan dataset pengganti."
+      sourceAttribution="Data resmi BPS Provinsi Lampung & analisis korelasi Lampung Insight (2021–2025)."
+      contextualNote="Temuan kunci: mengecualikan sementara 10 observasi RLS bertanda IQR (Bandar Lampung & Metro 2021–2025) mengubah Pearson Kemiskinan–RLS dari −0,222 menjadi +0,427. Dataset utama TIDAK diubah dan tetap mempertahankan seluruh 75 observasi; pemisahan ini hanya pembanding sementara, bukan dataset pengganti."
       accessibleSummary="Pearson Kemiskinan–RLS berubah tanda dari −0,222 (n=75) menjadi +0,427 (n=65) saat 10 observasi RLS perkotaan dikecualikan sementara; Kemiskinan–UHH berubah dari −0,436 ke −0,386 (n=73); RLS–UHH melemah dari +0,677 ke +0,331 (n=65)."
-      accessibleTableLabel="Lihat tabel angka uji sensitivitas Pearson & Spearman"
+      accessibleTableLabel="Lihat tabel perbandingan korelasi Pearson & Spearman"
       controls={
         <div
           role="group"
-          aria-label="Pilih ukuran korelasi uji sensitivitas"
+          aria-label="Pilih ukuran korelasi"
           className="flex flex-wrap gap-2"
         >
           <button
@@ -652,7 +652,7 @@ export function SensitivityDumbbellChart({
       <EChartsRenderer
         option={option}
         height={isCompact ? 320 : 290}
-        ariaLabel="Grafik dumbbell perbandingan uji sensitivitas korelasi Pearson dan Spearman terhadap pengecualian sementara observasi bertanda IQR."
+        ariaLabel="Grafik dumbbell perbandingan korelasi Pearson dan Spearman antara seluruh data dan pemisahan sementara nilai ekstrem IQR."
       />
     </ChartContainer>
   );

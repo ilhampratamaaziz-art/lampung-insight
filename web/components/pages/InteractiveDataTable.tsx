@@ -170,7 +170,7 @@ export function InteractiveDataTable({
           {filteredAndSorted.length < rows.length
             ? ` dari ${rows.length * years.length}`
             : ""}{" "}
-          observasi tervalidasi). Klik judul kolom untuk mengurutkan.
+          data resmi BPS). Klik judul kolom untuk mengurutkan.
         </p>
         <p className="md:hidden">
           Geser tabel ke samping untuk melihat seluruh tahun.

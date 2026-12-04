@@ -185,11 +185,11 @@ export function CorrelationScatterChart({
       title={data.title}
       subtitle={data.subtitle}
       unitLabel={`${data.xUnit} vs ${data.yUnit}`}
-      periodLabel={`Pooled ${data.observationCount} observasi wilayah-tahun (2021–2025)`}
+      periodLabel={`Gabungan ${data.observationCount} data wilayah-tahun (2021–2025)`}
       methodBadge={`Pearson ${data.pearsonLabel} · Spearman ${data.spearmanLabel}`}
       accent={accent}
       readingGuide="Setiap titik mewakili satu kabupaten/kota pada satu tahun; arah naik berarti dua indikator cenderung searah, arah turun berarti berlawanan arah (penurunan kemiskinan dan kenaikan RLS/UHH berarti perbaikan; bukan sebab-akibat)."
-      sourceAttribution="BPS Provinsi Lampung & analisis korelasi tervalidasi (75 observasi wilayah-tahun, 2021–2025). Tidak menyertakan garis regresi."
+      sourceAttribution="Data resmi BPS Provinsi Lampung & analisis korelasi Lampung Insight (75 observasi wilayah-tahun, 2021–2025). Tidak menyertakan garis regresi."
       contextualNote={`Korelasi menunjukkan hubungan statistik, bukan hubungan sebab-akibat. ${data.interpretationNote}`}
       accessibleSummary={`Diagram pencar ${data.observationCount} titik observasi wilayah-tahun dengan koefisien Pearson ${data.pearsonLabel} dan Spearman ${data.spearmanLabel}. ${
         data.iqrFlaggedCount > 0
@@ -219,7 +219,7 @@ export function CorrelationScatterChart({
       <EChartsRenderer
         option={option}
         height={340}
-        ariaLabel={`${data.title}. Pooled ${data.observationCount} observasi wilayah-tahun, Pearson ${data.pearsonLabel}. Korelasi menunjukkan hubungan statistik, bukan hubungan sebab-akibat.`}
+        ariaLabel={`${data.title}. Gabungan ${data.observationCount} data wilayah-tahun, Pearson ${data.pearsonLabel}. Korelasi menunjukkan hubungan statistik, bukan hubungan sebab-akibat.`}
       />
     </ChartContainer>
   );
