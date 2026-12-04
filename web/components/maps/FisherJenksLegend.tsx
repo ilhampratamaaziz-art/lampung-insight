@@ -99,6 +99,33 @@ export function FisherJenksLegend({
           );
         })}
       </div>
+
+      <p className="mt-2.5 border-l-2 border-li-warning-border pl-2.5 text-[11px] leading-relaxed text-li-secondary">
+        {cfg.preferredDirection === "lower" ? (
+          <>
+            <strong className="font-semibold text-li-navy">
+              Cara baca warna &amp; satuan:
+            </strong>{" "}
+            warna lebih terang menunjukkan persentase penduduk miskin lebih
+            rendah (lebih baik), sedangkan warna lebih gelap menunjukkan
+            persentase lebih tinggi; satuan perubahan{" "}
+            <strong className="font-semibold text-li-navy">pp</strong> berarti
+            persentase poin (selisih langsung antar angka persen).
+          </>
+        ) : (
+          <>
+            <strong className="font-semibold text-li-navy">
+              Cara baca warna:
+            </strong>{" "}
+            warna lebih gelap menunjukkan nilai{" "}
+            {cfg.id === "rls"
+              ? "Rata-rata Lama Sekolah (RLS)"
+              : "Umur Harapan Hidup (UHH)"}{" "}
+            lebih tinggi (lebih baik), sedangkan warna lebih terang menunjukkan
+            nilai lebih rendah.
+          </>
+        )}
+      </p>
     </div>
   );
 }

@@ -251,6 +251,13 @@ export function IndicatorTrendChart({
       methodBadge={methodBadge}
       scaleDisclosure={scaleConfig.disclosure}
       accent={accent}
+      readingGuide={
+        data.indicatorId === "kemiskinan"
+          ? "Garis yang bergerak turun menandakan perbaikan (penduduk miskin berkurang); perubahan dinyatakan dalam pp (persentase poin = selisih langsung antar angka persen)."
+          : data.indicatorId === "rls"
+            ? "Garis yang bergerak naik menandakan perbaikan (Rata-rata Lama Sekolah bertambah dalam satuan tahun)."
+            : "Garis yang bergerak naik menandakan perbaikan (Umur Harapan Hidup bertambah dalam satuan tahun)."
+      }
       sourceAttribution={`${data.sourceLabel}. Nilai dihitung dari 75 observasi tervalidasi.`}
       contextualNote="Rata-rata aritmetika dari 15 kabupaten/kota, bukan angka agregat resmi tingkat provinsi. Garis putus-putus menandai rata-rata 15 wilayah; garis utuh menandai kabupaten/kota yang dipilih."
       accessibleSummary={accessibleSummary}

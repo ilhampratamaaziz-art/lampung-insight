@@ -77,7 +77,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       headlineStat: "9,55%",
       headlineUnit: "Rata-rata 2025 (−2,60 pp sejak 2021)",
       dataEvidence:
-        "Rata-rata sederhana 15 kabupaten/kota turun dari 12,15% (2021) menjadi 9,55% (2025), dengan penurunan terbesar di Pesawaran (−4,18 pp) dan terkecil di Tulang Bawang Barat (−1,60 pp). Gap maksimum–minimum menyempit 2,23 pp (12,09 → 9,86 pp), tetapi koefisien variasi (CV) naik dari 26,19% menjadi 27,89% dan Lampung Utara tetap tertinggi setiap tahun (15,78% pada 2025; 2,67 kali Mesuji 5,92%).",
+        "Rata-rata sederhana 15 kabupaten/kota turun dari 12,15% (2021) menjadi 9,55% (2025), dengan penurunan terbesar di Pesawaran (−4,18 pp) dan terkecil di Tulang Bawang Barat (−1,60 pp). Selisih wilayah tertinggi dan terendah menyempit 2,23 poin persentase (12,09 → 9,86 pp), tetapi sebaran perbedaan relatif antarwilayah (koefisien variasi/CV) naik dari 26,19% menjadi 27,89% dan Lampung Utara tetap tertinggi setiap tahun (15,78% pada 2025; 2,67 kali Mesuji 5,92%).",
       meaning:
         "Bagi pembangunan daerah, perbaikan merata belum menghapus konsentrasi kemiskinan di klaster wilayah tertentu: empat kabupaten (Lampung Utara, Lampung Timur, Pesisir Barat, Lampung Selatan) masih mencatat angka di atas 12% pada 2025.",
       limitation:
@@ -93,12 +93,12 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       title:
         "Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun)",
       plainSummary:
-        "Jarak antara wilayah tertinggi (Metro) dan terendah (Mesuji) tidak berubah di 3,89 tahun pada 2021 dan 2025, namun selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun seiring turunnya variasi relatif (CV 13,99% ke 12,88%).",
+        "Jarak antara wilayah tertinggi (Metro) dan terendah (Mesuji) tidak berubah di 3,89 tahun pada 2021 dan 2025, namun selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun seiring sedikit meratanya perbedaan antarwilayah (ukuran sebaran relatif/CV turun dari 13,99% ke 12,88%).",
       headlineStat: "3,89 Tahun",
       headlineUnit:
         "Gap maks–min 2021 & 2025 (selisih rata-rata kota–kab: 3,20 → 3,01 thn)",
       dataEvidence:
-        "Rata-rata sederhana lama sekolah naik +0,36 tahun (8,18 → 8,54 tahun; kenaikan tertinggi Lampung Timur +0,69 tahun) dan koefisien variasi (CV) turun bertahap dari 13,99% (2021) ke 12,88% (2025). Selisih rata-rata 2 kota (Bandar Lampung & Metro: 10,96 → 11,15 tahun) terhadap 13 kabupaten (7,76 → 8,14 tahun) menyempit tipis dari 3,20 tahun (2021) menjadi 3,01 tahun (2025; perubahan −0,20 tahun). Namun jarak maksimum–minimum tetap 3,89 tahun pada 2021 dan 3,89 tahun pada 2025 (perubahan gap: 0,00 tahun; sempat 3,80 tahun pada 2024; 2025: Metro 11,19 vs Mesuji 7,30 tahun). Memisahkan dua kota bertanda IQR membalik korelasi Pearson Kemiskinan–RLS dari −0,2223 menjadi +0,4273.",
+        "Rata-rata sederhana lama sekolah naik +0,36 tahun (8,18 → 8,54 tahun; kenaikan tertinggi Lampung Timur +0,69 tahun) dan koefisien variasi (CV) turun bertahap dari 13,99% (2021) ke 12,88% (2025). Selisih rata-rata 2 kota (Bandar Lampung & Metro: 10,96 → 11,15 tahun) terhadap 13 kabupaten (7,76 → 8,14 tahun) menyempit tipis dari 3,20 tahun (2021) menjadi 3,01 tahun (2025; perubahan −0,20 tahun). Namun jarak maksimum–minimum tetap 3,89 tahun pada 2021 dan 3,89 tahun pada 2025 (perubahan gap: 0,00 tahun; sempat 3,80 tahun pada 2024; 2025: Metro 11,19 vs Mesuji 7,30 tahun). Jika dua kota yang nilainya jauh di atas kabupaten (Bandar Lampung dan Metro, bertanda nilai ekstrem IQR) dipisahkan, arah hubungan statistik (korelasi Pearson) antara kemiskinan dan lama sekolah berbalik dari −0,2223 menjadi +0,4273.",
       meaning:
         "Bagi pemerataan pendidikan Lampung, kenaikan di sebagian besar kabupaten mulai sedikit mengurangi jarak rata-rata terhadap kota, namun belum mengubah jarak ekstrem antarwilayah. Membaca angka gabungan tanpa memisahkan kota dan kabupaten tetap berisiko menimbulkan tafsir yang keliru.",
       limitation:
@@ -119,7 +119,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       headlineUnit:
         "Gap melebar tiap tahun: 1,33 → 1,36 → 1,43 → 1,53 → 1,70 tahun",
       dataEvidence:
-        "Rata-rata sederhana umur harapan hidup meningkat +0,90 tahun dari 73,72 (2021) menjadi 74,62 tahun (2025) di seluruh 15 kabupaten/kota, sementara gap maksimum–minimum melebar setiap tahun (1,33 hingga 1,70 tahun) dan CV naik dari 0,46% ke 0,58%. Korelasi konvergensi bernilai positif kuat (Pearson +0,8533; Spearman +0,9184; n = 15): Kota Metro tumbuh paling cepat (+1,13 tahun ke 75,86), sedangkan Pesisir Barat paling lambat (+0,75 tahun ke 74,21) dan Mesuji bertahan terendah (74,16 tahun).",
+        "Rata-rata sederhana umur harapan hidup meningkat +0,90 tahun dari 73,72 (2021) menjadi 74,62 tahun (2025) di seluruh 15 kabupaten/kota, sementara gap maksimum–minimum melebar setiap tahun (1,33 hingga 1,70 tahun) dan CV naik dari 0,46% ke 0,58%. Pola antarwilayah menunjukkan daerah yang awalnya sudah lebih tinggi justru bertambah lebih cepat (korelasi nilai awal terhadap perubahan bernilai positif kuat: Pearson +0,8533; Spearman +0,9184; n = 15): Kota Metro tumbuh paling cepat (+1,13 tahun ke 75,86), sedangkan Pesisir Barat paling lambat (+0,75 tahun ke 74,21) dan Mesuji bertahan terendah (74,16 tahun).",
       meaning:
         "Bagi pemerataan kesehatan masyarakat, perbaikan umum tetap menyisakan risiko pelebaran ketertinggalan relatif pada wilayah pesisir dan timur-utara apabila laju peningkatan tidak berimbang.",
       limitation:
@@ -175,7 +175,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
         "Lampung Selatan (7,98 tahun)",
       ],
       dataBasis:
-        "Berdasarkan indikator Rata-rata Lama Sekolah (tahun) 2021–2025, gap maksimum–minimum tetap 3,89 tahun (perubahan gap: 0,00 tahun), selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun (CV 13,99% → 12,88%), konvergensi belum konklusif (Pearson −0,3533; Spearman −0,1289), dan 6 kabupaten masih berada di bawah 8,00 tahun pada 2025.",
+        "Berdasarkan indikator Rata-rata Lama Sekolah (tahun) 2021–2025, gap maksimum–minimum tetap 3,89 tahun (perubahan gap: 0,00 tahun), selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun (sebaran relatif/CV 13,99% → 12,88%), belum tampak pola mengejar ketertinggalan yang jelas antarwilayah (korelasi konvergensi: Pearson −0,3533; Spearman −0,1289), dan 6 kabupaten masih berada di bawah 8,00 tahun pada 2025.",
       actionDirection:
         "Temuan ini dapat menjadi bahan pertimbangan untuk menyajikan pemantauan pendidikan daerah secara terpisah antara kota dan kabupaten, serta meninjau akses pendidikan kesetaraan penduduk dewasa (usia 25+) dan transisi jenjang menengah di 6 kabupaten dengan lama sekolah di bawah 8 tahun.",
       interpretationBoundary:
@@ -200,7 +200,7 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
         "Tanggamus (74,39 tahun; 3 dimensi)",
       ],
       dataBasis:
-        "Berdasarkan indikator Umur Harapan Hidup (tahun) 2021–2025, gap antarwilayah melebar setiap tahun (1,33 → 1,70 tahun), CV meningkat (0,46% → 0,58%), dan korelasi konvergensi menunjukkan kecenderungan divergensi deskriptif (Pearson +0,8533; Spearman +0,9184; n = 15).",
+        "Berdasarkan indikator Umur Harapan Hidup (tahun) 2021–2025, gap antarwilayah melebar setiap tahun (1,33 → 1,70 tahun), sebaran relatif (CV) naik (0,46% → 0,58%), dan pola antarwilayah menunjukkan jarak antardaerah cenderung melebar (divergensi deskriptif: Pearson +0,8533; Spearman +0,9184; n = 15).",
       actionDirection:
         "Temuan ini dapat menjadi bahan pertimbangan sebagai indikator peringatan dini bagi akademisi dan perencana daerah untuk mengkaji pemerataan akses layanan kesehatan primer, kesehatan ibu-anak, serta sanitasi dasar pada klaster posisi terendah, pertumbuhan terlambat, dan tantangan tiga dimensi (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, dan Tanggamus).",
       interpretationBoundary:
@@ -293,7 +293,7 @@ export const SPATIAL_INSIGHT_BY_INDICATOR: Readonly<
     standoutRegions:
       "Tertinggi: Lampung Utara (15,78%) · Terendah: Mesuji (5,92%) · Gap: 9,86 pp",
     cautionNote:
-      "Klasifikasi Fisher–Jenks (GVF 0,9815) menampilkan posisi relatif tahun 2025 saja; perubahan 2021–2025 tersedia di panel detail wilayah.",
+      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9815) menampilkan posisi relatif tahun 2025 saja; perubahan 2021–2025 tersedia di panel detail wilayah.",
   },
   rls: {
     indicatorId: "rls",
@@ -303,7 +303,7 @@ export const SPATIAL_INSIGHT_BY_INDICATOR: Readonly<
     standoutRegions:
       "Tertinggi: Metro (11,19 Tahun) · Terendah: Mesuji (7,30 Tahun) · Gap: 3,89 Tahun",
     cautionNote:
-      "Klasifikasi Fisher–Jenks (GVF 0,9932) mencerminkan perbedaan kota–kabupaten (gap 3,89 tahun pada 2021 dan 2025; perubahan gap: 0,00 tahun; sempat 3,80 pada 2024) yang juga memicu sensitivitas korelasi IQR pada halaman Analisis Data.",
+      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9932) mencerminkan perbedaan kota–kabupaten (gap 3,89 tahun pada 2021 dan 2025; perubahan gap: 0,00 tahun; sempat 3,80 pada 2024) yang juga memengaruhi arah korelasi saat dua kota bernilai jauh lebih tinggi dipisahkan pada halaman Analisis Data.",
   },
   uhh: {
     indicatorId: "uhh",
@@ -313,6 +313,6 @@ export const SPATIAL_INSIGHT_BY_INDICATOR: Readonly<
     standoutRegions:
       "Tertinggi: Metro (75,86 Tahun) · Terendah: Mesuji (74,16 Tahun) · Gap: 1,70 Tahun",
     cautionNote:
-      "Klasifikasi Fisher–Jenks (GVF 0,9753) memakai seri resmi LF SP2020; rentang gap melebar setiap tahun: 1,33 (2021), 1,36 (2022), 1,43 (2023), 1,53 (2024), hingga 1,70 tahun (2025).",
+      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9753) memakai seri resmi LF SP2020; rentang gap melebar setiap tahun: 1,33 (2021), 1,36 (2022), 1,43 (2023), 1,53 (2024), hingga 1,70 tahun (2025).",
   },
 });

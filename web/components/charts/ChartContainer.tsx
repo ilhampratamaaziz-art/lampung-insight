@@ -13,6 +13,7 @@ export interface ChartContainerProps {
   readonly methodBadge?: string;
   readonly scaleDisclosure?: string;
   readonly controls?: ReactNode;
+  readonly readingGuide?: string;
   readonly contextualNote?: string;
   readonly accessibleSummary?: string;
   readonly accessibleTable?: ReactNode;
@@ -30,6 +31,7 @@ export function ChartContainer({
   methodBadge,
   scaleDisclosure,
   controls,
+  readingGuide,
   contextualNote,
   accessibleSummary,
   accessibleTable,
@@ -51,6 +53,13 @@ export function ChartContainer({
         <div className="flex flex-wrap items-end gap-3 rounded-xl border border-li-border-soft bg-li-canvas px-4 py-3">
           {controls}
         </div>
+      )}
+
+      {readingGuide && (
+        <p className="border-l-2 border-li-warning-border pl-3 text-xs leading-relaxed text-li-secondary">
+          <strong className="font-semibold text-li-navy">Panduan baca:</strong>{" "}
+          {readingGuide}
+        </p>
       )}
 
       <div className="w-full">

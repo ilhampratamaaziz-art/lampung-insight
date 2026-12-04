@@ -560,11 +560,85 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <p className="mt-3 text-center text-xs text-li-secondary sm:text-left">
-          Rata-rata 3 indikator di atas merupakan rata-rata aritmetika sederhana{" "}
-          {summary.regionCount} kabupaten/kota dari dataset BPS tervalidasi
-          (bukan agregat provinsi berbobot penduduk).
+        <p className="mt-3 text-center text-xs leading-relaxed text-li-secondary sm:text-left">
+          Rata-rata 3 indikator di atas merupakan rata-rata sederhana{" "}
+          {summary.regionCount} kabupaten/kota (bukan agregat provinsi berbobot
+          penduduk); teks perubahan hijau menandakan perbaikan (kemiskinan turun
+          dalam satuan <strong className="font-semibold text-li-navy">pp</strong>
+          /persentase poin; RLS &amp; UHH naik dalam tahun), dan seluruh hasil
+          merupakan bahan pertimbangan awal berbasis data BPS, bukan keputusan
+          resmi.{" "}
+          <Link
+            href="/metodologi/#keterbatasan-data"
+            prefetch={false}
+            className="font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+          >
+            Lihat batasan lengkap →
+          </Link>
         </p>
+
+        {/* Compact 3-Step Onboarding Strip for First-Time Visitors */}
+        <nav
+          aria-label="Panduan tiga langkah membaca Lampung Insight"
+          className="mt-4 rounded-2xl border border-li-border border-l-4 border-l-li-warning-border bg-li-surface px-4 py-3 shadow-li-1"
+        >
+          <p className="font-heading text-xs font-bold text-li-navy">
+            Baru membuka dashboard ini? Ikuti 3 langkah singkat:
+          </p>
+          <ol className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">
+            <li>
+              <Link
+                href="/peta-interaktif/"
+                prefetch={false}
+                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-li-border-soft bg-li-canvas px-3 py-2 text-xs font-medium text-li-text transition-colors hover:border-li-blue hover:bg-li-soft-blue/40 hover:text-li-navy"
+              >
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-li-navy text-[11px] font-bold text-li-inverse tabular-nums">
+                  1
+                </span>
+                <span>
+                  Pilih kabupaten/kota di{" "}
+                  <strong className="font-semibold text-li-navy">
+                    Peta Interaktif
+                  </strong>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/analisis-data/"
+                prefetch={false}
+                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-li-border-soft bg-li-canvas px-3 py-2 text-xs font-medium text-li-text transition-colors hover:border-li-blue hover:bg-li-soft-blue/40 hover:text-li-navy"
+              >
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-li-navy text-[11px] font-bold text-li-inverse tabular-nums">
+                  2
+                </span>
+                <span>
+                  Lihat tren &amp; kesenjangan di{" "}
+                  <strong className="font-semibold text-li-navy">
+                    Analisis Data
+                  </strong>
+                </span>
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="#insight-dan-solusi"
+                prefetch={false}
+                className="flex min-h-11 items-center gap-2.5 rounded-xl border border-li-border-soft bg-li-canvas px-3 py-2 text-xs font-medium text-li-text transition-colors hover:border-li-blue hover:bg-li-soft-blue/40 hover:text-li-navy"
+              >
+                <span className="inline-flex size-6 shrink-0 items-center justify-center rounded-full bg-li-navy text-[11px] font-bold text-li-inverse tabular-nums">
+                  3
+                </span>
+                <span>
+                  Baca{" "}
+                  <strong className="font-semibold text-li-navy">
+                    Insight &amp; Rekomendasi
+                  </strong>
+                </span>
+              </Link>
+            </li>
+          </ol>
+        </nav>
       </Container>
 
       <Container>

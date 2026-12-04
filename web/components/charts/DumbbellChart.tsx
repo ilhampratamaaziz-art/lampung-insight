@@ -296,6 +296,13 @@ export function RegionalGapDumbbellChart({
       periodLabel={`${firstYear}–${latestYear}`}
       methodBadge="Definisi Gap: Maks − Min"
       accent={accent}
+      readingGuide={
+        single
+          ? single.indicatorId === "kemiskinan"
+            ? "Jarak (gap) yang menyempit berarti selisih wilayah tertinggi dan terendah makin kecil; satuan pp berarti persentase poin (penurunan kemiskinan = perbaikan)."
+            : "Jarak (gap) yang menyempit berarti selisih wilayah tertinggi dan terendah makin kecil; kenaikan nilai indikator berarti perbaikan."
+          : "Titik 2025 yang bergerak ke kiri menandakan gap antarwilayah menyempit; satuan pp berarti persentase poin (kemiskinan turun = perbaikan; RLS & UHH naik = perbaikan)."
+      }
       sourceAttribution="BPS Provinsi Lampung & analisis rentang deskriptif 2021–2025. Gap merupakan rentang maksimum–minimum, bukan simpangan baku atau koefisien variasi."
       contextualNote="Gap maksimum–minimum menggambarkan jarak antara kabupaten/kota bernilai tertinggi dan terendah pada 15 wilayah, bukan indeks ketimpangan formal maupun bukti sebab-akibat."
       accessibleSummary={summaryText}
@@ -558,6 +565,7 @@ export function SensitivityDumbbellChart({
       periodLabel="2021–2025 (Pooled)"
       methodBadge="Uji Sensitivitas · Aturan 1,5 IQR"
       accent="navy"
+      readingGuide="Koefisien mendekati +1 berarti dua indikator cenderung bergerak searah, mendekati −1 berarti berlawanan arah, dan mendekati 0 berarti lemah (bukan sebab-akibat)."
       sourceAttribution="BPS Provinsi Lampung & analisis sensitivitas korelasi tervalidasi (2021–2025)."
       contextualNote="Temuan kunci: mengecualikan sementara 10 observasi RLS bertanda IQR (Bandar Lampung & Metro 2021–2025) mengubah Pearson Kemiskinan–RLS dari −0,222 menjadi +0,427. Dataset utama TIDAK diubah dan tetap mempertahankan seluruh 75 observasi; uji sensitivitas bukan dataset pengganti."
       accessibleSummary="Pearson Kemiskinan–RLS berubah tanda dari −0,222 (n=75) menjadi +0,427 (n=65) saat 10 observasi RLS perkotaan dikecualikan sementara; Kemiskinan–UHH berubah dari −0,436 ke −0,386 (n=73); RLS–UHH melemah dari +0,677 ke +0,331 (n=65)."

@@ -188,6 +188,7 @@ export function CorrelationScatterChart({
       periodLabel={`Pooled ${data.observationCount} observasi wilayah-tahun (2021–2025)`}
       methodBadge={`Pearson ${data.pearsonLabel} · Spearman ${data.spearmanLabel}`}
       accent={accent}
+      readingGuide="Setiap titik mewakili satu kabupaten/kota pada satu tahun; arah naik berarti dua indikator cenderung searah, arah turun berarti berlawanan arah (penurunan kemiskinan dan kenaikan RLS/UHH berarti perbaikan; bukan sebab-akibat)."
       sourceAttribution="BPS Provinsi Lampung & analisis korelasi tervalidasi (75 observasi wilayah-tahun, 2021–2025). Tidak menyertakan garis regresi."
       contextualNote={`Korelasi menunjukkan hubungan statistik, bukan hubungan sebab-akibat. ${data.interpretationNote}`}
       accessibleSummary={`Diagram pencar ${data.observationCount} titik observasi wilayah-tahun dengan koefisien Pearson ${data.pearsonLabel} dan Spearman ${data.spearmanLabel}. ${

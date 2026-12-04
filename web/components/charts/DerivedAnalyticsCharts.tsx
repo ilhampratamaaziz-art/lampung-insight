@@ -279,6 +279,7 @@ export function DisparityCvGapChart({ derived }: DisparityCvGapChartProps) {
       periodLabel="2021–2025 (15 Kab/Kota)"
       methodBadge="Simpangan Baku Populasi (N = 15)"
       accent="navy"
+      readingGuide="Garis yang turun menandakan perbedaan antarwilayah menyempit; satuan pp berarti persentase poin (kemiskinan turun = perbaikan; RLS & UHH naik = perbaikan)."
       sourceAttribution={`${derived.attributionLabel} Basis sumber: BPS Provinsi Lampung (225 observasi tervalidasi, 2021–2025).`}
       contextualNote="Penting: Penurunan CV atau gap tidak otomatis berarti seluruh wilayah sejahtera atau membaik. Kemiskinan, lama sekolah, dan umur harapan hidup memiliki satuan serta arah interpretasi yang berbeda sehingga tidak digabung menjadi satu skor tunggal."
       accessibleSummary={`CV Kemiskinan bergerak dari ${formatChartNumber(kem.cv2021, 2)}% (2021) ke ${formatChartNumber(kem.cv2025, 2)}% (2025) meski gap menyempit ${formatChartNumber(kem.gap2021, 2)} → ${formatChartNumber(kem.gap2025, 2)} pp; CV RLS turun dari ${formatChartNumber(rls.cv2021, 2)}% ke ${formatChartNumber(rls.cv2025, 2)}% sementara gap tetap ${formatChartNumber(rls.gap2025, 2)} tahun; CV UHH naik tiap tahun dari ${formatChartNumber(uhh.cv2021, 2)}% ke ${formatChartNumber(uhh.cv2025, 2)}% seiring pelebaran gap ${formatChartNumber(uhh.gap2021, 2)} → ${formatChartNumber(uhh.gap2025, 2)} tahun.`}
@@ -518,6 +519,11 @@ function ConvergenceSingleScatter({
       periodLabel={`n = ${item.n} wilayah (2021 → 2025)`}
       methodBadge={`Pearson r = ${rStr} · Spearman ρ = ${rhoStr}`}
       accent={INDICATOR_ACCENTS[item.indicatorId]}
+      readingGuide={
+        item.indicatorId === "kemiskinan"
+          ? "Sumbu mendatar menunjukkan posisi awal 2021 dan sumbu tegak menunjukkan perubahan 2021–2025 dalam pp (persentase poin); nilai perubahan negatif (turun) berarti perbaikan."
+          : "Sumbu mendatar menunjukkan posisi awal 2021 dan sumbu tegak menunjukkan perubahan 2021–2025 dalam tahun; nilai perubahan positif (naik) berarti perbaikan."
+      }
       sourceAttribution={`${attributionLabel} Basis sumber: BPS Provinsi Lampung (2021 & 2025, n = ${item.n}). Tanpa garis regresi.`}
       contextualNote={`${item.patternLabel}. ${item.directionExplanation} ${item.cautionNote}`}
       accessibleSummary={`${item.plainLabel} (n = ${item.n}): korelasi nilai awal 2021 terhadap perubahan (2025 − 2021) adalah Pearson r = ${rStr} dan Spearman ρ = ${rhoStr}. ${item.patternLabel}.`}

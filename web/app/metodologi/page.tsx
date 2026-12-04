@@ -153,6 +153,49 @@ const SDG_RELEVANCE_MAPPING = [
   },
 ] as const;
 
+const QUICK_GLOSSARY_TERMS = [
+  {
+    term: "Penduduk Miskin (%)",
+    explanation:
+      "Persentase penduduk yang rata-rata pengeluaran per kapitanya berada di bawah Garis Kemiskinan BPS; nilai lebih rendah berarti kondisi lebih baik.",
+  },
+  {
+    term: "RLS (Rata-rata Lama Sekolah)",
+    explanation:
+      "Rata-rata jumlah tahun pendidikan formal yang telah ditempuh penduduk usia 25 tahun ke atas; nilai lebih tinggi berarti capaian lebih baik.",
+  },
+  {
+    term: "UHH (Umur Harapan Hidup)",
+    explanation:
+      "Perkiraan rata-rata lama hidup penduduk sejak lahir berdasarkan kondisi kesehatan dan mortalitas wilayah; nilai lebih tinggi berarti kondisi lebih baik.",
+  },
+  {
+    term: "pp (Persentase Poin)",
+    explanation:
+      "Satuan selisih langsung antara dua angka persen, bukan perbandingan rasio persentase relatif.",
+  },
+  {
+    term: "Koroplet",
+    explanation:
+      "Peta yang membedakan tingkat nilai antarwilayah menggunakan gradasi warna terang hingga gelap pada masing-masing batas daerah.",
+  },
+  {
+    term: "Wilkerstat",
+    explanation:
+      "Peta batas wilayah kerja statistik terbitan BPS yang digunakan khusus untuk penyajian data statistik, bukan penegasan hukum batas administrasi.",
+  },
+  {
+    term: "Fisher–Jenks",
+    explanation:
+      "Metode pengelompokan nilai wilayah ke dalam 5 kelas warna peta berdasarkan kemiripan alami angka agar pola sebaran mudah dibaca.",
+  },
+  {
+    term: "Spearman",
+    explanation:
+      "Ukuran keterkaitan dua indikator berdasarkan urutan peringkat wilayah (dari −1 hingga +1) yang bersifat deskriptif dan tidak membuktikan sebab-akibat.",
+  },
+] as const;
+
 const GLOSSARY_TERMS = [
   {
     term: "var_id",
@@ -805,6 +848,33 @@ export default function MetodologiPage() {
           spacing="md"
           animate={false}
         >
+          <details
+            open
+            className="mb-5 rounded-2xl border border-li-border border-l-4 border-l-li-warning-border bg-li-surface shadow-li-1"
+          >
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-sm font-bold text-li-navy select-none transition-colors hover:bg-li-canvas sm:px-5">
+              <span>Glosarium Singkat — 8 Istilah Utama (Satu Kalimat per Istilah)</span>
+              <span aria-hidden="true" className="text-xs font-semibold text-li-secondary">
+                ▾
+              </span>
+            </summary>
+            <dl className="divide-y divide-li-border-soft border-t border-li-border-soft px-4 py-2 sm:px-5">
+              {QUICK_GLOSSARY_TERMS.map((item) => (
+                <div
+                  key={item.term}
+                  className="grid grid-cols-1 gap-1 py-2.5 sm:grid-cols-12 sm:items-baseline sm:gap-4"
+                >
+                  <dt className="font-heading text-xs font-bold text-li-navy sm:col-span-4 sm:text-sm">
+                    {item.term}
+                  </dt>
+                  <dd className="text-xs leading-relaxed text-li-text sm:col-span-8 sm:text-sm">
+                    {item.explanation}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </details>
+
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {GLOSSARY_TERMS.map((item) => (
               <Card key={item.term} padding="md" className="h-full">

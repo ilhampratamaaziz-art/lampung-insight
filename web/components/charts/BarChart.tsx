@@ -253,6 +253,13 @@ export function RegionalComparisonChart({
           : undefined
       }
       accent={accent}
+      readingGuide={
+        data.indicatorId === "kemiskinan"
+          ? "Batang lebih pendek berarti persentase penduduk miskin lebih rendah (lebih baik); selisih antar angka persen dinyatakan dalam pp (persentase poin)."
+          : data.indicatorId === "rls"
+            ? "Batang lebih panjang berarti Rata-rata Lama Sekolah (RLS) lebih tinggi (lebih baik)."
+            : "Titik lebih ke kanan berarti Umur Harapan Hidup (UHH) lebih tinggi (lebih baik)."
+      }
       sourceAttribution={`${data.sourceLabel}. Perbandingan deskriptif dari 15 observasi tahun ${selectedYear}.`}
       contextualNote={
         data.indicatorId === "kemiskinan"
