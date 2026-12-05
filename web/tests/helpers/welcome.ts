@@ -2,7 +2,7 @@ import type { Page } from "@playwright/test";
 
 /**
  * Dismisses the interactive Opening Welcome overlay on direct `page.goto()` visits
- * just like a real user pressing Escape or clicking "Masuk ke Beranda", without
+ * just like a real user pressing Escape or clicking "Lanjut ke Beranda", without
  * altering production welcome lifecycle behavior.
  */
 export async function dismissOpeningWelcomeIfActive(
@@ -16,7 +16,7 @@ export async function dismissOpeningWelcomeIfActive(
   );
   if (!isWelcomeActive) return;
 
-  const enterBtn = page.getByRole("button", { name: /Masuk ke Beranda/i });
+  const enterBtn = page.getByRole("button", { name: /Lanjut ke Beranda/i });
 
   // Retry cleanly until React hydrates the overlay (important on `domcontentloaded` navigations)
   const deadline = Date.now() + 5_000;

@@ -530,4 +530,174 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
+
+  test("cinematic opening welcome stays user-controlled and navigates to Beranda cleanly", async ({
+    page,
+    browser,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/", { waitUntil: "networkidle" });
+
+    const overlay = page.getByTestId("opening-welcome-overlay");
+    await expect(overlay).toBeVisible();
+    await expect(overlay.getByAltText("Logo Resmi SigerScope")).toBeVisible();
+    await expect(overlay.getByText(/Satu Provinsi/i)).toBeVisible();
+    await expect(overlay.getByText(/15 Realitas\./i)).toBeVisible();
+    await expect(overlay.getByText(/Memahami Lampung melalui Data\./i)).toBeVisible();
+    await expect(overlay.getByText(/Apa yang ingin kamu lakukan sekarang/i)).toHaveCount(0);
+
+    // 1, 2, 7, 8, 9: True full-screen, 0 scrollbar, 4K UHD backdrop loaded, animations active
+    const desktopMetrics = await page.evaluate(() => {
+      const el = document.getElementById("li-opening-welcome");
+      const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
+      const rect = el?.getBoundingClientRect();
+      const cs = el ? getComputedStyle(el) : null;
+      const htmlCs = getComputedStyle(document.documentElement);
+      const bodyCs = getComputedStyle(document.body);
+      const bird = document.querySelector(".li-welcome-bird-svg") as Element | null;
+      return {
+        position: cs?.position,
+        overflow: cs?.overflow,
+        zIndex: Number(cs?.zIndex || 0),
+        box: rect
+          ? { x: Math.round(rect.x), y: Math.round(rect.y), w: Math.round(rect.width), h: Math.round(rect.height) }
+          : null,
+        innerWidth: window.innerWidth,
+        innerHeight: window.innerHeight,
+        clientWidth: document.documentElement.clientWidth,
+        clientHeight: document.documentElement.clientHeight,
+        scrollWidth: document.documentElement.scrollWidth,
+        htmlHeight: Math.round(document.documentElement.getBoundingClientRect().height),
+        htmlOverflow: htmlCs.overflowY,
+        bodyOverflow: bodyCs.overflowY,
+        bgComplete: Boolean(bgImg?.complete),
+        bgNaturalWidth: bgImg?.naturalWidth ?? 0,
+        bgNaturalHeight: bgImg?.naturalHeight ?? 0,
+        birdAnim: bird ? getComputedStyle(bird).animationName : "none",
+      };
+    });
+
+    expect(desktopMetrics.position).toBe("fixed");
+    expect(desktopMetrics.overflow).toBe("hidden");
+    expect(desktopMetrics.zIndex).toBeGreaterThanOrEqual(90);
+    expect(desktopMetrics.box).toEqual({
+      x: 0,
+      y: 0,
+      w: desktopMetrics.innerWidth,
+      h: desktopMetrics.innerHeight,
+    });
+    expect(desktopMetrics.clientWidth).toBe(desktopMetrics.innerWidth);
+    expect(desktopMetrics.clientHeight).toBe(desktopMetrics.innerHeight);
+    expect(desktopMetrics.htmlHeight).toBe(desktopMetrics.innerHeight);
+    expect(desktopMetrics.scrollWidth).toBeLessThanOrEqual(desktopMetrics.innerWidth);
+    expect(desktopMetrics.htmlOverflow).toBe("hidden");
+    expect(desktopMetrics.bodyOverflow).toBe("hidden");
+    expect(desktopMetrics.bgComplete).toBe(true);
+    expect(desktopMetrics.bgNaturalWidth).toBe(3840);
+    expect(desktopMetrics.bgNaturalHeight).toBe(2160);
+    expect(desktopMetrics.birdAnim).not.toBe("none");
+
+    // 3: Attempt mouse wheel and keyboard scroll during active intro -> background & overlay must NOT scroll
+    await page.mouse.move(720, 450);
+    await page.mouse.wheel(0, 900);
+    await page.keyboard.press("PageDown");
+    await page.keyboard.press("ArrowDown");
+    await page.waitForTimeout(200);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    expect(
+      await page.evaluate(() => Math.round(document.getElementById("li-opening-welcome")?.getBoundingClientRect().top ?? -1))
+    ).toBe(0);
+
+    // 4: Dual controls clickable immediately & remain visible without auto-redirect
+    const enterBtn = overlay.getByRole("button", { name: /Lanjut ke Beranda/i });
+    const skipBtn = overlay.getByRole("button", { name: /Lewati Intro/i });
+    await expect(enterBtn).toBeVisible();
+    await expect(enterBtn).toBeEnabled();
+    await expect(skipBtn).toBeVisible();
+    await expect(skipBtn).toBeEnabled();
+
+    await page.waitForTimeout(2_500);
+    await expect(overlay).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.dataset.liWelcome)).toBe("active");
+
+    // 5 & 6: Enter Beranda -> scrollY = 0, then normal scrolling works & Back/Forward never strands lock
+    await enterBtn.click();
+    await expect(overlay).toHaveCount(0);
+    expect(new URL(page.url()).pathname).toBe("/");
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+
+    await page.mouse.wheel(0, 600);
+    await page.waitForTimeout(350);
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+
+    // 10 & subroute -> '/' scrollY=0 verification under prefers-reduced-motion + Retina mobile portrait delivery
+    const reducedCtx = await browser.newContext({
+      reducedMotion: "reduce",
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 2,
+    });
+    try {
+      const mobilePage = await reducedCtx.newPage();
+      await mobilePage.goto("/kemiskinan/", { waitUntil: "networkidle" });
+
+      const mobileOverlay = mobilePage.getByTestId("opening-welcome-overlay");
+      await expect(mobileOverlay).toBeVisible();
+      const skipMobileBtn = mobileOverlay.getByRole("button", { name: /Lewati Intro/i });
+      const enterMobileBtn = mobileOverlay.getByRole("button", { name: /Lanjut ke Beranda/i });
+      await expect(enterMobileBtn).toBeVisible();
+      await expect(skipMobileBtn).toBeVisible();
+
+      const rmState = await mobilePage.evaluate(() => {
+        const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
+        return {
+          overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+          clientWidth: document.documentElement.clientWidth,
+          clientHeight: document.documentElement.clientHeight,
+          innerWidth: window.innerWidth,
+          overlayAnim: getComputedStyle(document.getElementById("li-opening-welcome")!).animationName,
+          innerHeight: window.innerHeight,
+          bgComplete: Boolean(bgImg?.complete),
+          bgNaturalWidth: bgImg?.naturalWidth ?? 0,
+          bgNaturalHeight: bgImg?.naturalHeight ?? 0,
+          bgCurrentSrc: bgImg?.currentSrc ?? "",
+        };
+      });
+      expect(rmState.overflow).toBe(0);
+      expect(rmState.clientWidth).toBe(rmState.innerWidth);
+      expect(rmState.clientHeight).toBe(rmState.innerHeight);
+      expect(rmState.overlayAnim).toBe("none");
+      expect(rmState.bgComplete).toBe(true);
+      expect(rmState.bgNaturalWidth).toBe(1440);
+      expect(rmState.bgNaturalHeight).toBe(2700);
+      expect(rmState.bgCurrentSrc).toContain("sigerscope-welcome-bg-mobile.avif");
+
+      const enterBox = await enterMobileBtn.boundingBox();
+      const skipBox = await skipMobileBtn.boundingBox();
+      expect(enterBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+      expect(skipBox?.height ?? 0).toBeGreaterThanOrEqual(44);
+
+      await skipMobileBtn.click();
+      await expect(mobileOverlay).toHaveCount(0);
+      await mobilePage.waitForURL((url) => url.pathname === "/");
+      expect(await mobilePage.evaluate(() => window.scrollY)).toBe(0);
+
+      // Browser Back & Forward must not strand scroll locks
+      await mobilePage.goBack({ waitUntil: "load" });
+      expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+      await mobilePage.goForward({ waitUntil: "load" });
+      expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+      expect(await mobilePage.evaluate(() => window.scrollY)).toBe(0);
+
+      // Direct visit keeps Escape dismissal in-place with unlocked scroll afterward
+      await mobilePage.goto("/metodologi/", { waitUntil: "networkidle" });
+      await expect(mobileOverlay).toBeVisible();
+      await mobilePage.keyboard.press("Escape");
+      await expect(mobileOverlay).toHaveCount(0);
+      expect(new URL(mobilePage.url()).pathname).toBe("/metodologi/");
+      expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+    } finally {
+      await reducedCtx.close();
+    }
+  });
 });

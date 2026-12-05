@@ -1,201 +1,280 @@
+import { getImageProps } from "next/image";
+
 /**
- * Layered cinematic SVG + CSS Lampung cultural landscape backdrop for the
- * Opening Welcome experience.
+ * Layered cinematic photographic + SVG/CSS documentary welcome scene for SigerScope.
  *
  * Depth Layers (back to front):
- * 1. Morning Lampung sky gradient (deep blue -> cyan -> warm golden horizon) + subtle light rays
- * 2. Slow-drifting translucent clouds
- * 3. Distant Gunung Betung volcanic ridge silhouettes
- * 4. Teluk Lampung bay with calm shimmering golden-cyan water waves
- * 5. Iconic Menara Siger headland overlooking Teluk Lampung
- * 6. Translucent Lampung Kain Tapis geometric filigree frame (pucuk rebung)
- * 7. Restrained floating golden light particles (10 GPU-composited motes)
+ * 1. Responsive 4K UHD (3840x2160) Golden Morning Menara Siger & Teluk Lampung panorama
+ * 2. Ambient warm morning sun-horizon glow & soft angled sunlight rays
+ * 3. Slow-drifting natural wispy cirrus clouds & shimmering coastal bay water glints
+ * 4. 7 natural coastal SVG birds flying smoothly across curved varied trajectories (4 visible on mobile)
+ * 5. Subtle floating golden light motes (10 GPU-composited particles)
+ * 6. Authentic diagonal Kain Tapis Lampung embroidered corner borders (responsive, non-overlapping)
+ * 7. Controlled top/bottom coastal-navy contrast scrim preserving full daylight clarity over Menara Siger
  */
-const GOLDEN_PARTICLES = [
-  { left: "14%", top: "24%", size: 4, delay: "0.3s", dur: "3.2s" },
-  { left: "26%", top: "62%", size: 5, delay: "0.9s", dur: "3.6s" },
-  { left: "34%", top: "18%", size: 3, delay: "1.4s", dur: "2.9s" },
-  { left: "44%", top: "74%", size: 4, delay: "0.6s", dur: "3.4s" },
-  { left: "58%", top: "20%", size: 4, delay: "1.1s", dur: "3.1s" },
-  { left: "68%", top: "66%", size: 5, delay: "0.4s", dur: "3.7s" },
-  { left: "77%", top: "28%", size: 3.5, delay: "1.3s", dur: "2.8s" },
-  { left: "86%", top: "54%", size: 4.5, delay: "0.8s", dur: "3.5s" },
-  { left: "20%", top: "44%", size: 3, delay: "1.6s", dur: "3.0s" },
-  { left: "82%", top: "16%", size: 3.5, delay: "0.5s", dur: "3.3s" },
+const FLYING_BIRDS = [
+  { id: "b1", top: "24%", scale: 1.08, dur: "24s", delay: "-16s", flap: "0.78s", mobile: true, variant: "near" },
+  { id: "b2", top: "30%", scale: 0.72, dur: "28s", delay: "-20s", flap: "0.68s", mobile: true, variant: "mid" },
+  { id: "b3", top: "34%", scale: 0.60, dur: "26s", delay: "-17s", flap: "0.74s", mobile: true, variant: "far" },
+  { id: "b4", top: "37%", scale: 0.52, dur: "30s", delay: "-21s", flap: "0.82s", mobile: false, variant: "mid" },
+  { id: "b5", top: "40%", scale: 0.44, dur: "32s", delay: "-22s", flap: "0.70s", mobile: false, variant: "far" },
+  { id: "b6", top: "43%", scale: 0.36, dur: "34s", delay: "-23s", flap: "0.88s", mobile: true, variant: "far" },
+  { id: "b7", top: "21%", scale: 0.50, dur: "27s", delay: "-8s", flap: "0.76s", mobile: false, variant: "mid" },
 ] as const;
 
+const GOLDEN_MOTES = [
+  { left: "16%", top: "28%", size: 4, delay: "0.2s", dur: "3.4s" },
+  { left: "24%", top: "62%", size: 3.5, delay: "0.9s", dur: "3.8s" },
+  { left: "34%", top: "20%", size: 3, delay: "1.4s", dur: "3.1s" },
+  { left: "42%", top: "74%", size: 4.5, delay: "0.6s", dur: "3.6s" },
+  { left: "58%", top: "22%", size: 3.5, delay: "1.2s", dur: "3.2s" },
+  { left: "69%", top: "68%", size: 4, delay: "0.4s", dur: "3.9s" },
+  { left: "78%", top: "34%", size: 3.5, delay: "1.3s", dur: "2.9s" },
+  { left: "86%", top: "58%", size: 4.5, delay: "0.8s", dur: "3.5s" },
+  { left: "11%", top: "49%", size: 3, delay: "1.1s", dur: "4.0s" },
+  { left: "90%", top: "25%", size: 3.5, delay: "0.5s", dur: "3.3s" },
+] as const;
+
+function TapisCornerSvg({ position }: { readonly position: "top-left" | "bottom-right" }) {
+  const isTopLeft = position === "top-left";
+  return (
+    <svg
+      viewBox="0 0 260 260"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="h-full w-full drop-shadow-[0_12px_28px_rgba(3,12,28,0.48)]"
+    >
+      <g transform={isTopLeft ? undefined : "rotate(180 130 130)"}>
+        <polygon points="0,0 250,0 0,250" fill="#0B2246" />
+        <polygon points="0,0 228,0 0,228" fill="#133466" />
+        <line x1="214" y1="0" x2="0" y2="214" stroke="#E0A72B" strokeWidth="2.5" />
+        <line x1="205" y1="0" x2="0" y2="205" stroke="#FCE38A" strokeOpacity="0.55" strokeWidth="1" />
+        <line x1="164" y1="0" x2="0" y2="164" stroke="#E0A72B" strokeWidth="2.5" />
+        <line x1="172" y1="0" x2="0" y2="172" stroke="#FCE38A" strokeOpacity="0.4" strokeWidth="1" />
+        <path
+          d="M196 0 L0 196 M180 0 L0 180"
+          stroke="#C88D1D"
+          strokeOpacity="0.45"
+          strokeWidth="1.2"
+          strokeDasharray="4 5"
+        />
+        {[
+          { x: 180, y: 18 },
+          { x: 150, y: 48 },
+          { x: 120, y: 78 },
+          { x: 90, y: 108 },
+          { x: 60, y: 138 },
+          { x: 30, y: 168 },
+        ].map((pt, idx) => (
+          <g key={idx} transform={`translate(${pt.x}, ${pt.y})`}>
+            <polygon
+              points="0,-10 10,0 0,10 -10,0"
+              fill="#E5B039"
+              stroke="#FFF0B8"
+              strokeWidth="0.9"
+            />
+            <polygon points="0,-5 5,0 0,5 -5,0" fill="#102C59" />
+            <circle cx="0" cy="0" r="1.8" fill="#FCE38A" />
+            <circle cx="-13" cy="13" r="1.4" fill="#F2C85B" />
+            <circle cx="13" cy="-13" r="1.4" fill="#F2C85B" />
+          </g>
+        ))}
+        {[
+          { x: 142, y: 12 },
+          { x: 112, y: 42 },
+          { x: 82, y: 72 },
+          { x: 52, y: 102 },
+          { x: 22, y: 132 },
+        ].map((pt, idx) => (
+          <polygon
+            key={`inner-${idx}`}
+            points={`${pt.x},${pt.y - 7} ${pt.x + 7},${pt.y + 4} ${pt.x - 7},${pt.y + 4}`}
+            fill="#D49B2A"
+            fillOpacity="0.88"
+          />
+        ))}
+        <polygon points="0,0 132,0 0,132" fill="#091C3B" fillOpacity="0.82" />
+        <line x1="126" y1="0" x2="0" y2="126" stroke="#C88D1D" strokeOpacity="0.6" strokeWidth="1.5" />
+      </g>
+    </svg>
+  );
+}
+
 export function LampungWelcomeScene() {
+  const {
+    props: { alt: _omitAlt, ...desktopBgImgProps },
+  } = getImageProps({
+    src: "/images/sigerscope-welcome-bg-4k.webp",
+    alt: "",
+    width: 3840,
+    height: 2160,
+    sizes: "100vw",
+    priority: true,
+    decoding: "async",
+    className: "li-welcome-bg-img h-full w-full object-cover object-center sm:object-[50%_54%]",
+  });
+
+  void _omitAlt;
+
   return (
     <div aria-hidden="true" className="li-welcome-scene">
-      {/* Layer 1: Sky Gradient & Warm Sun Glow */}
-      <div className="li-welcome-sky" />
-      <div className="li-welcome-sun-glow" />
+      {/* Layer 1: Responsive 4K UHD (Desktop), QHD (Tablet), and Dedicated Portrait HD (Mobile) */}
+      <div className="li-welcome-bg-stage">
+        <picture className="block h-full w-full">
+          <source
+            media="(min-width: 1280px)"
+            type="image/avif"
+            srcSet="/images/sigerscope-welcome-bg-4k.avif"
+            sizes="100vw"
+          />
+          <source
+            media="(min-width: 1280px)"
+            type="image/webp"
+            srcSet="/images/sigerscope-welcome-bg-4k.webp"
+            sizes="100vw"
+          />
+          <source
+            media="(min-width: 640px)"
+            type="image/avif"
+            srcSet="/images/sigerscope-welcome-bg-tablet.avif"
+            sizes="100vw"
+          />
+          <source
+            media="(min-width: 640px)"
+            type="image/webp"
+            srcSet="/images/sigerscope-welcome-bg-tablet.webp"
+            sizes="100vw"
+          />
+          <source
+            media="(max-width: 639px)"
+            type="image/avif"
+            srcSet="/images/sigerscope-welcome-bg-mobile.avif"
+            sizes="100vw"
+          />
+          <source
+            media="(max-width: 639px)"
+            type="image/webp"
+            srcSet="/images/sigerscope-welcome-bg-mobile.webp"
+            sizes="100vw"
+          />
+          <img {...desktopBgImgProps} alt="" />
+        </picture>
+      </div>
+
+      {/* Layer 2: Ambient Golden Morning Sunburst & Rays (positioned cleanly on right horizon) */}
+      <div className="li-welcome-sun-horizon" />
       <div className="li-welcome-light-rays" />
 
-      {/* Layer 2–5: Panoramic Lampung Landscape SVG (Gunung Betung, Teluk Lampung, Menara Siger) */}
+      {/* Layer 3: Subtle Drifting Natural Cirrus Clouds & Shimmering Bay Water Reflection */}
       <svg
         viewBox="0 0 1440 900"
-        preserveAspectRatio="xMidYMax slice"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="li-welcome-landscape-svg"
+        className="li-welcome-atmosphere-svg"
       >
         <defs>
-          <linearGradient id="liSceneMountainFar" x1="720" y1="360" x2="720" y2="660" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2A6192" stopOpacity="0.44" />
-            <stop offset="100%" stopColor="#1B4670" stopOpacity="0.18" />
-          </linearGradient>
-          <linearGradient id="liSceneMountainNear" x1="420" y1="420" x2="420" y2="690" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#1C4B76" stopOpacity="0.58" />
-            <stop offset="100%" stopColor="#102B4E" stopOpacity="0.32" />
-          </linearGradient>
-          <linearGradient id="liSceneBayWater" x1="720" y1="615" x2="720" y2="900" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#4A92C2" stopOpacity="0.36" />
-            <stop offset="45%" stopColor="#2A6E9E" stopOpacity="0.28" />
-            <stop offset="100%" stopColor="#EAF2F9" stopOpacity="0.92" />
-          </linearGradient>
-          <linearGradient id="liSceneSigerGold" x1="1120" y1="455" x2="1280" y2="545" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFF2BF" />
-            <stop offset="45%" stopColor="#EBC066" />
-            <stop offset="100%" stopColor="#B87A18" />
-          </linearGradient>
-          <linearGradient id="liSceneHeadland" x1="1200" y1="530" x2="1200" y2="710" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#18436A" stopOpacity="0.72" />
-            <stop offset="100%" stopColor="#102B4E" stopOpacity="0.45" />
-          </linearGradient>
-          <linearGradient id="liSceneSunReflect" x1="720" y1="620" x2="720" y2="760" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#FFF0B8" stopOpacity="0.52" />
-            <stop offset="100%" stopColor="#FFF0B8" stopOpacity="0" />
-          </linearGradient>
+          <radialGradient id="liMorningWaterShimmer" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFF4C2" stopOpacity="0.48" />
+            <stop offset="65%" stopColor="#FFD269" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="#FFD269" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id="liMorningCloudMist" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.34" />
+            <stop offset="52%" stopColor="#FFF5DF" stopOpacity="0.14" />
+            <stop offset="100%" stopColor="#E6F2FF" stopOpacity="0" />
+          </radialGradient>
         </defs>
 
-        {/* Layer 2: Soft Drifting Clouds */}
-        <g className="li-welcome-cloud-a" opacity="0.55">
-          <path
-            d="M150 206 C172 178, 224 176, 250 198 C272 184, 316 190, 326 212 C348 214, 360 228, 344 238 L138 238 C118 234, 126 210, 150 206 Z"
-            fill="#FFFFFF"
-          />
-          <path
-            d="M980 162 C1002 138, 1054 138, 1076 158 C1098 148, 1134 156, 1142 176 L962 176 C948 172, 958 164, 980 162 Z"
-            fill="#FFFFFF"
-            opacity="0.82"
-          />
-        </g>
-        <g className="li-welcome-cloud-b" opacity="0.42">
-          <path
-            d="M540 132 C562 110, 616 110, 640 130 C662 120, 702 128, 708 146 L524 146 C512 142, 520 134, 540 132 Z"
-            fill="#FFFDF5"
-          />
-          <path
-            d="M1210 248 C1230 228, 1272 228, 1292 246 C1310 238, 1342 244, 1348 260 L1194 260 C1182 256, 1192 250, 1210 248 Z"
-            fill="#FFFFFF"
-          />
+        {/* Soft Translucent Natural Morning Clouds */}
+        <g className="li-welcome-cloud-a">
+          <ellipse cx="235" cy="240" rx="185" ry="34" fill="url(#liMorningCloudMist)" />
+          <ellipse cx="320" cy="228" rx="125" ry="24" fill="url(#liMorningCloudMist)" />
+          <ellipse cx="1150" cy="212" rx="165" ry="30" fill="url(#liMorningCloudMist)" />
         </g>
 
-        {/* Layer 3: Distant Gunung Betung Silhouette (framed so peak stays visible on desktop, tablet, and mobile) */}
-        <g className="li-welcome-layer-mountains">
-          {/* Far range */}
-          <path
-            d="M-40 645 L140 538 C230 492, 340 468, 445 456 C520 448, 585 486, 650 526 L770 578 C850 536, 945 504, 1045 524 L1260 584 L1480 638 L1480 680 L-40 680 Z"
-            fill="url(#liSceneMountainFar)"
-          />
-          {/* Prominent Gunung Betung peak visible on left-center across all viewports */}
-          <path
-            d="M-40 662 L180 586 C310 542, 445 456, 536 428 C562 418, 584 422, 610 440 C662 478, 718 558, 796 624 L880 662 Z"
-            fill="url(#liSceneMountainNear)"
-          />
-          {/* Subtle golden sunrise rim along Gunung Betung eastern ridge */}
-          <path
-            d="M536 428 C562 418, 584 422, 610 440 C652 472, 698 534, 758 588"
-            stroke="#F6D88C"
-            strokeOpacity="0.48"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
+        {/* Subtle Golden Morning Reflection Glints on Bay Water */}
+        <ellipse
+          cx="1210"
+          cy="592"
+          rx="140"
+          ry="38"
+          fill="url(#liMorningWaterShimmer)"
+          className="li-welcome-water-glint"
+        />
+        <g className="li-welcome-water-a" stroke="#FFF6D1" strokeLinecap="round">
+          <line x1="1142" y1="578" x2="1275" y2="578" strokeOpacity="0.45" strokeWidth="2" />
+          <line x1="1120" y1="592" x2="1294" y2="592" strokeOpacity="0.36" strokeWidth="1.8" />
+          <line x1="168" y1="588" x2="310" y2="588" stroke="#E0F1FF" strokeOpacity="0.28" strokeWidth="1.6" />
+          <line x1="236" y1="606" x2="368" y2="606" stroke="#E0F1FF" strokeOpacity="0.22" strokeWidth="1.4" />
         </g>
-
-        {/* Layer 4: Teluk Lampung Bay & Calm Shimmering Waves */}
-        <g className="li-welcome-layer-bay">
-          <rect x="0" y="618" width="1440" height="282" fill="url(#liSceneBayWater)" />
-          {/* Golden sunrise reflection path on water */}
-          <ellipse cx="720" cy="656" rx="340" ry="38" fill="url(#liSceneSunReflect)" />
-
-          {/* Gentle Animated Water Shimmer Lines */}
-          <g className="li-welcome-water-a" stroke="#FFFFFF" strokeLinecap="round">
-            <line x1="160" y1="654" x2="310" y2="654" strokeOpacity="0.42" strokeWidth="2" />
-            <line x1="560" y1="646" x2="770" y2="646" strokeOpacity="0.56" strokeWidth="2.4" />
-            <line x1="880" y1="664" x2="1050" y2="664" strokeOpacity="0.38" strokeWidth="2" />
-            <line x1="390" y1="692" x2="610" y2="692" strokeOpacity="0.34" strokeWidth="2" />
-            <line x1="760" y1="712" x2="960" y2="712" strokeOpacity="0.30" strokeWidth="1.8" />
-          </g>
-          <g className="li-welcome-water-b" stroke="#FFF0B8" strokeLinecap="round">
-            <line x1="620" y1="662" x2="820" y2="662" strokeOpacity="0.55" strokeWidth="2.2" />
-            <line x1="500" y1="680" x2="720" y2="680" strokeOpacity="0.42" strokeWidth="2" />
-            <line x1="650" y1="704" x2="830" y2="704" strokeOpacity="0.32" strokeWidth="1.8" />
-          </g>
-
-          {/* Right Headland & Iconic Menara Siger Landmark (framed inside mobile & desktop safe horizon) */}
-          <path
-            d="M782 652 C824 618, 868 584, 928 576 C1040 564, 1260 584, 1480 622 L1480 692 L758 692 Z"
-            fill="url(#liSceneHeadland)"
-          />
-          <g transform="translate(822, 496) scale(0.78)" opacity="0.94">
-            {/* Pavilion Base & Columns */}
-            <rect x="34" y="88" width="96" height="18" rx="2" fill="#F5F8FC" fillOpacity="0.9" />
-            <rect x="44" y="72" width="76" height="16" fill="#DCE8F5" fillOpacity="0.9" />
-            <line x1="56" y1="72" x2="56" y2="106" stroke="#8F2233" strokeOpacity="0.6" strokeWidth="2" />
-            <line x1="82" y1="72" x2="82" y2="106" stroke="#8F2233" strokeOpacity="0.6" strokeWidth="2" />
-            <line x1="108" y1="72" x2="108" y2="106" stroke="#8F2233" strokeOpacity="0.6" strokeWidth="2" />
-            {/* Iconic Menara Siger 9-Peak Golden Crown Roof */}
-            <path
-              d="M82 14 L88 34 L100 24 L104 42 L118 32 L120 48 L136 40 L136 56 L154 48 C150 64, 136 74, 114 75 L50 75 C28 74, 14 64, 10 48 L28 56 L28 40 L44 48 L46 32 L60 42 L64 24 L76 34 Z"
-              fill="url(#liSceneSigerGold)"
-              stroke="#8A5708"
-              strokeWidth="1.4"
-              strokeLinejoin="round"
-            />
-          </g>
-        </g>
-
-        {/* Layer 6: Subtle Motif Tapis Lampung Architectural Filigree Borders */}
-        <g className="li-welcome-layer-tapis" opacity="0.26">
-          {/* Top geometric Pucuk Rebung motif */}
-          <path
-            d="M0 32 L36 14 L72 32 L108 14 L144 32 L180 14 L216 32 L252 14 L288 32 L324 14 L360 32 L396 14 L432 32 L468 14 L504 32 L540 14 L576 32 L612 14 L648 32 L684 14 L720 32 L756 14 L792 32 L828 14 L864 32 L900 14 L936 32 L972 14 L1008 32 L1044 14 L1080 32 L1116 14 L1152 32 L1188 14 L1224 32 L1260 14 L1296 32 L1332 14 L1368 32 L1404 14 L1440 32"
-            stroke="#D69A37"
-            strokeWidth="1.5"
-            fill="none"
-          />
-          <line x1="0" y1="38" x2="1440" y2="38" stroke="#D69A37" strokeWidth="1" strokeDasharray="6 6" />
-          {/* Bottom geometric Pucuk Rebung motif */}
-          <path
-            d="M0 868 L36 886 L72 868 L108 886 L144 868 L180 886 L216 868 L252 886 L288 868 L324 886 L360 868 L396 886 L432 868 L468 886 L504 868 L540 886 L576 868 L612 886 L648 868 L684 886 L720 868 L756 886 L792 868 L828 886 L864 868 L900 886 L936 868 L972 886 L1008 868 L1044 886 L1080 868 L1116 886 L1152 868 L1188 886 L1224 868 L1260 886 L1296 868 L1332 886 L1368 868 L1404 886 L1440 868"
-            stroke="#D69A37"
-            strokeWidth="1.5"
-            fill="none"
-          />
+        <g className="li-welcome-water-b" stroke="#FFE394" strokeLinecap="round">
+          <line x1="1136" y1="585" x2="1256" y2="585" strokeOpacity="0.4" strokeWidth="1.6" />
+          <line x1="1152" y1="601" x2="1282" y2="601" strokeOpacity="0.28" strokeWidth="1.5" />
         </g>
       </svg>
 
-      {/* Soft Foreground Atmospheric Mist so Character & Typography Stay Crisp */}
-      <div className="li-welcome-foreground-veil" />
+      {/* Layer 4: Natural Coastal Birds Gliding Across the Sky (varied arcs, speeds & scales) */}
+      <div className="li-welcome-birds-layer">
+        {FLYING_BIRDS.map((b) => (
+          <div
+            key={b.id}
+            className={`li-welcome-bird li-welcome-bird-${b.variant}${
+              b.mobile ? "" : " hidden sm:block"
+            }`}
+            style={{
+              top: b.top,
+              animationDuration: b.dur,
+              animationDelay: b.delay,
+              ["--bird-scale" as string]: String(b.scale),
+            }}
+          >
+            <svg
+              viewBox="0 0 48 24"
+              width="48"
+              height="24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="li-welcome-bird-svg"
+              style={{ animationDuration: b.flap }}
+            >
+              <path
+                d="M2 13 C9 5, 17 7, 23 13 C29 7, 37 5, 45 12 C38 9, 31 11, 24 16 C23.4 16.5, 22.6 16.5, 22 16 C15 11, 8 10, 2 13 Z"
+                fill="#0D294D"
+                fillOpacity="0.82"
+              />
+            </svg>
+          </div>
+        ))}
+      </div>
 
-      {/* Layer 7: Restrained Floating Golden Particles (10 GPU-composited motes) */}
+      {/* Layer 5: Restrained Subtle Golden Sunlight Particles (10 lightweight motes) */}
       <div className="li-welcome-particles">
-        {GOLDEN_PARTICLES.map((p, idx) => (
+        {GOLDEN_MOTES.map((m, idx) => (
           <span
             key={idx}
             className="li-welcome-particle"
             style={{
-              left: p.left,
-              top: p.top,
-              width: `${p.size}px`,
-              height: `${p.size}px`,
-              animationDelay: p.delay,
-              animationDuration: p.dur,
+              left: m.left,
+              top: m.top,
+              width: `${m.size}px`,
+              height: `${m.size}px`,
+              animationDelay: m.delay,
+              animationDuration: m.dur,
             }}
           />
         ))}
+      </div>
+
+      {/* Layer 6: Top & Bottom Readability Scrim (keeps central Golden Morning Menara Siger crisp & vivid) */}
+      <div className="li-welcome-vignette" />
+
+      {/* Layer 7: Authentic Diagonal Kain Tapis Corner Borders */}
+      <div className="li-welcome-tapis-corner li-welcome-tapis-tl">
+        <TapisCornerSvg position="top-left" />
+      </div>
+      <div className="li-welcome-tapis-corner li-welcome-tapis-br">
+        <TapisCornerSvg position="bottom-right" />
       </div>
     </div>
   );
