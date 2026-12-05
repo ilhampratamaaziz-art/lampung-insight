@@ -41,11 +41,12 @@ import type { IndicatorAccent } from "@/types/ui.types";
 export const metadata: Metadata = buildPageMetadata({
   title: "Beranda — Satu Provinsi, 15 Realitas",
   description:
-    "Interactive Regional Development Dashboard berbasis data resmi BPS untuk menganalisis kesejahteraan masyarakat melalui indikator kemiskinan, pendidikan (RLS), dan kesehatan (UHH) di 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
+    "Regional Development Intelligence berbasis data resmi BPS untuk menganalisis kesejahteraan masyarakat melalui indikator kemiskinan, pendidikan (RLS), dan kesehatan (UHH) di 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
   pathname: "/",
   keywords: [
+    "SigerScope",
     "Satu Provinsi 15 Realitas",
-    "Interactive Regional Development Dashboard",
+    "Regional Development Intelligence",
     "kesejahteraan masyarakat Lampung",
     "kemiskinan Lampung",
     "rata-rata lama sekolah Lampung",
@@ -75,7 +76,7 @@ const INDICATOR_CARD_META: Readonly<
     shortDescription:
       "Proporsi penduduk di bawah garis kemiskinan pada 15 kabupaten/kota berdasarkan seri Maret BPS.",
     methodologyTag: "Seri Maret · Data resmi BPS",
-    sparkStroke: "#286A9B",
+    sparkStroke: "#1976D2",
     iconBg: "bg-li-soft-blue",
     iconFg: "text-li-blue-text",
   },
@@ -86,7 +87,7 @@ const INDICATOR_CARD_META: Readonly<
     shortDescription:
       "Rata-rata tahun pendidikan formal penduduk usia 25 tahun ke atas menggunakan Metode Baru BPS.",
     methodologyTag: "Metode Baru · Data resmi BPS",
-    sparkStroke: "#27856A",
+    sparkStroke: "#10B981",
     iconBg: "bg-li-green-soft",
     iconFg: "text-li-green-text",
   },
@@ -97,7 +98,7 @@ const INDICATOR_CARD_META: Readonly<
     shortDescription:
       "Perkiraan rata-rata lama hidup sejak lahir berdasarkan mortalitas wilayah (metode SP2020).",
     methodologyTag: "Metode SP2020 · Data resmi BPS",
-    sparkStroke: "#D69A37",
+    sparkStroke: "#F59E0B",
     iconBg: "bg-li-amber-soft",
     iconFg: "text-li-amber-text",
   },
@@ -156,13 +157,13 @@ const EXPLORATION_MEDIA: Record<
 > = {
   peta: {
     src: "/images/eksplorasi-peta-lampung.webp",
-    alt: "Tangkapan layar peta sebaran wilayah interaktif 15 kabupaten/kota Provinsi Lampung pada Lampung Insight",
+    alt: "Tangkapan layar peta sebaran wilayah interaktif 15 kabupaten/kota Provinsi Lampung pada SigerScope",
     objectPosition: "object-center",
   },
   kemiskinan: {
-    src: "/images/eksplorasi-kemiskinan.webp",
-    alt: "Dokumentasi permukiman padat di tepi saluran air di Jakarta sebagai ilustrasi konteks sosial-ekonomi",
-    objectPosition: "object-[50%_35%]",
+    src: "/images/sigerscope-card-kemiskinan.webp",
+    alt: "Panorama kawasan permukiman warga dengan kondisi beragam dan infrastruktur perkotaan serta pesisir di Bandar Lampung, Provinsi Lampung",
+    objectPosition: "object-center",
   },
   rls: {
     src: "/images/eksplorasi-pendidikan.webp",
@@ -359,61 +360,58 @@ export default function HomePage() {
           Latar visual menampilkan Menara Siger dan lanskap Teluk Lampung, Provinsi Lampung.
         </span>
 
-        {/* Desktop Full-Bleed Architectural Lampung Background Image */}
+        {/* Mobile (< md): Unified Integrated Panoramic Layer (Menara Siger unobstructed upper-right) */}
         <div
           aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-0 hidden lg:block"
+          className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-72 sm:h-76 md:hidden"
         >
           <Image
-            src="/images/hero-lampung-siger.webp"
+            src="/images/sigerscope-hero-beranda.webp"
             alt=""
-            width={1200}
-            height={670}
+            width={1376}
+            height={768}
+            priority
+            className="h-full w-full object-cover object-[76%_24%]"
+          />
+          <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7FAFF_0%,rgba(247,250,255,0.95)_36%,rgba(247,250,255,0.62)_52%,rgba(247,250,255,0)_65%)]" />
+          <div className="absolute inset-x-0 bottom-0 h-34 bg-linear-to-t from-[#F7FAFF] from-26% via-[#F7FAFF]/92 via-62% to-transparent" />
+        </div>
+
+        {/* Tablet & Desktop Right-Side Clear Panoramic Siger Visual */}
+        <div
+          aria-hidden="true"
+          className="li-hero-backdrop pointer-events-none absolute inset-0 hidden md:block"
+        >
+          <Image
+            src="/images/sigerscope-hero-beranda.webp"
+            alt=""
+            width={1376}
+            height={768}
             priority
             className="h-full w-full object-cover object-right"
           />
-          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC] via-[#F5F8FC]/92 via-44% to-[#F5F8FC]/10" />
-          <div className="absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/65 to-transparent" />
+          <div className="absolute inset-0 bg-linear-to-r from-[#F7FAFF] from-42% via-[#F7FAFF]/92 via-52% to-transparent to-64% lg:from-32% lg:via-43% lg:to-55%" />
         </div>
 
-        {/* Mobile & Tablet Unified Atmospheric Lampung Background Image */}
-        <div
-          aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-87.5 md:inset-0 md:h-auto lg:hidden"
-        >
-          <Image
-            src="/images/hero-lampung-siger.webp"
-            alt=""
-            width={1200}
-            height={670}
-            priority
-            className="h-full w-full object-cover object-[78%_48%] md:object-right"
-          />
-          {/* Mobile: top-right Siger horizon seamlessly melts leftward and downward into readable luminous mist */}
-          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC]/94 via-[#F5F8FC]/76 via-52% to-[#F5F8FC]/18 md:hidden" />
-          <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-[#F5F8FC] via-[#F5F8FC]/78 to-transparent md:hidden" />
-          {/* Tablet (md): unified right-bleed composition aligned with desktop */}
-          <div className="hidden md:block md:absolute md:inset-0 md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/90 md:via-50% md:to-[#F5F8FC]/12" />
-          <div className="hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-24 md:bg-linear-to-t md:from-[#F5F8FC] md:via-[#F5F8FC]/70 md:to-transparent" />
-        </div>
-
-        <Container className="relative z-10 pb-14 pt-12 sm:pt-14 md:pb-20 md:pt-14 lg:pb-24 lg:pt-16">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <Container className="relative z-10 pb-12 pt-6 sm:pt-8 md:pb-20 md:pt-14 lg:pb-24 lg:pt-16">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             {/* Editorial Brand Category, Primary Headline, Copy & Dashboard Actions */}
-            <div className="md:max-w-[60%] lg:col-span-6 lg:max-w-none">
-              <p className="li-hero-eyebrow mb-4 inline-flex max-w-full items-center gap-2 rounded-xl border border-li-info-border bg-li-soft-blue px-3 py-1 text-[11px] leading-snug font-semibold text-li-navy shadow-li-0 sm:rounded-full sm:text-xs">
-                <span
-                  aria-hidden="true"
-                  className="size-1.5 shrink-0 rounded-full bg-li-navy"
-                />
-                <span>
-                  {SITE_IDENTITY.name} · {SITE_IDENTITY.category}
-                </span>
-              </p>
+            <div className="md:max-w-[50%] lg:col-span-6 lg:max-w-none">
+              <div className="min-h-34 md:min-h-0">
+                <p className="li-hero-eyebrow mb-3 inline-flex max-w-[74%] items-center gap-1.5 rounded-xl border border-li-info-border bg-li-soft-blue/95 px-2.5 py-1 text-[10.5px] leading-snug font-semibold text-li-navy shadow-li-0 sm:max-w-full sm:rounded-full sm:px-3 sm:text-xs md:mb-4">
+                  <span
+                    aria-hidden="true"
+                    className="size-1.5 shrink-0 rounded-full bg-li-blue"
+                  />
+                  <span>
+                    {SITE_IDENTITY.name} · {SITE_IDENTITY.category}
+                  </span>
+                </p>
 
-              <h1 className="li-hero-heading li-hero-title text-balance">
-                {SITE_IDENTITY.headline}
-              </h1>
+                <h1 className="li-hero-heading li-hero-title max-w-[56%] text-balance md:max-w-none">
+                  {SITE_IDENTITY.headline}
+                </h1>
+              </div>
 
               <p className="li-hero-desc mt-4 max-w-xl text-base leading-relaxed text-li-text sm:text-lg">
                 Ringkasan independen dari data resmi BPS untuk membaca arah dan
@@ -422,7 +420,7 @@ export default function HomePage() {
                 {firstYear}–{latestYear}.
               </p>
 
-              <p className="li-hero-desc mt-3 max-w-xl border-l-2 border-li-warning-border pl-3 text-xs leading-relaxed font-semibold text-li-navy sm:text-sm">
+              <p className="li-hero-desc mt-3 max-w-xl border-l-[3px] border-li-gold pl-3 text-xs leading-relaxed font-semibold text-li-navy sm:text-sm">
                 {SITE_IDENTITY.competitionSubtheme}
               </p>
 
@@ -488,7 +486,7 @@ export default function HomePage() {
             Tentang Dashboard ini
           </h2>
           <p className="mt-1.5 text-xs leading-relaxed text-li-text sm:text-sm">
-            Lampung Insight adalah dashboard publik independen (bukan situs
+            SigerScope adalah dashboard publik independen (bukan situs
             resmi BPS) yang menyajikan data kesejahteraan masyarakat Provinsi
             Lampung pada 15 kabupaten/kota periode 2021–2025 dari sumber resmi
             Badan Pusat Statistik (BPS). Dashboard ini disusun untuk warga,
@@ -519,38 +517,40 @@ export default function HomePage() {
                 key={def.id}
                 href={cardMeta.href}
                 prefetch={false}
-                className={`${staggerClass} group flex items-start gap-3.5 rounded-2xl border border-li-border bg-li-surface p-5 shadow-li-2 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-li-blue hover:shadow-li-3`}
+                className={`${staggerClass} group flex h-full flex-col justify-between gap-3 rounded-2xl border border-li-border bg-li-surface p-5 shadow-li-2 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-li-blue hover:shadow-li-3`}
               >
-                <span
-                  className={`inline-flex size-11 shrink-0 items-center justify-center rounded-xl ${cardMeta.iconBg} ${cardMeta.iconFg}`}
-                >
-                  <SectorIcon kind={def.id} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.65rem]">
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex size-10 shrink-0 items-center justify-center rounded-xl ${cardMeta.iconBg} ${cardMeta.iconFg}`}
+                    >
+                      <SectorIcon kind={def.id} />
+                    </span>
+                    <span className="rounded-full bg-li-canvas px-2.5 py-0.5 text-[11px] font-semibold text-li-secondary tabular-nums">
+                      {latestYear}
+                    </span>
+                  </div>
+                  <p className="mt-3 text-xs leading-snug font-semibold text-li-navy">
+                    {cardMeta.plainLabel}
+                  </p>
+                  <p className="mt-1.5 font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.65rem]">
                     {latestStats?.mean !== null && latestStats !== null
                       ? formatIndicatorValue(latestStats.mean, def.id)
                       : "—"}
                   </p>
-                  <p className="mt-1.5 text-xs font-semibold text-li-text">
-                    {cardMeta.plainLabel}{" "}
-                    <span className="font-normal text-li-secondary tabular-nums">
-                      ({latestYear})
+                </div>
+                {meanChange !== null && (
+                  <p
+                    className={`mt-auto border-t border-li-border-soft pt-2.5 text-xs font-semibold tabular-nums ${
+                      isPositiveDelta ? "text-li-green-text" : "text-li-amber-text"
+                    }`}
+                  >
+                    {formatIndicatorChange(meanChange, def.id, 2)}{" "}
+                    <span className="font-normal text-li-secondary">
+                      ({firstYear}–{latestYear})
                     </span>
                   </p>
-                  {meanChange !== null && (
-                    <p
-                      className={`mt-1 text-xs font-semibold tabular-nums ${
-                        isPositiveDelta ? "text-li-green-text" : "text-li-amber-text"
-                      }`}
-                    >
-                      {formatIndicatorChange(meanChange, def.id, 2)}{" "}
-                      <span className="font-normal text-li-secondary">
-                        ({firstYear}–{latestYear})
-                      </span>
-                    </p>
-                  )}
-                </div>
+                )}
               </Link>
             );
           })}
@@ -559,28 +559,30 @@ export default function HomePage() {
           <Link
             href="/metodologi/"
             prefetch={false}
-            className="li-hero-card-3 group flex items-start gap-3.5 rounded-2xl border border-li-border bg-li-surface p-5 shadow-li-2 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-li-blue hover:shadow-li-3"
+            className="li-hero-card-3 group flex h-full flex-col justify-between gap-3 rounded-2xl border border-li-border bg-li-surface p-5 shadow-li-2 transition-[transform,border-color,box-shadow] duration-200 ease-out hover:-translate-y-0.5 hover:border-li-blue hover:shadow-li-3"
           >
-            <span className="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-li-soft-blue text-li-navy">
-              <SectorIcon kind="cakupan" />
-            </span>
-            <div className="min-w-0 flex-1">
-              <p className="font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.65rem]">
+            <div>
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-li-soft-blue text-li-navy">
+                  <SectorIcon kind="cakupan" />
+                </span>
+                <span className="rounded-full bg-li-canvas px-2.5 py-0.5 text-[11px] font-semibold text-li-secondary tabular-nums">
+                  {firstYear}–{latestYear}
+                </span>
+              </div>
+              <p className="mt-3 text-xs leading-snug font-semibold text-li-navy">
+                Cakupan Data BPS
+              </p>
+              <p className="mt-1.5 font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.65rem]">
                 {summary.regionCount} Wilayah
               </p>
-              <p className="mt-1.5 text-xs font-semibold text-li-text">
-                Cakupan Data BPS{" "}
-                <span className="font-normal text-li-secondary tabular-nums">
-                  ({firstYear}–{latestYear})
-                </span>
-              </p>
-              <p className="mt-1 text-xs font-semibold text-li-blue-text tabular-nums">
-                {summary.totalObservations} observasi ·{" "}
-                <span className="font-normal text-li-secondary">
-                  8 tahap pemeriksaan
-                </span>
-              </p>
             </div>
+            <p className="mt-auto border-t border-li-border-soft pt-2.5 text-xs font-semibold text-li-blue-text tabular-nums">
+              {summary.totalObservations} observasi ·{" "}
+              <span className="font-normal text-li-secondary">
+                8 tahap pemeriksaan
+              </span>
+            </p>
           </Link>
         </div>
 
@@ -602,7 +604,7 @@ export default function HomePage() {
 
         {/* Compact 3-Step Onboarding Strip for First-Time Visitors */}
         <nav
-          aria-label="Panduan tiga langkah membaca Lampung Insight"
+          aria-label="Panduan tiga langkah membaca SigerScope"
           className="mt-4 rounded-2xl border border-li-border border-l-4 border-l-li-warning-border bg-li-surface px-4 py-3 shadow-li-1"
         >
           <p className="font-heading text-xs font-bold text-li-navy">
@@ -851,25 +853,16 @@ export default function HomePage() {
             ))}
           </StaggerGroup>
           <p className="mt-3 text-[11px] leading-relaxed text-li-muted">
-            Kredit media: Peta sebaran wilayah dari tangkapan layar aplikasi Lampung Insight; foto Kemiskinan oleh Jonathan McIntosh (
+            Kredit media: Peta sebaran wilayah dari tangkapan layar aplikasi SigerScope; visual hero Beranda, Peta, dan Pendidikan dibuat sebagai ilustrasi editorial SigerScope; foto permukiman Bandar Lampung oleh 22Kartika (
             <a
-              href="https://commons.wikimedia.org/wiki/File:Jakarta_slumlife31.JPG"
+              href="https://commons.wikimedia.org/wiki/File:Bandar_Lampung.JPG"
               target="_blank"
               rel="noopener noreferrer"
               className="underline hover:text-li-navy"
             >
               Wikimedia Commons
             </a>
-            ,{" "}
-            <a
-              href="https://creativecommons.org/licenses/by/2.0/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-li-navy"
-            >
-              CC BY 2.0
-            </a>
-            , dipotong dan diubah menjadi WebP); foto Pendidikan (Tian x-way, Bandar Lampung) dan Kesehatan (Sidomulyo, Lampung Selatan) via Wikimedia Commons (CC BY-SA 4.0).
+            , CC BY-SA 3.0); foto Pendidikan oleh Tian x-way (Bandar Lampung) dan foto Kesehatan oleh Pemerintah Daerah (Sidomulyo, Lampung Selatan) via Wikimedia Commons (CC BY-SA 4.0).
           </p>
         </Section>
 
@@ -926,27 +919,28 @@ export default function HomePage() {
                         padding="lg"
                         className="flex h-full flex-col justify-between gap-5"
                       >
-                        <div>
+                        <div className="flex flex-1 flex-col">
                           <div className="flex items-center justify-between gap-2">
-                            <div className="flex items-center gap-2.5">
+                            <div className="flex items-center gap-2">
                               <span
                                 className={`inline-flex size-9 shrink-0 items-center justify-center rounded-xl ${cardMeta.iconBg} ${cardMeta.iconFg}`}
                               >
                                 <SectorIcon kind={def.id} />
                               </span>
-                              <div>
-                                <h3 className="li-h3">{cardMeta.plainLabel}</h3>
-                                <p className="text-[11px] font-medium text-li-secondary">
-                                  {cardMeta.methodologyTag}
-                                </p>
-                              </div>
+                              <span className="text-[11px] font-semibold text-li-secondary">
+                                {cardMeta.methodologyTag}
+                              </span>
                             </div>
-                            <Badge variant="neutral" className="tabular-nums">
+                            <Badge variant="neutral" className="shrink-0 tabular-nums">
                               {latestYear}
                             </Badge>
                           </div>
 
-                          <div className="mt-5 flex items-end justify-between gap-3">
+                          <h3 className="mt-3 li-h3 lg:min-h-[3.25rem]">
+                            {cardMeta.plainLabel}
+                          </h3>
+
+                          <div className="mt-3.5 flex items-end justify-between gap-3">
                             <div>
                               <p className="li-numeric">
                                 {latestStats?.mean !== null &&

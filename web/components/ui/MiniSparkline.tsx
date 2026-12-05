@@ -99,7 +99,7 @@ export function MiniSparkline({
             cx={x}
             cy={y}
             r={pt.year === lastYear ? 4 : 2.6}
-            fill={pt.year === lastYear ? "#102B4E" : strokeColor}
+            fill={pt.year === lastYear ? "#0B2D5B" : strokeColor}
             stroke="#FFFFFF"
             strokeWidth={1.3}
           />

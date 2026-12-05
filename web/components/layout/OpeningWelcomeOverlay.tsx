@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SITE_IDENTITY } from "@/config/site.config";
 import { LampungWelcomeCharacter } from "@/components/layout/LampungWelcomeCharacter";
 import { LampungWelcomeScene } from "@/components/layout/LampungWelcomeScene";
 
@@ -112,7 +113,7 @@ export function OpeningWelcomeOverlay() {
       data-testid="opening-welcome-overlay"
       role="dialog"
       aria-modal="true"
-      aria-label="Sambutan Lampung Insight"
+      aria-label="Sambutan SigerScope"
       className="li-welcome-overlay"
     >
       {/* Layered Cinematic Lampung Environment */}
@@ -125,27 +126,33 @@ export function OpeningWelcomeOverlay() {
           <LampungWelcomeCharacter className="h-auto w-full drop-shadow-[0_18px_32px_rgba(16,43,78,0.22)]" />
         </div>
 
-        {/* Official Lampung Insight Logo Badge */}
-        <div className="li-welcome-logo mt-1 flex items-center gap-2.5 rounded-full border border-white/80 bg-white/94 px-4 py-1.5 shadow-li-2 backdrop-blur-sm">
+        {/* Clean SigerScope Official Logo + Wordmark Pill */}
+        <div className="li-welcome-logo mt-1 flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 rounded-full border border-white/80 bg-white/95 px-4 py-1.5 shadow-li-2 backdrop-blur-sm">
           <Image
-            src="/images/lampung-insight-logo.png"
-            alt="Logo Lampung Insight"
-            width={26}
-            height={26}
+            src="/images/sigerscope-logo.png"
+            alt="Logo SigerScope"
+            width={36}
+            height={27}
             priority
-            className="size-6.5 object-contain"
+            className="h-[22px] w-[29px] shrink-0 object-contain"
           />
-          <span className="font-heading text-sm font-bold tracking-tight text-li-navy">
-            Lampung Insight
+          <span className="font-heading text-sm font-extrabold tracking-tight text-li-navy">
+            {SITE_IDENTITY.name}
+          </span>
+          <span aria-hidden="true" className="text-li-border-strong">
+            ·
+          </span>
+          <span className="text-[11px] font-semibold text-li-blue-text">
+            {SITE_IDENTITY.category}
           </span>
         </div>
 
         {/* Staggered Welcome Copy */}
         <h2 className="li-welcome-title mt-3.5 font-heading text-2xl leading-tight font-extrabold tracking-tight text-li-navy text-balance sm:text-[1.85rem]">
-          Selamat Datang di Lampung Insight
+          Selamat Datang di {SITE_IDENTITY.name}
         </h2>
         <p className="li-welcome-subtitle mt-1.5 max-w-md text-xs leading-relaxed font-medium text-li-navy/90 sm:text-sm">
-          Satu Provinsi, 15 Realitas. Data untuk Memahami Lampung, Insight untuk Masa Depan.
+          {SITE_IDENTITY.headline} Data untuk Memahami Lampung, Insight untuk Masa Depan.
         </p>
 
         {/* Primary Interactive Control to Enter Website */}

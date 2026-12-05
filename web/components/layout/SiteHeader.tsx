@@ -7,7 +7,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { SITE_IDENTITY, SITE_NAVIGATION } from "@/config/site.config";
 import type { NavItem } from "@/types/ui.types";
-import { Container } from "@/components/layout/Container";
 
 export interface SiteHeaderProps {
   readonly items?: readonly NavItem[];
@@ -30,6 +29,7 @@ export function SiteHeader({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [entered, setEntered] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const drawerId = useId();
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -71,6 +71,16 @@ export function SiteHeader({
       if (raf2) cancelAnimationFrame(raf2);
     };
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!sticky || typeof window === "undefined") return undefined;
+    const updateScrollState = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, [sticky]);
 
   useEffect(() => {
     if (!isClosing) return undefined;
@@ -145,41 +155,54 @@ export function SiteHeader({
 
   const isOnMapPage = currentPath === "/peta-interaktif";
 
+  const openAiAssistant = () => {
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent("li:open-ai"));
+    }
+  };
+
   return (
     <>
       <header
         className={cn(
-          "z-40 border-b border-li-divider bg-li-surface/96 backdrop-blur-md",
-          sticky && "sticky top-0"
+          "pointer-events-none z-40 w-full px-3 pt-2.5 pb-1.5 sm:px-5 sm:pt-3.5 lg:px-8",
+          sticky ? "sticky top-0" : "relative"
         )}
       >
-        <Container className="flex h-18 items-center justify-between gap-4">
-          {/* Left: Lampung Insight Brand Emblem */}
-          <div className="shrink-0">
+        <div
+          className={cn(
+            "li-floating-nav-surface pointer-events-auto mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-2 rounded-full border pl-3 pr-2 backdrop-blur-md transition-[background-color,border-color,box-shadow,transform] duration-200 ease-out sm:gap-3 sm:pl-4 sm:pr-3 lg:h-15",
+            scrolled
+              ? "border-li-border-strong/90 bg-white/97 shadow-[0_12px_32px_-6px_rgba(16,43,78,0.14),0_4px_10px_-2px_rgba(16,43,78,0.07)]"
+              : "border-li-border/90 bg-white/93 shadow-[0_6px_22px_-6px_rgba(16,43,78,0.09),0_2px_6px_-1px_rgba(16,43,78,0.05)]"
+          )}
+        >
+          {/* Left: Legacy Icon + SigerScope Wordmark */}
+          <div className="min-w-0 shrink-0">
             <Link
               href="/"
               prefetch={false}
-              className="group inline-flex min-h-11 items-center gap-2.5 rounded-xl py-1"
+              className="group inline-flex min-h-11 items-center gap-2 rounded-full py-1 pl-0.5 pr-1.5 sm:gap-2.5"
             >
               <span
                 aria-hidden="true"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-[1.03]"
+                className="inline-flex shrink-0 items-center justify-center transition-transform duration-200 group-hover:scale-[1.03]"
               >
                 <Image
-                  src="/images/lampung-insight-logo.png"
+                  src="/images/sigerscope-logo.png"
                   alt=""
-                  width={40}
-                  height={40}
+                  width={44}
+                  height={33}
                   priority
-                  className="size-10 object-contain"
+                  className="h-6.25 w-8.25 object-contain sm:h-7 sm:w-9.25"
                 />
               </span>
               <span className="flex flex-col justify-center">
-                <span className="font-heading text-[1.05rem] leading-tight font-extrabold tracking-tight text-li-navy transition-colors duration-150 group-hover:text-li-blue-text">
+                <span className="font-heading text-[1.05rem] leading-none font-extrabold tracking-tight text-li-navy transition-colors duration-150 group-hover:text-li-blue-text sm:text-[1.1rem]">
                   {SITE_IDENTITY.name}
                 </span>
-                <span className="hidden text-[11px] leading-tight font-medium text-li-secondary xl:block">
-                  Regional Development Dashboard
+                <span className="mt-1 hidden text-[10.5px] leading-none font-medium tracking-[0.01em] text-li-secondary xl:block">
+                  {SITE_IDENTITY.category}
                 </span>
                 <span className="sr-only"> — Kembali ke Beranda</span>
               </span>
@@ -207,7 +230,7 @@ export function SiteHeader({
                           "Halaman akan diimplementasikan pada gelombang berikutnya"
                         }
                         data-target-href={item.href}
-                        className="inline-flex min-h-11 cursor-not-allowed items-center rounded-lg px-2.5 text-sm font-medium text-li-muted opacity-75 xl:px-3"
+                        className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full px-2 text-[13px] font-medium text-li-muted opacity-75 xl:px-2.5 xl:text-[13.5px]"
                       >
                         {item.label}
                       </span>
@@ -222,10 +245,10 @@ export function SiteHeader({
                       prefetch={false}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "relative inline-flex min-h-11 items-center whitespace-nowrap rounded-lg px-2.5 text-[13.5px] transition-colors duration-150 xl:px-3.5 xl:text-sm",
+                        "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-[13px] transition-[background-color,color,box-shadow] duration-150 xl:px-2.5 xl:text-[13.5px]",
                         isActive
-                          ? "font-semibold text-li-navy after:absolute after:right-2.5 after:bottom-0 after:left-2.5 after:h-0.5 after:rounded-full after:bg-li-blue"
-                          : "font-medium text-li-secondary hover:bg-li-surface-muted hover:text-li-navy"
+                          ? "bg-li-soft-blue font-semibold text-li-navy ring-1 ring-inset ring-li-info-border/85 shadow-[0_1px_2px_rgba(16,43,78,0.05)]"
+                          : "font-medium text-li-secondary hover:bg-li-surface-muted/90 hover:text-li-navy"
                       )}
                     >
                       {item.label}
@@ -236,12 +259,37 @@ export function SiteHeader({
             </ul>
           </nav>
 
-          {/* Right: Working Editorial Action CTA (Desktop) + Mobile Menu Trigger */}
-          <div className="flex shrink-0 items-center gap-2">
+          {/* Right: Subordinate AI Trigger + Editorial Action CTA (Desktop) + Mobile Menu Trigger */}
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={openAiAssistant}
+              aria-label="Buka SigerScope AI"
+              title="Tanya Data BPS (SigerScope AI)"
+              className="li-pressable hidden min-h-11 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border border-li-border bg-li-canvas/85 px-2.5 text-xs font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-soft-blue lg:inline-flex xl:px-3"
+            >
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0 text-li-blue-text"
+              >
+                <path d="M10 3v2m0 10v2M3 10h2m10 0h2m-2.05-4.95-1.4 1.4m-7.1 7.1-1.4 1.4m0-9.9 1.4 1.4m7.1 7.1 1.4 1.4" />
+                <circle cx="10" cy="10" r="3" />
+              </svg>
+              <span>Tanya AI</span>
+            </button>
+
             <Link
               href={isOnMapPage ? "/metodologi/#unduhan-publik" : "/peta-interaktif/"}
               prefetch={false}
-              className="li-pressable hidden min-h-11 items-center gap-1.5 rounded-xl bg-li-navy px-4 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover xl:inline-flex"
+              className="li-pressable hidden min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-li-navy px-3.5 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover xl:inline-flex"
             >
               <span>{isOnMapPage ? "Unduh Data" : "Peta 2025"}</span>
               <svg
@@ -268,7 +316,7 @@ export function SiteHeader({
                 mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"
               }
               onClick={() => (mobileOpen ? closeDrawer() : openDrawer())}
-              className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-li-border bg-li-surface px-3 text-sm font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-surface-muted lg:hidden"
+              className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-li-border bg-li-surface px-3.5 text-sm font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-surface-muted lg:hidden"
             >
               <span
                 aria-hidden="true"
@@ -296,16 +344,16 @@ export function SiteHeader({
               <span>{mobileOpen ? "Tutup" : "Menu"}</span>
             </button>
           </div>
-        </Container>
+        </div>
       </header>
 
-      {/* Mobile Navigation Drawer */}
+      {/* Mobile Navigation Drawer (strictly layered above floating navbar & AI launcher) */}
       {drawerMounted && (
         <div
-          className="fixed inset-0 z-50 lg:hidden"
+          className="fixed inset-0 z-60 lg:hidden"
           role="dialog"
           aria-modal="true"
-          aria-label="Menu navigasi Lampung Insight"
+          aria-label="Menu navigasi SigerScope"
           id={drawerId}
         >
           <div
@@ -319,19 +367,19 @@ export function SiteHeader({
           <div
             ref={drawerPanelRef}
             className={cn(
-              "fixed inset-x-3 top-[calc(var(--li-header-height)+0.5rem)] mx-auto flex max-h-[calc(100dvh-var(--li-header-height)-1.5rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-li-border bg-li-surface/94 shadow-li-3 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out",
+              "fixed inset-x-3 top-[calc(var(--li-header-height)+0.25rem)] mx-auto flex max-h-[calc(100dvh-var(--li-header-height)-1.25rem)] max-w-md flex-col overflow-hidden rounded-2xl border border-li-border bg-li-surface/96 shadow-li-3 backdrop-blur-md transition-[opacity,transform] duration-200 ease-out",
               drawerVisible
                 ? "translate-y-0 opacity-100"
                 : "-translate-y-3 opacity-0"
             )}
           >
-            <div className="flex h-18 items-center justify-between border-b border-li-divider px-5">
+            <div className="flex h-16 items-center justify-between border-b border-li-divider px-5">
               <div>
                 <p className="font-heading text-base font-bold text-li-navy">
                   {SITE_IDENTITY.name}
                 </p>
                 <p className="text-[11px] font-medium text-li-secondary">
-                  Navigasi Utama
+                  {SITE_IDENTITY.category}
                 </p>
               </div>
               <button
@@ -431,7 +479,7 @@ export function SiteHeader({
                 Data BPS Provinsi Lampung (2021–2025)
               </p>
               <p className="mt-0.5">
-                Platform visualisasi data independen · 15 Kab/Kota.
+                {SITE_IDENTITY.category} independen · 15 Kab/Kota.
               </p>
             </div>
           </div>

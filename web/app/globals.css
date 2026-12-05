@@ -2,85 +2,91 @@
 
 :root {
   /* =========================================================
-     1. Swiss Editorial Data Palette (Reference-Aligned)
+     1. SigerScope Official Editorial Palette
      ========================================================= */
-  --li-navy-900: #102B4E;       /* Deep Navy — primary headings, brand, footer */
-  --li-navy-800: #174A78;       /* Primary Blue — interactive hover, strong data */
-  --li-navy-700: #286A9B;       /* Editorial Blue — links, active accents */
+  --li-navy-900: #0B2D5B;       /* Deep Navy — primary headings, brand, footer */
+  --li-navy-800: #114386;       /* Primary Hover Navy */
+  --li-navy-700: #1976D2;       /* Brand Blue — interactive accents */
 
-  --li-blue-600: #286A9B;       /* Editorial Blue */
-  --li-blue-700: #174A78;       /* Primary Blue (WCAG AAA on white) */
-  --li-blue-500: #3D86B8;       /* Accent Blue */
-  --li-blue-100: #EAF2F9;       /* Soft Blue Background */
+  --li-blue-600: #1976D2;       /* Brand Blue */
+  --li-blue-700: #1158A6;       /* WCAG AAA Blue Text on white/light-blue */
+  --li-blue-500: #3B8EE6;       /* Bright Accent Blue */
+  --li-blue-100: #E6F1FF;       /* Light Blue Tint Surface */
 
   /* Semantic Data & Status Palette */
-  --li-green-600: #27856A;      /* Semantic Success */
-  --li-green-700: #1A6650;      /* High-contrast Success Text (>= 6.4:1 on white) */
-  --li-green-100: #E8F5F0;
+  --li-green-600: #10B981;      /* Favorable / Positive Green Accent */
+  --li-green-700: #047857;      /* High-contrast Green Text (>= 5.4:1 on white) */
+  --li-green-100: #ECFDF5;
 
-  --li-amber-500: #D69A37;      /* Semantic Warning */
-  --li-amber-700: #8A5A0A;      /* High-contrast Warning Text */
+  --li-amber-500: #FFC107;      /* Brand Yellow Highlight */
+  --li-amber-700: #8A5A0A;      /* High-contrast Yellow/Amber Text (>= 6.4:1) */
   --li-amber-800: #683D05;
-  --li-amber-100: #FDF6E7;
+  --li-amber-100: #FFF8DB;
+
+  --li-purple-500: #8B5CF6;     /* Supporting Info Purple Accent */
+  --li-purple-700: #6D28D9;     /* High-contrast Purple Text (>= 6.8:1) */
+  --li-purple-100: #F3EFFE;
+  --li-purple-border: #C4B5FD;
 
   /* Data Visualization Palette */
-  --li-viz-dark: #174A78;
-  --li-viz-medium: #347EAE;
-  --li-viz-light: #76A9CE;
-  --li-viz-pale: #BBD5E8;
+  --li-viz-dark: #0B2D5B;
+  --li-viz-medium: #1976D2;
+  --li-viz-light: #64A8EC;
+  --li-viz-pale: #BDD9FA;
   --li-viz-neutral: #AAB7C4;
 
   /* =========================================================
      2. Surface, Text, Border & Action Semantic Tokens
      ========================================================= */
-  --li-bg-canvas: #F5F8FC;      /* Main Background */
-  --li-bg-surface: #FFFFFF;     /* White Surface */
-  --li-bg-surface-muted: #F0F5FA; /* Light Section Background */
-  --li-bg-soft-blue: #EAF2F9;   /* Soft Blue Accent Surface */
-  --li-bg-map-sea: #EAF2F9;     /* Editorial Map Sea Canvas */
+  --li-bg-canvas: #F7FAFF;      /* Main Page Background */
+  --li-bg-surface: #FFFFFF;     /* White Card Surface */
+  --li-bg-surface-muted: #EFF5FF; /* Subtle Section Tint */
+  --li-bg-soft-blue: #E6F1FF;   /* Soft Light Blue Accent Surface */
+  --li-bg-map-sea: #E6F1FF;     /* Editorial Map Sea Canvas */
 
-  --li-gold-accent: #D69A37;
-  --li-gold-soft: #FDF6E7;
-  --li-gold-on-dark: #F3CA7A;
-  --li-blue-on-dark: #76A9CE;
-  --li-green-on-dark: #5CC4A3;
+  --li-gold-accent: #FFC107;
+  --li-gold-soft: #FFF8DB;
+  --li-gold-on-dark: #FFD54F;
+  --li-blue-on-dark: #7CB9F8;
+  --li-green-on-dark: #34D399;
 
-  --li-text-heading: #102B4E;   /* Deep Navy Heading */
-  --li-text-primary: #172B42;   /* Primary Body Text */
-  --li-text-secondary: #53667A; /* WCAG AA safe secondary text (>= 5.1:1 on light blue & white) */
-  --li-text-muted: #5F7185;     /* WCAG AA safe metadata on white (4.95:1) */
-  --li-icon-muted: #8998A8;     /* Decorative icons/hairlines only */
+  --li-text-heading: #0B2D5B;   /* Brand Navy Heading */
+  --li-text-primary: #142744;   /* Primary Body Text */
+  --li-text-secondary: #4C6078; /* WCAG AA secondary text (>= 5.8:1 on white/#F7FAFF) */
+  --li-text-muted: #5A6E85;     /* WCAG AA metadata on white */
+  --li-icon-muted: #8998A8;
   --li-text-inverse: #FFFFFF;
-  --li-text-inverse-muted: #C5D6E8; /* High-contrast muted blue-gray on #102B4E */
+  --li-text-inverse-muted: #CBDDF2;
 
-  --li-border-default: #DCE5EE;
-  --li-border-soft: #E8EEF4;
-  --li-border-divider: #E3EAF1;
-  --li-border-strong: #B6C7D8;
+  --li-border-default: #D6E3F4;
+  --li-border-soft: #E5EEF9;
+  --li-border-divider: #DCE7F5;
+  --li-border-strong: #AEC5E3;
 
-  --li-action-primary: #102B4E;
-  --li-action-primary-hover: #174A78;
-  --li-action-primary-active: #0B1F3A;
+  --li-action-primary: #0B2D5B;
+  --li-action-primary-hover: #1976D2;
+  --li-action-primary-active: #082144;
   --li-action-secondary: #FFFFFF;
-  --li-action-secondary-hover: #F0F5FA;
-  --li-focus-ring: #286A9B;
+  --li-action-secondary-hover: #EFF5FF;
+  --li-focus-ring: #1976D2;
 
   /* Status Feedback Surfaces */
-  --li-info-bg: #EAF2F9;
-  --li-info-border: #BBD5E8;
-  --li-info-fg: #174A78;
+  --li-info-bg: #E6F1FF;
+  --li-info-border: #B3D1F5;
+  --li-info-fg: #0B2D5B;
 
-  --li-success-bg: #E8F5F0;
-  --li-success-border: #9FD4C3;
-  --li-success-fg: #1A6650;
+  --li-success-bg: #ECFDF5;
+  --li-success-border: #6EE7B7;
+  --li-success-fg: #047857;
 
-  --li-warning-bg: #FDF6E7;
-  --li-warning-border: #E8C782;
+  --li-warning-bg: #FFF9E2;
+  --li-warning-border: #F5C736;
   --li-warning-fg: #7A4E08;
 
-  --li-error-bg: #FDF1F1;
-  --li-error-border: #E8B1B1;
-  --li-error-fg: #9E2F2F;
+  --li-error-bg: #FEF2F2;
+  --li-error-border: #FCA5A5;
+  --li-error-fg: #B91C1C;
+  --li-red-500: #EF4444;
 
   /* =========================================================
      3. Typography Tokens (Self-Hosted Plus Jakarta Sans + Inter)
@@ -96,7 +102,7 @@
   --li-container-editorial: 80rem;   /* 1280px */
   --li-container-wide: 90rem;        /* 1440px */
   --li-container-prose: 46.25rem;    /* 740px  */
-  --li-header-height: 4.5rem;        /* 72px   */
+  --li-header-height: 5rem;          /* 80px clearance incl. floating offset */
 
   --li-space-section-sm: 2rem;       /* 32px */
   --li-space-section-md: 3rem;       /* 48px */
@@ -173,6 +179,11 @@
   --color-li-error-bg: var(--li-error-bg);
   --color-li-error-border: var(--li-error-border);
   --color-li-error-fg: var(--li-error-fg);
+  --color-li-red: var(--li-red-500);
+  --color-li-purple: var(--li-purple-500);
+  --color-li-purple-text: var(--li-purple-700);
+  --color-li-purple-soft: var(--li-purple-100);
+  --color-li-purple-border: var(--li-purple-border);
 
   --font-heading: var(--li-font-heading);
   --font-sans: var(--li-font-body);
@@ -248,7 +259,7 @@
   }
 
   [id] {
-    scroll-margin-top: 5.5rem; /* clears 72px sticky header */
+    scroll-margin-top: 6rem; /* clears detached floating navbar cleanly */
   }
 }
 
@@ -258,30 +269,38 @@
 .li-editorial-hero-bg {
   background: linear-gradient(
     180deg,
-    #EEF5FC 0%,
-    #F5F8FC 64%,
-    #F5F8FC 100%
+    #F7FAFF 0%,
+    #E6F1FF 30%,
+    #F7FAFF 100%
   );
+}
+
+@keyframes liFloatingNavEnter {
+  from {
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .li-floating-nav-surface {
+    animation: liFloatingNavEnter 220ms var(--li-ease-out) both;
+  }
 }
 
 .li-page-intro-bg {
   background: linear-gradient(
     180deg,
     #FFFFFF 0%,
-    #F8FBFE 100%
+    #F7FAFF 100%
   );
 }
 
-/* Seamless edge feather for soft-3D editorial hero artwork against #F5F8FC canvas */
+/* Crisp subtle border-radius image blend without heavy milky fade */
 .li-hero-art-blend {
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000 7%, #000 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 93%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, #000 7%, #000 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000 6%, #000 93%, transparent 100%);
-  mask-composite: intersect;
+  border-radius: 1rem;
 }
 
 .li-pressable {
@@ -1205,6 +1224,7 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
     will-change: auto !important;
   }
 
+  .li-floating-nav-surface,
   .li-page-transition,
   .li-hero-enter,
   .li-hero-eyebrow,

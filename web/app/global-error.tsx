@@ -12,7 +12,7 @@ export default function GlobalErrorPage({
   reset,
 }: GlobalErrorPageProps) {
   useEffect(() => {
-    console.error("[Lampung Insight] Global application error:", error);
+    console.error("[SigerScope] Global application error:", error);
   }, [error]);
 
   const showDevDetails = process.env.NODE_ENV !== "production";
@@ -27,8 +27,8 @@ export default function GlobalErrorPage({
           alignItems: "center",
           justifyContent: "center",
           padding: "24px",
-          backgroundColor: "#F5F8FC",
-          color: "#172B42",
+          backgroundColor: "#F7FAFF",
+          color: "#142744",
           fontFamily:
             '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
           lineHeight: 1.6,
@@ -39,12 +39,12 @@ export default function GlobalErrorPage({
             width: "100%",
             maxWidth: "600px",
             backgroundColor: "#FFFFFF",
-            border: "1px solid #DCE5EE",
-            borderTop: "3px solid #102B4E",
+            border: "1px solid #D6E3F4",
+            borderTop: "3px solid #0B2D5B",
             borderRadius: "16px",
             padding: "32px",
             boxShadow:
-              "0 4px 16px rgba(16, 43, 78, 0.08), 0 12px 28px rgba(16, 43, 78, 0.06)",
+              "0 4px 16px rgba(11, 45, 91, 0.08), 0 12px 28px rgba(11, 45, 91, 0.06)",
           }}
         >
           <p
@@ -53,13 +53,13 @@ export default function GlobalErrorPage({
               display: "inline-block",
               padding: "4px 12px",
               borderRadius: "9999px",
-              backgroundColor: "#EAF2F9",
-              color: "#174A78",
+              backgroundColor: "#E6F1FF",
+              color: "#0B2D5B",
               fontSize: "12px",
               fontWeight: 700,
             }}
           >
-            Pemulihan Aplikasi · Lampung Insight
+            Pemulihan Aplikasi · SigerScope
           </p>
 
           <h1
@@ -68,7 +68,7 @@ export default function GlobalErrorPage({
               fontSize: "26px",
               lineHeight: 1.22,
               fontWeight: 800,
-              color: "#102B4E",
+              color: "#0B2D5B",
             }}
           >
             Aplikasi Mengalami Kendala Tak Terduga
@@ -78,10 +78,10 @@ export default function GlobalErrorPage({
             style={{
               margin: "12px 0 0",
               fontSize: "15px",
-              color: "#53667A",
+              color: "#4C6078",
             }}
           >
-            Maaf, tampilan utama Lampung Insight mengalami kendala saat
+            Maaf, tampilan utama SigerScope mengalami kendala saat
             ditampilkan. Silakan muat ulang tampilan atau kembali ke halaman
             Beranda untuk melanjutkan eksplorasi data Provinsi Lampung.
           </p>
@@ -101,8 +101,8 @@ export default function GlobalErrorPage({
                 minHeight: "44px",
                 padding: "0 20px",
                 borderRadius: "12px",
-                border: "1px solid #102B4E",
-                backgroundColor: "#102B4E",
+                border: "1px solid #0B2D5B",
+                backgroundColor: "#0B2D5B",
                 color: "#FFFFFF",
                 fontSize: "14px",
                 fontWeight: 600,
@@ -119,9 +119,9 @@ export default function GlobalErrorPage({
                 minHeight: "44px",
                 padding: "0 20px",
                 borderRadius: "12px",
-                border: "1px solid #B6C7D8",
+                border: "1px solid #AEC5E3",
                 backgroundColor: "#FFFFFF",
-                color: "#102B4E",
+                color: "#0B2D5B",
                 fontSize: "14px",
                 fontWeight: 600,
                 textDecoration: "none",
@@ -140,17 +140,17 @@ export default function GlobalErrorPage({
                 marginTop: "20px",
                 padding: "14px",
                 borderRadius: "12px",
-                border: "1px solid #DCE5EE",
-                backgroundColor: "#F5F8FC",
+                border: "1px solid #D6E3F4",
+                backgroundColor: "#F7FAFF",
                 fontSize: "12px",
-                color: "#53667A",
+                color: "#4C6078",
               }}
             >
               <summary
                 style={{
                   cursor: "pointer",
                   fontWeight: 600,
-                  color: "#102B4E",
+                  color: "#0B2D5B",
                 }}
               >
                 Detail Teknis (Mode Pengembangan)

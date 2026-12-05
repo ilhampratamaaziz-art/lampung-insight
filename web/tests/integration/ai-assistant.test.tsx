@@ -89,8 +89,8 @@ describe("LampungAiPanel & AiResponseContent integration tests (Phase 2C)", () =
     );
 
     expect(screen.getByRole("dialog")).toBeInTheDocument();
-    expect(screen.getByText("Lampung Insight AI")).toBeInTheDocument();
-    expect(screen.getByText("Regional Intelligence Assistant")).toBeInTheDocument();
+    expect(screen.getByText("SigerScope AI")).toBeInTheDocument();
+    expect(screen.getByText("Regional Development Intelligence")).toBeInTheDocument();
     expect(
       screen.getByText(
         "Understand the Data. Discover the Insight. Shape the Future."

@@ -534,7 +534,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     expect(overflow).toBeLessThanOrEqual(1);
 
     const closeBtn = dialog.getByRole("button", {
-      name: "Tutup panel Lampung Insight AI",
+      name: "Tutup panel SigerScope AI",
     });
     const closeBox = await closeBtn.boundingBox();
     expect(closeBox?.width ?? 0).toBeGreaterThanOrEqual(44);

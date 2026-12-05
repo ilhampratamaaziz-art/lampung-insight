@@ -18,7 +18,7 @@ export const PUBLIC_SEO_ROUTES = [
   "/metodologi/",
 ] as const;
 
-export const OG_IMAGE_PATH = "/og-image.png";
+export const OG_IMAGE_PATH = "/images/sigerscope-og.png";
 
 const DISALLOWED_HOSTS = new Set([
   "localhost",
@@ -102,7 +102,8 @@ export function buildPageMetadata({
     title: fullTitle,
     description,
     keywords: [
-      "Lampung Insight",
+      "SigerScope",
+      "Regional Development Intelligence",
       "data pembangunan Lampung",
       "BPS Provinsi Lampung",
       "kabupaten/kota Lampung",

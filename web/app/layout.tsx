@@ -35,6 +35,16 @@ export const metadata: Metadata = {
   ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
   title: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.subtitle}`,
   description: SITE_IDENTITY.mandatoryFooterDescription,
+  icons: {
+    icon: [
+      { url: "/images/sigerscope-favicon-32.png", sizes: "32x32", type: "image/png" },
+      { url: "/images/sigerscope-favicon-64.png", sizes: "64x64", type: "image/png" },
+      { url: "/images/sigerscope-icon-448.png", sizes: "448x448", type: "image/png" },
+    ],
+    apple: [
+      { url: "/images/sigerscope-apple-icon-180.png", sizes: "180x180", type: "image/png" },
+    ],
+  },
   openGraph: {
     type: "website",
     locale: "id_ID",

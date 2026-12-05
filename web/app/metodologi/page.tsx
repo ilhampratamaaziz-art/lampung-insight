@@ -40,7 +40,7 @@ export const metadata: Metadata = buildPageMetadata({
     "Dokumentasi metodologi analisis kesejahteraan masyarakat di 15 kabupaten/kota Provinsi Lampung periode 2021–2025: sumber resmi BPS (var_id 36, 243, 241), Wilkerstat 2025, 8 tahap pemeriksaan data, klasifikasi Fisher–Jenks, dan unduhan publik.",
   pathname: "/metodologi/",
   keywords: [
-    "metodologi Lampung Insight",
+    "metodologi SigerScope",
     "kesejahteraan masyarakat Lampung",
     "sumber data BPS Lampung",
     "validasi data BPS",
@@ -149,8 +149,8 @@ const SDG_RELEVANCE_MAPPING = [
     indicator:
       "Analisis Kesenjangan Antarwilayah (CV, Gap Maks–Min, Konvergensi & Tipologi 2025)",
     role: "Konteks analitis ketimpangan spasial",
-    badgeVariant: "neutral" as const,
-    note: "Dihitung secara deskriptif oleh Lampung Insight dari 3 indikator BPS untuk memetakan disparitas antar kabupaten/kota, bukan indeks Gini maupun indikator resmi SDG 10.",
+    badgeVariant: "supporting" as const,
+    note: "Dihitung secara deskriptif oleh SigerScope dari 3 indikator BPS untuk memetakan disparitas antar kabupaten/kota, bukan indeks Gini maupun indikator resmi SDG 10.",
   },
 ] as const;
 
@@ -202,7 +202,7 @@ const GLOSSARY_TERMS = [
     term: "var_id",
     plainTitle: "Kode Identitas Variabel BPS",
     explanation:
-      "Nomor pengenal unik yang digunakan Badan Pusat Statistik (BPS) untuk setiap indikator statistik resmi. Di Lampung Insight: var_id 36 untuk Penduduk Miskin (%), var_id 243 untuk Rata-rata Lama Sekolah (Metode Baru), dan var_id 241 untuk Umur Harapan Hidup (LF SP2020).",
+      "Nomor pengenal unik yang digunakan Badan Pusat Statistik (BPS) untuk setiap indikator statistik resmi. Di SigerScope: var_id 36 untuk Penduduk Miskin (%), var_id 243 untuk Rata-rata Lama Sekolah (Metode Baru), dan var_id 241 untuk Umur Harapan Hidup (LF SP2020).",
   },
   {
     term: "Wilkerstat",
@@ -238,7 +238,7 @@ const GLOSSARY_TERMS = [
     term: "Simpangan baku (Standard Deviation)",
     plainTitle: "Ukuran Sebaran Nilai di Sekitar Rata-rata",
     explanation:
-      "Angka yang menunjukkan seberapa jauh nilai 15 kabupaten/kota menyebar dari nilai rata-ratanya. Lampung Insight memakai simpangan baku populasi (pembagi N = 15) karena seluruh 15 kabupaten/kota di Provinsi Lampung tercakup lengkap.",
+      "Angka yang menunjukkan seberapa jauh nilai 15 kabupaten/kota menyebar dari nilai rata-ratanya. SigerScope memakai simpangan baku populasi (pembagi N = 15) karena seluruh 15 kabupaten/kota di Provinsi Lampung tercakup lengkap.",
   },
   {
     term: "Pearson (Korelasi Pearson r)",
@@ -277,10 +277,11 @@ export default function MetodologiPage() {
         contextLabel={`Versi Dataset: ${metadata.datasetVersion}`}
         accent="navy"
         heroArtwork={{
-          src: "/images/hero-metodologi-lampung.webp",
+          src: "/images/sigerscope-hero-metodologi.webp",
           alt: "Ilustrasi 3D editorial proses riset dan metodologi statistik berupa papan dokumen diagram alur kerja, daftar periksa validasi, buku referensi, basis data, dan lensa pembesar bernuansa biru-putih",
           layout: "split",
-          mobileObjectPosition: "object-top-right",
+          mobileObjectPosition: "object-[54%_38%]",
+          mobileBlend: "top-aperture",
         }}
         ctaLink={{ href: "#sumber-data", label: "Pelajari Metodologi" }}
         breadcrumb={[
@@ -308,7 +309,7 @@ export default function MetodologiPage() {
         <Section
           id="sumber-data"
           title="Sumber Data Resmi"
-          description="Seluruh data statistik dan geometri dasar bersumber dari Badan Pusat Statistik (BPS) dan disajikan secara independen oleh Lampung Insight."
+          description="Seluruh data statistik dan geometri dasar bersumber dari Badan Pusat Statistik (BPS) dan disajikan secara independen oleh SigerScope."
           spacing="md"
           animate={false}
         >
@@ -427,7 +428,7 @@ export default function MetodologiPage() {
         <Section
           id="pemetaan-sdgs"
           title="Relevansi & Pemetaan SDGs / TPB (Konteks Analisis)"
-          description="Keterkaitan tematik antara indikator resmi BPS serta analisis kesenjangan Lampung Insight terhadap Tujuan Pembangunan Berkelanjutan (SDGs/TPB), dengan pembedaan jelas antara pengukuran langsung dan proksi/konteks analisis."
+          description="Keterkaitan tematik antara indikator resmi BPS serta analisis kesenjangan SigerScope terhadap Tujuan Pembangunan Berkelanjutan (SDGs/TPB), dengan pembedaan jelas antara pengukuran langsung dan proksi/konteks analisis."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-4">
@@ -463,7 +464,7 @@ export default function MetodologiPage() {
             >
               Pemetaan ini disusun sebagai konteks analitis agar pembaca dan
               pengambil kebijakan dapat menghubungkan data daerah BPS dengan
-              kerangka pembangunan berkelanjutan. Lampung Insight{" "}
+              kerangka pembangunan berkelanjutan. SigerScope{" "}
               <strong>tidak mengklaim</strong> bahwa indikator dan metrik
               turunan di atas merupakan daftar resmi indikator metadata
               SDGs/TPB secara menyeluruh, dan{" "}
@@ -784,18 +785,18 @@ export default function MetodologiPage() {
         {/* Derived Analytics Methodology */}
         <Section
           id="analisis-turunan"
-          title="Metodologi Analisis Turunan Lampung Insight (Kesenjangan, Konvergensi & Tipologi)"
+          title="Metodologi Analisis Turunan SigerScope (Kesenjangan, Konvergensi & Tipologi)"
           description="Seluruh perhitungan analitik tambahan dihitung langsung dari 225 observasi data resmi BPS dan disimpan terpisah dari CSV sumber asli BPS."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">Simpangan Baku Populasi (N = 15)</Badge>
-              <Badge variant="neutral">Konvergensi Deskriptif (n = 15)</Badge>
+              <Badge variant="supporting">Konvergensi Deskriptif (n = 15)</Badge>
               <Badge variant="warning">Bukan Rilis Resmi BPS</Badge>
             </div>
             <p className="text-xs font-semibold text-li-navy">
-              Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.
+              Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.
             </p>
             <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-li-text">
               <li>
@@ -929,7 +930,7 @@ export default function MetodologiPage() {
         <Section
           id="unduhan-publik"
           title="Unduhan Data & Dokumentasi Publik"
-          description="Seluruh berkas sumber resmi BPS di bawah telah diperiksa kelengkapan serta keamanannya (Tahap 8), dan disajikan terpisah dari data turunan hasil perhitungan Lampung Insight."
+          description="Seluruh berkas sumber resmi BPS di bawah telah diperiksa kelengkapan serta keamanannya (Tahap 8), dan disajikan terpisah dari data turunan hasil perhitungan SigerScope."
           spacing="md"
         >
           <DataDownloadLinks includeDerived />

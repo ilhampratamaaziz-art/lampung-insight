@@ -47,26 +47,27 @@ export function KPICard({
       padding="md"
       className={cn("flex h-full flex-col justify-between gap-4", className)}
     >
-      <div>
-        <div className="flex items-start justify-between gap-2">
-          <p className="flex items-center gap-2 text-xs font-semibold text-li-secondary">
-            <span
-              aria-hidden="true"
-              className={cn(
-                "inline-flex size-6 shrink-0 items-center justify-center rounded-lg",
-                ACCENT_ICON_BG[accent]
-              )}
-            >
-              <span className={cn("size-2 rounded-full", ACCENT_DOT[accent])} />
-            </span>
-            <span className="leading-snug text-li-navy">{label}</span>
-          </p>
+      <div className="flex flex-1 flex-col">
+        <div className="flex items-center justify-between gap-2">
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-flex size-7 shrink-0 items-center justify-center rounded-lg",
+              ACCENT_ICON_BG[accent]
+            )}
+          >
+            <span className={cn("size-2 rounded-full", ACCENT_DOT[accent])} />
+          </span>
           <span className="shrink-0 rounded-full bg-li-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-li-secondary tabular-nums">
             {referenceYear}
           </span>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-baseline gap-1.5">
+        <p className="mt-3 text-[13px] leading-snug font-semibold text-li-navy">
+          {label}
+        </p>
+
+        <div className="mt-2.5 flex flex-wrap items-baseline gap-1.5">
           <p className="li-numeric">
             {unit === "%" && value !== "Tidak tersedia" && !value.endsWith("%")
               ? `${value}%`
@@ -87,7 +88,7 @@ export function KPICard({
       </div>
 
       {(sourceLabel || isFixture) && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-[11px] text-li-secondary">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-[11px] font-medium text-li-secondary">
           {sourceLabel && <span>{sourceLabel}</span>}
           {isFixture && <Badge variant="warning">Contoh Fixture Uji</Badge>}
         </div>

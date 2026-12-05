@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-export type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "error";
+export type BadgeVariant = "neutral" | "primary" | "success" | "warning" | "error" | "supporting";
 
 export interface BadgeProps {
   readonly variant?: BadgeVariant;
@@ -15,6 +15,7 @@ const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   success: "border-li-success-border bg-li-success-bg text-li-success-fg",
   warning: "border-li-warning-border bg-li-warning-bg text-li-warning-fg",
   error: "border-li-error-border bg-li-error-bg text-li-error-fg",
+  supporting: "border-li-purple-border bg-li-purple-soft text-li-purple-text",
 };
 
 export function Badge({

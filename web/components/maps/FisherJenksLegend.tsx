@@ -58,7 +58,7 @@ export function FisherJenksLegend({
       <div
         role="group"
         aria-label={`Filter kelas legenda Fisher-Jenks untuk ${cfg.officialName}`}
-        className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5"
+        className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5"
       >
         {cfg.classes.map((cls) => {
           const count = classCounts[cls.id] ?? 0;
@@ -71,14 +71,14 @@ export function FisherJenksLegend({
               type="button"
               aria-pressed={isActive}
               onClick={() => onToggleClass(isActive ? null : cls.id)}
-              className={`li-pressable flex min-h-11 cursor-pointer items-center gap-2.5 rounded-xl border px-2.5 py-2 text-left ${
+              className={`li-pressable flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-2 text-left xl:px-2 ${
                 isActive
                   ? "border-li-navy bg-li-soft-blue/70 ring-2 ring-li-blue/25"
                   : "border-li-border bg-li-surface hover:border-li-border-strong hover:bg-li-canvas"
               } ${isDimmed ? "opacity-55" : "opacity-100"}`}
             >
               <span
-                className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-black/15 text-[10px] font-bold"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-black/15 text-[10px] font-bold"
                 style={{
                   backgroundColor: cls.fillHex,
                   color: cls.textHex,
@@ -88,7 +88,7 @@ export function FisherJenksLegend({
                 {cls.id}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs font-semibold text-li-navy tabular-nums">
+                <span className="block text-[11px] leading-snug font-semibold text-li-navy tabular-nums sm:text-[11.5px]">
                   {cls.rangeLabel}
                 </span>
                 <span className="block text-[11px] text-li-secondary tabular-nums">

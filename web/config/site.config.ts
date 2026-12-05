@@ -1,19 +1,19 @@
 import type { NavItem } from "@/types/ui.types";
 
 export const SITE_IDENTITY = {
-  name: "Lampung Insight",
+  name: "SigerScope",
   headline: "Satu Provinsi, 15 Realitas.",
-  category: "Interactive Regional Development Dashboard",
+  category: "Regional Development Intelligence",
   competitionSubtheme: "Sosial dan Kependudukan",
-  subtitle: "Interactive Regional Development Dashboard",
+  subtitle: "Regional Development Intelligence",
   mandatoryFooterDescription:
-    "Interactive Regional Development Dashboard independen untuk melihat data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) dari sumber resmi Badan Pusat Statistik (BPS).",
+    "Regional Development Intelligence independen untuk melihat data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) dari sumber resmi Badan Pusat Statistik (BPS).",
   nonAffiliationNotice:
     "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah.",
   privacyNotice:
     "Privasi: Rilis awal tidak menggunakan pelacakan atau analitik pengunjung.",
   copyrightNotice:
-    "© 2026 Lampung Insight — Interactive Regional Development Dashboard.",
+    "© 2026 SigerScope — Regional Development Intelligence.",
   platformScopeNotice:
     "Dashboard publik independen untuk memahami kesejahteraan masyarakat di Provinsi Lampung melalui data resmi. Untuk permintaan atau konfirmasi data resmi, rujuk langsung portal BPS Provinsi Lampung.",
   dataContextSummary:

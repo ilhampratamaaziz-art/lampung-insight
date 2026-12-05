@@ -25,7 +25,7 @@ export function DataSourceNote({
   return (
     <div className="space-y-3">
       <SourceAttribution
-        sourceText={`${prov.source.provincialOffice} (${prov.source.platform}, domain ${prov.domainId}, var_id=${prov.variableId}) — "${prov.source.officialTableName}". Disajikan secara independen oleh Lampung Insight tanpa afiliasi resmi BPS.`}
+        sourceText={`${prov.source.provincialOffice} (${prov.source.platform}, domain ${prov.domainId}, var_id=${prov.variableId}) — "${prov.source.officialTableName}". Disajikan secara independen oleh SigerScope tanpa afiliasi resmi BPS.`}
         referencePeriod={`${prov.yearsCovered[0]}–${prov.yearsCovered[prov.yearsCovered.length - 1]} (${prov.referencePeriod}) · Ekstraksi ${prov.source.retrievalDate}`}
         includeWilkerstatDisclaimer={includeWilkerstatDisclaimer}
       />

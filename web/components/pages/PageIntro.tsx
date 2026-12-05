@@ -6,12 +6,15 @@ import { YearLabel } from "@/components/pages/YearLabel";
 import { cn } from "@/lib/cn";
 import type { BreadcrumbItem, IndicatorAccent } from "@/types/ui.types";
 
+export type MobileHeroBlend = "right-subject" | "top-aperture";
+
 export interface PageIntroHeroPhoto {
   readonly src: string;
   readonly alt: string;
   readonly objectPosition?: string;
   readonly tabletObjectPosition?: string;
   readonly mobileObjectPosition?: string;
+  readonly mobileBlend?: MobileHeroBlend;
 }
 
 export interface PageIntroHeroArtwork {
@@ -22,6 +25,7 @@ export interface PageIntroHeroArtwork {
   readonly objectPosition?: string;
   readonly tabletObjectPosition?: string;
   readonly mobileObjectPosition?: string;
+  readonly mobileBlend?: MobileHeroBlend;
 }
 
 export interface PageIntroCtaLink {
@@ -63,49 +67,6 @@ const CONTEXT_PILL_CLASSES: Record<IndicatorAccent, string> = {
   health: "border-li-warning-border bg-li-amber-soft text-li-amber-text",
 };
 
-/**
- * Shared mobile & tablet luminous editorial mist overlays so background imagery
- * frames the upper-right area on mobile without compromising text legibility
- * or extending harshly into the CTA zone.
- */
-function MobileBackdropOverlays({
-  compact = false,
-}: {
-  readonly compact?: boolean;
-}) {
-  return (
-    <>
-      {/* Mobile (< md): directional left-to-right mist + smooth bottom fade into #F5F8FC */}
-      <div
-        className={cn(
-          "absolute inset-0 md:hidden",
-          compact
-            ? "bg-linear-to-r from-[#F5F8FC]/95 via-[#F5F8FC]/80 via-52% to-[#F5F8FC]/14"
-            : "bg-linear-to-r from-[#F5F8FC]/95 via-[#F5F8FC]/78 via-48% to-[#F5F8FC]/18"
-        )}
-      />
-      <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 bg-linear-to-t from-[#F5F8FC] to-transparent md:hidden",
-          compact ? "h-28 via-[#F5F8FC]/72" : "h-28 via-[#F5F8FC]/82"
-        )}
-      />
-      {/* Tablet (md): luminous editorial right-bleed feather */}
-      <div
-        className={cn(
-          "hidden md:block md:absolute md:inset-0",
-          compact
-            ? "md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/88 md:via-50% md:to-[#F5F8FC]/16"
-            : "md:bg-linear-to-r md:from-[#F5F8FC] md:via-[#F5F8FC]/90 md:via-52% md:to-[#F5F8FC]/16"
-        )}
-      />
-      {!compact && (
-        <div className="hidden md:block md:absolute md:inset-x-0 md:bottom-0 md:h-20 md:bg-linear-to-t md:from-[#F5F8FC] md:via-[#F5F8FC]/70 md:to-transparent" />
-      )}
-    </>
-  );
-}
-
 interface HeroEditorialContentProps {
   readonly title: string;
   readonly description: string;
@@ -117,6 +78,70 @@ interface HeroEditorialContentProps {
   readonly ctaLink?: PageIntroCtaLink;
   readonly compact?: boolean;
   readonly splitDesktop?: boolean;
+  readonly tabletTwoCol?: boolean;
+  readonly mobileBlend?: MobileHeroBlend;
+}
+
+/**
+ * Shared mobile-only integrated hero background image layer with local gradient
+ * control so focal subjects remain bright and uncovered while copy stays legible.
+ */
+function HeroMobileBackdropLayer({
+  src,
+  objectPosition,
+  blend = "right-subject",
+  compact = false,
+}: {
+  readonly src: string;
+  readonly objectPosition?: string;
+  readonly blend?: MobileHeroBlend;
+  readonly compact?: boolean;
+}) {
+  if (blend === "top-aperture") {
+    return (
+      <div
+        aria-hidden="true"
+        className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-76 sm:h-80 md:hidden"
+      >
+        <Image
+          src={src}
+          alt=""
+          width={1376}
+          height={768}
+          priority
+          className={cn("h-full w-full object-cover", objectPosition ?? "object-center")}
+        />
+        <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#F7FAFF]/82 via-[#F7FAFF]/35 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-42 bg-linear-to-t from-[#F7FAFF] from-32% via-[#F7FAFF]/94 via-68% to-transparent" />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 md:hidden",
+        compact ? "h-58 sm:h-62" : "h-72 sm:h-76"
+      )}
+    >
+      <Image
+        src={src}
+        alt=""
+        width={1376}
+        height={768}
+        priority
+        className={cn("h-full w-full object-cover", objectPosition ?? "object-right")}
+      />
+      <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7FAFF_0%,rgba(247,250,255,0.95)_37%,rgba(247,250,255,0.62)_52%,rgba(247,250,255,0)_65%)]" />
+      <div
+        className={cn(
+          "absolute inset-x-0 bottom-0 bg-linear-to-t from-[#F7FAFF] from-24% via-[#F7FAFF]/92 via-62% to-transparent",
+          compact ? "h-26" : "h-34"
+        )}
+      />
+    </div>
+  );
 }
 
 /**
@@ -134,44 +159,77 @@ function HeroEditorialContent({
   ctaLink,
   compact = false,
   splitDesktop = false,
+  tabletTwoCol = false,
+  mobileBlend,
 }: HeroEditorialContentProps) {
-  return (
-    <div className="md:max-w-[64%] lg:col-span-6 lg:max-w-none">
-      {breadcrumb && breadcrumb.length > 0 && (
-        <Breadcrumb
-          items={breadcrumb}
-          className={cn("li-hero-eyebrow", compact ? "mb-2" : "mb-2.5 md:mb-3")}
-        />
-      )}
-      {contextLabel && (
-        <p
-          className={cn(
-            "li-hero-eyebrow inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] leading-snug font-semibold tracking-[-0.01em] shadow-li-0 sm:gap-2 sm:px-3 sm:py-1 sm:text-xs sm:tracking-normal",
-            compact ? "mb-2" : "mb-2.5 md:mb-3",
-            CONTEXT_PILL_CLASSES[accent]
-          )}
-        >
-          <span
-            aria-hidden="true"
-            className={cn("size-1.5 shrink-0 rounded-full", ACCENT_DOT_CLASSES[accent])}
-          />
-          <span>{contextLabel}</span>
-        </p>
-      )}
+  const isRightSubject = mobileBlend === "right-subject";
+  const isTopAperture = mobileBlend === "top-aperture";
 
-      <h1
+  return (
+    <div
+      className={cn(
+        "lg:col-span-6 lg:max-w-none",
+        splitDesktop || tabletTwoCol
+          ? "md:col-span-6 md:max-w-none"
+          : "md:max-w-[49%]"
+      )}
+    >
+      <div
         className={cn(
-          "li-hero-heading text-balance",
-          compact
-            ? "font-heading text-2xl leading-tight font-bold tracking-tight text-li-navy sm:text-[2rem] lg:text-[2.25rem]"
-            : cn(
-                "li-h1 sm:text-[2.5rem] sm:leading-[1.12]",
-                splitDesktop && "lg:text-[2.75rem]"
-              )
+          isRightSubject && !compact && "min-h-34 md:min-h-0",
+          isRightSubject && compact && "min-h-26 md:min-h-0"
         )}
       >
-        {title}
-      </h1>
+        <div
+          className={cn(
+            isRightSubject && "max-w-[74%] md:max-w-none",
+            isTopAperture && "mb-28 sm:mb-30 md:mb-0"
+          )}
+        >
+          {breadcrumb && breadcrumb.length > 0 && (
+            <Breadcrumb
+              items={breadcrumb}
+              className={cn(
+                "li-hero-eyebrow",
+                compact ? "mb-2" : "mb-2 md:mb-3",
+                isTopAperture &&
+                  "inline-flex rounded-full bg-[#F7FAFF]/90 px-2.5 py-0.5 shadow-li-0 md:flex md:rounded-none md:bg-transparent md:p-0 md:shadow-none"
+              )}
+            />
+          )}
+          {contextLabel && (
+            <p
+              className={cn(
+                "li-hero-eyebrow inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] leading-snug font-semibold tracking-[-0.01em] shadow-li-0 sm:gap-2 sm:px-3 sm:py-1 sm:text-xs sm:tracking-normal",
+                compact ? "mb-2" : "mb-2.5 md:mb-3",
+                CONTEXT_PILL_CLASSES[accent],
+                isTopAperture && "bg-[#F7FAFF]/94 md:bg-inherit"
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cn("size-1.5 shrink-0 rounded-full", ACCENT_DOT_CLASSES[accent])}
+              />
+              <span>{contextLabel}</span>
+            </p>
+          )}
+        </div>
+
+        <h1
+          className={cn(
+            "li-hero-heading text-balance",
+            isRightSubject && "max-w-[56%] md:max-w-none",
+            compact
+              ? "font-heading text-2xl leading-tight font-bold tracking-tight text-li-navy sm:text-[2rem] lg:text-[2.25rem]"
+              : cn(
+                  "li-h1 sm:text-[2.5rem] sm:leading-[1.12]",
+                  splitDesktop && "lg:text-[2.75rem]"
+                )
+          )}
+        >
+          {title}
+        </h1>
+      </div>
 
       <p
         className={cn(
@@ -235,54 +293,41 @@ export function PageIntro({
 
   // 1. Photographic Editorial Split-Hero (Kemiskinan, Pendidikan, Kesehatan)
   if (hasPhoto && heroPhoto) {
+    const mobileBlend = heroPhoto.mobileBlend ?? "right-subject";
     return (
       <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-        {/* Desktop Full-Bleed Right-Half Sector Photograph with Luminous Swiss Feather */}
+        {/* Mobile (< md): Integrated Unified Hero Backdrop */}
+        <HeroMobileBackdropLayer
+          src={heroPhoto.src}
+          objectPosition={heroPhoto.mobileObjectPosition ?? heroPhoto.objectPosition}
+          blend={mobileBlend}
+        />
+
+        {/* Desktop (>= lg) Right-Half Clear Sector Visual with narrow left border feather */}
         <div
           aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden w-[58%] lg:block xl:w-[60%]"
+          className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] lg:block xl:w-[58%]"
         >
           <Image
             src={heroPhoto.src}
             alt=""
-            width={1080}
-            height={608}
+            width={1376}
+            height={768}
             priority
             className={cn(
               "h-full w-full object-cover",
               heroPhoto.objectPosition ?? "object-center"
             )}
           />
-          <div className="absolute inset-0 bg-linear-to-r from-[#F5F8FC] via-[#F5F8FC]/65 via-22% to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-[#F5F8FC]/75 to-transparent" />
-        </div>
-
-        {/* Mobile (top-bounded upper backdrop) & Tablet (full-height right-bleed) */}
-        <div
-          aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-64 sm:h-68 md:inset-0 md:h-auto lg:hidden"
-        >
-          <Image
-            src={heroPhoto.src}
-            alt=""
-            width={1080}
-            height={608}
-            priority
-            className={cn(
-              "h-full w-full object-cover",
-              heroPhoto.mobileObjectPosition ?? heroPhoto.objectPosition ?? "object-center",
-              heroPhoto.tabletObjectPosition ?? "md:object-center"
-            )}
-          />
-          <MobileBackdropOverlays />
+          <div className="absolute inset-0 bg-linear-to-r from-[#F7FAFF] from-1% via-[#F7FAFF]/55 via-9% to-transparent to-18%" />
         </div>
 
         <span className="sr-only">{heroPhoto.alt}</span>
 
         <div
-          className={`relative z-10 mx-auto w-full ${containerWidth} min-h-85 px-4 py-6 md:min-h-0 md:px-6 md:py-10 lg:px-8 lg:py-12`}
+          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-10 lg:px-8 lg:py-12`}
         >
-          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-8">
             <HeroEditorialContent
               title={title}
               description={description}
@@ -292,65 +337,67 @@ export function PageIntro({
               showYearBadge={showYearBadge}
               actions={actions}
               ctaLink={ctaLink}
+              tabletTwoCol
+              mobileBlend={mobileBlend}
             />
+
+            {/* Tablet (md .. lg): Crisp unobstructed framed 16:9 sector visual */}
+            <div className="li-hero-media hidden md:col-span-6 md:block lg:hidden">
+              <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white p-1.5 shadow-li-2">
+                <Image
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
+                  width={1376}
+                  height={768}
+                  priority
+                  className="aspect-video w-full rounded-xl object-cover object-center"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
     );
   }
 
-  // 2. Large Soft-3D Editorial Artwork Hero (Peta Interaktif, Analisis Data, Metodologi)
+  // 2. Crisp Editorial Artwork Hero (Peta Interaktif, Analisis Data, Metodologi)
   if (hasArtwork && heroArtwork) {
-    // 2A. Wide Compact Right-Bleed 3D Geographical Hero (Peta Interaktif — keeps live Leaflet map above the fold)
+    // 2A. Compact Right-Bleed Geographical Hero (Peta Interaktif — keeps live Leaflet map above the fold)
     if (heroArtwork.layout === "backdrop" || compact) {
+      const mobileBlend = heroArtwork.mobileBlend ?? "right-subject";
       return (
         <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-          {/* Desktop Full-Bleed Right-Side 3D Geographical Illustration */}
-          <div
-            aria-hidden="true"
-            className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] items-center justify-end pr-4 lg:flex xl:w-[58%] xl:pr-8"
-          >
-            <div className="li-hero-art-blend relative h-full w-full max-w-165">
-              <Image
-                src={heroArtwork.src}
-                alt=""
-                width={1280}
-                height={720}
-                priority
-                className={cn(
-                  "h-full w-full object-contain",
-                  heroArtwork.objectPosition ?? "object-right"
-                )}
-              />
-            </div>
-          </div>
+          {/* Mobile (< md): Integrated Coastal Panorama Backdrop */}
+          <HeroMobileBackdropLayer
+            src={heroArtwork.src}
+            objectPosition={heroArtwork.mobileObjectPosition ?? heroArtwork.objectPosition}
+            blend={mobileBlend}
+            compact
+          />
 
-          {/* Mobile & Tablet Unified 3D Map Backdrop (keeps interactive map high on mobile too) */}
+          {/* Tablet & Desktop Clear Right-Side Geographical Coastal Panorama */}
           <div
             aria-hidden="true"
-            className="li-hero-backdrop pointer-events-none absolute inset-0 lg:hidden"
+            className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[50%] lg:w-[54%] xl:w-[56%]"
           >
-            <div className="li-hero-art-blend relative h-full w-full">
-              <Image
-                src={heroArtwork.src}
-                alt=""
-                width={1280}
-                height={720}
-                priority
-                className={cn(
-                  "h-full w-full object-cover md:object-contain",
-                  heroArtwork.mobileObjectPosition ?? "object-[76%_35%]",
-                  heroArtwork.tabletObjectPosition ?? "md:object-right"
-                )}
-              />
-            </div>
-            <MobileBackdropOverlays compact />
+            <Image
+              src={heroArtwork.src}
+              alt=""
+              width={1376}
+              height={768}
+              priority
+              className={cn(
+                "h-full w-full object-cover",
+                heroArtwork.objectPosition ?? "object-right"
+              )}
+            />
+            <div className="absolute inset-0 bg-linear-to-r from-[#F7FAFF] from-2% via-[#F7FAFF]/72 via-12% to-transparent to-24%" />
           </div>
 
           <span className="sr-only">{heroArtwork.alt}</span>
 
           <div
-            className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-6 lg:px-8 lg:py-6`}
+            className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-6`}
           >
             <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
               <HeroEditorialContent
@@ -363,6 +410,7 @@ export function PageIntro({
                 actions={actions}
                 ctaLink={ctaLink}
                 compact
+                mobileBlend={mobileBlend}
               />
             </div>
           </div>
@@ -370,37 +418,23 @@ export function PageIntro({
       );
     }
 
-    // 2B. Expansive 50/50 Split Soft-3D Editorial Showcase on Desktop + Proportional Upper-Right Backdrop on Mobile
+    // 2B. Unified Mobile Backdrop + 50/50 Framed Split Editorial Showcase (Analisis Data & Metodologi)
+    const mobileBlend = heroArtwork.mobileBlend ?? "top-aperture";
     return (
       <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-        {/* Mobile (proportional upper-right 3D backdrop) & Tablet (full-height right-bleed) */}
-        <div
-          aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-64 sm:h-68 md:inset-0 md:h-auto lg:hidden"
-        >
-          <div className="li-hero-art-blend absolute top-2 right-0 h-49 w-[80%] max-w-85 sm:h-54 sm:w-[74%] md:static md:h-full md:w-full md:max-w-none">
-            <Image
-              src={heroArtwork.src}
-              alt=""
-              width={1200}
-              height={675}
-              priority
-              className={cn(
-                "h-full w-full object-contain md:object-cover",
-                heroArtwork.mobileObjectPosition ?? "object-top-right",
-                heroArtwork.tabletObjectPosition ?? "md:object-right"
-              )}
-            />
-          </div>
-          <MobileBackdropOverlays />
-        </div>
+        {/* Mobile (< md): Unified Studio Scene Backdrop */}
+        <HeroMobileBackdropLayer
+          src={heroArtwork.src}
+          objectPosition={heroArtwork.mobileObjectPosition ?? heroArtwork.objectPosition}
+          blend={mobileBlend}
+        />
 
-        <span className="sr-only lg:hidden">{heroArtwork.alt}</span>
+        <span className="sr-only md:hidden">{heroArtwork.alt}</span>
 
         <div
-          className={`relative z-10 mx-auto w-full ${containerWidth} min-h-85 px-4 py-6 md:min-h-0 md:px-6 md:py-10 lg:px-8 lg:py-12`}
+          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-10 lg:px-8 lg:py-12`}
         >
-          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-10">
+          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
             <HeroEditorialContent
               title={title}
               description={description}
@@ -411,11 +445,12 @@ export function PageIntro({
               actions={actions}
               ctaLink={ctaLink}
               splitDesktop
+              mobileBlend={mobileBlend}
             />
 
-            {/* Desktop 50/50 Soft-3D Showcase */}
-            <div className="li-hero-media hidden lg:block lg:col-span-6">
-              <div className="li-hero-art-blend relative overflow-hidden rounded-3xl">
+            {/* Tablet & Desktop: Crisp framed editorial visual */}
+            <div className="li-hero-media hidden md:col-span-6 md:block lg:col-span-6">
+              <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white p-1.5 shadow-li-2">
                 <Image
                   src={heroArtwork.src}
                   alt={heroArtwork.alt}
@@ -423,7 +458,7 @@ export function PageIntro({
                   height={675}
                   priority
                   className={cn(
-                    "aspect-video w-full object-cover",
+                    "aspect-video w-full rounded-xl object-cover",
                     heroArtwork.objectPosition ?? "object-center"
                   )}
                 />

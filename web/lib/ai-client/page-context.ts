@@ -123,7 +123,7 @@ export function buildPageAiContext(
 
   let defaultIndicator: IndicatorId | undefined = queryIndicator;
   let activeYear: ApprovedYear | undefined = queryYear;
-  let pageLabel = "Beranda Lampung Insight";
+  let pageLabel = "Beranda SigerScope";
   let contextSummary =
     "Menampilkan ringkasan 3 indikator resmi BPS (2021–2025) di 15 kabupaten/kota.";
   let contextualPrompts: readonly string[] = [];

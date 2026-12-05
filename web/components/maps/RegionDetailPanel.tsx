@@ -142,10 +142,10 @@ export function RegionDetailPanel({
   const otherIndicators = MAP_INDICATOR_ORDER.filter((id) => id !== indicatorId);
   const accentColor =
     indicatorId === "kemiskinan"
-      ? "#286A9B"
+      ? "#1976D2"
       : indicatorId === "rls"
-        ? "#27856A"
-        : "#D69A37";
+        ? "#10B981"
+        : "#F59E0B";
 
   return (
     <div aria-live="polite" className="space-y-4">

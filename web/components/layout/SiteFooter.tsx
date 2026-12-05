@@ -17,26 +17,26 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
     <footer className="mt-auto border-t border-white/10 bg-li-navy text-li-inverse">
       <Container className="py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          {/* Column 1: Lampung Insight Brand Identity & Independence Statement */}
+          {/* Column 1: SigerScope Brand Identity & Independence Statement */}
           <div className="lg:col-span-4">
-            <div className="inline-flex items-center gap-2.5">
+            <div className="inline-flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/95 p-1 shadow-li-1 ring-1 ring-white/20"
+                className="inline-flex shrink-0 items-center justify-center rounded-xl bg-white/95 px-2 py-1.5 shadow-li-1 ring-1 ring-white/20"
               >
                 <Image
-                  src="/images/lampung-insight-logo.png"
+                  src="/images/sigerscope-logo.png"
                   alt=""
-                  width={36}
-                  height={36}
-                  className="size-full object-contain"
+                  width={44}
+                  height={33}
+                  className="h-[26px] w-[35px] object-contain"
                 />
               </span>
-              <div>
-                <p className="font-heading text-lg leading-tight font-bold text-white">
+              <div className="flex flex-col">
+                <p className="font-heading text-xl leading-tight font-extrabold tracking-tight text-white">
                   {SITE_IDENTITY.name}
                 </p>
-                <p className="text-[11px] font-medium text-li-inverse-muted">
+                <p className="mt-0.5 text-xs font-medium text-li-inverse-muted">
                   {SITE_IDENTITY.subtitle}
                 </p>
               </div>
@@ -159,8 +159,8 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Privacy Bar */}
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-6 text-xs text-li-inverse-muted md:flex-row md:items-center md:justify-between">
+        {/* Bottom Copyright & Privacy Bar (keeps safe clearance from fixed bottom-right AI launcher) */}
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-6 text-xs text-li-inverse-muted md:flex-row md:items-center md:justify-between md:pr-44 lg:pr-48">
           <p>{SITE_IDENTITY.copyrightNotice}</p>
           <p>{SITE_IDENTITY.privacyNotice}</p>
         </div>

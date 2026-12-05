@@ -62,19 +62,19 @@ const INDICATOR_ROWS: readonly {
     id: "kemiskinan",
     label: "Kemiskinan (% · Seri Maret)",
     rankRule: "#1 = kemiskinan terendah",
-    stroke: "#286A9B",
+    stroke: "#1976D2",
   },
   {
     id: "rls",
     label: "Pendidikan — RLS (Tahun · Metode Baru)",
     rankRule: "#1 = RLS tertinggi",
-    stroke: "#27856A",
+    stroke: "#10B981",
   },
   {
     id: "uhh",
     label: "Kesehatan — UHH (Tahun · LF SP2020)",
     rankRule: "#1 = UHH tertinggi",
-    stroke: "#D69A37",
+    stroke: "#F59E0B",
   },
 ];
 
@@ -450,7 +450,7 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
 
           <Alert variant="info" title="Catatan Perbandingan Tanpa Skor Gabungan">
             Perbandingan di atas menampilkan tiap indikator secara terpisah
-            sesuai presisi asli dataset BPS 2021–2025. Lampung Insight tidak
+            sesuai presisi asli dataset BPS 2021–2025. SigerScope tidak
             menghitung indeks gabungan maupun menobatkan &ldquo;wilayah
             terbaik&rdquo; secara komposit.
           </Alert>

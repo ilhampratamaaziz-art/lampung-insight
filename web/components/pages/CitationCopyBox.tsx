@@ -16,7 +16,7 @@ export function CitationCopyBox({
   const [statusMessage, setStatusMessage] = useState<string>("");
 
   const formattedExtractionDate = formatIsoDateId(extractionDate);
-  const citationText = `Badan Pusat Statistik (BPS) Provinsi Lampung. (2021–2025). Persentase Penduduk Miskin (Seri Maret, var_id=36), Rata-rata Lama Sekolah Metode Baru (var_id=243), dan Umur Harapan Hidup Saat Lahir LF SP2020 (var_id=241) menurut Kabupaten/Kota Provinsi Lampung; Batas Pemetaan Statistik BPS Wilkerstat 2025 Periode 1. Disajikan ulang secara independen oleh Lampung Insight (${datasetVersion}, ekstraksi ${formattedExtractionDate}).`;
+  const citationText = `Badan Pusat Statistik (BPS) Provinsi Lampung. (2021–2025). Persentase Penduduk Miskin (Seri Maret, var_id=36), Rata-rata Lama Sekolah Metode Baru (var_id=243), dan Umur Harapan Hidup Saat Lahir LF SP2020 (var_id=241) menurut Kabupaten/Kota Provinsi Lampung; Batas Pemetaan Statistik BPS Wilkerstat 2025 Periode 1. Disajikan ulang secara independen oleh SigerScope (${datasetVersion}, ekstraksi ${formattedExtractionDate}).`;
 
   const handleCopy = async () => {
     try {
@@ -41,8 +41,8 @@ export function CitationCopyBox({
         <div>
           <h3 className="li-h4">Format Sitasi Resmi BPS &amp; Platform</h3>
           <p className="mt-0.5 text-xs text-li-secondary">
-            Gunakan rujukan berikut saat mengutip angka atau peta dari Lampung
-            Insight.
+            Gunakan rujukan berikut saat mengutip angka atau peta dari
+            SigerScope.
           </p>
         </div>
         <button

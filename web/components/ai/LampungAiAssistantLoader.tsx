@@ -89,6 +89,15 @@ export function LampungAiAssistantLoader() {
     setOpen(true);
   }, []);
 
+  useEffect(() => {
+    const onOpenRequest = () => {
+      setHasLoadedPanel(true);
+      setOpen(true);
+    };
+    window.addEventListener("li:open-ai", onOpenRequest);
+    return () => window.removeEventListener("li:open-ai", onOpenRequest);
+  }, []);
+
   const handleClose = useCallback(() => {
     setOpen(false);
   }, []);
@@ -228,27 +237,27 @@ export function LampungAiAssistantLoader() {
           onClick={handleOpen}
           onMouseEnter={preloadPanel}
           onFocus={preloadPanel}
-          aria-label="Buka Lampung Insight AI — Regional Intelligence Assistant"
+          aria-label="Buka SigerScope AI — Tanya Data BPS"
           aria-expanded={open}
           aria-haspopup="dialog"
           data-testid="ai-assistant-launcher"
-          className="li-pressable fixed right-4 bottom-5 z-40 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-white/15 bg-li-navy px-3.5 text-li-inverse shadow-li-3 hover:bg-li-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue sm:right-6 sm:bottom-6 sm:px-4"
+          className="li-pressable fixed right-4 bottom-5 z-40 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-li-navy px-3.5 text-li-inverse shadow-li-3 hover:bg-li-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue sm:right-6 sm:bottom-6 sm:px-4"
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-7 shrink-0 items-center justify-center rounded-lg bg-white/95 p-0.5 shadow-li-1"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white/95 p-1 shadow-li-1"
           >
             <Image
-              src="/images/lampung-insight-logo.png"
+              src="/images/sigerscope-icon-448.png"
               alt=""
-              width={24}
-              height={24}
+              width={28}
+              height={28}
               className="size-full object-contain"
             />
           </span>
           <span className="hidden text-left sm:flex sm:flex-col sm:leading-none">
             <span className="font-heading text-[12.5px] font-bold tracking-tight text-li-inverse">
-              Lampung Insight AI
+              SigerScope AI
             </span>
             <span className="mt-0.5 text-[10px] font-medium text-li-inverse-muted">
               Tanya Data BPS

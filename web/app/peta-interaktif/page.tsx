@@ -45,11 +45,12 @@ export default function PetaInteraktifPage() {
         compact
         showYearBadge={false}
         heroArtwork={{
-          src: "/images/hero-peta-lampung.webp",
-          alt: "Ilustrasi kartografi 3D isometrik peta Provinsi Lampung dengan batas wilayah kabupaten/kota, penanda lokasi, dan panel antarmuka pemetaan bernuansa biru-putih",
+          src: "/images/sigerscope-hero-peta.webp",
+          alt: "Visual editorial lanskap pesisir Teluk Lampung dengan perbukitan hijau, laut biru cerah, dan aksen garis navigasi spasial transparan bernuansa biru-kuning",
           layout: "backdrop",
           objectPosition: "object-right",
-          mobileObjectPosition: "object-[68%_32%]",
+          mobileObjectPosition: "object-[74%_36%]",
+          mobileBlend: "right-subject",
         }}
         actions={
           <Badge variant="primary">

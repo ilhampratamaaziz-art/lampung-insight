@@ -10,7 +10,7 @@ export interface SourceAttributionProps {
 }
 
 export function SourceAttribution({
-  sourceText = "Sumber data: Badan Pusat Statistik (BPS) Provinsi Lampung — disajikan secara independen oleh Lampung Insight tanpa dukungan kelembagaan resmi BPS.",
+  sourceText = "Sumber data: Badan Pusat Statistik (BPS) Provinsi Lampung — disajikan secara independen oleh SigerScope tanpa dukungan kelembagaan resmi BPS.",
   referencePeriod,
   includeWilkerstatDisclaimer = false,
   className,

@@ -53,17 +53,15 @@ export function InsightsAndRecommendations({
                 padding="md"
                 className="flex h-full flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
-                  <Badge variant="neutral">{item.tag}</Badge>
-
-                  {/* Layer 1: Plain-Language Lead */}
-                  <p className="rounded-xl border border-li-info-border/70 bg-li-soft-blue/45 px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
-                    {item.plainSummary}
-                  </p>
+                <div className="flex flex-1 flex-col space-y-3">
+                  <Badge variant="neutral" className="self-start">
+                    {item.tag}
+                  </Badge>
 
                   <div>
+                    <h4 className="li-h4">{item.title}</h4>
                     <p
-                      className={`font-heading text-2xl font-extrabold tracking-tight tabular-nums ${ACCENT_STAT_CLASSES[item.accent]}`}
+                      className={`mt-1.5 font-heading text-2xl font-extrabold tracking-tight tabular-nums ${ACCENT_STAT_CLASSES[item.accent]}`}
                     >
                       {item.headlineStat}
                     </p>
@@ -72,7 +70,10 @@ export function InsightsAndRecommendations({
                     </p>
                   </div>
 
-                  <h4 className="li-h4">{item.title}</h4>
+                  {/* Layer 1: Plain-Language Lead */}
+                  <p className="rounded-xl border border-li-info-border/70 bg-li-soft-blue/45 px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
+                    {item.plainSummary}
+                  </p>
 
                   <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5 text-xs leading-relaxed text-li-text">
                     <strong className="font-semibold text-li-navy">
@@ -80,7 +81,9 @@ export function InsightsAndRecommendations({
                     </strong>{" "}
                     {item.meaning}
                   </div>
+                </div>
 
+                <div className="mt-auto space-y-3 pt-1">
                   {/* Layer 2: Technical Detail & Methodological Boundaries */}
                   <details
                     open={mode === "full"}
@@ -110,20 +113,20 @@ export function InsightsAndRecommendations({
                       </p>
                     </div>
                   </details>
-                </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-xs">
-                  <span className="text-li-secondary">
-                    {item.sourceAndPeriod}
-                  </span>
-                  <Link
-                    href={item.detailHref}
-                    prefetch={false}
-                    className="inline-flex min-h-11 items-center gap-1 font-semibold text-li-blue-text transition-colors hover:text-li-navy hover:underline"
-                  >
-                    <span>Lihat Bukti</span>
-                    <span aria-hidden="true">→</span>
-                  </Link>
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-xs">
+                    <span className="text-li-secondary">
+                      {item.sourceAndPeriod}
+                    </span>
+                    <Link
+                      href={item.detailHref}
+                      prefetch={false}
+                      className="inline-flex min-h-11 items-center gap-1 font-semibold text-li-blue-text transition-colors hover:text-li-navy hover:underline"
+                    >
+                      <span>Lihat Bukti</span>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </div>
                 </div>
               </Card>
             </StaggerItem>
@@ -158,15 +161,17 @@ export function InsightsAndRecommendations({
                 padding="md"
                 className="flex h-full flex-col justify-between gap-4"
               >
-                <div className="space-y-3">
-                  <Badge variant="neutral">{rec.priorityLabel}</Badge>
+                <div className="flex flex-1 flex-col space-y-3">
+                  <Badge variant="neutral" className="self-start">
+                    {rec.priorityLabel}
+                  </Badge>
+
+                  <h4 className="li-h4">{rec.title}</h4>
 
                   {/* Layer 1: Plain-Language Lead */}
                   <p className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
                     {rec.plainSummary}
                   </p>
-
-                  <h4 className="li-h4">{rec.title}</h4>
 
                   <div>
                     <p className="text-xs font-semibold text-li-navy">
@@ -187,43 +192,43 @@ export function InsightsAndRecommendations({
                   <p className="text-sm leading-relaxed text-li-text">
                     {rec.actionDirection}
                   </p>
-
-                  {/* Layer 2: Technical Evidence & Boundaries */}
-                  <details
-                    open={mode === "full"}
-                    className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
-                  >
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
-                      <span>Dasar Indikator, Batas Klaim &amp; Data Lanjutan</span>
-                      <span
-                        aria-hidden="true"
-                        className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
-                      >
-                        ▾
-                      </span>
-                    </summary>
-                    <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
-                      <p className="text-li-secondary">
-                        <strong className="font-semibold text-li-navy">
-                          Dasar Temuan:
-                        </strong>{" "}
-                        {rec.dataBasis}
-                      </p>
-                      <p className="text-li-secondary">
-                        <strong className="font-semibold text-li-navy">
-                          Batas Klaim:
-                        </strong>{" "}
-                        {rec.interpretationBoundary}
-                      </p>
-                      <p className="rounded-lg border border-li-border-soft bg-li-surface px-3 py-2 text-li-secondary">
-                        <strong className="font-semibold text-li-navy">
-                          Data Pendukung Lanjutan:
-                        </strong>{" "}
-                        {rec.supportingDataNote}
-                      </p>
-                    </div>
-                  </details>
                 </div>
+
+                {/* Layer 2: Technical Evidence & Boundaries */}
+                <details
+                  open={mode === "full"}
+                  className="group mt-auto rounded-xl border border-li-border-soft bg-li-surface-muted/70"
+                >
+                  <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
+                    <span>Dasar Indikator, Batas Klaim &amp; Data Lanjutan</span>
+                    <span
+                      aria-hidden="true"
+                      className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+                    >
+                      ▾
+                    </span>
+                  </summary>
+                  <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                    <p className="text-li-secondary">
+                      <strong className="font-semibold text-li-navy">
+                        Dasar Temuan:
+                      </strong>{" "}
+                      {rec.dataBasis}
+                    </p>
+                    <p className="text-li-secondary">
+                      <strong className="font-semibold text-li-navy">
+                        Batas Klaim:
+                      </strong>{" "}
+                      {rec.interpretationBoundary}
+                    </p>
+                    <p className="rounded-lg border border-li-border-soft bg-li-surface px-3 py-2 text-li-secondary">
+                      <strong className="font-semibold text-li-navy">
+                        Data Pendukung Lanjutan:
+                      </strong>{" "}
+                      {rec.supportingDataNote}
+                    </p>
+                  </div>
+                </details>
               </Card>
             </StaggerItem>
           ))}

@@ -397,17 +397,16 @@ export function LampungAiPanel({
         <header className="shrink-0 border-b border-li-divider bg-li-surface/98 px-4 pt-[max(0.875rem,env(safe-area-inset-top))] pb-3">
           <div className="flex items-start justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2.5">
-              {/* Lampung Insight Siger-Data emblem matching SiteHeader */}
               <span
                 aria-hidden="true"
-                className="inline-flex size-9 shrink-0 items-center justify-center"
+                className="inline-flex size-9 shrink-0 items-center justify-center rounded-xl border border-li-border bg-white p-1"
               >
                 <Image
-                  src="/images/lampung-insight-logo.png"
+                  src="/images/sigerscope-logo.png"
                   alt=""
                   width={36}
-                  height={36}
-                  className="size-9 object-contain"
+                  height={27}
+                  className="h-[22px] w-[29px] object-contain"
                 />
               </span>
               <div className="min-w-0">
@@ -415,10 +414,10 @@ export function LampungAiPanel({
                   id={headingId}
                   className="truncate font-heading text-[15px] leading-tight font-extrabold tracking-tight text-li-navy"
                 >
-                  Lampung Insight AI
+                  SigerScope AI
                 </h2>
                 <p className="truncate text-[11.5px] font-medium text-li-secondary">
-                  Regional Intelligence Assistant
+                  Regional Development Intelligence
                 </p>
               </div>
             </div>
@@ -453,7 +452,7 @@ export function LampungAiPanel({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Tutup panel Lampung Insight AI"
+                aria-label="Tutup panel SigerScope AI"
                 className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border bg-li-surface text-li-navy hover:border-li-border-strong hover:bg-li-surface-muted"
               >
                 <svg

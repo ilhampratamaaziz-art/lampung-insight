@@ -89,12 +89,12 @@ describe("Core utilities (cn & seo)", () => {
       description: "Deskripsi uji",
       keywords: ["uji"],
     });
-    expect(meta.title).toBe("Uji Halaman | Lampung Insight");
+    expect(meta.title).toBe("Uji Halaman | SigerScope");
     expect(meta.description).toBe("Deskripsi uji");
     expect(meta.metadataBase).toBeUndefined();
     expect(meta.openGraph).toMatchObject({
       locale: "id_ID",
-      siteName: "Lampung Insight",
+      siteName: "SigerScope",
     });
   });
 });

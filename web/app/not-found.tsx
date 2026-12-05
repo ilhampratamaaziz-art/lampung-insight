@@ -7,7 +7,7 @@ import { buildPageMetadata } from "@/lib/seo";
 export const metadata: Metadata = buildPageMetadata({
   title: "Halaman Tidak Ditemukan (404)",
   description:
-    "Alamat halaman yang Anda tuju tidak tersedia di Lampung Insight. Kembali ke Beranda atau jelajahi data pembangunan 15 kabupaten/kota Provinsi Lampung.",
+    "Alamat halaman yang Anda tuju tidak tersedia di SigerScope. Kembali ke Beranda atau jelajahi data pembangunan 15 kabupaten/kota Provinsi Lampung.",
   noIndex: true,
 });
 
@@ -29,7 +29,7 @@ export default function NotFoundPage() {
             <p className="mt-3 max-w-lg text-sm leading-relaxed text-li-secondary sm:text-base">
               Maaf, halaman yang Anda cari tidak tersedia pada platform{" "}
               <strong className="font-semibold text-li-navy">
-                Lampung Insight
+                SigerScope
               </strong>{" "}
               atau telah dipindahkan. Kembali ke Beranda atau lanjutkan
               eksplorasi statistik Provinsi Lampung melalui tautan di bawah.
@@ -93,23 +93,23 @@ export default function NotFoundPage() {
                 <circle cx="180" cy="135" r="74" stroke="#76A9CE" strokeWidth="1.2" strokeOpacity="0.6" />
                 <circle cx="180" cy="135" r="38" fill="#FFFFFF" stroke="#DCE5EE" strokeWidth="1.5" />
                 {/* Coordinate grid axes */}
-                <line x1="40" y1="135" x2="320" y2="135" stroke="#DCE5EE" strokeWidth="1" />
-                <line x1="180" y1="20" x2="180" y2="250" stroke="#DCE5EE" strokeWidth="1" />
+                <line x1="40" y1="135" x2="320" y2="135" stroke="#D6E3F4" strokeWidth="1" />
+                <line x1="180" y1="20" x2="180" y2="250" stroke="#D6E3F4" strokeWidth="1" />
                 {/* Architectural directional signpost */}
-                <rect x="176" y="72" width="8" height="128" rx="4" fill="#102B4E" />
-                <path d="M184 88H256L268 100L256 112H184V88Z" fill="#174A78" />
-                <path d="M176 116H104L92 128L104 140H176V116Z" fill="#347EAE" />
-                <path d="M184 146H240L250 156L240 166H184V146Z" fill="#76A9CE" />
+                <rect x="176" y="72" width="8" height="128" rx="4" fill="#0B2D5B" />
+                <path d="M184 88H256L268 100L256 112H184V88Z" fill="#1976D2" />
+                <path d="M176 116H104L92 128L104 140H176V116Z" fill="#3B8EE6" />
+                <path d="M184 146H240L250 156L240 166H184V146Z" fill="#E6F1FF" />
                 {/* Signpost detail lines */}
-                <rect x="196" y="97" width="44" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.85" />
-                <rect x="118" y="125" width="42" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.85" />
-                <rect x="196" y="153" width="32" height="5" rx="2.5" fill="#102B4E" fillOpacity="0.65" />
+                <rect x="196" y="97" width="44" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.9" />
+                <rect x="118" y="125" width="42" height="5" rx="2.5" fill="#FFFFFF" fillOpacity="0.9" />
+                <rect x="196" y="153" width="32" height="5" rx="2.5" fill="#0B2D5B" fillOpacity="0.7" />
                 {/* Base plinth */}
-                <rect x="148" y="198" width="64" height="8" rx="4" fill="#102B4E" fillOpacity="0.18" />
+                <rect x="148" y="198" width="64" height="8" rx="4" fill="#0B2D5B" fillOpacity="0.18" />
                 {/* Accent nodes */}
-                <circle cx="288" cy="68" r="5" fill="#D69A37" />
-                <circle cx="72" cy="196" r="4" fill="#27856A" />
-                <circle cx="294" cy="196" r="6" fill="#3D86B8" fillOpacity="0.35" />
+                <circle cx="288" cy="68" r="5" fill="#FFC107" />
+                <circle cx="72" cy="196" r="4" fill="#10B981" />
+                <circle cx="294" cy="196" r="6" fill="#8B5CF6" fillOpacity="0.35" />
               </svg>
             </div>
           </div>

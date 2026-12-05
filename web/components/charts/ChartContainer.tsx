@@ -39,7 +39,7 @@ export function ChartContainer({
   children,
 }: ChartContainerProps) {
   return (
-    <Card as="figure" accent={accent} padding="lg" className="space-y-4">
+    <Card as="figure" accent={accent} padding="lg" className="flex h-full flex-col gap-4">
       <ChartHeader
         title={title}
         subtitle={subtitle}
@@ -62,7 +62,7 @@ export function ChartContainer({
         </p>
       )}
 
-      <div className="w-full">
+      <div className="w-full flex-1">
         {children}
         {accessibleTable && (
           <noscript>
@@ -74,39 +74,41 @@ export function ChartContainer({
         )}
       </div>
 
-      {accessibleSummary && (
-        <p className="text-xs leading-relaxed text-li-text">
-          <strong className="font-semibold text-li-navy">
-            Ringkasan Pembacaan:
-          </strong>{" "}
-          {accessibleSummary}
-        </p>
-      )}
+      <div className="mt-auto space-y-3">
+        {accessibleSummary && (
+          <p className="text-xs leading-relaxed text-li-text">
+            <strong className="font-semibold text-li-navy">
+              Ringkasan Pembacaan:
+            </strong>{" "}
+            {accessibleSummary}
+          </p>
+        )}
 
-      {contextualNote && (
-        <p className="rounded-xl border border-li-info-border bg-li-info-bg px-4 py-3 text-xs leading-relaxed text-li-info-fg">
-          {contextualNote}
-        </p>
-      )}
+        {contextualNote && (
+          <p className="rounded-xl border border-li-info-border bg-li-info-bg px-4 py-3 text-xs leading-relaxed text-li-info-fg">
+            {contextualNote}
+          </p>
+        )}
 
-      {accessibleTable && (
-        <details className="rounded-xl border border-li-border bg-li-canvas">
-          <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 py-2 text-xs font-semibold text-li-navy select-none transition-colors hover:bg-li-surface-muted">
-            <span>{accessibleTableLabel}</span>
-            <span aria-hidden="true" className="text-li-secondary">
-              ▾
-            </span>
-          </summary>
-          <div className="border-t border-li-border-soft bg-li-surface p-3.5">
-            {accessibleTable}
-          </div>
-        </details>
-      )}
+        {accessibleTable && (
+          <details className="rounded-xl border border-li-border bg-li-canvas">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 py-2 text-xs font-semibold text-li-navy select-none transition-colors hover:bg-li-surface-muted">
+              <span>{accessibleTableLabel}</span>
+              <span aria-hidden="true" className="text-li-secondary">
+                ▾
+              </span>
+            </summary>
+            <div className="border-t border-li-border-soft bg-li-surface p-3.5">
+              {accessibleTable}
+            </div>
+          </details>
+        )}
 
-      <figcaption className="border-t border-li-border-soft pt-3 text-[11px] leading-relaxed text-li-secondary">
-        <strong className="font-semibold text-li-navy">Sumber:</strong>{" "}
-        {sourceAttribution}
-      </figcaption>
+        <figcaption className="border-t border-li-border-soft pt-3 text-[11px] leading-relaxed text-li-secondary">
+          <strong className="font-semibold text-li-navy">Sumber:</strong>{" "}
+          {sourceAttribution}
+        </figcaption>
+      </div>
     </Card>
   );
 }

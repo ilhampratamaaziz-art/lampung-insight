@@ -11,13 +11,13 @@ export interface RouteErrorProps {
 }
 
 /**
- * Next.js App Router route-level error boundary for Lampung Insight (Wave 6B — W6A-02).
+ * Next.js App Router route-level error boundary for SigerScope (Wave 6B — W6A-02).
  * - Preserves clear error visibility in development (console.error + expandable details).
  * - Renders calm, accessible Indonesian recovery UI with retry and homepage links.
  */
 export default function ErrorPage({ error, reset }: RouteErrorProps) {
   useEffect(() => {
-    console.error("[Lampung Insight ErrorBoundary]", error);
+    console.error("[SigerScope ErrorBoundary]", error);
   }, [error]);
 
   const isDev = process.env.NODE_ENV !== "production";

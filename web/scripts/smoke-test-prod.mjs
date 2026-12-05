@@ -28,8 +28,9 @@ const ROUTES = [
   {
     path: "/",
     mustContain: [
+      "SigerScope",
       "Satu Provinsi, 15 Realitas.",
-      "Interactive Regional Development Dashboard",
+      "Regional Development Intelligence",
       "Pertanyaan Analisis",
       "Mesuji 5,92%",
       "Lampung Utara 15,78%",

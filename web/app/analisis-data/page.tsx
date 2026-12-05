@@ -198,10 +198,11 @@ export default function AnalisisDataPage() {
         contextLabel={`Ringkasan Analisis · ${firstYear}–${latestYear}`}
         accent="navy"
         heroArtwork={{
-          src: "/images/hero-analisis-lampung.webp",
+          src: "/images/sigerscope-hero-analisis.webp",
           alt: "Ilustrasi 3D editorial dasbor analitik statistik berlapis dengan grafik batang, kurva tren, diagram donat, panel kaca transparan, dan lensa pembesar bernuansa biru-putih",
           layout: "split",
-          mobileObjectPosition: "object-top-right",
+          mobileObjectPosition: "object-[54%_40%]",
+          mobileBlend: "top-aperture",
         }}
         ctaLink={{ href: "#kesenjangan-antarwilayah", label: "Lihat Analisis Kesenjangan" }}
         breadcrumb={[
@@ -276,68 +277,73 @@ export default function AnalisisDataPage() {
                         padding="md"
                         className="flex h-full flex-col justify-between gap-4"
                       >
-                        <div>
-                          <Badge variant="neutral">
-                            Tren {firstYear}–{latestYear} · {def.shortLabel}
-                          </Badge>
-                          <h3 className="mt-3 li-h4">{plainTitle}</h3>
-                          <p className="mt-2.5 font-heading text-2xl font-extrabold text-li-navy tabular-nums">
-                            {meanDiff !== null
-                              ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 2)} ${changeUnitLabel}`
-                              : "Tidak tersedia"}
-                          </p>
-                          <p className="mt-1.5 text-xs leading-relaxed text-li-secondary tabular-nums">
-                            Rata-rata sederhana 15 kab/kota bergerak dari{" "}
-                            <strong className="font-semibold text-li-navy">
-                              {firstMeanRounded !== null
-                                ? `${formatIdNumber(firstMeanRounded, 2)}${meanSuffix}`
-                                : "—"}
-                            </strong>{" "}
-                            ({firstYear}) menjadi{" "}
-                            <strong className="font-semibold text-li-navy">
-                              {latestMeanRounded !== null
-                                ? `${formatIdNumber(latestMeanRounded, 2)}${meanSuffix}`
-                                : "—"}
-                            </strong>{" "}
-                            ({latestYear}).
-                          </p>
-                          <details className="mt-2 text-[11px] text-li-secondary">
-                            <summary className="inline-flex min-h-11 cursor-pointer items-center py-1 font-medium text-li-blue-text hover:underline">
-                              Detail presisi 6 desimal ({def.officialName})
-                            </summary>
-                            <p className="mt-1 tabular-nums">
-                              {firstMeanRounded !== null
-                                ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
-                                : "—"}{" "}
-                              →{" "}
-                              {latestMeanRounded !== null
-                                ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
-                                : "—"}{" "}
-                              (Δ{" "}
+                        <div className="flex flex-1 flex-col">
+                          <div>
+                            <Badge variant="neutral">
+                              Tren {firstYear}–{latestYear} · {def.shortLabel}
+                            </Badge>
+                            <h3 className="mt-3 li-h4">{plainTitle}</h3>
+                            <p className="mt-2.5 font-heading text-2xl font-extrabold text-li-navy tabular-nums">
                               {meanDiff !== null
-                                ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
-                                : "—"}
-                              ).
+                                ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 2)} ${changeUnitLabel}`
+                                : "Tidak tersedia"}
                             </p>
-                          </details>
-                        </div>
+                            <p className="mt-1.5 text-xs leading-relaxed text-li-secondary tabular-nums">
+                              Rata-rata sederhana 15 kab/kota bergerak dari{" "}
+                              <strong className="font-semibold text-li-navy">
+                                {firstMeanRounded !== null
+                                  ? `${formatIdNumber(firstMeanRounded, 2)}${meanSuffix}`
+                                  : "—"}
+                              </strong>{" "}
+                              ({firstYear}) menjadi{" "}
+                              <strong className="font-semibold text-li-navy">
+                                {latestMeanRounded !== null
+                                  ? `${formatIdNumber(latestMeanRounded, 2)}${meanSuffix}`
+                                  : "—"}
+                              </strong>{" "}
+                              ({latestYear}).
+                            </p>
+                          </div>
 
-                        <div className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-3 text-xs tabular-nums">
-                          <p className="font-semibold text-li-navy">
-                            {gapDiff === 0
-                              ? gapStatusLabel
-                              : `Gap Maks–Min: ${gapStatusLabel}`}
-                          </p>
-                          <p className="mt-0.5 text-li-secondary">
-                            {firstYear}:{" "}
-                            <strong className="font-semibold text-li-navy">
-                              {formatIdNumber(firstStats?.range, 2)} {unitShort}
-                            </strong>{" "}
-                            → {latestYear}:{" "}
-                            <strong className="font-semibold text-li-navy">
-                              {formatIdNumber(latestStats?.range, 2)} {unitShort}
-                            </strong>
-                          </p>
+                          <div className="mt-auto space-y-2 pt-3">
+                            <details className="text-[11px] text-li-secondary">
+                              <summary className="inline-flex min-h-11 cursor-pointer items-center py-1 font-medium text-li-blue-text hover:underline">
+                                Detail presisi 6 desimal ({def.officialName})
+                              </summary>
+                              <p className="mt-1 tabular-nums">
+                                {firstMeanRounded !== null
+                                  ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
+                                  : "—"}{" "}
+                                →{" "}
+                                {latestMeanRounded !== null
+                                  ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
+                                  : "—"}{" "}
+                                (Δ{" "}
+                                {meanDiff !== null
+                                  ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
+                                  : "—"}
+                                ).
+                              </p>
+                            </details>
+
+                            <div className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-3 text-xs tabular-nums">
+                              <p className="font-semibold text-li-navy">
+                                {gapDiff === 0
+                                  ? gapStatusLabel
+                                  : `Gap Maks–Min: ${gapStatusLabel}`}
+                              </p>
+                              <p className="mt-0.5 text-li-secondary">
+                                {firstYear}:{" "}
+                                <strong className="font-semibold text-li-navy">
+                                  {formatIdNumber(firstStats?.range, 2)} {unitShort}
+                                </strong>{" "}
+                                → {latestYear}:{" "}
+                                <strong className="font-semibold text-li-navy">
+                                  {formatIdNumber(latestStats?.range, 2)} {unitShort}
+                                </strong>
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </Card>
                     </StaggerItem>
