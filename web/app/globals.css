@@ -713,10 +713,24 @@ html[data-li-welcome="exiting"] body {
   overflow: hidden !important;
   overscroll-behavior: none !important;
   height: 100vh !important;
-  height: 100dvh !important;
-  max-height: 100dvh !important;
+  max-height: 100vh !important;
   scrollbar-width: none !important;
-  -ms-overflow-style: none !important;
+}
+
+@supports (height: 100dvh) {
+  html[data-li-welcome="active"],
+  html[data-li-welcome="exiting"],
+  html[data-li-welcome="active"] body,
+  html[data-li-welcome="exiting"] body {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+  }
+
+  html[data-li-welcome="active"] .li-welcome-overlay,
+  html[data-li-welcome="exiting"] .li-welcome-overlay {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
 }
 
 html[data-li-welcome="active"]::-webkit-scrollbar,
@@ -740,8 +754,7 @@ html[data-li-welcome="exiting"] .li-welcome-overlay {
   width: 100vw;
   max-width: 100%;
   height: 100vh;
-  height: 100dvh;
-  max-height: 100dvh;
+  max-height: 100vh;
   z-index: 9999;
   align-items: stretch;
   justify-content: center;

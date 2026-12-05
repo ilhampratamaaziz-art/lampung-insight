@@ -29,6 +29,7 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
                   alt=""
                   width={44}
                   height={33}
+                  loading="eager"
                   className="h-[26px] w-[35px] object-contain"
                 />
               </span>

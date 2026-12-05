@@ -217,7 +217,7 @@ export function OpeningWelcomeOverlay() {
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        dismissOverlay({ goHome: false });
+        dismissOverlay({ goHome: false, instant: true });
         return;
       }
 
