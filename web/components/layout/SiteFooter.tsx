@@ -30,7 +30,7 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
                   width={44}
                   height={33}
                   loading="eager"
-                  className="h-[26px] w-[35px] object-contain"
+                  className="h-[6.5] w-[8.75] object-contain"
                 />
               </span>
               <div className="flex flex-col">
