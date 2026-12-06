@@ -59,15 +59,16 @@ function restoreDocumentScroll(saved: SavedScrollStyles | null): void {
 
 /**
  * Full-screen cinematic introduction for SigerScope showcasing Menara Siger,
- * Teluk Lampung sunset atmosphere, gliding birds, Kain Tapis corner ornaments,
- * and strictly user-controlled navigation ("Lanjut ke Beranda" & "Lewati Intro").
+ * Teluk Lampung Golden Morning atmosphere, gliding birds, Kain Tapis corner ornaments,
+ * and strictly user-controlled single primary CTA ("Lanjut ke Beranda").
  *
  * Lifecycle guarantees:
  * - Zero automatic timer or redirect: remains open indefinitely until the
- *   visitor explicitly activates "Lanjut ke Beranda", "Lewati Intro", or Escape.
- * - Both navigation buttons are immediately interactive and never blocked behind
+ *   visitor explicitly activates "Lanjut ke Beranda" or presses Escape.
+ * - Primary CTA button is immediately interactive and never blocked behind
  *   intro animation completion.
- * - Direct clicks navigate/enter Beranda ("/"); Escape dismisses seamlessly.
+ * - Direct activation dismisses intro, ensures `scrollY = 0`, immediately
+ *   restores document scrolling, and opens Beranda ("/").
  * - Respects `prefers-reduced-motion: reduce` with immediate static presentation.
  */
 export function OpeningWelcomeOverlay() {
@@ -78,7 +79,6 @@ export function OpeningWelcomeOverlay() {
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const exitingRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
-  const rafRef = useRef<number | null>(null);
   const scrollRafRef = useRef<number | null>(null);
   const homeResetTimerRef = useRef<number | null>(null);
   const pendingHomeScrollResetRef = useRef(false);
@@ -146,6 +146,8 @@ export function OpeningWelcomeOverlay() {
       }
 
       root.dataset.liWelcome = "exiting";
+      restoreDocumentScroll(savedScrollStylesRef.current);
+      savedScrollStylesRef.current = null;
       resetWindowScrollTop();
       window.dispatchEvent(new CustomEvent(WELCOME_EXIT_EVENT));
 
@@ -251,35 +253,21 @@ export function OpeningWelcomeOverlay() {
     window.addEventListener("touchmove", preventTouchScroll, { passive: false, capture: true });
     window.addEventListener("scroll", enforceZeroWindowScroll, { passive: true });
 
-    // Subtle GPU-only pointer parallax on non-touch screens (disabled under reduced motion)
-    const reducedMotion =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const finePointer =
-      typeof window.matchMedia === "function" &&
-      window.matchMedia("(pointer: fine)").matches;
-
-    const handlePointerMove = (event: PointerEvent) => {
+    // Pause non-essential ambient animations cleanly when the browser tab is hidden
+    const handleVisibilityChange = () => {
       if (!overlayRef.current) return;
-      const nx = (event.clientX / window.innerWidth - 0.5) * 2;
-      const ny = (event.clientY / window.innerHeight - 0.5) * 2;
-      if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
-      rafRef.current = window.requestAnimationFrame(() => {
-        overlayRef.current?.style.setProperty("--li-px", nx.toFixed(3));
-        overlayRef.current?.style.setProperty("--li-py", ny.toFixed(3));
-      });
+      if (document.hidden) {
+        overlayRef.current.dataset.liTabHidden = "true";
+      } else {
+        delete overlayRef.current.dataset.liTabHidden;
+      }
     };
-
-    if (!reducedMotion && finePointer) {
-      window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    }
+    handleVisibilityChange();
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     return () => {
       if (exitTimerRef.current !== null) {
         window.clearTimeout(exitTimerRef.current);
-      }
-      if (rafRef.current !== null) {
-        window.cancelAnimationFrame(rafRef.current);
       }
       if (scrollRafRef.current !== null) {
         window.cancelAnimationFrame(scrollRafRef.current);
@@ -288,12 +276,12 @@ export function OpeningWelcomeOverlay() {
         window.clearTimeout(homeResetTimerRef.current);
       }
       document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       window.removeEventListener("wheel", preventWheelScroll, true);
       window.removeEventListener("touchmove", preventTouchScroll, true);
       window.removeEventListener("scroll", enforceZeroWindowScroll);
       window.removeEventListener("pageshow", ensureUnlockedOnHistory);
       window.removeEventListener("popstate", handlePopState);
-      window.removeEventListener("pointermove", handlePointerMove);
       if (savedScrollStylesRef.current) {
         restoreDocumentScroll(savedScrollStylesRef.current);
         savedScrollStylesRef.current = null;
@@ -367,8 +355,8 @@ export function OpeningWelcomeOverlay() {
         {/* Open Center Viewport: Keeps Menara Siger & Sunset Bay Unobstructed */}
         <div aria-hidden="true" className="min-h-24 flex-1 sm:min-h-36" />
 
-        {/* Bottom Block: Strictly User-Controlled Dual Navigation Buttons */}
-        <div className="li-welcome-cta-group flex w-full max-w-[280px] flex-col items-stretch justify-center gap-3 pb-3 sm:max-w-lg sm:flex-row sm:items-center sm:gap-4 sm:pb-4">
+        {/* Bottom Block: Single Strictly User-Controlled Primary CTA Button */}
+        <div className="li-welcome-cta-group flex w-full justify-center pb-3 sm:pb-4">
           {/* Primary Button: Lanjut ke Beranda */}
           <button
             type="button"
@@ -406,26 +394,6 @@ export function OpeningWelcomeOverlay() {
             >
               <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
             </svg>
-          </button>
-
-          {/* Secondary Button: Lewati Intro */}
-          <button
-            type="button"
-            onClick={() => dismissOverlay({ goHome: true, instant: true })}
-            disabled={isExiting}
-            className="li-welcome-cta-secondary inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/60 bg-[#081F42]/70 px-7 py-2.5 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(4,16,38,0.38)] backdrop-blur-md transition-[background-color,border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-white hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-[0.98] disabled:cursor-default disabled:opacity-80"
-          >
-            <svg
-              aria-hidden="true"
-              width="14"
-              height="14"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              className="shrink-0 text-[#F8C846]"
-            >
-              <path d="M5.5 4.2a.8.8 0 0 1 1.24-.66l8.6 5.8a.8.8 0 0 1 0 1.32l-8.6 5.8A.8.8 0 0 1 5.5 15.8V4.2Z" />
-            </svg>
-            <span>Lewati Intro</span>
           </button>
         </div>
       </div>

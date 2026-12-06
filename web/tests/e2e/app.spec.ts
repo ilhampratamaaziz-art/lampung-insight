@@ -597,6 +597,49 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     expect(desktopMetrics.bgNaturalHeight).toBe(2160);
     expect(desktopMetrics.birdAnim).not.toBe("none");
 
+    // 4 (Section 11): Verify flying bird count (7 desktop) & cursor-static background across L->R, R->L, Top<->Bottom sweeps
+    const readBgState = () =>
+      page.evaluate(() => {
+        const bgStage = document.querySelector(".li-welcome-bg-stage");
+        const bgImg = document.querySelector(".li-welcome-bg-img");
+        const atmo = document.querySelector(".li-welcome-atmosphere-svg");
+        const overlayEl = document.getElementById("li-opening-welcome");
+        const toRect = (el: Element | null) => {
+          const r = el?.getBoundingClientRect();
+          return r ? [r.x, r.y, r.width, r.height].map((n) => Number(n.toFixed(2))) : null;
+        };
+        return {
+          stageRect: toRect(bgStage),
+          imgRect: toRect(bgImg),
+          atmoRect: toRect(atmo),
+          stageTransform: bgStage ? getComputedStyle(bgStage).transform : null,
+          atmoTransform: atmo ? getComputedStyle(atmo).transform : null,
+          pxVar: overlayEl?.style.getPropertyValue("--li-px") ?? "",
+          pyVar: overlayEl?.style.getPropertyValue("--li-py") ?? "",
+          birdCount: document.querySelectorAll(".li-welcome-bird").length,
+        };
+      });
+
+    await page.mouse.move(80, 450);
+    await page.waitForTimeout(120);
+    const baselineBg = await readBgState();
+    expect(baselineBg.birdCount).toBe(7);
+    expect(baselineBg.pxVar).toBe("");
+    expect(baselineBg.pyVar).toBe("");
+
+    await page.mouse.move(1360, 450, { steps: 6 }); // Left -> Right
+    await page.waitForTimeout(150);
+    expect(await readBgState()).toEqual(baselineBg);
+
+    await page.mouse.move(80, 450, { steps: 6 }); // Right -> Left
+    await page.waitForTimeout(150);
+    expect(await readBgState()).toEqual(baselineBg);
+
+    await page.mouse.move(720, 40, { steps: 4 }); // Top
+    await page.mouse.move(720, 860, { steps: 6 }); // Top -> Bottom
+    await page.waitForTimeout(150);
+    expect(await readBgState()).toEqual(baselineBg);
+
     // 3: Attempt mouse wheel and keyboard scroll during active intro -> background & overlay must NOT scroll
     await page.mouse.move(720, 450);
     await page.mouse.wheel(0, 900);
@@ -608,13 +651,12 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await page.evaluate(() => Math.round(document.getElementById("li-opening-welcome")?.getBoundingClientRect().top ?? -1))
     ).toBe(0);
 
-    // 4: Dual controls clickable immediately & remain visible without auto-redirect
+    // 4: Single primary CTA clickable immediately & remains visible without auto-redirect
     const enterBtn = overlay.getByRole("button", { name: /Lanjut ke Beranda/i });
     const skipBtn = overlay.getByRole("button", { name: /Lewati Intro/i });
     await expect(enterBtn).toBeVisible();
     await expect(enterBtn).toBeEnabled();
-    await expect(skipBtn).toBeVisible();
-    await expect(skipBtn).toBeEnabled();
+    await expect(skipBtn).toHaveCount(0);
 
     await page.waitForTimeout(2_500);
     await expect(overlay).toBeVisible();
@@ -643,10 +685,9 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
       const mobileOverlay = mobilePage.getByTestId("opening-welcome-overlay");
       await expect(mobileOverlay).toBeVisible();
-      const skipMobileBtn = mobileOverlay.getByRole("button", { name: /Lewati Intro/i });
       const enterMobileBtn = mobileOverlay.getByRole("button", { name: /Lanjut ke Beranda/i });
       await expect(enterMobileBtn).toBeVisible();
-      await expect(skipMobileBtn).toBeVisible();
+      await expect(mobileOverlay.getByRole("button", { name: /Lewati Intro/i })).toHaveCount(0);
 
       const rmState = await mobilePage.evaluate(() => {
         const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
@@ -673,11 +714,9 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       expect(rmState.bgCurrentSrc).toContain("sigerscope-welcome-bg-mobile.avif");
 
       const enterBox = await enterMobileBtn.boundingBox();
-      const skipBox = await skipMobileBtn.boundingBox();
       expect(enterBox?.height ?? 0).toBeGreaterThanOrEqual(44);
-      expect(skipBox?.height ?? 0).toBeGreaterThanOrEqual(44);
 
-      await skipMobileBtn.click();
+      await enterMobileBtn.click();
       await expect(mobileOverlay).toHaveCount(0);
       await mobilePage.waitForURL((url) => url.pathname === "/");
       expect(await mobilePage.evaluate(() => window.scrollY)).toBe(0);

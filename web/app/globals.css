@@ -707,9 +707,7 @@ html[data-li-welcome="active"] .li-hero-card-3 {
 }
 
 html[data-li-welcome="active"],
-html[data-li-welcome="exiting"],
-html[data-li-welcome="active"] body,
-html[data-li-welcome="exiting"] body {
+html[data-li-welcome="active"] body {
   overflow: hidden !important;
   overscroll-behavior: none !important;
   height: 100vh !important;
@@ -719,9 +717,7 @@ html[data-li-welcome="exiting"] body {
 
 @supports (height: 100dvh) {
   html[data-li-welcome="active"],
-  html[data-li-welcome="exiting"],
-  html[data-li-welcome="active"] body,
-  html[data-li-welcome="exiting"] body {
+  html[data-li-welcome="active"] body {
     height: 100dvh !important;
     max-height: 100dvh !important;
   }
@@ -734,9 +730,7 @@ html[data-li-welcome="exiting"] body {
 }
 
 html[data-li-welcome="active"]::-webkit-scrollbar,
-html[data-li-welcome="exiting"]::-webkit-scrollbar,
-html[data-li-welcome="active"] body::-webkit-scrollbar,
-html[data-li-welcome="exiting"] body::-webkit-scrollbar {
+html[data-li-welcome="active"] body::-webkit-scrollbar {
   display: none;
   width: 0;
   height: 0;
@@ -787,54 +781,46 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 
 .li-welcome-bg-stage {
   position: absolute;
-  inset: -2%;
-  transform: translate3d(
-    calc(var(--li-px, 0) * -10px),
-    calc(var(--li-py, 0) * -8px),
-    0
-  );
-  transition: transform 220ms ease-out;
-  will-change: transform;
+  inset: 0;
 }
 
 .li-welcome-bg-img {
-  animation: liWelcomeBgReveal 900ms var(--li-ease-out) both,
-    liWelcomeKenBurns 18s ease-in-out 900ms infinite alternate;
+  animation: liWelcomeBgReveal 700ms var(--li-ease-out) both;
 }
 
 .li-welcome-sun-horizon {
   position: absolute;
-  left: 84%;
-  top: 52%;
-  width: min(74vw, 540px);
-  height: min(74vw, 540px);
+  left: 85%;
+  top: 49%;
+  width: min(74vw, 560px);
+  height: min(74vw, 560px);
   transform: translate(-50%, -50%);
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(255, 240, 178, 0.34) 0%,
-    rgba(255, 206, 98, 0.16) 40%,
-    rgba(255, 206, 98, 0) 74%
+    rgba(255, 224, 148, 0.36) 0%,
+    rgba(245, 166, 66, 0.16) 42%,
+    rgba(245, 166, 66, 0) 74%
   );
   mix-blend-mode: screen;
-  animation: liWelcomeSunPulse 4.2s ease-in-out infinite alternate;
+  animation: liWelcomeSunPulse 4.6s ease-in-out infinite alternate;
 }
 
 .li-welcome-light-rays {
   position: absolute;
   inset: -12%;
   background: conic-gradient(
-    from 225deg at 82% 52%,
+    from 225deg at 84% 49%,
     transparent 0deg,
-    rgba(255, 238, 176, 0.12) 12deg,
+    rgba(255, 212, 132, 0.12) 12deg,
     transparent 26deg,
     transparent 48deg,
-    rgba(255, 238, 176, 0.09) 62deg,
+    rgba(255, 212, 132, 0.08) 62deg,
     transparent 78deg,
     transparent 360deg
   );
   mix-blend-mode: screen;
-  animation: liWelcomeRaysDrift 8s ease-in-out infinite alternate;
+  animation: liWelcomeRaysDrift 8.5s ease-in-out infinite alternate;
 }
 
 .li-welcome-atmosphere-svg {
@@ -842,11 +828,6 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   inset: 0;
   width: 100%;
   height: 100%;
-  transform: translate3d(
-    calc(var(--li-px, 0) * -4px),
-    calc(var(--li-py, 0) * -3px),
-    0
-  );
 }
 
 .li-welcome-vignette {
@@ -854,13 +835,13 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(7, 29, 64, 0.72) 0%,
-    rgba(9, 36, 78, 0.56) 22%,
-    rgba(11, 45, 91, 0.2) 36%,
-    rgba(11, 45, 91, 0) 48%,
-    rgba(11, 45, 91, 0) 74%,
-    rgba(7, 27, 58, 0.34) 88%,
-    rgba(6, 22, 48, 0.68) 100%
+    rgba(6, 24, 54, 0.68) 0%,
+    rgba(8, 30, 68, 0.48) 22%,
+    rgba(10, 38, 82, 0.14) 36%,
+    rgba(10, 38, 82, 0) 48%,
+    rgba(10, 38, 82, 0) 74%,
+    rgba(7, 25, 56, 0.32) 88%,
+    rgba(5, 18, 42, 0.64) 100%
   );
 }
 
@@ -941,6 +922,16 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   animation-name: liWelcomeBirdArcFar;
 }
 
+.li-welcome-bird-rtl {
+  animation-name: liWelcomeBirdArcRtl;
+}
+
+.li-welcome-overlay[data-li-tab-hidden="true"] *,
+.li-welcome-overlay[data-li-tab-hidden="true"] *::before,
+.li-welcome-overlay[data-li-tab-hidden="true"] *::after {
+  animation-play-state: paused !important;
+}
+
 .li-welcome-bird-svg {
   animation-name: liWelcomeBirdFlap;
   animation-timing-function: ease-in-out;
@@ -1000,21 +991,10 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 
 @keyframes liWelcomeBgReveal {
   from {
-    opacity: 0.45;
-    transform: scale(1.055);
+    opacity: 0.55;
   }
   to {
     opacity: 1;
-    transform: scale(1);
-  }
-}
-
-@keyframes liWelcomeKenBurns {
-  from {
-    transform: scale(1) translate3d(0, 0, 0);
-  }
-  to {
-    transform: scale(1.045) translate3d(-0.6%, -0.4%, 0);
   }
 }
 
@@ -1148,6 +1128,26 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   100% {
     opacity: 0;
     transform: translate3d(106vw, -36px, 0) scale(var(--bird-scale, 0.48)) rotate(-4deg);
+  }
+}
+
+@keyframes liWelcomeBirdArcRtl {
+  0% {
+    opacity: 0;
+    transform: translate3d(106vw, -8px, 0) scale(var(--bird-scale, 0.46)) rotate(4deg);
+  }
+  12% {
+    opacity: 0.80;
+  }
+  50% {
+    transform: translate3d(48vw, -24px, 0) scale(var(--bird-scale, 0.46)) rotate(-2deg);
+  }
+  88% {
+    opacity: 0.74;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-6vw, -12px, 0) scale(var(--bird-scale, 0.46)) rotate(3deg);
   }
 }
 
