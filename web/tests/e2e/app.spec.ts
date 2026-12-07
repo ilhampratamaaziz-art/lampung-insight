@@ -710,7 +710,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       expect(rmState.overlayAnim).toBe("none");
       expect(rmState.bgComplete).toBe(true);
       expect(rmState.bgNaturalWidth).toBe(1440);
-      expect(rmState.bgNaturalHeight).toBe(2700);
+      expect(rmState.bgNaturalHeight).toBe(2560);
       expect(rmState.bgCurrentSrc).toContain("sigerscope-welcome-bg-mobile.avif");
 
       const enterBox = await enterMobileBtn.boundingBox();
@@ -735,6 +735,64 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await expect(mobileOverlay).toHaveCount(0);
       expect(new URL(mobilePage.url()).pathname).toBe("/metodologi/");
       expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+
+      // Phase 9: Verify CTA zero-scroll visibility & responsive background across all 7 required viewports
+      const welcomeViewports = [
+        { width: 320, height: 640, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
+        { width: 360, height: 800, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
+        { width: 390, height: 844, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
+        { width: 430, height: 932, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
+        { width: 768, height: 1024, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
+        { width: 1366, height: 768, expectedSrc: "sigerscope-welcome-bg-4k.avif", expectedW: 3840, expectedH: 2160 },
+        { width: 1920, height: 1080, expectedSrc: "sigerscope-welcome-bg-4k.avif", expectedW: 3840, expectedH: 2160 },
+      ];
+
+      for (const vp of welcomeViewports) {
+        const vpCtx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
+        try {
+          const vpPage = await vpCtx.newPage();
+          await vpPage.goto("/", { waitUntil: "networkidle" });
+          const vpOverlay = vpPage.getByTestId("opening-welcome-overlay");
+          await expect(vpOverlay).toBeVisible();
+
+          const metrics = await vpPage.evaluate(() => {
+            const cta = document.querySelector(".li-welcome-cta-primary");
+            const title = document.querySelector(".li-welcome-title");
+            const desc = document.querySelector(".li-welcome-desc");
+            const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
+            const ctaRect = cta?.getBoundingClientRect();
+            const titleRect = title?.getBoundingClientRect();
+            const descRect = desc?.getBoundingClientRect();
+            return {
+              vw: window.innerWidth,
+              vh: window.innerHeight,
+              overflowX: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+              bgSrc: bgImg?.currentSrc ?? "",
+              bgComplete: Boolean(bgImg?.complete),
+              bgW: bgImg?.naturalWidth ?? 0,
+              bgH: bgImg?.naturalHeight ?? 0,
+              ctaRect: ctaRect ? { top: ctaRect.top, bottom: ctaRect.bottom, left: ctaRect.left, right: ctaRect.right, height: ctaRect.height } : null,
+              titleRect: titleRect ? { top: titleRect.top, bottom: titleRect.bottom } : null,
+              descRect: descRect ? { top: descRect.top, bottom: descRect.bottom } : null,
+            };
+          });
+
+          expect(metrics.overflowX).toBe(0);
+          expect(metrics.bgComplete).toBe(true);
+          expect(metrics.bgSrc).toContain(vp.expectedSrc);
+          expect(metrics.bgW).toBe(vp.expectedW);
+          expect(metrics.bgH).toBe(vp.expectedH);
+          expect(metrics.titleRect?.top ?? -1).toBeGreaterThanOrEqual(0);
+          expect(metrics.descRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.ctaRect?.top ?? 0);
+          expect(metrics.ctaRect?.top ?? -1).toBeGreaterThanOrEqual(0);
+          expect(metrics.ctaRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.vh);
+          expect(metrics.ctaRect?.left ?? -1).toBeGreaterThanOrEqual(0);
+          expect(metrics.ctaRect?.right ?? 99999).toBeLessThanOrEqual(metrics.vw);
+          expect(metrics.ctaRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+        } finally {
+          await vpCtx.close();
+        }
+      }
     } finally {
       await reducedCtx.close();
     }

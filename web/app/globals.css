@@ -772,6 +772,165 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   transition: opacity 300ms var(--li-ease-out), transform 340ms var(--li-ease-out);
 }
 
+.li-welcome-stage {
+  position: relative;
+  z-index: 10;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 56rem;
+  height: 100%;
+  min-height: 0;
+  text-align: center;
+  padding-top: calc(clamp(0.75rem, 3vh, 2.25rem) + env(safe-area-inset-top, 0px));
+  padding-bottom: calc(clamp(0.875rem, 3.6vh, 2.25rem) + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(clamp(1rem, 4vw, 2.25rem) + env(safe-area-inset-left, 0px));
+  padding-right: calc(clamp(1rem, 4vw, 2.25rem) + env(safe-area-inset-right, 0px));
+}
+
+@supports (height: 100dvh) {
+  .li-welcome-stage {
+    padding-top: calc(clamp(0.75rem, 3dvh, 2.25rem) + env(safe-area-inset-top, 0px));
+    padding-bottom: calc(clamp(0.875rem, 3.6dvh, 2.25rem) + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+.li-welcome-header {
+  display: flex;
+  width: 100%;
+  max-width: 40rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+}
+
+.li-welcome-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: liWelcomeRise 460ms var(--li-ease-out) 120ms both;
+}
+
+.li-welcome-logo-img {
+  height: clamp(2.1rem, 5vh, 2.8rem);
+  width: auto;
+}
+
+.li-welcome-brand-text {
+  margin-top: clamp(0.15rem, 0.5vh, 0.35rem);
+  font-size: clamp(1.0625rem, 2.1vw + 0.55rem, 1.5rem);
+  line-height: 1.15;
+}
+
+.li-welcome-eyebrow {
+  margin-top: clamp(0.25rem, 0.9vh, 0.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  animation: liWelcomeRise 420ms var(--li-ease-out) 200ms both;
+}
+
+.li-welcome-eyebrow-text {
+  font-size: clamp(0.5625rem, 0.4vw + 0.46rem, 0.6875rem);
+  letter-spacing: clamp(0.14em, 0.15vw + 0.1em, 0.2em);
+}
+
+.li-welcome-title {
+  margin-top: clamp(0.45rem, 1.5vh, 0.85rem);
+  font-size: clamp(1.45rem, 3.8vw + 0.65rem, 2.75rem);
+  line-height: 1.09;
+  animation: liWelcomeRise 480ms var(--li-ease-out) 260ms both;
+}
+
+.li-welcome-supporting {
+  margin-top: clamp(0.25rem, 0.9vh, 0.5rem);
+  font-size: clamp(0.875rem, 0.85vw + 0.68rem, 1.125rem);
+  line-height: 1.3;
+  animation: liWelcomeRise 440ms var(--li-ease-out) 330ms both;
+}
+
+.li-welcome-desc {
+  margin-top: clamp(0.25rem, 0.9vh, 0.5rem);
+  max-width: min(100%, 31rem);
+  font-size: clamp(0.75rem, 0.35vw + 0.66rem, 0.875rem);
+  line-height: 1.5;
+  animation: liWelcomeRise 440ms var(--li-ease-out) 390ms both;
+}
+
+.li-welcome-spacer {
+  flex: 1 1 0%;
+  min-height: 0.5rem;
+  width: 100%;
+}
+
+.li-welcome-cta-group {
+  display: flex;
+  width: 100%;
+  flex-shrink: 0;
+  justify-content: center;
+  padding-bottom: clamp(0.125rem, 1vh, 0.625rem);
+  animation: liWelcomeRise 420ms var(--li-ease-out) 420ms both;
+}
+
+.li-welcome-cta-primary {
+  display: inline-flex;
+  min-height: 48px;
+  min-width: 204px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(245, 199, 54, 0.8);
+  background-color: #ffffff;
+  padding: clamp(0.625rem, 1.3vh, 0.75rem) clamp(1.375rem, 4vw, 1.875rem);
+  font-size: clamp(0.875rem, 0.4vw + 0.76rem, 0.9375rem);
+  font-weight: 700;
+  color: #0b2d5b;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgba(4, 16, 38, 0.48);
+  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.li-welcome-cta-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #ffc107;
+  background-color: #fff9e6;
+  box-shadow: 0 14px 34px rgba(4, 16, 38, 0.56);
+}
+
+.li-welcome-cta-primary:focus-visible {
+  outline: 2px solid #ffc107;
+  outline-offset: 2px;
+}
+
+.li-welcome-cta-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.li-welcome-cta-primary:disabled {
+  cursor: default;
+  opacity: 0.82;
+}
+
+@media (max-height: 670px) {
+  .li-welcome-logo-img {
+    height: 1.95rem;
+  }
+
+  .li-welcome-title {
+    font-size: clamp(1.35rem, 3.2vw + 0.55rem, 2.25rem);
+  }
+
+  .li-welcome-desc {
+    line-height: 1.4;
+  }
+}
+
 .li-welcome-scene {
   position: absolute;
   inset: 0;
@@ -790,16 +949,16 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 
 .li-welcome-sun-horizon {
   position: absolute;
-  left: 85%;
-  top: 49%;
+  left: 90%;
+  top: 44%;
   width: min(74vw, 560px);
   height: min(74vw, 560px);
   transform: translate(-50%, -50%);
   border-radius: 9999px;
   background: radial-gradient(
     circle,
-    rgba(255, 224, 148, 0.36) 0%,
-    rgba(245, 166, 66, 0.16) 42%,
+    rgba(255, 224, 148, 0.24) 0%,
+    rgba(245, 166, 66, 0.1) 42%,
     rgba(245, 166, 66, 0) 74%
   );
   mix-blend-mode: screen;
@@ -810,12 +969,12 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   position: absolute;
   inset: -12%;
   background: conic-gradient(
-    from 225deg at 84% 49%,
+    from 225deg at 88% 43%,
     transparent 0deg,
-    rgba(255, 212, 132, 0.12) 12deg,
+    rgba(255, 212, 132, 0.08) 12deg,
     transparent 26deg,
     transparent 48deg,
-    rgba(255, 212, 132, 0.08) 62deg,
+    rgba(255, 212, 132, 0.05) 62deg,
     transparent 78deg,
     transparent 360deg
   );
@@ -835,22 +994,21 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   inset: 0;
   background: linear-gradient(
     180deg,
-    rgba(6, 24, 54, 0.68) 0%,
-    rgba(8, 30, 68, 0.48) 22%,
-    rgba(10, 38, 82, 0.14) 36%,
-    rgba(10, 38, 82, 0) 48%,
+    rgba(6, 24, 54, 0.34) 0%,
+    rgba(8, 30, 68, 0.16) 20%,
+    rgba(10, 38, 82, 0) 36%,
     rgba(10, 38, 82, 0) 74%,
-    rgba(7, 25, 56, 0.32) 88%,
-    rgba(5, 18, 42, 0.64) 100%
+    rgba(7, 25, 56, 0.16) 88%,
+    rgba(5, 18, 42, 0.34) 100%
   );
 }
 
 .li-welcome-tapis-corner {
   position: absolute;
   z-index: 4;
-  width: 6.25rem;
-  height: 6.25rem;
-  opacity: 0.96;
+  width: clamp(4.25rem, 14vw, 5.75rem);
+  height: clamp(4.25rem, 14vw, 5.75rem);
+  opacity: 0.94;
   animation: liWelcomeFadeTapis 700ms var(--li-ease-out) 160ms both;
 }
 
@@ -866,15 +1024,15 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 
 @media (min-width: 640px) {
   .li-welcome-tapis-corner {
-    width: 11rem;
-    height: 11rem;
+    width: 9.5rem;
+    height: 9.5rem;
   }
 }
 
 @media (min-width: 1024px) {
   .li-welcome-tapis-corner {
-    width: 15.5rem;
-    height: 15.5rem;
+    width: 14rem;
+    height: 14rem;
   }
 }
 
@@ -953,31 +1111,6 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   animation-name: liWelcomeParticleFloat;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
-}
-
-/* Staggered Documentary Reveal (fast, never blocks interactive navigation) */
-.li-welcome-logo {
-  animation: liWelcomeRise 460ms var(--li-ease-out) 120ms both;
-}
-
-.li-welcome-eyebrow {
-  animation: liWelcomeRise 420ms var(--li-ease-out) 200ms both;
-}
-
-.li-welcome-title {
-  animation: liWelcomeRise 480ms var(--li-ease-out) 260ms both;
-}
-
-.li-welcome-supporting {
-  animation: liWelcomeRise 440ms var(--li-ease-out) 330ms both;
-}
-
-.li-welcome-desc {
-  animation: liWelcomeRise 440ms var(--li-ease-out) 390ms both;
-}
-
-.li-welcome-cta-group {
-  animation: liWelcomeRise 420ms var(--li-ease-out) 420ms both;
 }
 
 @keyframes liWelcomeOverlayIn {

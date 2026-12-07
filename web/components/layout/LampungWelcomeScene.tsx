@@ -5,23 +5,23 @@ import { getImageProps } from "next/image";
  * Layered cinematic photographic + SVG/CSS Golden Hour documentary welcome scene for SigerScope.
  *
  * Depth Layers (back to front):
- * 1. Static responsive 4K (3840x2160), Tablet (2560x1440), and Portrait Mobile (1440x2700)
- *    Golden Hour Sunset Menara Siger & Teluk Lampung photograph (strictly zero cursor parallax)
- * 2. Subtle warm sunset horizon sunburst glow & soft rays (cursor-independent)
- * 3. Slow-drifting natural Golden Hour cloud wisps & shimmering bay reflection glints
- * 4. 7 natural coastal SVG birds flying smoothly across curved bidirectional trajectories (4 visible on mobile)
- * 5. Subtle floating golden light motes (10 GPU-composited particles)
- * 6. Controlled top twilight navy / bottom shadow contrast scrim keeping Menara Siger vivid & crisp
- * 7. Authentic diagonal Kain Tapis Lampung embroidered corner borders
+ * 1. Static responsive 4K (3840x2160), Tablet/Laptop (2560x1440), and dedicated Portrait Mobile (1440x2560)
+ *    aerial Teluk Lampung golden hour photograph (zero cursor parallax, cover framing without distortion)
+ * 2. Subtle warm sunset horizon sun glow & soft off-center rays aligned with natural eastern sunlight
+ * 3. Slow-drifting translucent golden hour cloud wisps & subtle right-bay sunlit water shimmer
+ * 4. 7 natural coastal SVG birds gliding smoothly across open sky below hero copy (4 visible on mobile)
+ * 5. Delicate atmospheric golden motes away from lower-center CTA water zone
+ * 6. Restrained top/bottom edge scrim preserving authentic bay beauty while securing crisp typography contrast
+ * 7. Authentic diagonal Kain Tapis Lampung corner accents scaled cleanly for all screens
  */
 const FLYING_BIRDS = [
-  { id: "b1", top: "30%", scale: 0.78, dur: "29s", delay: "-19s", flap: "0.94s", mobile: true, variant: "near", opacity: 0.84, path: "soar" },
-  { id: "b2", top: "34%", scale: 0.56, dur: "33s", delay: "-23s", flap: "0.86s", mobile: true, variant: "mid", opacity: 0.78, path: "glide" },
-  { id: "b3", top: "37%", scale: 0.46, dur: "31s", delay: "-20s", flap: "1.02s", mobile: true, variant: "far", opacity: 0.72, path: "soar" },
-  { id: "b4", top: "40%", scale: 0.38, dur: "36s", delay: "-25s", flap: "1.08s", mobile: false, variant: "far", opacity: 0.66, path: "glide" },
-  { id: "b5", top: "28%", scale: 0.44, dur: "38s", delay: "-11s", flap: "1.14s", mobile: false, variant: "mid", opacity: 0.70, path: "soar" },
-  { id: "b6", top: "32%", scale: 0.48, dur: "35s", delay: "-15s", flap: "0.98s", mobile: true, variant: "rtl", opacity: 0.74, path: "glide" },
-  { id: "b7", top: "42%", scale: 0.34, dur: "41s", delay: "-27s", flap: "1.20s", mobile: false, variant: "rtl", opacity: 0.62, path: "soar" },
+  { id: "b1", top: "39%", scale: 0.72, dur: "29s", delay: "-19s", flap: "0.94s", mobile: true, variant: "near", opacity: 0.80, path: "soar" },
+  { id: "b2", top: "42%", scale: 0.52, dur: "33s", delay: "-23s", flap: "0.86s", mobile: true, variant: "mid", opacity: 0.74, path: "glide" },
+  { id: "b3", top: "44%", scale: 0.44, dur: "31s", delay: "-20s", flap: "1.02s", mobile: true, variant: "far", opacity: 0.68, path: "soar" },
+  { id: "b4", top: "46%", scale: 0.36, dur: "36s", delay: "-25s", flap: "1.08s", mobile: false, variant: "far", opacity: 0.62, path: "glide" },
+  { id: "b5", top: "37%", scale: 0.42, dur: "38s", delay: "-11s", flap: "1.14s", mobile: false, variant: "mid", opacity: 0.66, path: "soar" },
+  { id: "b6", top: "40%", scale: 0.46, dur: "35s", delay: "-15s", flap: "0.98s", mobile: true, variant: "rtl", opacity: 0.70, path: "glide" },
+  { id: "b7", top: "47%", scale: 0.34, dur: "41s", delay: "-27s", flap: "1.20s", mobile: false, variant: "rtl", opacity: 0.58, path: "soar" },
 ] as const;
 
 const BIRD_SILHOUETTES = {
@@ -30,16 +30,14 @@ const BIRD_SILHOUETTES = {
 } as const;
 
 const GOLDEN_MOTES = [
-  { left: "16%", top: "28%", size: 4, delay: "0.2s", dur: "3.4s" },
-  { left: "24%", top: "62%", size: 3.5, delay: "0.9s", dur: "3.8s" },
-  { left: "34%", top: "22%", size: 3, delay: "1.4s", dur: "3.1s" },
-  { left: "42%", top: "74%", size: 4.5, delay: "0.6s", dur: "3.6s" },
-  { left: "58%", top: "24%", size: 3.5, delay: "1.2s", dur: "3.2s" },
-  { left: "69%", top: "68%", size: 4, delay: "0.4s", dur: "3.9s" },
-  { left: "78%", top: "34%", size: 3.5, delay: "1.3s", dur: "2.9s" },
-  { left: "86%", top: "58%", size: 4.5, delay: "0.8s", dur: "3.5s" },
-  { left: "11%", top: "49%", size: 3, delay: "1.1s", dur: "4.0s" },
-  { left: "90%", top: "26%", size: 3.5, delay: "0.5s", dur: "3.3s" },
+  { left: "14%", top: "32%", size: 3.5, delay: "0.2s", dur: "3.4s" },
+  { left: "22%", top: "54%", size: 3, delay: "0.9s", dur: "3.8s" },
+  { left: "80%", top: "29%", size: 3, delay: "1.4s", dur: "3.1s" },
+  { left: "86%", top: "46%", size: 4, delay: "0.6s", dur: "3.6s" },
+  { left: "73%", top: "36%", size: 3.5, delay: "1.2s", dur: "3.2s" },
+  { left: "18%", top: "44%", size: 3.5, delay: "0.4s", dur: "3.9s" },
+  { left: "88%", top: "38%", size: 3, delay: "1.3s", dur: "2.9s" },
+  { left: "11%", top: "58%", size: 3, delay: "1.1s", dur: "4.0s" },
 ] as const;
 
 function TapisCornerSvg({ position }: { readonly position: "top-left" | "bottom-right" }) {
@@ -118,14 +116,14 @@ export function LampungWelcomeScene() {
     sizes: "100vw",
     priority: true,
     decoding: "async",
-    className: "li-welcome-bg-img h-full w-full object-cover object-center sm:object-[50%_54%]",
+    className: "li-welcome-bg-img h-full w-full object-cover object-center",
   });
 
   void _omitAlt;
 
   return (
     <div aria-hidden="true" className="li-welcome-scene">
-      {/* Layer 1: Static Golden Hour Responsive Panorama (Zero Cursor Movement) */}
+      {/* Layer 1: Static Teluk Lampung Responsive Golden Hour Photography (Zero Cursor Movement) */}
       <div className="li-welcome-bg-stage">
         <picture className="block h-full w-full">
           <source
@@ -141,6 +139,18 @@ export function LampungWelcomeScene() {
             sizes="100vw"
           />
           <source
+            media="(max-width: 639px), (max-width: 1023px) and (orientation: portrait)"
+            type="image/avif"
+            srcSet="/images/sigerscope-welcome-bg-mobile.avif"
+            sizes="100vw"
+          />
+          <source
+            media="(max-width: 639px), (max-width: 1023px) and (orientation: portrait)"
+            type="image/webp"
+            srcSet="/images/sigerscope-welcome-bg-mobile.webp"
+            sizes="100vw"
+          />
+          <source
             media="(min-width: 640px)"
             type="image/avif"
             srcSet="/images/sigerscope-welcome-bg-tablet.avif"
@@ -152,27 +162,15 @@ export function LampungWelcomeScene() {
             srcSet="/images/sigerscope-welcome-bg-tablet.webp"
             sizes="100vw"
           />
-          <source
-            media="(max-width: 639px)"
-            type="image/avif"
-            srcSet="/images/sigerscope-welcome-bg-mobile.avif"
-            sizes="100vw"
-          />
-          <source
-            media="(max-width: 639px)"
-            type="image/webp"
-            srcSet="/images/sigerscope-welcome-bg-mobile.webp"
-            sizes="100vw"
-          />
           <img {...desktopBgImgProps} alt="" />
         </picture>
       </div>
 
-      {/* Layer 2: Ambient Golden Hour Horizon Glow & Soft Sunset Rays (Static Position) */}
+      {/* Layer 2: Ambient Golden Hour Horizon Glow & Soft Eastern Sun Rays (Static Position) */}
       <div className="li-welcome-sun-horizon" />
       <div className="li-welcome-light-rays" />
 
-      {/* Layer 3: Subtle Slow-Drifting Golden Hour Clouds & Bay Water Shimmer */}
+      {/* Layer 3: Subtle Slow-Drifting Clouds & Right-Bay Water Shimmer (Lower-Center Kept Calm) */}
       <svg
         viewBox="0 0 1440 900"
         preserveAspectRatio="xMidYMid slice"
@@ -182,40 +180,39 @@ export function LampungWelcomeScene() {
       >
         <defs>
           <radialGradient id="liSunsetWaterShimmer" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFE9A8" stopOpacity="0.45" />
-            <stop offset="65%" stopColor="#F5AA44" stopOpacity="0.16" />
+            <stop offset="0%" stopColor="#FFE9B5" stopOpacity="0.34" />
+            <stop offset="65%" stopColor="#F5AA44" stopOpacity="0.12" />
             <stop offset="100%" stopColor="#F5AA44" stopOpacity="0" />
           </radialGradient>
           <radialGradient id="liSunsetCloudWisp" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#FFDDB0" stopOpacity="0.28" />
-            <stop offset="55%" stopColor="#F5AE78" stopOpacity="0.12" />
+            <stop offset="0%" stopColor="#FFDDB0" stopOpacity="0.20" />
+            <stop offset="55%" stopColor="#F5AE78" stopOpacity="0.08" />
             <stop offset="100%" stopColor="#F5AE78" stopOpacity="0" />
           </radialGradient>
         </defs>
 
-        {/* Slow Translucent Golden Hour Cloud Wisps */}
+        {/* Delicate Translucent Eastern Cloud Wisps */}
         <g className="li-welcome-cloud-a">
-          <ellipse cx="265" cy="285" rx="190" ry="30" fill="url(#liSunsetCloudWisp)" />
-          <ellipse cx="1135" cy="272" rx="175" ry="28" fill="url(#liSunsetCloudWisp)" />
+          <ellipse cx="1170" cy="295" rx="185" ry="26" fill="url(#liSunsetCloudWisp)" />
+          <ellipse cx="290" cy="308" rx="165" ry="22" fill="url(#liSunsetCloudWisp)" />
         </g>
 
-        {/* Warm Sunset Water Reflection Glints */}
+        {/* Soft Golden Hour Sun Shimmer Confined to Right Bay Mid-Ground */}
         <ellipse
-          cx="1215"
-          cy="585"
-          rx="145"
-          ry="36"
+          cx="1265"
+          cy="550"
+          rx="135"
+          ry="28"
           fill="url(#liSunsetWaterShimmer)"
           className="li-welcome-water-glint"
         />
-        <g className="li-welcome-water-a" stroke="#FFE7A6" strokeLinecap="round">
-          <line x1="1142" y1="572" x2="1276" y2="572" strokeOpacity="0.48" strokeWidth="2" />
-          <line x1="1122" y1="586" x2="1294" y2="586" strokeOpacity="0.38" strokeWidth="1.8" />
-          <line x1="168" y1="584" x2="310" y2="584" stroke="#E5C89E" strokeOpacity="0.24" strokeWidth="1.5" />
+        <g className="li-welcome-water-a" stroke="#FFE7B4" strokeLinecap="round">
+          <line x1="1185" y1="538" x2="1310" y2="538" strokeOpacity="0.34" strokeWidth="1.6" />
+          <line x1="1205" y1="552" x2="1330" y2="552" strokeOpacity="0.26" strokeWidth="1.4" />
         </g>
-        <g className="li-welcome-water-b" stroke="#F8BD68" strokeLinecap="round">
-          <line x1="1136" y1="579" x2="1256" y2="579" strokeOpacity="0.4" strokeWidth="1.6" />
-          <line x1="1152" y1="595" x2="1282" y2="595" strokeOpacity="0.28" strokeWidth="1.5" />
+        <g className="li-welcome-water-b" stroke="#F6C174" strokeLinecap="round">
+          <line x1="1195" y1="545" x2="1300" y2="545" strokeOpacity="0.28" strokeWidth="1.4" />
+          <line x1="1220" y1="560" x2="1340" y2="560" strokeOpacity="0.20" strokeWidth="1.2" />
         </g>
       </svg>
 

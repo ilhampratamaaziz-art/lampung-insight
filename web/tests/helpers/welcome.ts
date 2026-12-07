@@ -53,6 +53,6 @@ export async function dismissOpeningWelcomeIfActive(
       );
     },
     null,
-    { timeout: 3_000 }
+    { timeout: 6_000 }
   );
 }

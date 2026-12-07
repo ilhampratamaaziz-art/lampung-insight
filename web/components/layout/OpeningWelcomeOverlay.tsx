@@ -58,17 +58,17 @@ function restoreDocumentScroll(saved: SavedScrollStyles | null): void {
 }
 
 /**
- * Full-screen cinematic introduction for SigerScope showcasing Menara Siger,
- * Teluk Lampung Golden Morning atmosphere, gliding birds, Kain Tapis corner ornaments,
- * and strictly user-controlled single primary CTA ("Lanjut ke Beranda").
+ * Full-screen cinematic introduction for SigerScope showcasing Teluk Lampung's
+ * aerial Golden Hour bay horizon, gliding coastal birds, Kain Tapis corner borders,
+ * mobile-first safe-area typography, and strictly user-controlled single CTA ("Lanjut ke Beranda").
  *
  * Lifecycle guarantees:
  * - Zero automatic timer or redirect: remains open indefinitely until the
  *   visitor explicitly activates "Lanjut ke Beranda" or presses Escape.
- * - Primary CTA button is immediately interactive and never blocked behind
- *   intro animation completion.
- * - Direct activation dismisses intro, ensures `scrollY = 0`, immediately
- *   restores document scrolling, and opens Beranda ("/").
+ * - Mobile-first `100dvh` + `env(safe-area-inset-*)` layout ensures CTA visibility
+ *   without scrolling across compact phones (320x640+) through 4K desktop displays.
+ * - Direct activation dismisses intro, resets scroll to `0`, immediately restores
+ *   document scrolling, and navigates to Beranda ("/").
  * - Respects `prefers-reduced-motion: reduce` with immediate static presentation.
  */
 export function OpeningWelcomeOverlay() {
@@ -303,66 +303,66 @@ export function OpeningWelcomeOverlay() {
       aria-label="Pembuka SigerScope — Mengenal Provinsi Lampung"
       className="li-welcome-overlay"
     >
-      {/* Layered Cinematic Sunset, Menara Siger, Birds & Tapis Backdrop */}
+      {/* Layered Cinematic Teluk Lampung Golden Hour Backdrop, Birds & Tapis Borders */}
       <LampungWelcomeScene />
 
-      {/* Centered Top/Bottom Documentary Typography + Action Controls (center clear for Menara Siger) */}
-      <div className="li-welcome-stage relative z-10 mx-auto flex h-full w-full max-w-4xl flex-col items-center justify-between px-4 py-4 text-center sm:px-6 sm:py-6 lg:py-6">
+      {/* Mobile-first `100dvh` + `safe-area` layout keeping Teluk Lampung clear & CTA always in-viewport */}
+      <div className="li-welcome-stage">
         {/* Top Block: Official Brand Lockup, Headlines & Description over Deep Twilight Sky */}
-        <header className="flex w-full max-w-2xl flex-col items-center pt-0.5 sm:pt-1">
+        <header className="li-welcome-header">
           {/* Official SigerScope Emblem + Wordmark */}
-          <div className="li-welcome-logo flex flex-col items-center">
+          <div className="li-welcome-logo">
             <Image
               src="/images/sigerscope-logo.png"
               alt="Logo Resmi SigerScope"
               width={64}
               height={48}
               priority
-              className="h-9 w-auto object-contain drop-shadow-[0_6px_18px_rgba(3,12,28,0.65)] sm:h-11"
+              className="li-welcome-logo-img object-contain drop-shadow-[0_6px_18px_rgba(3,12,28,0.65)]"
             />
-            <span className="mt-0.5 font-heading text-lg font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(3,12,28,0.75)] sm:mt-1 sm:text-2xl">
+            <span className="li-welcome-brand-text font-heading font-extrabold tracking-tight text-white drop-shadow-[0_2px_10px_rgba(3,12,28,0.75)]">
               {SITE_IDENTITY.name}
             </span>
           </div>
 
           {/* Subtitle Flanked by Fine Editorial Lines */}
-          <div className="li-welcome-eyebrow mt-1 flex items-center justify-center gap-3 sm:mt-1.5">
+          <div className="li-welcome-eyebrow">
             <span aria-hidden="true" className="hidden h-px w-8 bg-white/45 sm:block sm:w-12" />
-            <p className="text-[10px] font-semibold tracking-[0.2em] text-[#DCE9FA] uppercase drop-shadow-[0_1px_6px_rgba(3,12,28,0.8)] sm:text-[11px]">
+            <p className="li-welcome-eyebrow-text font-semibold text-[#DCE9FA] uppercase drop-shadow-[0_1px_6px_rgba(3,12,28,0.8)]">
               REGIONAL DEVELOPMENT INTELLIGENCE
             </p>
             <span aria-hidden="true" className="hidden h-px w-8 bg-white/45 sm:block sm:w-12" />
           </div>
 
           {/* Primary Cinematic Headline */}
-          <h2 className="li-welcome-title mt-2 font-heading text-[1.7rem] leading-[1.1] font-extrabold tracking-tight text-white text-balance drop-shadow-[0_4px_18px_rgba(3,12,28,0.78)] sm:mt-2.5 sm:text-[2.35rem] md:text-[2.6rem]">
+          <h2 className="li-welcome-title font-heading font-extrabold tracking-tight text-white text-balance drop-shadow-[0_4px_18px_rgba(3,12,28,0.78)]">
             Satu Provinsi,{" "}
             <span className="text-[#F8C846]">15 Realitas.</span>
           </h2>
 
           {/* Supporting Headline */}
-          <p className="li-welcome-supporting mt-1 font-heading text-sm font-bold tracking-tight text-white/95 drop-shadow-[0_2px_10px_rgba(3,12,28,0.85)] sm:mt-1.5 sm:text-[1.0625rem]">
+          <p className="li-welcome-supporting font-heading font-bold tracking-tight text-white/95 drop-shadow-[0_2px_10px_rgba(3,12,28,0.85)]">
             Memahami Lampung melalui Data.
           </p>
 
           {/* Documentary Description */}
-          <p className="li-welcome-desc mt-1 max-w-lg text-xs leading-relaxed font-medium text-[#E5EFFC] drop-shadow-[0_2px_10px_rgba(3,12,28,0.9)] sm:mt-1.5 sm:text-[13px]">
+          <p className="li-welcome-desc font-medium text-[#E5EFFC] drop-shadow-[0_2px_10px_rgba(3,12,28,0.9)]">
             Platform intelijen data daerah untuk mengeksplorasi kemiskinan,
             pendidikan, dan kesehatan di Provinsi Lampung.
           </p>
         </header>
 
-        {/* Open Center Viewport: Keeps Menara Siger & Sunset Bay Unobstructed */}
-        <div aria-hidden="true" className="min-h-24 flex-1 sm:min-h-36" />
+        {/* Flexible Bay Horizon Spacer: absorbs height on tall displays, compresses cleanly on 320x640 */}
+        <div aria-hidden="true" className="li-welcome-spacer" />
 
-        {/* Bottom Block: Single Strictly User-Controlled Primary CTA Button */}
-        <div className="li-welcome-cta-group flex w-full justify-center pb-3 sm:pb-4">
+        {/* Bottom Block: Single Strictly User-Controlled High-Contrast Primary CTA Button */}
+        <div className="li-welcome-cta-group">
           {/* Primary Button: Lanjut ke Beranda */}
           <button
             type="button"
             onClick={() => dismissOverlay({ goHome: true })}
             disabled={isExiting}
-            className="li-welcome-cta-primary inline-flex min-h-12 cursor-pointer items-center justify-center gap-2.5 rounded-full border border-[#F5C736]/65 bg-white px-7 py-2.5 text-sm font-bold text-[#0B2D5B] shadow-[0_10px_30px_rgba(4,16,38,0.45)] transition-[background-color,border-color,box-shadow,transform] duration-150 hover:-translate-y-0.5 hover:border-[#FFC107] hover:bg-[#FFF9E6] hover:shadow-[0_14px_34px_rgba(4,16,38,0.55)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFC107] active:scale-[0.98] disabled:cursor-default disabled:opacity-80"
+            className="li-welcome-cta-primary"
           >
             <svg
               aria-hidden="true"
