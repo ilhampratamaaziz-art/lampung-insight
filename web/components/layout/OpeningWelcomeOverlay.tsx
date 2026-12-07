@@ -58,20 +58,24 @@ function restoreDocumentScroll(saved: SavedScrollStyles | null): void {
 }
 
 /**
- * Full-screen cinematic introduction for SigerScope showcasing Teluk Lampung's
- * aerial Golden Hour bay horizon, gliding coastal birds, Kain Tapis corner borders,
- * mobile-first safe-area typography, and strictly user-controlled single CTA ("Lanjut ke Beranda").
- *
- * Lifecycle guarantees:
- * - Zero automatic timer or redirect: remains open indefinitely until the
- *   visitor explicitly activates "Lanjut ke Beranda" or presses Escape.
- * - Mobile-first `100dvh` + `env(safe-area-inset-*)` layout ensures CTA visibility
- *   without scrolling across compact phones (320x640+) through 4K desktop displays.
- * - Direct activation dismisses intro, resets scroll to `0`, immediately restores
- *   document scrolling, and navigates to Beranda ("/").
- * - Respects `prefers-reduced-motion: reduce` with immediate static presentation.
+ * Full-screen Cinematic Geographic Intelligence introduction for SigerScope showcasing
+ * aerial Teluk Lampung Golden Hour photography, subtle topographic contours & coastline nodes,
+ * Regional Data Coverage panel, mobile-first `100dvh` safe-area layout, and a single
+ * strictly user-controlled CTA ("Lanjut ke Beranda").
  */
-export function OpeningWelcomeOverlay() {
+export interface OpeningWelcomeOverlayProps {
+  readonly regionCount?: number;
+  readonly indicatorCount?: number;
+  readonly yearCount?: number;
+  readonly periodLabel?: string;
+}
+
+export function OpeningWelcomeOverlay({
+  regionCount = 15,
+  indicatorCount = 3,
+  yearCount = 5,
+  periodLabel = "2021–2025",
+}: OpeningWelcomeOverlayProps) {
   const router = useRouter();
   const pathname = usePathname();
   const [dismissed, setDismissed] = useState(false);
@@ -303,14 +307,13 @@ export function OpeningWelcomeOverlay() {
       aria-label="Pembuka SigerScope — Mengenal Provinsi Lampung"
       className="li-welcome-overlay"
     >
-      {/* Layered Cinematic Teluk Lampung Golden Hour Backdrop, Birds & Tapis Borders */}
+      {/* Layered Cinematic Teluk Lampung Geographic Intelligence Scene */}
       <LampungWelcomeScene />
 
-      {/* Mobile-first `100dvh` + `safe-area` layout keeping Teluk Lampung clear & CTA always in-viewport */}
+      {/* Mobile-first `100dvh` + `safe-area` layout preserving open bay vista above stats & CTA */}
       <div className="li-welcome-stage">
-        {/* Top Block: Official Brand Lockup, Headlines & Description over Deep Twilight Sky */}
+        {/* Top Stack (1–5): Logo, Brand Label, Headline, Subheadline & Platform Description */}
         <header className="li-welcome-header">
-          {/* Official SigerScope Emblem + Wordmark */}
           <div className="li-welcome-logo">
             <Image
               src="/images/sigerscope-logo.png"
@@ -325,76 +328,85 @@ export function OpeningWelcomeOverlay() {
             </span>
           </div>
 
-          {/* Subtitle Flanked by Fine Editorial Lines */}
           <div className="li-welcome-eyebrow">
-            <span aria-hidden="true" className="hidden h-px w-8 bg-white/45 sm:block sm:w-12" />
-            <p className="li-welcome-eyebrow-text font-semibold text-[#DCE9FA] uppercase drop-shadow-[0_1px_6px_rgba(3,12,28,0.8)]">
+            <span aria-hidden="true" className="hidden h-px w-8 bg-white/40 sm:block sm:w-12" />
+            <p className="li-welcome-eyebrow-text font-semibold text-[#DCE9FA] uppercase drop-shadow-[0_1px_6px_rgba(3,12,28,0.85)]">
               REGIONAL DEVELOPMENT INTELLIGENCE
             </p>
-            <span aria-hidden="true" className="hidden h-px w-8 bg-white/45 sm:block sm:w-12" />
+            <span aria-hidden="true" className="hidden h-px w-8 bg-white/40 sm:block sm:w-12" />
           </div>
 
-          {/* Primary Cinematic Headline */}
           <h2 className="li-welcome-title font-heading font-extrabold tracking-tight text-white text-balance drop-shadow-[0_4px_18px_rgba(3,12,28,0.78)]">
             Satu Provinsi,{" "}
             <span className="text-[#F8C846]">15 Realitas.</span>
           </h2>
 
-          {/* Supporting Headline */}
           <p className="li-welcome-supporting font-heading font-bold tracking-tight text-white/95 drop-shadow-[0_2px_10px_rgba(3,12,28,0.85)]">
             Memahami Lampung melalui Data.
           </p>
 
-          {/* Documentary Description */}
           <p className="li-welcome-desc font-medium text-[#E5EFFC] drop-shadow-[0_2px_10px_rgba(3,12,28,0.9)]">
             Platform intelijen data daerah untuk mengeksplorasi kemiskinan,
             pendidikan, dan kesehatan di Provinsi Lampung.
           </p>
         </header>
 
-        {/* Flexible Bay Horizon Spacer: absorbs height on tall displays, compresses cleanly on 320x640 */}
+        {/* Open Panorama Spacer: Keeps Teluk Lampung headland & sunset bay unobstructed */}
         <div aria-hidden="true" className="li-welcome-spacer" />
 
-        {/* Bottom Block: Single Strictly User-Controlled High-Contrast Primary CTA Button */}
-        <div className="li-welcome-cta-group">
-          {/* Primary Button: Lanjut ke Beranda */}
-          <button
-            type="button"
-            onClick={() => dismissOverlay({ goHome: true })}
-            disabled={isExiting}
-            className="li-welcome-cta-primary"
+        {/* Bottom Dock (6–7): Translucent Navy Regional Data Coverage Card + Single CTA */}
+        <div className="li-welcome-footer-stack">
+          <section
+            aria-label="Cakupan Data Regional"
+            data-testid="welcome-stats-panel"
+            className="li-welcome-stats-panel"
           >
-            <svg
-              aria-hidden="true"
-              width="17"
-              height="17"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#B7790A"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0"
+            <p className="li-welcome-stats-kicker">REGIONAL DATA COVERAGE</p>
+            <div className="li-welcome-stats-grid">
+              <div className="li-welcome-stat-item">
+                <span className="li-welcome-stat-val">{regionCount}</span>
+                <span className="li-welcome-stat-label">Kabupaten/Kota</span>
+              </div>
+              <div className="li-welcome-stat-item li-welcome-stat-divider">
+                <span className="li-welcome-stat-val">{indicatorCount}</span>
+                <span className="li-welcome-stat-label">Indikator</span>
+              </div>
+              <div className="li-welcome-stat-item li-welcome-stat-divider">
+                <span className="li-welcome-stat-val">{yearCount}</span>
+                <span className="li-welcome-stat-label">Tahun Data</span>
+              </div>
+            </div>
+            <p className="li-welcome-stats-meta">
+              <span>Kemiskinan · Pendidikan · Kesehatan</span>
+              <span aria-hidden="true" className="mx-1.5 text-[#F8C846]/70">·</span>
+              <span className="font-semibold text-[#F8C846]">{periodLabel}</span>
+            </p>
+          </section>
+
+          <div className="li-welcome-cta-group">
+            <button
+              type="button"
+              onClick={() => dismissOverlay({ goHome: true })}
+              disabled={isExiting}
+              className="li-welcome-cta-primary"
             >
-              <path d="M3 10.5L12 3l9 7.5" />
-              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5" />
-            </svg>
-            <span>Lanjut ke Beranda</span>
-            <svg
-              aria-hidden="true"
-              width="16"
-              height="16"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="#0B2D5B"
-              strokeWidth="2.1"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="shrink-0"
-            >
-              <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
-            </svg>
-          </button>
+              <span>Lanjut ke Beranda</span>
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="#0B2D5B"
+                strokeWidth="2.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0"
+              >
+                <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </div>

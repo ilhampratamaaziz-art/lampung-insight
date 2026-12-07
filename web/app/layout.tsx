@@ -11,6 +11,7 @@ import {
 } from "@/components/layout";
 import { LampungAiAssistantLoader } from "@/components/ai";
 import { SITE_IDENTITY } from "@/config/site.config";
+import { getDatasetSummary } from "@/lib/data";
 import { OG_IMAGE_PATH, getVerifiedSiteUrl } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -79,6 +80,9 @@ interface RootLayoutProps {
 const WELCOME_PREPAINT_SCRIPT = `(function(){try{document.cookie='li_welcome_seen=; Path=/; Max-Age=0; SameSite=Lax';var nav=performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var navType=nav?nav.type:'navigate';var seen=false;try{seen=sessionStorage.getItem('li_visit_active')==='1';}catch(e){}var ref=document.referrer||'';var sameOriginRef=false;try{sameOriginRef=Boolean(ref)&&new URL(ref).origin===window.location.origin;}catch(e){}var isNewVisit=navType!=='reload'&&navType!=='back_forward'&&(!seen||!sameOriginRef);if(isNewVisit){document.documentElement.dataset.liWelcome='active';}try{sessionStorage.setItem('li_visit_active','1');}catch(e){}}catch(e){}})();`;
 
 export default function RootLayout({ children }: RootLayoutProps) {
+  const datasetSummary = getDatasetSummary();
+  const periodLabel = `${datasetSummary.years[0] ?? 2021}–${datasetSummary.years[datasetSummary.years.length - 1] ?? 2025}`;
+
   return (
     <html
       lang="id"
@@ -92,7 +96,12 @@ export default function RootLayout({ children }: RootLayoutProps) {
         />
       </head>
       <body className="flex min-h-screen flex-col bg-li-canvas font-sans text-li-text antialiased">
-        <OpeningWelcomeOverlay />
+        <OpeningWelcomeOverlay
+          regionCount={datasetSummary.regionCount}
+          indicatorCount={datasetSummary.indicatorCount}
+          yearCount={datasetSummary.yearCount}
+          periodLabel={periodLabel}
+        />
         <SkipLink />
         <SiteHeader />
         <main

@@ -592,17 +592,17 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     expect(desktopMetrics.scrollWidth).toBeLessThanOrEqual(desktopMetrics.innerWidth);
     expect(desktopMetrics.htmlOverflow).toBe("hidden");
     expect(desktopMetrics.bodyOverflow).toBe("hidden");
-    expect(desktopMetrics.bgComplete).toBe(true);
-    expect(desktopMetrics.bgNaturalWidth).toBe(3840);
-    expect(desktopMetrics.bgNaturalHeight).toBe(2160);
-    expect(desktopMetrics.birdAnim).not.toBe("none");
+      expect(desktopMetrics.bgComplete).toBe(true);
+      expect(desktopMetrics.bgNaturalWidth).toBe(1376);
+      expect(desktopMetrics.bgNaturalHeight).toBe(768);
+      expect(desktopMetrics.birdAnim).not.toBe("none");
 
-    // 4 (Section 11): Verify flying bird count (7 desktop) & cursor-static background across L->R, R->L, Top<->Bottom sweeps
+    // 4 (Section 11): Verify flying bird count (5 desktop) & cursor-static background across L->R, R->L, Top<->Bottom sweeps
     const readBgState = () =>
       page.evaluate(() => {
         const bgStage = document.querySelector(".li-welcome-bg-stage");
         const bgImg = document.querySelector(".li-welcome-bg-img");
-        const atmo = document.querySelector(".li-welcome-atmosphere-svg");
+        const atmo = document.querySelector(".li-welcome-geo-nodes-svg");
         const overlayEl = document.getElementById("li-opening-welcome");
         const toRect = (el: Element | null) => {
           const r = el?.getBoundingClientRect();
@@ -623,7 +623,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await page.mouse.move(80, 450);
     await page.waitForTimeout(120);
     const baselineBg = await readBgState();
-    expect(baselineBg.birdCount).toBe(7);
+    expect(baselineBg.birdCount).toBe(5);
     expect(baselineBg.pxVar).toBe("");
     expect(baselineBg.pyVar).toBe("");
 
@@ -709,8 +709,8 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       expect(rmState.clientHeight).toBe(rmState.innerHeight);
       expect(rmState.overlayAnim).toBe("none");
       expect(rmState.bgComplete).toBe(true);
-      expect(rmState.bgNaturalWidth).toBe(1440);
-      expect(rmState.bgNaturalHeight).toBe(2560);
+      expect(rmState.bgNaturalWidth).toBe(768);
+      expect(rmState.bgNaturalHeight).toBe(1365);
       expect(rmState.bgCurrentSrc).toContain("sigerscope-welcome-bg-mobile.avif");
 
       const enterBox = await enterMobileBtn.boundingBox();
@@ -736,15 +736,15 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       expect(new URL(mobilePage.url()).pathname).toBe("/metodologi/");
       expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
 
-      // Phase 9: Verify CTA zero-scroll visibility & responsive background across all 7 required viewports
+      // Verify CTA zero-scroll visibility, stats panel & responsive Teluk Lampung background across all 7 required viewports (320x568 .. 1920x1080)
       const welcomeViewports = [
-        { width: 320, height: 640, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
-        { width: 360, height: 800, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
-        { width: 390, height: 844, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
-        { width: 430, height: 932, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
-        { width: 768, height: 1024, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 1440, expectedH: 2560 },
-        { width: 1366, height: 768, expectedSrc: "sigerscope-welcome-bg-4k.avif", expectedW: 3840, expectedH: 2160 },
-        { width: 1920, height: 1080, expectedSrc: "sigerscope-welcome-bg-4k.avif", expectedW: 3840, expectedH: 2160 },
+        { width: 320, height: 568, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 360, height: 800, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 390, height: 844, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 430, height: 932, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 768, height: 1024, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 1366, height: 768, expectedSrc: "sigerscope-welcome-bg-desktop.avif", expectedW: 1376, expectedH: 768 },
+        { width: 1920, height: 1080, expectedSrc: "sigerscope-welcome-bg-desktop.avif", expectedW: 1376, expectedH: 768 },
       ];
 
       for (const vp of welcomeViewports) {
@@ -754,13 +754,17 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
           await vpPage.goto("/", { waitUntil: "networkidle" });
           const vpOverlay = vpPage.getByTestId("opening-welcome-overlay");
           await expect(vpOverlay).toBeVisible();
+          await expect(vpOverlay.getByTestId("welcome-stats-panel")).toBeVisible();
+          await expect(vpOverlay.getByTestId("welcome-topo-layer")).toBeVisible();
 
           const metrics = await vpPage.evaluate(() => {
             const cta = document.querySelector(".li-welcome-cta-primary");
+            const stats = document.querySelector(".li-welcome-stats-panel");
             const title = document.querySelector(".li-welcome-title");
             const desc = document.querySelector(".li-welcome-desc");
             const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
             const ctaRect = cta?.getBoundingClientRect();
+            const statsRect = stats?.getBoundingClientRect();
             const titleRect = title?.getBoundingClientRect();
             const descRect = desc?.getBoundingClientRect();
             return {
@@ -771,7 +775,10 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
               bgComplete: Boolean(bgImg?.complete),
               bgW: bgImg?.naturalWidth ?? 0,
               bgH: bgImg?.naturalHeight ?? 0,
+              bgFetchPriority: bgImg?.getAttribute("fetchpriority") ?? null,
+              bgFilter: bgImg ? getComputedStyle(bgImg).filter : null,
               ctaRect: ctaRect ? { top: ctaRect.top, bottom: ctaRect.bottom, left: ctaRect.left, right: ctaRect.right, height: ctaRect.height } : null,
+              statsRect: statsRect ? { top: statsRect.top, bottom: statsRect.bottom } : null,
               titleRect: titleRect ? { top: titleRect.top, bottom: titleRect.bottom } : null,
               descRect: descRect ? { top: descRect.top, bottom: descRect.bottom } : null,
             };
@@ -779,16 +786,20 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
 
           expect(metrics.overflowX).toBe(0);
           expect(metrics.bgComplete).toBe(true);
+          expect(metrics.bgFetchPriority).toBe("high");
+          expect(metrics.bgFilter).toBe("none");
           expect(metrics.bgSrc).toContain(vp.expectedSrc);
           expect(metrics.bgW).toBe(vp.expectedW);
           expect(metrics.bgH).toBe(vp.expectedH);
           expect(metrics.titleRect?.top ?? -1).toBeGreaterThanOrEqual(0);
-          expect(metrics.descRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.ctaRect?.top ?? 0);
+          expect(metrics.descRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.statsRect?.top ?? 0);
+          expect(metrics.statsRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.ctaRect?.top ?? 0);
           expect(metrics.ctaRect?.top ?? -1).toBeGreaterThanOrEqual(0);
           expect(metrics.ctaRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.vh);
           expect(metrics.ctaRect?.left ?? -1).toBeGreaterThanOrEqual(0);
           expect(metrics.ctaRect?.right ?? 99999).toBeLessThanOrEqual(metrics.vw);
-          expect(metrics.ctaRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+          expect(metrics.ctaRect?.height ?? 0).toBeGreaterThanOrEqual(52);
+          expect(metrics.ctaRect?.height ?? 0).toBeLessThanOrEqual(58);
         } finally {
           await vpCtx.close();
         }
