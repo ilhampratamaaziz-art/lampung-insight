@@ -31,22 +31,32 @@ export function AnalyticalStoryFrame({
           return (
             <StaggerItem key={step.key} index={idx} stepMs={70}>
               <div
-                className={`h-full rounded-xl border p-4 ${
+                className={`flex h-full flex-col rounded-xl border p-4 sm:p-4.5 ${
                   isLimit
-                    ? "border-li-warning-border bg-li-warning-bg"
-                    : "border-li-border-soft bg-li-canvas"
+                    ? "border-li-gold-border bg-li-gold-soft/75"
+                    : "border-li-border bg-li-surface-muted/85"
                 }`}
               >
-                <div className="flex items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className={`size-2 shrink-0 rounded-full ${
-                      isLimit ? "bg-li-amber-text" : "bg-li-blue"
-                    }`}
-                  />
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span
+                      aria-hidden="true"
+                      className={`h-0.5 w-4 rounded-full ${
+                        isLimit ? "bg-li-gold" : "bg-li-navy"
+                      }`}
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={`font-mono text-[10.5px] font-semibold uppercase tracking-wider ${
+                        isLimit ? "text-li-amber-text" : "text-li-secondary"
+                      }`}
+                    >
+                      {isLimit ? "Batas Interpretasi" : "Langkah Analisis"}
+                    </span>
+                  </div>
                   <h3
-                    className={`font-heading text-sm font-bold ${
-                      isLimit ? "text-li-warning-fg" : "text-li-navy"
+                    className={`font-heading text-sm font-bold leading-snug ${
+                      isLimit ? "text-li-amber-dark" : "text-li-navy"
                     }`}
                   >
                     {step.label}
@@ -54,7 +64,7 @@ export function AnalyticalStoryFrame({
                 </div>
                 <p
                   className={`mt-2.5 text-sm leading-relaxed ${
-                    isLimit ? "text-li-warning-fg" : "text-li-text"
+                    isLimit ? "text-li-amber-dark" : "text-li-text"
                   }`}
                 >
                   {story[step.key]}

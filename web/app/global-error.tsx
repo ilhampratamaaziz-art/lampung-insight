@@ -27,10 +27,10 @@ export default function GlobalErrorPage({
           alignItems: "center",
           justifyContent: "center",
           padding: "24px",
-          backgroundColor: "#F7FAFF",
+          backgroundColor: "#F7F9FC",
           color: "#142744",
           fontFamily:
-            '"Inter", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
+            '"Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, Arial, sans-serif',
           lineHeight: 1.6,
         }}
       >
@@ -140,8 +140,8 @@ export default function GlobalErrorPage({
                 marginTop: "20px",
                 padding: "14px",
                 borderRadius: "12px",
-                border: "1px solid #D6E3F4",
-                backgroundColor: "#F7FAFF",
+                border: "1px solid #DCE3EE",
+                backgroundColor: "#F7F9FC",
                 fontSize: "12px",
                 color: "#4C6078",
               }}

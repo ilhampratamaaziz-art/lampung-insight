@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHeader } from "@/components/layout";
@@ -20,7 +21,7 @@ export interface PageIntroHeroPhoto {
 export interface PageIntroHeroArtwork {
   readonly src: string;
   readonly alt: string;
-  /** "backdrop" for compact wide right-bleed hero (Peta Interaktif); "split" for 50/50 editorial showcase (Analisis Data, Metodologi). */
+  /** Retained for backward caller compatibility; all primary pages now render a unified right-bleed backdrop. */
   readonly layout?: "backdrop" | "split";
   readonly objectPosition?: string;
   readonly tabletObjectPosition?: string;
@@ -34,23 +35,28 @@ export interface PageIntroCtaLink {
 }
 
 export interface PageIntroProps {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly description: string;
   readonly contextLabel?: string;
+  /** Optional supplementary inline pills rendered beside contextLabel (e.g. coordinates/subtheme on Beranda). */
+  readonly contextPillExtra?: ReactNode;
   readonly accent?: IndicatorAccent;
   readonly breadcrumb?: readonly BreadcrumbItem[];
   readonly showYearBadge?: boolean;
+  /** Retained for caller compatibility; all hero banners share a unified compact editorial footprint. */
   readonly compact?: boolean;
   readonly wide?: boolean;
   readonly actions?: ReactNode;
-  /** Full-bleed right-side editorial photograph (e.g., Kemiskinan, Pendidikan, Kesehatan). */
+  /** Full-bleed right-side editorial photograph (Kemiskinan, Pendidikan, Kesehatan). */
   readonly heroPhoto?: PageIntroHeroPhoto;
-  /** Large bespoke soft-3D hero artwork asset (Peta Interaktif, Analisis Data, Metodologi). */
+  /** Editorial backdrop artwork asset (Beranda, Peta Interaktif, Analisis Data, Metodologi). */
   readonly heroArtwork?: PageIntroHeroArtwork;
   /** Optional custom inline illustration node. */
   readonly heroIllustration?: ReactNode;
-  /** Optional primary editorial CTA jump link aligned with the reference hero balance. */
+  /** Optional primary editorial CTA jump link aligned with the unified hero balance. */
   readonly ctaLink?: PageIntroCtaLink;
+  /** Optional secondary outline CTA link (used on Beranda beside primary CTA). */
+  readonly secondaryCtaLink?: PageIntroCtaLink;
 }
 
 const ACCENT_DOT_CLASSES: Record<IndicatorAccent, string> = {
@@ -68,51 +74,101 @@ const CONTEXT_PILL_CLASSES: Record<IndicatorAccent, string> = {
 };
 
 interface HeroEditorialContentProps {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly description: string;
   readonly contextLabel?: string;
+  readonly contextPillExtra?: ReactNode;
   readonly accent: IndicatorAccent;
   readonly breadcrumb?: readonly BreadcrumbItem[];
   readonly showYearBadge: boolean;
   readonly actions?: ReactNode;
   readonly ctaLink?: PageIntroCtaLink;
-  readonly compact?: boolean;
-  readonly splitDesktop?: boolean;
-  readonly tabletTwoCol?: boolean;
-  readonly mobileBlend?: MobileHeroBlend;
+  readonly secondaryCtaLink?: PageIntroCtaLink;
+  readonly mobileBlend: MobileHeroBlend;
 }
 
 /**
- * Shared mobile-only integrated hero background image layer with local gradient
- * control so focal subjects remain bright and uncovered while copy stays legible.
+ * Shared navigation action link renderer using Next.js Link for cross-route targets
+ * and native anchor elements for in-page hash jumps.
+ */
+function HeroActionLink({
+  link,
+  variant,
+}: {
+  readonly link: PageIntroCtaLink;
+  readonly variant: "primary" | "secondary";
+}) {
+  const isHashOnly = link.href.startsWith("#");
+  const className =
+    variant === "primary"
+      ? "li-pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-li-navy px-5 text-sm font-semibold text-li-inverse shadow-li-2 hover:bg-li-navy-hover"
+      : "li-pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-li-border-strong bg-li-surface/95 px-5 text-sm font-semibold text-li-navy shadow-li-1 hover:border-li-navy hover:bg-li-surface";
+
+  const content = (
+    <>
+      <span>{link.label}</span>
+      {variant === "primary" && (
+        <svg
+          aria-hidden="true"
+          width="15"
+          height="15"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
+        </svg>
+      )}
+    </>
+  );
+
+  if (isHashOnly) {
+    return (
+      <a href={link.href} className={className}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link href={link.href} prefetch={false} className={className}>
+      {content}
+    </Link>
+  );
+}
+
+/**
+ * Shared mobile-only integrated hero background image layer with uniform height
+ * and seamless bottom gradient feathering across all 7 primary routes.
  */
 function HeroMobileBackdropLayer({
   src,
   objectPosition,
   blend = "right-subject",
-  compact = false,
 }: {
   readonly src: string;
   readonly objectPosition?: string;
   readonly blend?: MobileHeroBlend;
-  readonly compact?: boolean;
 }) {
   if (blend === "top-aperture") {
     return (
       <div
         aria-hidden="true"
-        className="li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 h-76 sm:h-80 md:hidden"
+        className="li-hero-backdrop li-hero-backdrop-mask-bottom pointer-events-none absolute inset-x-0 top-0 h-60 sm:h-64 md:hidden"
       >
         <Image
           src={src}
           alt=""
-          width={1376}
-          height={768}
+          width={1024}
+          height={438}
           priority
           className={cn("h-full w-full object-cover", objectPosition ?? "object-center")}
         />
-        <div className="absolute inset-x-0 top-0 h-16 bg-linear-to-b from-[#F7FAFF]/82 via-[#F7FAFF]/35 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-42 bg-linear-to-t from-[#F7FAFF] from-32% via-[#F7FAFF]/94 via-68% to-transparent" />
+        <div className="absolute inset-x-0 top-0 h-10 bg-linear-to-b from-li-canvas/55 via-li-canvas/20 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-li-canvas from-14% via-li-canvas/78 via-55% to-transparent" />
       </div>
     );
   }
@@ -120,149 +176,112 @@ function HeroMobileBackdropLayer({
   return (
     <div
       aria-hidden="true"
-      className={cn(
-        "li-hero-backdrop pointer-events-none absolute inset-x-0 top-0 md:hidden",
-        compact ? "h-58 sm:h-62" : "h-72 sm:h-76"
-      )}
+      className="li-hero-backdrop li-hero-backdrop-mask-bottom pointer-events-none absolute inset-x-0 top-0 h-60 sm:h-64 md:hidden"
     >
       <Image
         src={src}
         alt=""
-        width={1376}
-        height={768}
+        width={1024}
+        height={438}
         priority
         className={cn("h-full w-full object-cover", objectPosition ?? "object-right")}
       />
-      <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7FAFF_0%,rgba(247,250,255,0.95)_37%,rgba(247,250,255,0.62)_52%,rgba(247,250,255,0)_65%)]" />
-      <div
-        className={cn(
-          "absolute inset-x-0 bottom-0 bg-linear-to-t from-[#F7FAFF] from-24% via-[#F7FAFF]/92 via-62% to-transparent",
-          compact ? "h-26" : "h-34"
-        )}
-      />
+      <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7F9FC_0%,rgba(247,249,252,0.97)_44%,rgba(247,249,252,0.72)_58%,rgba(247,249,252,0)_74%)]" />
+      <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-li-canvas from-30% via-li-canvas/94 via-68% to-transparent" />
     </div>
   );
 }
 
 /**
- * Shared editorial text, pill, heading, description, and CTA stack across
- * all inner hero variants so vertical rhythm and typography remain consistent.
+ * Shared editorial text, breadcrumb, pill, heading, description, and CTA stack
+ * so vertical rhythm, typography, and hero height match cleanly across all 7 pages.
  */
 function HeroEditorialContent({
   title,
   description,
   contextLabel,
+  contextPillExtra,
   accent,
   breadcrumb,
   showYearBadge,
   actions,
   ctaLink,
-  compact = false,
-  splitDesktop = false,
-  tabletTwoCol = false,
+  secondaryCtaLink,
   mobileBlend,
 }: HeroEditorialContentProps) {
   const isRightSubject = mobileBlend === "right-subject";
   const isTopAperture = mobileBlend === "top-aperture";
 
+  const hasEyebrowPills = Boolean(contextLabel || contextPillExtra);
+
   return (
-    <div
-      className={cn(
-        "lg:col-span-6 lg:max-w-none",
-        splitDesktop || tabletTwoCol
-          ? "md:col-span-6 md:max-w-none"
-          : "md:max-w-[49%]"
-      )}
-    >
+    <div className="md:max-w-[50%] lg:col-span-6 lg:max-w-none">
       <div
         className={cn(
-          isRightSubject && !compact && "min-h-34 md:min-h-0",
-          isRightSubject && compact && "min-h-26 md:min-h-0"
+          isRightSubject && "min-h-28 md:min-h-0",
+          isTopAperture && "pt-36 sm:pt-40 md:pt-0"
         )}
       >
         <div
           className={cn(
-            isRightSubject && "max-w-[74%] md:max-w-none",
-            isTopAperture && "mb-28 sm:mb-30 md:mb-0"
+            isRightSubject && "max-w-[78%] sm:max-w-[85%] md:max-w-none"
           )}
         >
           {breadcrumb && breadcrumb.length > 0 && (
             <Breadcrumb
               items={breadcrumb}
               className={cn(
-                "li-hero-eyebrow",
-                compact ? "mb-2" : "mb-2 md:mb-3",
+                "li-hero-eyebrow mb-2",
                 isTopAperture &&
-                  "inline-flex rounded-full bg-[#F7FAFF]/90 px-2.5 py-0.5 shadow-li-0 md:flex md:rounded-none md:bg-transparent md:p-0 md:shadow-none"
+                  "inline-flex rounded-full bg-li-canvas/90 px-2.5 py-0.5 shadow-li-0 md:flex md:rounded-none md:bg-transparent md:p-0 md:shadow-none"
               )}
             />
           )}
-          {contextLabel && (
-            <p
+          {hasEyebrowPills && (
+            <div
               className={cn(
-                "li-hero-eyebrow inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] leading-snug font-semibold tracking-[-0.01em] shadow-li-0 sm:gap-2 sm:px-3 sm:py-1 sm:text-xs sm:tracking-normal",
-                compact ? "mb-2" : "mb-2.5 md:mb-3",
-                CONTEXT_PILL_CLASSES[accent],
-                isTopAperture && "bg-[#F7FAFF]/94 md:bg-inherit"
+                "li-hero-eyebrow mb-2 flex flex-wrap items-center gap-2",
+                isRightSubject && "max-w-full"
               )}
             >
-              <span
-                aria-hidden="true"
-                className={cn("size-1.5 shrink-0 rounded-full", ACCENT_DOT_CLASSES[accent])}
-              />
-              <span>{contextLabel}</span>
-            </p>
+              {contextLabel && (
+                <p
+                  className={cn(
+                    "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10.5px] leading-snug font-semibold tracking-[-0.01em] shadow-li-0 sm:gap-2 sm:px-3 sm:py-1 sm:text-xs sm:tracking-normal",
+                    CONTEXT_PILL_CLASSES[accent],
+                    isTopAperture && "bg-li-canvas/94 md:bg-inherit"
+                  )}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn("size-1.5 shrink-0 rounded-full", ACCENT_DOT_CLASSES[accent])}
+                  />
+                  <span>{contextLabel}</span>
+                </p>
+              )}
+              {contextPillExtra}
+            </div>
           )}
         </div>
 
         <h1
           className={cn(
-            "li-hero-heading text-balance",
-            isRightSubject && "max-w-[56%] md:max-w-none",
-            compact
-              ? "font-heading text-2xl leading-tight font-bold tracking-tight text-li-navy sm:text-[2rem] lg:text-[2.25rem]"
-              : cn(
-                  "li-h1 sm:text-[2.5rem] sm:leading-[1.12]",
-                  splitDesktop && "lg:text-[2.75rem]"
-                )
+            "li-hero-heading font-heading text-2xl leading-[1.15] font-bold tracking-tight text-li-navy text-balance sm:text-[1.875rem] lg:text-[2.125rem]",
+            isRightSubject && "max-w-[66%] sm:max-w-[62%] md:max-w-none"
           )}
         >
           {title}
         </h1>
       </div>
 
-      <p
-        className={cn(
-          "li-hero-desc max-w-xl text-li-text",
-          compact
-            ? "mt-2 text-xs leading-relaxed sm:text-sm"
-            : cn(
-                "mt-2.5 text-[0.9375rem] leading-[1.55] md:mt-3.5 md:text-[1.0625rem] md:leading-[1.65]",
-                splitDesktop && "lg:text-li-secondary"
-              )
-        )}
-      >
+      <p className="li-hero-desc mt-2.5 max-w-xl text-xs leading-relaxed text-li-text sm:text-sm sm:leading-[1.58]">
         {description}
       </p>
 
-      {(ctaLink || showYearBadge || actions) && (
-        <div
-          className={cn(
-            "li-hero-actions flex flex-wrap items-center gap-2.5",
-            compact
-              ? "mt-3.5"
-              : cn("mt-4 md:gap-3", splitDesktop ? "md:mt-6" : "md:mt-5")
-          )}
-        >
-          {ctaLink && (
-            <a
-              href={ctaLink.href}
-              className="li-pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-li-navy px-5 text-sm font-semibold text-li-inverse shadow-li-2 hover:bg-li-navy-hover"
-            >
-              <span>{ctaLink.label}</span>
-              <span aria-hidden="true">→</span>
-            </a>
-          )}
+      {(ctaLink || secondaryCtaLink || showYearBadge || actions) && (
+        <div className="li-hero-actions mt-4 flex flex-wrap items-center gap-2.5">
+          {ctaLink && <HeroActionLink link={ctaLink} variant="primary" />}
+          {secondaryCtaLink && <HeroActionLink link={secondaryCtaLink} variant="secondary" />}
           {showYearBadge && <YearLabel />}
           {actions}
         </div>
@@ -275,9 +294,10 @@ export function PageIntro({
   title,
   description,
   contextLabel,
+  contextPillExtra,
   accent = "navy",
   breadcrumb,
-  showYearBadge = true,
+  showYearBadge = false,
   compact = false,
   wide = false,
   actions,
@@ -285,198 +305,89 @@ export function PageIntro({
   heroArtwork,
   heroIllustration,
   ctaLink,
+  secondaryCtaLink,
 }: PageIntroProps) {
   const containerWidth = wide ? "max-w-360" : "max-w-7xl";
-  const hasPhoto = Boolean(heroPhoto);
-  const hasArtwork = Boolean(heroArtwork);
-  const hasIllustration = Boolean(heroIllustration);
+  const heroVisual = heroPhoto
+    ? {
+        src: heroPhoto.src,
+        alt: heroPhoto.alt,
+        objectPosition: heroPhoto.objectPosition,
+        mobileObjectPosition: heroPhoto.mobileObjectPosition,
+        mobileBlend: heroPhoto.mobileBlend ?? "right-subject",
+      }
+    : heroArtwork
+      ? {
+          src: heroArtwork.src,
+          alt: heroArtwork.alt,
+          objectPosition: heroArtwork.objectPosition,
+          mobileObjectPosition: heroArtwork.mobileObjectPosition,
+          mobileBlend: heroArtwork.mobileBlend ?? "right-subject",
+        }
+      : null;
 
-  // 1. Photographic Editorial Split-Hero (Kemiskinan, Pendidikan, Kesehatan)
-  if (hasPhoto && heroPhoto) {
-    const mobileBlend = heroPhoto.mobileBlend ?? "right-subject";
+  // 1. Unified Right-Bleed Editorial Hero Banner (shared across all 7 primary routes)
+  if (heroVisual) {
     return (
-      <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-        {/* Mobile (< md): Integrated Unified Hero Backdrop */}
+      <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider md:flex md:min-h-80 md:items-center">
+        {/* Mobile (< md): Integrated Top/Right Panoramic Backdrop with uniform height */}
         <HeroMobileBackdropLayer
-          src={heroPhoto.src}
-          objectPosition={heroPhoto.mobileObjectPosition ?? heroPhoto.objectPosition}
-          blend={mobileBlend}
+          src={heroVisual.src}
+          objectPosition={heroVisual.mobileObjectPosition ?? heroVisual.objectPosition}
+          blend={heroVisual.mobileBlend}
         />
 
-        {/* Desktop (>= lg) Right-Half Clear Sector Visual with narrow left border feather */}
+        {/* Tablet & Desktop (md+): Unified Right-Bleed Visual Backdrop matched to 2.34:1 ultrawide frames */}
         <div
           aria-hidden="true"
-          className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden w-[56%] lg:block xl:w-[58%]"
+          className="li-hero-backdrop li-hero-backdrop-mask-right pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[58%] lg:w-[62%] xl:w-[64%]"
         >
           <Image
-            src={heroPhoto.src}
+            src={heroVisual.src}
             alt=""
-            width={1376}
-            height={768}
+            width={1024}
+            height={438}
             priority
             className={cn(
               "h-full w-full object-cover",
-              heroPhoto.objectPosition ?? "object-center"
+              heroVisual.objectPosition ?? "object-right"
             )}
           />
-          <div className="absolute inset-0 bg-linear-to-r from-[#F7FAFF] from-1% via-[#F7FAFF]/55 via-9% to-transparent to-18%" />
+          <div className="absolute inset-0 bg-linear-to-r from-li-canvas/65 from-0% via-li-canvas/15 via-14% to-transparent to-28%" />
         </div>
 
-        <span className="sr-only">{heroPhoto.alt}</span>
+        <span className="sr-only">{heroVisual.alt}</span>
 
         <div
-          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-10 lg:px-8 lg:py-12`}
+          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-4 md:px-6 md:py-5 lg:px-8 lg:py-5`}
         >
-          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
             <HeroEditorialContent
               title={title}
               description={description}
               contextLabel={contextLabel}
+              contextPillExtra={contextPillExtra}
               accent={accent}
               breadcrumb={breadcrumb}
               showYearBadge={showYearBadge}
               actions={actions}
               ctaLink={ctaLink}
-              tabletTwoCol
-              mobileBlend={mobileBlend}
+              secondaryCtaLink={secondaryCtaLink}
+              mobileBlend={heroVisual.mobileBlend}
             />
-
-            {/* Tablet (md .. lg): Crisp unobstructed framed 16:9 sector visual */}
-            <div className="li-hero-media hidden md:col-span-6 md:block lg:hidden">
-              <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white p-1.5 shadow-li-2">
-                <Image
-                  src={heroPhoto.src}
-                  alt={heroPhoto.alt}
-                  width={1376}
-                  height={768}
-                  priority
-                  className="aspect-video w-full rounded-xl object-cover object-center"
-                />
-              </div>
-            </div>
           </div>
         </div>
       </section>
     );
   }
 
-  // 2. Crisp Editorial Artwork Hero (Peta Interaktif, Analisis Data, Metodologi)
-  if (hasArtwork && heroArtwork) {
-    // 2A. Compact Right-Bleed Geographical Hero (Peta Interaktif — keeps live Leaflet map above the fold)
-    if (heroArtwork.layout === "backdrop" || compact) {
-      const mobileBlend = heroArtwork.mobileBlend ?? "right-subject";
-      return (
-        <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-          {/* Mobile (< md): Integrated Coastal Panorama Backdrop */}
-          <HeroMobileBackdropLayer
-            src={heroArtwork.src}
-            objectPosition={heroArtwork.mobileObjectPosition ?? heroArtwork.objectPosition}
-            blend={mobileBlend}
-            compact
-          />
-
-          {/* Tablet & Desktop Clear Right-Side Geographical Coastal Panorama */}
-          <div
-            aria-hidden="true"
-            className="li-hero-backdrop pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[50%] lg:w-[54%] xl:w-[56%]"
-          >
-            <Image
-              src={heroArtwork.src}
-              alt=""
-              width={1376}
-              height={768}
-              priority
-              className={cn(
-                "h-full w-full object-cover",
-                heroArtwork.objectPosition ?? "object-right"
-              )}
-            />
-            <div className="absolute inset-0 bg-linear-to-r from-[#F7FAFF] from-2% via-[#F7FAFF]/72 via-12% to-transparent to-24%" />
-          </div>
-
-          <span className="sr-only">{heroArtwork.alt}</span>
-
-          <div
-            className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-4 md:px-6 md:py-6 lg:px-8 lg:py-6`}
-          >
-            <div className="grid grid-cols-1 items-center gap-4 lg:grid-cols-12">
-              <HeroEditorialContent
-                title={title}
-                description={description}
-                contextLabel={contextLabel}
-                accent={accent}
-                breadcrumb={breadcrumb}
-                showYearBadge={showYearBadge}
-                actions={actions}
-                ctaLink={ctaLink}
-                compact
-                mobileBlend={mobileBlend}
-              />
-            </div>
-          </div>
-        </section>
-      );
-    }
-
-    // 2B. Unified Mobile Backdrop + 50/50 Framed Split Editorial Showcase (Analisis Data & Metodologi)
-    const mobileBlend = heroArtwork.mobileBlend ?? "top-aperture";
-    return (
-      <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
-        {/* Mobile (< md): Unified Studio Scene Backdrop */}
-        <HeroMobileBackdropLayer
-          src={heroArtwork.src}
-          objectPosition={heroArtwork.mobileObjectPosition ?? heroArtwork.objectPosition}
-          blend={mobileBlend}
-        />
-
-        <span className="sr-only md:hidden">{heroArtwork.alt}</span>
-
-        <div
-          className={`relative z-10 mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-10 lg:px-8 lg:py-12`}
-        >
-          <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-8 lg:gap-10">
-            <HeroEditorialContent
-              title={title}
-              description={description}
-              contextLabel={contextLabel}
-              accent={accent}
-              breadcrumb={breadcrumb}
-              showYearBadge={showYearBadge}
-              actions={actions}
-              ctaLink={ctaLink}
-              splitDesktop
-              mobileBlend={mobileBlend}
-            />
-
-            {/* Tablet & Desktop: Crisp framed editorial visual */}
-            <div className="li-hero-media hidden md:col-span-6 md:block lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-li-info-border bg-white p-1.5 shadow-li-2">
-                <Image
-                  src={heroArtwork.src}
-                  alt={heroArtwork.alt}
-                  width={1200}
-                  height={675}
-                  priority
-                  className={cn(
-                    "aspect-video w-full rounded-xl object-cover",
-                    heroArtwork.objectPosition ?? "object-center"
-                  )}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
-  // 3. Editorial Illustrated Split-Hero (Inline Illustration Fallback)
-  if (hasIllustration) {
+  // 2. Editorial Illustrated Split-Hero (Inline Illustration Fallback)
+  if (heroIllustration) {
     if (compact) {
       return (
-        <section className="li-page-intro-bg relative overflow-hidden border-b border-li-divider">
+        <section className="li-page-intro-bg relative overflow-hidden border-b border-li-divider md:flex md:min-h-80 md:items-center">
           <div
-            className={`mx-auto w-full ${containerWidth} px-4 py-3.5 md:px-6 md:py-4 lg:px-8`}
+            className={`mx-auto w-full ${containerWidth} px-4 py-4 md:px-6 md:py-5 lg:px-8`}
           >
             {breadcrumb && breadcrumb.length > 0 && (
               <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-2" />
@@ -519,19 +430,19 @@ export function PageIntro({
     }
 
     return (
-      <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider">
+      <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider md:flex md:min-h-80 md:items-center">
         <div
-          className={`mx-auto w-full ${containerWidth} px-4 py-7 md:px-6 md:py-10 lg:px-8 lg:py-11`}
+          className={`mx-auto w-full ${containerWidth} px-4 py-5 md:px-6 md:py-6 lg:px-8`}
         >
-          <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="lg:col-span-7">
               {breadcrumb && breadcrumb.length > 0 && (
-                <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-3" />
+                <Breadcrumb items={breadcrumb} className="li-hero-eyebrow mb-2" />
               )}
               {contextLabel && (
                 <p
                   className={cn(
-                    "li-hero-eyebrow mb-3 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
+                    "li-hero-eyebrow mb-2 inline-flex items-center gap-2 rounded-full border px-3 py-1 text-xs font-semibold",
                     CONTEXT_PILL_CLASSES[accent]
                   )}
                 >
@@ -543,24 +454,17 @@ export function PageIntro({
                 </p>
               )}
 
-              <h1 className="li-hero-heading li-h1 text-balance sm:text-[2.5rem] sm:leading-[1.12]">
+              <h1 className="li-hero-heading font-heading text-2xl leading-[1.15] font-bold tracking-tight text-li-navy text-balance sm:text-[1.875rem] lg:text-[2.125rem]">
                 {title}
               </h1>
 
-              <p className="li-hero-desc mt-3.5 max-w-2xl li-body-lg text-li-secondary">
+              <p className="li-hero-desc mt-2 max-w-2xl text-xs leading-relaxed text-li-secondary sm:text-sm">
                 {description}
               </p>
 
-              <div className="li-hero-actions mt-5 flex flex-wrap items-center gap-3">
-                {ctaLink && (
-                  <a
-                    href={ctaLink.href}
-                    className="li-pressable inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-li-navy px-5 text-sm font-semibold text-li-inverse shadow-li-2 hover:bg-li-navy-hover"
-                  >
-                    <span>{ctaLink.label}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                )}
+              <div className="li-hero-actions mt-3.5 flex flex-wrap items-center gap-2.5">
+                {ctaLink && <HeroActionLink link={ctaLink} variant="primary" />}
+                {secondaryCtaLink && <HeroActionLink link={secondaryCtaLink} variant="secondary" />}
                 {showYearBadge && <YearLabel />}
                 {actions}
               </div>
@@ -573,7 +477,7 @@ export function PageIntro({
     );
   }
 
-  // 4. Fallback standard PageHeader
+  // 3. Fallback standard PageHeader
   return (
     <div className="li-page-intro-bg border-b border-li-divider">
       <div className={`mx-auto w-full ${containerWidth} px-4 md:px-6 lg:px-8`}>

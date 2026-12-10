@@ -241,19 +241,22 @@ export function LampungAiAssistantLoader() {
           aria-expanded={open}
           aria-haspopup="dialog"
           data-testid="ai-assistant-launcher"
-          className="li-pressable fixed right-4 bottom-5 z-40 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 bg-li-navy px-3.5 text-li-inverse shadow-li-3 hover:bg-li-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue sm:right-6 sm:bottom-6 sm:px-4"
+          className="li-pressable group fixed right-4 bottom-5 z-40 inline-flex min-h-12 min-w-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-li-gold/35 bg-li-navy px-3.5 text-li-inverse shadow-[0_14px_34px_-10px_rgba(11,45,91,0.52),0_0_0_1px_rgba(214,154,55,0.18)] transition-[transform,background-color,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-li-gold/75 hover:bg-li-navy-hover sm:right-6 sm:bottom-6 sm:px-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-white/95 p-1 shadow-li-1"
+            className="relative inline-flex size-8 shrink-0 items-center justify-center"
           >
-            <Image
-              src="/images/sigerscope-icon-448.png"
-              alt=""
-              width={28}
-              height={28}
-              className="size-full object-contain"
-            />
+            <span className="li-ai-launcher-orb pointer-events-none absolute -inset-1 rounded-full border border-li-gold/55 bg-li-gold/18" />
+            <span className="relative inline-flex size-8 items-center justify-center rounded-full bg-white/95 p-1 shadow-li-1 transition-transform duration-200 group-hover:scale-105">
+              <Image
+                src="/images/sigerscope-icon-448.png"
+                alt=""
+                width={28}
+                height={28}
+                className="size-full object-contain"
+              />
+            </span>
           </span>
           <span className="hidden text-left sm:flex sm:flex-col sm:leading-none">
             <span className="font-heading text-[12.5px] font-bold tracking-tight text-li-inverse">

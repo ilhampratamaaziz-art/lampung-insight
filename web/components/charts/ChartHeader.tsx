@@ -20,8 +20,12 @@ export function ChartHeader({
   return (
     <div className="space-y-2.5 border-b border-li-border-soft pb-4">
       <div className="flex flex-wrap items-center gap-2">
-        <Badge variant="primary">Periode: {periodLabel}</Badge>
-        <Badge variant="neutral">Satuan: {unitLabel}</Badge>
+        <Badge variant="primary" className="font-mono">
+          Periode: {periodLabel}
+        </Badge>
+        <Badge variant="gold" className="font-mono">
+          Satuan: {unitLabel}
+        </Badge>
         {methodBadge && <Badge variant="neutral">{methodBadge}</Badge>}
       </div>
       <div>

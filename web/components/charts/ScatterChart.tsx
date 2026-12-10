@@ -59,12 +59,12 @@ export function CorrelationScatterChart({
             : `Observasi Wilayah-Tahun (n = ${data.observationCount})`,
         type: "scatter",
         symbol: "circle",
-        symbolSize: 9,
+        symbolSize: 10,
         itemStyle: {
           color: palette.primary,
-          borderColor: palette.border,
-          borderWidth: 1,
-          opacity: 0.84,
+          borderColor: CHART_COLORS.surface,
+          borderWidth: 1.5,
+          opacity: 0.88,
         },
         data: regularPoints.map((pt) => ({
           value: [pt.x, pt.y],
@@ -78,12 +78,14 @@ export function CorrelationScatterChart({
         name: `Bertanda IQR RLS — Bandar Lampung & Metro (${iqrPoints.length} titik)`,
         type: "scatter",
         symbol: "diamond",
-        symbolSize: 11,
+        symbolSize: 12,
         itemStyle: {
           color: CHART_COLORS.health,
           borderColor: CHART_COLORS.healthBorder,
           borderWidth: 1.5,
-          opacity: 0.95,
+          opacity: 0.96,
+          shadowBlur: 6,
+          shadowColor: "rgba(214, 154, 55, 0.28)",
         },
         data: iqrPoints.map((pt) => ({
           value: [pt.x, pt.y],
@@ -143,7 +145,7 @@ export function CorrelationScatterChart({
           fontFamily: CHART_FONT_FAMILY,
           fontSize: 11,
         },
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,
@@ -162,7 +164,7 @@ export function CorrelationScatterChart({
           fontFamily: CHART_FONT_FAMILY,
           fontSize: 11,
         },
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,

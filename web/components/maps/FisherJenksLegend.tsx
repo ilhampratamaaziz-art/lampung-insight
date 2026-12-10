@@ -29,36 +29,38 @@ export function FisherJenksLegend({
   return (
     <div className="rounded-2xl border border-li-border bg-li-surface px-4 py-3.5 shadow-li-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <p className="font-heading text-xs font-bold text-li-navy">
             Legenda Klasifikasi Fisher–Jenks (5 Kelas · GVF = {cfg.gvf})
           </p>
           <span className="text-[11px] text-li-secondary">
-            · Klik kelas untuk menyaring sorotan peta ·{" "}
-            <Link
-              href="/metodologi/#klasifikasi-peta"
-              prefetch={false}
-              className="inline-flex min-h-11 items-center font-semibold text-li-blue-text hover:text-li-navy hover:underline sm:min-h-7"
-            >
-              Pelajari metode →
-            </Link>
+            · Klik kelas untuk menyaring sorotan peta
           </span>
         </div>
-        {activeClassFilter !== null && (
-          <button
-            type="button"
-            onClick={() => onToggleClass(null)}
-            className="li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-li-border-strong bg-li-canvas px-3 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            href="/metodologi/#klasifikasi-peta"
+            prefetch={false}
+            className="inline-flex min-h-11 items-center rounded-lg px-2 text-xs font-semibold text-li-blue-text transition-colors hover:text-li-navy hover:underline"
           >
-            Tampilkan Semua Kelas
-          </button>
-        )}
+            Pelajari metode →
+          </Link>
+          {activeClassFilter !== null && (
+            <button
+              type="button"
+              onClick={() => onToggleClass(null)}
+              className="li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-li-border-strong bg-li-canvas px-3 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
+            >
+              Tampilkan Semua Kelas
+            </button>
+          )}
+        </div>
       </div>
 
       <div
         role="group"
         aria-label={`Filter kelas legenda Fisher-Jenks untuk ${cfg.officialName}`}
-        className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-5"
+        className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
       >
         {cfg.classes.map((cls) => {
           const count = classCounts[cls.id] ?? 0;
@@ -73,12 +75,12 @@ export function FisherJenksLegend({
               onClick={() => onToggleClass(isActive ? null : cls.id)}
               className={`li-pressable flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border px-2.5 py-2 text-left xl:px-2 ${
                 isActive
-                  ? "border-li-navy bg-li-soft-blue/70 ring-2 ring-li-blue/25"
-                  : "border-li-border bg-li-surface hover:border-li-border-strong hover:bg-li-canvas"
+                  ? "border-li-navy bg-li-soft-blue/70 ring-2 ring-li-navy/20"
+                  : "border-li-border bg-li-surface hover:border-li-border-strong hover:bg-li-surface-muted/70"
               } ${isDimmed ? "opacity-55" : "opacity-100"}`}
             >
               <span
-                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-black/15 text-[10px] font-bold"
+                className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md border border-black/15 font-mono text-[10px] font-bold"
                 style={{
                   backgroundColor: cls.fillHex,
                   color: cls.textHex,
@@ -100,7 +102,7 @@ export function FisherJenksLegend({
         })}
       </div>
 
-      <p className="mt-2.5 border-l-2 border-li-warning-border pl-2.5 text-[11px] leading-relaxed text-li-secondary">
+      <p className="mt-2.5 border-l-2 border-l-li-gold pl-2.5 text-[11px] leading-relaxed text-li-secondary">
         {cfg.preferredDirection === "lower" ? (
           <>
             <strong className="font-semibold text-li-navy">

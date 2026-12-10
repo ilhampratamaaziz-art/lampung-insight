@@ -38,36 +38,37 @@
   /* =========================================================
      2. Surface, Text, Border & Action Semantic Tokens
      ========================================================= */
-  --li-bg-canvas: #F7FAFF;      /* Main Page Background */
-  --li-bg-surface: #FFFFFF;     /* White Card Surface */
-  --li-bg-surface-muted: #EFF5FF; /* Subtle Section Tint */
+  --li-bg-canvas: #F7F9FC;      /* Crisp Soft Cool Gray-White Canvas */
+  --li-bg-surface: #FFFFFF;     /* Editorial White Card Surface */
+  --li-bg-surface-muted: #F1F5F9; /* Soft Editorial Gray Inset Tint */
   --li-bg-soft-blue: #E6F1FF;   /* Soft Light Blue Accent Surface */
   --li-bg-map-sea: #E6F1FF;     /* Editorial Map Sea Canvas */
 
-  --li-gold-accent: #FFC107;
-  --li-gold-soft: #FFF8DB;
-  --li-gold-on-dark: #FFD54F;
+  --li-gold-accent: #D69A37;    /* Burnished Siger Gold Trim */
+  --li-gold-soft: #FDF8EC;      /* Warm Siger Parchment Highlight */
+  --li-gold-border: #DFC07C;    /* Siger Gold Hairline Border */
+  --li-gold-on-dark: #F8C846;   /* Luminous Siger Gold on Deep Navy */
   --li-blue-on-dark: #7CB9F8;
   --li-green-on-dark: #34D399;
 
   --li-text-heading: #0B2D5B;   /* Brand Navy Heading */
   --li-text-primary: #142744;   /* Primary Body Text */
-  --li-text-secondary: #4C6078; /* WCAG AA secondary text (>= 5.8:1 on white/#F7FAFF) */
+  --li-text-secondary: #4C6078; /* WCAG AA secondary text (>= 5.8:1 on white/canvas) */
   --li-text-muted: #5A6E85;     /* WCAG AA metadata on white */
   --li-icon-muted: #8998A8;
   --li-text-inverse: #FFFFFF;
   --li-text-inverse-muted: #CBDDF2;
 
-  --li-border-default: #D6E3F4;
-  --li-border-soft: #E5EEF9;
-  --li-border-divider: #DCE7F5;
-  --li-border-strong: #AEC5E3;
+  --li-border-default: #DCE3EE;
+  --li-border-soft: #E6ECF5;
+  --li-border-divider: #DCE3EE;
+  --li-border-strong: #B8C7DC;
 
   --li-action-primary: #0B2D5B;
   --li-action-primary-hover: #1976D2;
   --li-action-primary-active: #082144;
   --li-action-secondary: #FFFFFF;
-  --li-action-secondary-hover: #EFF5FF;
+  --li-action-secondary-hover: #F1F5F9;
   --li-focus-ring: #1976D2;
 
   /* Status Feedback Surfaces */
@@ -89,12 +90,15 @@
   --li-red-500: #EF4444;
 
   /* =========================================================
-     3. Typography Tokens (Self-Hosted Plus Jakarta Sans + Inter)
+     3. Typography Tokens (Self-Hosted Fraunces + Plus Jakarta Sans + JetBrains Mono)
      ========================================================= */
+  --li-font-display: var(--font-fraunces, "Fraunces"), Georgia, serif;
   --li-font-heading: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"),
-    var(--font-inter, "Inter"), "Segoe UI", Arial, sans-serif;
-  --li-font-body: var(--font-inter, "Inter"), "Segoe UI", Arial, sans-serif;
-  --li-font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    "Segoe UI", Arial, sans-serif;
+  --li-font-body: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"),
+    "Segoe UI", Arial, sans-serif;
+  --li-font-mono: var(--font-jetbrains-mono, "JetBrains Mono"),
+    ui-monospace, "Cascadia Mono", Consolas, monospace;
 
   /* =========================================================
      4. Layout, Spacing, Radius, Elevation & Motion Tokens
@@ -117,15 +121,15 @@
   --li-radius-pill: 9999px;
 
   --li-shadow-0: none;
-  --li-shadow-1: 0 1px 2px rgba(16, 43, 78, 0.04), 0 4px 12px rgba(16, 43, 78, 0.04);
-  --li-shadow-2: 0 4px 16px rgba(16, 43, 78, 0.08), 0 12px 28px rgba(16, 43, 78, 0.06);
-  --li-shadow-3: 0 12px 36px rgba(16, 43, 78, 0.14);
+  --li-shadow-1: 0 1px 2px rgba(11, 45, 91, 0.04), 0 6px 16px -4px rgba(11, 45, 91, 0.05);
+  --li-shadow-2: 0 2px 6px rgba(11, 45, 91, 0.05), 0 14px 30px -8px rgba(11, 45, 91, 0.09);
+  --li-shadow-3: 0 8px 20px rgba(11, 45, 91, 0.08), 0 20px 44px -10px rgba(11, 45, 91, 0.16);
 
-  --li-ease-out: cubic-bezier(0.22, 0.8, 0.3, 1);
+  --li-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --li-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --li-transition-fast: 160ms;
+  --li-transition-fast: 170ms;
   --li-transition-base: 240ms;
-  --li-reveal-duration: 720ms;
+  --li-reveal-duration: 520ms;
 }
 
 @theme inline {
@@ -145,6 +149,7 @@
   --color-li-amber-soft: var(--li-amber-100);
   --color-li-gold: var(--li-gold-accent);
   --color-li-gold-soft: var(--li-gold-soft);
+  --color-li-gold-border: var(--li-gold-border);
   --color-li-gold-on-dark: var(--li-gold-on-dark);
   --color-li-blue-on-dark: var(--li-blue-on-dark);
   --color-li-green-on-dark: var(--li-green-on-dark);
@@ -185,6 +190,7 @@
   --color-li-purple-soft: var(--li-purple-100);
   --color-li-purple-border: var(--li-purple-border);
 
+  --font-display: var(--li-font-display);
   --font-heading: var(--li-font-heading);
   --font-sans: var(--li-font-body);
   --font-mono: var(--li-font-mono);
@@ -209,11 +215,22 @@
   html {
     background-color: var(--li-bg-canvas);
     color: var(--li-text-primary);
+    color-scheme: light;
     font-family: var(--li-font-body);
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     scrollbar-color: var(--li-border-strong) var(--li-bg-canvas);
     scrollbar-width: thin;
+  }
+
+  a,
+  button,
+  summary,
+  input,
+  select,
+  textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(11, 45, 91, 0.12);
   }
 
   body {
@@ -230,11 +247,7 @@
 
   h1,
   h2,
-  h3 {
-    font-family: var(--li-font-heading);
-    color: var(--li-text-heading);
-  }
-
+  h3,
   h4,
   h5,
   h6 {
@@ -259,7 +272,7 @@
   }
 
   [id] {
-    scroll-margin-top: 6rem; /* clears detached floating navbar cleanly */
+    scroll-margin-top: 6.25rem; /* clears detached floating navbar cleanly */
   }
 }
 
@@ -267,12 +280,18 @@
    5. Swiss Editorial Surface Treatments
    ========================================================= */
 .li-editorial-hero-bg {
-  background: linear-gradient(
-    180deg,
-    #F7FAFF 0%,
-    #E6F1FF 30%,
-    #F7FAFF 100%
-  );
+  background-color: var(--li-bg-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 80% at 14% 24%, rgba(230, 241, 255, 0.82) 0%, rgba(247, 249, 252, 0) 70%),
+    linear-gradient(to right, rgba(11, 45, 91, 0.026) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 45, 91, 0.026) 1px, transparent 1px),
+    linear-gradient(
+      180deg,
+      var(--li-bg-canvas) 0%,
+      var(--li-blue-100) 32%,
+      var(--li-bg-canvas) 100%
+    );
+  background-size: 100% 100%, 48px 48px, 48px 48px, 100% 100%;
 }
 
 @keyframes liFloatingNavEnter {
@@ -291,16 +310,52 @@
 }
 
 .li-page-intro-bg {
-  background: linear-gradient(
-    180deg,
-    #FFFFFF 0%,
-    #F7FAFF 100%
-  );
+  background-color: var(--li-bg-canvas);
+  background-image:
+    linear-gradient(to right, rgba(11, 45, 91, 0.022) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 45, 91, 0.022) 1px, transparent 1px),
+    linear-gradient(
+      180deg,
+      var(--li-bg-surface) 0%,
+      var(--li-bg-canvas) 100%
+    );
+  background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 
 /* Crisp subtle border-radius image blend without heavy milky fade */
 .li-hero-art-blend {
   border-radius: 1rem;
+}
+
+/* Unified seamless mask feathers so desktop & mobile hero backdrops melt cleanly into .li-editorial-hero-bg */
+.li-hero-backdrop-mask-right {
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 14%,
+    black 28%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.48) 14%,
+    black 28%
+  );
+}
+
+.li-hero-backdrop-mask-bottom {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    black 50%,
+    rgba(0, 0, 0, 0.45) 82%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    black 50%,
+    rgba(0, 0, 0, 0.45) 82%,
+    transparent 100%
+  );
 }
 
 .li-pressable {
@@ -414,6 +469,85 @@
   color: var(--li-text-heading);
 }
 
+.li-kicker {
+  font-family: var(--li-font-mono);
+  font-size: 0.6875rem; /* 11px */
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--li-amber-700);
+}
+
+.li-editorial-rule {
+  height: 2.5px;
+  background: linear-gradient(
+    90deg,
+    var(--li-navy-900) 0%,
+    var(--li-navy-900) 72%,
+    var(--li-gold-accent) 72%,
+    var(--li-gold-on-dark) 100%
+  );
+}
+
+.li-hero-emphasis {
+  position: relative;
+  display: inline-block;
+  font-family: var(--li-font-display);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.li-hero-emphasis::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.04em;
+  height: 0.085em;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--li-gold-accent) 0%, var(--li-gold-on-dark) 100%);
+  opacity: 0.88;
+}
+
+.li-card-hover-bar {
+  position: relative;
+  overflow: hidden;
+}
+
+.li-card-hover-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--li-navy-900) 0%, var(--li-gold-accent) 100%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 280ms var(--li-ease-out);
+  pointer-events: none;
+}
+
+.li-card-hover-bar:hover::after,
+.li-card-hover-bar:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.li-kicker-bar {
+  transform-origin: left center;
+  transition: transform 420ms var(--li-ease-out);
+}
+
+[data-reveal-state="hidden"] .li-kicker-bar {
+  transform: scaleX(0.35);
+}
+
+[data-reveal-state="visible"] .li-kicker-bar {
+  transform: scaleX(1);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
@@ -456,11 +590,15 @@
 [data-reveal-state="visible"] {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
-  clip-path: inset(0 0 0 0 round 16px);
-  transition-property: opacity, transform, clip-path;
+  transition-property: opacity, transform;
   transition-duration: var(--reveal-duration, var(--li-reveal-duration));
   transition-timing-function: var(--li-ease-out);
   transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal-state="visible"][data-reveal-variant="media"] {
+  clip-path: inset(0 0 0 0 round 16px);
+  transition-property: opacity, transform, clip-path;
 }
 
 [data-stagger-group="hidden"] [data-stagger-item] {
@@ -481,7 +619,7 @@
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
   transition-property: opacity, transform;
-  transition-duration: var(--reveal-duration, 700ms);
+  transition-duration: var(--reveal-duration, 520ms);
   transition-timing-function: var(--li-ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -545,61 +683,61 @@
 @keyframes liPageEnter {
   from {
     opacity: 0.01;
-    transform: translate3d(0, 10px, 0);
+    transform: translate3d(0, 8px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
 .li-page-transition {
-  animation: liPageEnter 340ms var(--li-ease-out) both;
+  animation: liPageEnter 260ms var(--li-ease-out) both;
 }
 
 .li-hero-enter {
-  animation: liHeroRise 740ms var(--li-ease-out) 120ms both;
+  animation: liHeroRise 500ms var(--li-ease-out) 60ms both;
 }
 
 .li-hero-eyebrow {
-  animation: liHeroRiseFade 640ms var(--li-ease-out) 80ms both;
+  animation: liHeroRiseFade 440ms var(--li-ease-out) 40ms both;
 }
 
 .li-hero-heading {
-  animation: liHeroRise 780ms var(--li-ease-out) 130ms both;
+  animation: liHeroRise 520ms var(--li-ease-out) 80ms both;
 }
 
 .li-hero-desc {
-  animation: liHeroRiseFade 740ms var(--li-ease-out) 230ms both;
+  animation: liHeroRiseFade 480ms var(--li-ease-out) 140ms both;
 }
 
 .li-hero-actions {
-  animation: liHeroRiseFade 720ms var(--li-ease-out) 330ms both;
+  animation: liHeroRiseFade 460ms var(--li-ease-out) 200ms both;
 }
 
 .li-hero-meta {
-  animation: liHeroRiseFade 700ms var(--li-ease-out) 420ms both;
+  animation: liHeroRiseFade 440ms var(--li-ease-out) 260ms both;
 }
 
 .li-hero-media {
-  animation: liHeroMediaReveal 840ms var(--li-ease-out) 140ms both;
+  animation: liHeroMediaReveal 560ms var(--li-ease-out) 90ms both;
 }
 
 .li-hero-backdrop {
-  animation: liHeroBackdropReveal 920ms var(--li-ease-out) 0ms both;
+  animation: liHeroBackdropReveal 620ms var(--li-ease-out) 0ms both;
 }
 
 .li-hero-card-0 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 380ms both;
+  animation: liHeroCardRise 480ms var(--li-ease-out) 180ms both;
 }
 .li-hero-card-1 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 480ms both;
+  animation: liHeroCardRise 480ms var(--li-ease-out) 240ms both;
 }
 .li-hero-card-2 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 580ms both;
+  animation: liHeroCardRise 480ms var(--li-ease-out) 300ms both;
 }
 .li-hero-card-3 {
-  animation: liHeroCardRise 720ms var(--li-ease-out) 680ms both;
+  animation: liHeroCardRise 480ms var(--li-ease-out) 360ms both;
 }
 
 /* Hold hero choreography cleanly while Opening Welcome covers the viewport;
@@ -634,7 +772,23 @@ html[data-li-welcome="active"] .li-hero-card-3 {
     linear-gradient(to bottom, rgba(187, 213, 232, 0.36) 1px, transparent 1px);
   background-size: 100% 100%, 48px 48px, 48px 48px;
   font-family: var(--li-font-body);
+}
+
+.li-leaflet-map.leaflet-container:focus {
   outline: none;
+}
+
+.li-leaflet-map.leaflet-container:focus-visible {
+  outline: 2px solid var(--li-focus-ring);
+  outline-offset: 2px;
+}
+
+.li-leaflet-map .leaflet-interactive {
+  transition:
+    fill 200ms var(--li-ease-out),
+    fill-opacity 180ms var(--li-ease-out),
+    stroke 180ms var(--li-ease-out),
+    stroke-width 180ms var(--li-ease-out);
 }
 
 .li-leaflet-map .leaflet-interactive:focus {
@@ -653,15 +807,16 @@ html[data-li-welcome="active"] .li-hero-card-3 {
 
 .leaflet-tooltip.li-map-tooltip {
   background-color: var(--li-bg-surface);
-  border: 1px solid var(--li-border-default);
+  border: 1px solid var(--li-border-strong);
+  border-top: 3px solid var(--li-gold-accent);
   border-radius: 12px;
   box-shadow: var(--li-shadow-2);
   color: var(--li-text-primary);
   font-family: var(--li-font-body);
-  padding: 10px 13px;
-  min-width: 215px;
+  padding: 10px 14px;
+  min-width: 224px;
   width: max-content;
-  max-width: 270px;
+  max-width: 280px;
   white-space: normal;
 }
 
@@ -678,11 +833,18 @@ html[data-li-welcome="active"] .li-hero-card-3 {
   color: var(--li-navy-900);
 }
 
+.li-map-tooltip-ind {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--li-text-secondary);
+}
+
+.li-map-tooltip-val,
 .li-map-tooltip-value {
   font-family: var(--li-font-heading);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 15px;
-  color: var(--li-navy-800);
+  color: var(--li-navy-900);
   font-variant-numeric: tabular-nums;
 }
 
@@ -692,11 +854,16 @@ html[data-li-welcome="active"] .li-hero-card-3 {
   font-variant-numeric: tabular-nums;
 }
 
+.li-map-tooltip-rank,
 .li-map-tooltip-hint {
-  margin-top: 3px;
+  margin-top: 5px;
+  border-top: 1px solid var(--li-border-soft);
+  padding-top: 4px;
+  font-family: var(--li-font-mono);
   font-size: 10.5px;
   color: var(--li-blue-700);
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 /* =========================================================
@@ -755,7 +922,7 @@ html[data-li-welcome="exiting"] .li-welcome-overlay {
   overflow: hidden;
   overscroll-behavior: contain;
   touch-action: manipulation;
-  background-color: #0b2d5b;
+  background-color: var(--li-navy-900);
   animation: liWelcomeOverlayIn 420ms var(--li-ease-out) both;
 }
 
@@ -925,11 +1092,12 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
 }
 
 .li-welcome-stat-val {
-  font-family: var(--font-heading);
+  font-family: var(--li-font-heading);
   font-size: clamp(1.0625rem, 1.2vw + 0.75rem, 1.45rem);
   font-weight: 800;
   line-height: 1.1;
-  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+  color: var(--li-text-inverse);
 }
 
 .li-welcome-stat-label {
@@ -971,10 +1139,14 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   padding: 0 clamp(1.5rem, 4vw, 2rem);
   font-size: clamp(0.875rem, 0.35vw + 0.78rem, 0.96875rem);
   font-weight: 700;
-  color: #0b2d5b;
+  color: var(--li-navy-900);
   white-space: nowrap;
   box-shadow: 0 12px 30px rgba(3, 12, 30, 0.46);
-  transition: background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+  transition:
+    background-color var(--li-transition-fast) var(--li-ease-out),
+    border-color var(--li-transition-fast) var(--li-ease-out),
+    box-shadow var(--li-transition-fast) var(--li-ease-out),
+    transform var(--li-transition-fast) var(--li-ease-out);
 }
 
 .li-welcome-cta-primary:hover:not(:disabled) {
@@ -1273,50 +1445,12 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   }
 }
 
-@keyframes liWelcomeCloudDriftA {
-  from {
-    transform: translate3d(-18px, 0, 0);
-  }
-  to {
-    transform: translate3d(24px, -4px, 0);
-  }
-}
-
-@keyframes liWelcomeFadeTapis {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 0.96;
-    transform: scale(1);
-  }
-}
-
-@keyframes liWelcomeWaterPulse {
-  from {
-    opacity: 0.65;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes liWelcomeWaterSwayA {
   from {
     transform: translate3d(-10px, 0, 0);
   }
   to {
     transform: translate3d(12px, 0, 0);
-  }
-}
-
-@keyframes liWelcomeWaterSwayB {
-  from {
-    transform: translate3d(10px, 0, 0);
-  }
-  to {
-    transform: translate3d(-12px, 0, 0);
   }
 }
 
@@ -1410,23 +1544,6 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   }
 }
 
-@keyframes liWelcomeParticleFloat {
-  0% {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.75);
-  }
-  28% {
-    opacity: 0.82;
-  }
-  72% {
-    opacity: 0.65;
-  }
-  100% {
-    opacity: 0;
-    transform: translate3d(8px, -28px, 0) scale(1.1);
-  }
-}
-
 @keyframes liWelcomeRise {
   from {
     opacity: 0;
@@ -1436,6 +1553,128 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
     opacity: 1;
     transform: translate3d(0, 0, 0) scale(1);
   }
+}
+
+/* =========================================================
+   9. SigerScope AI Assistant — Opening Choreography
+   ========================================================= */
+@keyframes liAiGoldSweep {
+  from {
+    opacity: 0.25;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes liAiHeaderSheen {
+  0% {
+    opacity: 0;
+    transform: translate3d(-45%, 0, 0);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(120%, 0, 0);
+  }
+}
+
+@keyframes liAiEmblemPing {
+  0% {
+    opacity: 0.72;
+    transform: scale(0.88);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes liAiStageRise {
+  from {
+    opacity: 0.01;
+    transform: translate3d(0, 12px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes liAiLauncherOrb {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.68;
+    transform: scale(1.16);
+  }
+}
+
+.li-ai-launcher-orb {
+  animation: liAiLauncherOrb 3.2s ease-in-out infinite;
+}
+
+.li-ai-panel-surface {
+  transform-origin: bottom center;
+  transition:
+    transform 200ms var(--li-ease-out),
+    opacity 180ms var(--li-ease-out);
+}
+
+.li-ai-panel-surface[data-ai-state="open"] {
+  transition:
+    transform 380ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 260ms var(--li-ease-out);
+}
+
+@media (min-width: 640px) {
+  .li-ai-panel-surface {
+    transform-origin: bottom right;
+  }
+}
+
+.li-ai-scrim {
+  transition: opacity 280ms var(--li-ease-out);
+}
+
+[data-ai-state="open"] .li-ai-gold-sweep {
+  transform-origin: left center;
+  animation: liAiGoldSweep 500ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+}
+
+[data-ai-state="open"] .li-ai-header-sheen {
+  animation: liAiHeaderSheen 760ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+[data-ai-state="open"] .li-ai-emblem-ping-1 {
+  animation: liAiEmblemPing 720ms cubic-bezier(0.16, 1, 0.3, 1) 90ms both;
+}
+
+[data-ai-state="open"] .li-ai-emblem-ping-2 {
+  animation: liAiEmblemPing 760ms cubic-bezier(0.16, 1, 0.3, 1) 230ms both;
+}
+
+[data-ai-state="open"] .li-ai-stage-welcome {
+  animation: liAiStageRise 340ms cubic-bezier(0.16, 1, 0.3, 1) 70ms both;
+}
+
+[data-ai-state="open"] .li-ai-stage-prompt {
+  animation: liAiStageRise 320ms cubic-bezier(0.16, 1, 0.3, 1) calc(120ms + var(--ai-stagger, 0) * 50ms) both;
+}
+
+[data-ai-state="open"] .li-ai-stage-context {
+  animation: liAiStageRise 320ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
+}
+
+[data-ai-state="open"] .li-ai-stage-composer {
+  animation: liAiStageRise 340ms cubic-bezier(0.16, 1, 0.3, 1) 140ms both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1494,10 +1733,22 @@ html[data-li-welcome="exiting"] .li-welcome-stage {
   .li-hero-card-0,
   .li-hero-card-1,
   .li-hero-card-2,
-  .li-hero-card-3 {
+  .li-hero-card-3,
+  .li-ai-launcher-orb,
+  .li-ai-panel-surface,
+  .li-ai-scrim,
+  .li-ai-gold-sweep,
+  .li-ai-header-sheen,
+  .li-ai-emblem-ping-1,
+  .li-ai-emblem-ping-2,
+  .li-ai-stage-welcome,
+  .li-ai-stage-prompt,
+  .li-ai-stage-context,
+  .li-ai-stage-composer {
     opacity: 1 !important;
     transform: none !important;
     animation: none !important;
+    transition: none !important;
   }
 
   *,

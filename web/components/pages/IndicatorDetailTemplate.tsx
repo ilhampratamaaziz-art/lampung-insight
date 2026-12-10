@@ -48,10 +48,9 @@ const SECTOR_HERO_CONFIG: Record<
   kemiskinan: {
     photo: {
       src: "/images/sigerscope-hero-kemiskinan.webp",
-      alt: "Panorama kawasan permukiman masyarakat dengan kondisi beragam, rumah warga, perbukitan hijau, dan akses infrastruktur di Bandar Lampung, Provinsi Lampung sebagai konteks sosial-ekonomi",
-      objectPosition: "object-[50%_58%]",
-      tabletObjectPosition: "md:object-center",
-      mobileObjectPosition: "object-[50%_54%]",
+      alt: "Panorama kawasan permukiman pesisir masyarakat dan perahu nelayan dengan perbukitan hijau di Provinsi Lampung sebagai konteks sosial-ekonomi.",
+      objectPosition: "object-[right_bottom]",
+      mobileObjectPosition: "object-[76%_bottom]",
       mobileBlend: "top-aperture",
     },
     cta: { href: "#ringkasan-kpi", label: "Jelajahi Data" },
@@ -59,21 +58,19 @@ const SECTOR_HERO_CONFIG: Record<
   rls: {
     photo: {
       src: "/images/sigerscope-hero-pendidikan.webp",
-      alt: "Ilustrasi editorial halaman sekolah menengah di Indonesia dengan bendera Merah Putih dan pelajar berinteraksi di bawah langit cerah yang merepresentasikan akses dan capaian pendidikan",
-      objectPosition: "object-center",
-      tabletObjectPosition: "md:object-center",
-      mobileObjectPosition: "object-[72%_24%]",
-      mobileBlend: "right-subject",
+      alt: "Ilustrasi editorial halaman sekolah menengah di Provinsi Lampung dengan bendera Merah Putih dan pelajar berjalan di bawah latar perbukitan hijau.",
+      objectPosition: "object-[right_bottom]",
+      mobileObjectPosition: "object-[74%_bottom]",
+      mobileBlend: "top-aperture",
     },
     cta: { href: "#ringkasan-kpi", label: "Jelajahi Data" },
   },
   uhh: {
     photo: {
       src: "/images/sigerscope-hero-kesehatan.webp",
-      alt: "Dokter dan pasien berkonsultasi di ruang klinik layanan kesehatan modern Indonesia yang merepresentasikan derajat kesehatan masyarakat",
-      objectPosition: "object-[56%_22%]",
-      tabletObjectPosition: "md:object-[56%_22%]",
-      mobileObjectPosition: "object-[52%_18%]",
+      alt: "Ilustrasi layanan kesehatan Puskesmas bernuansa Lampung dengan ambulans dan tim medis berkonsultasi bersama ibu dan anak.",
+      objectPosition: "object-[right_bottom]",
+      mobileObjectPosition: "object-[78%_bottom]",
       mobileBlend: "top-aperture",
     },
     cta: { href: "#ringkasan-kpi", label: "Lihat Data" },
@@ -94,7 +91,6 @@ export function IndicatorDetailTemplate({
   routeHref,
   pageTitle,
   breadcrumbLabel,
-  contextLabel,
   pageDescription,
   accent,
   periodBadgeLabel,
@@ -114,8 +110,8 @@ export function IndicatorDetailTemplate({
       <PageIntro
         title={pageTitle}
         description={pageDescription}
-        contextLabel={contextLabel}
         accent={accent}
+        showYearBadge={false}
         heroPhoto={heroVisual.photo}
         ctaLink={heroVisual.cta}
         breadcrumb={[
@@ -139,6 +135,7 @@ export function IndicatorDetailTemplate({
       <Container>
         <Section
           id="ringkasan-kpi"
+          kicker="01 · Snapshot Indikator"
           title="Ringkasan Indikator Terbaru"
           description={`${kpiPlainSummary} Seluruh angka ringkasan dihitung langsung dari data resmi BPS menggunakan tahun terbaru yang tersedia.`}
           spacing="md"
@@ -155,6 +152,7 @@ export function IndicatorDetailTemplate({
         {/* Interactive ECharts Visualizations — Keep animate=false so ECharts containers measure full dimensions cleanly */}
         <Section
           id="visualisasi-tren"
+          kicker="02 · Grafik Tren & Sebaran"
           title="Bagaimana Perkembangan dari Tahun ke Tahun dan Selisih Antarwilayah?"
           technicalNote="Visualisasi Tren, Perbandingan Wilayah & Gap (Maksimum–Minimum, 2021–2025)."
           description="Grafik interaktif disajikan dari data resmi BPS, lengkap dengan tabel data yang dapat dibuka dan keterangan angka berbahasa Indonesia."
@@ -173,6 +171,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="cerita-analisis"
+          kicker="03 · Kerangka Pembacaan"
           title="Memahami Temuan dalam 6 Pertanyaan Kunci"
           description="Kerangka pembacaan cepat dari perumusan masalah hingga batas interpretasi agar setiap angka dan grafik dipahami dalam konteks yang tepat."
           spacing="sm"
@@ -184,6 +183,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="tabel-data"
+          kicker="04 · Matriks Observasi 2021–2025"
           title="Tabel Data Lengkap Kabupaten/Kota (2021–2025)"
           description="Tabel berikut menampilkan seluruh observasi kabupaten/kota secara lengkap beserta perubahan absolut antara tahun awal dan tahun terbaru."
           spacing="sm"
@@ -193,6 +193,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="perbandingan-wilayah"
+          kicker="05 · Komparasi Antarwilayah"
           title="Ringkasan Perbandingan Antarwilayah (2021–2025)"
           description="Disarikan dari data resmi BPS periode 2021–2025 tanpa membentuk peringkat gabungan atau klaim sebab-akibat."
           spacing="sm"
@@ -202,16 +203,16 @@ export function IndicatorDetailTemplate({
               {regionalComparisonIntro}
             </p>
             <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-li-border-soft pt-5 md:grid-cols-2">
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-4">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Aturan Posisi Relatif
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
                   {edaRanking.rankRule}
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-4">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Posisi Ekstrem Stabil (2021–2025)
                 </dt>
                 <dd className="mt-1 text-sm text-li-text">
@@ -219,8 +220,8 @@ export function IndicatorDetailTemplate({
                   Terbawah: <strong className="text-li-navy">{edaRanking.bottomRegionAllYears}</strong>.
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-4">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Perubahan Nilai Wilayah (2021–2025)
                 </dt>
                 <dd className="mt-1 text-sm text-li-text">
@@ -228,8 +229,8 @@ export function IndicatorDetailTemplate({
                   Terkecil: <strong className="text-li-navy">{edaRanking.smallestValueChange}</strong>.
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-4">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Pergerakan Peringkat &amp; Rentang (Gap)
                 </dt>
                 <dd className="mt-1 text-sm text-li-text">
@@ -246,6 +247,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="definisi-indikator"
+          kicker="06 · Spesifikasi Variabel BPS"
           title="Definisi & Spesifikasi Variabel BPS"
           spacing="sm"
         >
@@ -265,6 +267,7 @@ export function IndicatorDetailTemplate({
 
         <Section
           id="unduhan-data"
+          kicker="07 · Akses Berkas CSV & JSON"
           title="Unduh Dataset Resmi BPS"
           spacing="sm"
         >
@@ -276,29 +279,6 @@ export function IndicatorDetailTemplate({
 
         <Section id="sumber-data" spacing="sm">
           <DataSourceNote indicatorId={indicatorId} />
-          {indicatorId === "kemiskinan" && (
-            <p className="mt-3 text-[11px] leading-relaxed text-li-muted">
-              Kredit foto tajuk: Hariadhi (
-              <a
-                href="https://commons.wikimedia.org/wiki/File:Jakarta_Slum.jpg"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-li-navy"
-              >
-                Wikimedia Commons
-              </a>
-              ,{" "}
-              <a
-                href="https://creativecommons.org/licenses/by-sa/4.0/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline hover:text-li-navy"
-              >
-                CC BY-SA 4.0
-              </a>
-              , dipotong dan diubah menjadi WebP; lokasi dokumentasi: Jakarta).
-            </p>
-          )}
         </Section>
 
         <Divider />

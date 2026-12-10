@@ -1,0 +1,27 @@
+{
+  "skills": {
+    "frontend-design": {
+      "commit": "74ec59cfff6c9cb95d0f5f951a3b6704a36c2004",
+      "computedHash": "a7c81a25c7ea1972f7049cd0282545c72ae92237c1b45ba7b1370fab498f5f9b",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "farhantahmid-proit/antigravity-skills",
+      "sourceType": "github"
+    },
+    "rcs-frontend": {
+      "commit": "18663cfff2564a306431663e7c4d151400b104bb",
+      "computedHash": "0b423c2f00f93b9383d4bb1b171e888dfc01af75d15d2515f12093ff65b1d556",
+      "installMode": "copy",
+      "skillPath": "SKILL.md",
+      "source": "RitvikChunamari/rcs-frontend-skill",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

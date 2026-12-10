@@ -1,7 +1,7 @@
 import { Alert, EmptyState, Skeleton } from "@/components/ui";
 
 export function ChartLoadingState({
-  label = "Memuat visualisasi interaktif...",
+  label = "Memuat visualisasi interaktif…",
   height = 320,
 }: {
   readonly label?: string;
@@ -49,7 +49,7 @@ export function ChartErrorState({
           <button
             type="button"
             onClick={onRetry}
-            className="inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-li-error-border bg-li-surface px-4 text-xs font-semibold text-li-error-fg hover:bg-li-canvas"
+            className="li-pressable inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-li-error-border bg-li-surface px-4 text-xs font-semibold text-li-error-fg transition-colors hover:bg-li-canvas"
           >
             Muat Ulang Grafik
           </button>

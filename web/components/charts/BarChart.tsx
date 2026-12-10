@@ -14,6 +14,7 @@ import {
 import type { LampungChartOption } from "@/lib/charts/echarts-core";
 import { ChartContainer } from "@/components/charts/ChartContainer";
 import { ChartEmptyState } from "@/components/charts/ChartStates";
+import { Button } from "@/components/ui";
 import {
   EChartsRenderer,
   useIsCompactChartViewport,
@@ -74,9 +75,11 @@ export function RegionalComparisonChart({
         fontFamily: CHART_FONT_FAMILY,
         fontSize: isCompact ? 10 : 11,
         fontWeight: 600,
-        backgroundColor: "rgba(255,255,255,0.95)",
-        padding: [2, 6],
-        borderRadius: 4,
+        backgroundColor: "#FDF8EC",
+        borderColor: "#DFC07C",
+        borderWidth: 1,
+        padding: [3, 7],
+        borderRadius: 6,
       },
       data: [{ xAxis: yearSlice.mean }],
     };
@@ -96,22 +99,25 @@ export function RegionalComparisonChart({
             name: data.shortLabel,
             type: "scatter",
             symbolSize: 11,
-            data: ordered.map((item) => ({
-              value: item.value,
-              itemStyle: {
-                color:
-                  highlightRegion === item.region
-                    ? CHART_COLORS.navy
-                    : palette.primary,
-                borderColor:
-                  highlightRegion === item.region
-                    ? CHART_COLORS.navy
+            data: ordered.map((item) => {
+              const isHighlighted = highlightRegion === item.region;
+              return {
+                value: item.value,
+                itemStyle: {
+                  color: isHighlighted ? CHART_COLORS.navy : palette.primary,
+                  borderColor: isHighlighted
+                    ? CHART_COLORS.sigerGold
                     : palette.border,
-                borderWidth: highlightRegion === item.region ? 2.5 : 1.5,
-                opacity:
-                  highlightRegion && highlightRegion !== item.region ? 0.45 : 1,
-              },
-            })),
+                  borderWidth: isHighlighted ? 2.5 : 1.5,
+                  shadowBlur: isHighlighted ? 10 : 0,
+                  shadowColor: isHighlighted
+                    ? "rgba(11, 45, 91, 0.22)"
+                    : "transparent",
+                  opacity:
+                    highlightRegion && !isHighlighted ? 0.42 : 1,
+                },
+              };
+            }),
             label: {
               show: true,
               position: "right",
@@ -133,18 +139,26 @@ export function RegionalComparisonChart({
             name: data.shortLabel,
             type: "bar",
             barMaxWidth: 20,
-            data: ordered.map((item) => ({
-              value: item.value,
-              itemStyle: {
-                color:
-                  highlightRegion === item.region
-                    ? CHART_COLORS.navy
-                    : palette.primary,
-                borderRadius: [0, 4, 4, 0],
-                opacity:
-                  highlightRegion && highlightRegion !== item.region ? 0.42 : 1,
-              },
-            })),
+            data: ordered.map((item) => {
+              const isHighlighted = highlightRegion === item.region;
+              return {
+                value: item.value,
+                itemStyle: {
+                  color: isHighlighted ? CHART_COLORS.navy : palette.primary,
+                  borderColor: isHighlighted
+                    ? CHART_COLORS.sigerGold
+                    : "transparent",
+                  borderWidth: isHighlighted ? 1.5 : 0,
+                  borderRadius: [0, 6, 6, 0],
+                  shadowBlur: isHighlighted ? 8 : 0,
+                  shadowColor: isHighlighted
+                    ? "rgba(11, 45, 91, 0.16)"
+                    : "transparent",
+                  opacity:
+                    highlightRegion && !isHighlighted ? 0.38 : 1,
+                },
+              };
+            }),
             label: {
               show: true,
               position: "right",
@@ -194,7 +208,7 @@ export function RegionalComparisonChart({
         min: isClevelandDot ? 73 : 0,
         max: isClevelandDot ? 76.2 : undefined,
         splitNumber: isCompact ? 3 : 5,
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,
@@ -270,7 +284,7 @@ export function RegionalComparisonChart({
       accessibleTableLabel={`Lihat daftar nilai 15 kabupaten/kota tahun ${selectedYear}`}
       controls={
         <>
-          <div className="flex min-w-35 flex-col gap-1">
+          <div className="flex w-full flex-col gap-1 sm:w-auto sm:min-w-35">
             <label
               htmlFor={yearSelectId}
               className="text-xs font-semibold text-li-navy"
@@ -279,9 +293,10 @@ export function RegionalComparisonChart({
             </label>
             <select
               id={yearSelectId}
+              name="year"
               value={selectedYear}
               onChange={(e) => setSelectedYear(Number(e.target.value))}
-              className="min-h-11 rounded-lg border border-li-border-strong bg-li-surface px-3 text-sm text-li-text tabular-nums focus-visible:outline-2 focus-visible:outline-li-blue"
+              className="min-h-11 rounded-xl border border-li-border-strong bg-li-surface px-3 text-sm text-li-text tabular-nums transition-colors hover:border-li-blue"
             >
               {[...data.years].reverse().map((yr) => (
                 <option key={yr} value={yr}>
@@ -291,7 +306,7 @@ export function RegionalComparisonChart({
             </select>
           </div>
 
-          <div className="flex min-w-52.5 flex-1 flex-col gap-1">
+          <div className="flex w-full min-w-0 flex-col gap-1 sm:min-w-52.5 sm:flex-1">
             <label
               htmlFor={regionSelectId}
               className="text-xs font-semibold text-li-navy"
@@ -300,9 +315,10 @@ export function RegionalComparisonChart({
             </label>
             <select
               id={regionSelectId}
+              name="highlightRegion"
               value={highlightRegion}
               onChange={(e) => setHighlightRegion(e.target.value)}
-              className="min-h-11 rounded-lg border border-li-border-strong bg-li-surface px-3 text-sm text-li-text focus-visible:outline-2 focus-visible:outline-li-blue"
+              className="min-h-11 rounded-xl border border-li-border-strong bg-li-surface px-3 text-sm text-li-text transition-colors hover:border-li-blue"
             >
               <option value="">Semua wilayah (tanpa sorotan)</option>
               {yearSlice.items.map((item) => (
@@ -315,16 +331,16 @@ export function RegionalComparisonChart({
           </div>
 
           {(selectedYear !== data.latestYear || highlightRegion !== "") && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => {
                 setSelectedYear(data.latestYear);
                 setHighlightRegion("");
               }}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-li-border-strong bg-li-surface px-4 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
             >
               Reset
-            </button>
+            </Button>
           )}
 
           {highlightedObj && (

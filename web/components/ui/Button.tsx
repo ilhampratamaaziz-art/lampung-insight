@@ -32,7 +32,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ComponentSize, string> = {
-  sm: "min-h-11 px-4 text-xs sm:min-h-10",
+  sm: "min-h-11 px-4 text-xs",
   md: "min-h-11 px-5 text-sm",
   lg: "min-h-12 px-6 text-sm sm:text-base",
 };
@@ -41,7 +41,7 @@ export function Button({
   variant = "primary",
   size = "md",
   loading = false,
-  loadingLabel = "Memproses...",
+  loadingLabel = "Memproses…",
   fullWidth = false,
   disabled = false,
   type = "button",

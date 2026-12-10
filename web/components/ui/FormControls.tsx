@@ -124,7 +124,14 @@ export function TextInputField({
 }
 
 export function SearchField(props: Omit<TextInputFieldProps, "type">) {
-  return <TextInputField {...props} type="search" />;
+  return (
+    <TextInputField
+      autoComplete="off"
+      spellCheck={false}
+      {...props}
+      type="search"
+    />
+  );
 }
 
 export interface CheckboxFieldProps

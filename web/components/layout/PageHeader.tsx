@@ -4,7 +4,7 @@ import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import type { BreadcrumbItem, IndicatorAccent } from "@/types/ui.types";
 
 export interface PageHeaderProps {
-  readonly title: string;
+  readonly title: ReactNode;
   readonly description?: string;
   readonly breadcrumb?: readonly BreadcrumbItem[];
   readonly contextLabel?: string;

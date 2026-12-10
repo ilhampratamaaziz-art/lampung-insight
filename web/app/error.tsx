@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect } from "react";
 import { Container } from "@/components/layout";
-import { Badge, Card, ErrorState } from "@/components/ui";
+import { Badge, Button, Card, ErrorState } from "@/components/ui";
 
 export interface RouteErrorProps {
   readonly error: Error & { readonly digest?: string };
@@ -45,17 +45,11 @@ export default function ErrorPage({ error, reset }: RouteErrorProps) {
           />
 
           <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-li-navy bg-li-navy px-5 text-sm font-semibold text-li-inverse shadow-li-1 transition-colors hover:bg-li-navy-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
-            >
-              Coba Muat Ulang
-            </button>
+            <Button onClick={reset}>Coba Muat Ulang</Button>
             <Link
               href="/"
               prefetch={false}
-              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-li-border-strong bg-li-surface px-5 text-sm font-semibold text-li-navy transition-colors hover:bg-li-canvas focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
+              className="li-pressable inline-flex min-h-11 items-center justify-center rounded-xl border border-li-border-strong bg-li-surface px-5 text-sm font-semibold text-li-navy shadow-li-1 transition-colors hover:border-li-navy hover:bg-li-canvas"
             >
               Kembali ke Beranda
             </Link>

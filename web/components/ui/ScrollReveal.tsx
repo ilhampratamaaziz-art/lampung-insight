@@ -16,12 +16,12 @@ type RevealState = "idle" | "hidden" | "visible";
 export type MotionVariant = "text" | "media" | "card" | "chart" | "map" | "fade";
 
 const DEFAULT_DURATION_BY_VARIANT: Record<MotionVariant, number> = {
-  text: 720,
-  media: 820,
-  card: 720,
-  chart: 700,
-  map: 580,
-  fade: 720,
+  text: 520,
+  media: 580,
+  card: 520,
+  chart: 480,
+  map: 440,
+  fade: 480,
 };
 
 function prefersReducedMotion(): boolean {
@@ -252,8 +252,8 @@ export interface StaggerItemProps {
 export function StaggerItem({
   children,
   index = 0,
-  stepMs = 100,
-  durationMs = 700,
+  stepMs = 75,
+  durationMs = 500,
   className,
 }: StaggerItemProps) {
   const cappedDelay = Math.min(index, 7) * stepMs;

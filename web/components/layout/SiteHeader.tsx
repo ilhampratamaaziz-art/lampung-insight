@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import { SITE_IDENTITY, SITE_NAVIGATION } from "@/config/site.config";
 import type { NavItem } from "@/types/ui.types";
@@ -35,23 +35,29 @@ export function SiteHeader({
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
   const drawerPanelRef = useRef<HTMLDivElement | null>(null);
   const wasOpenRef = useRef(false);
+  const restoreFocusRef = useRef(true);
 
   const drawerMounted = mobileOpen || isClosing;
   const drawerVisible = mobileOpen && entered;
 
   const openDrawer = () => {
+    restoreFocusRef.current = true;
     setIsClosing(false);
     setMobileOpen(true);
   };
 
-  const closeDrawer = () => {
-    const reduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setMobileOpen(false);
-    setEntered(false);
-    setIsClosing(!reduced);
-  };
+  const closeDrawer = useCallback(
+    (options?: { readonly restoreFocus?: boolean }) => {
+      const reduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      restoreFocusRef.current = options?.restoreFocus ?? true;
+      setMobileOpen(false);
+      setEntered(false);
+      setIsClosing(!reduced);
+    },
+    []
+  );
 
   useEffect(() => {
     if (!mobileOpen) return undefined;
@@ -89,69 +95,75 @@ export function SiteHeader({
   }, [isClosing]);
 
   useEffect(() => {
-    if (mobileOpen && drawerMounted) {
+    if (drawerMounted) {
       wasOpenRef.current = true;
-      const focusTimer = window.setTimeout(() => {
-        closeButtonRef.current?.focus();
-      }, 20);
       const prevOverflow = document.body.style.overflow;
       document.body.style.overflow = "hidden";
-
-      const getFocusable = (): HTMLElement[] => {
-        const panel = drawerPanelRef.current;
-        if (!panel) return [];
-        const nodes = panel.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        return Array.from(nodes).filter(
-          (el) => !el.hasAttribute("aria-hidden") && el.tabIndex >= 0
-        );
-      };
-
-      const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-          event.preventDefault();
-          const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          setMobileOpen(false);
-          setEntered(false);
-          setIsClosing(!reduced);
-          return;
-        }
-        if (event.key === "Tab") {
-          const focusable = getFocusable();
-          if (focusable.length === 0) return;
-          const first = focusable[0]!;
-          const last = focusable[focusable.length - 1]!;
-          const active = document.activeElement as HTMLElement | null;
-
-          if (!active || !drawerPanelRef.current?.contains(active)) {
-            event.preventDefault();
-            (event.shiftKey ? last : first).focus();
-            return;
-          }
-          if (event.shiftKey && active === first) {
-            event.preventDefault();
-            last.focus();
-          } else if (!event.shiftKey && active === last) {
-            event.preventDefault();
-            first.focus();
-          }
-        }
-      };
-      document.addEventListener("keydown", handleKeyDown);
       return () => {
-        window.clearTimeout(focusTimer);
         document.body.style.overflow = prevOverflow;
-        document.removeEventListener("keydown", handleKeyDown);
       };
     }
 
-    if (!mobileOpen && wasOpenRef.current) {
+    if (wasOpenRef.current) {
       wasOpenRef.current = false;
-      menuButtonRef.current?.focus();
+      if (restoreFocusRef.current) {
+        menuButtonRef.current?.focus();
+      }
     }
     return undefined;
-  }, [mobileOpen, drawerMounted]);
+  }, [drawerMounted]);
+
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const focusTimer = window.setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 20);
+
+    const getFocusable = (): HTMLElement[] => {
+      const panel = drawerPanelRef.current;
+      if (!panel) return [];
+      const nodes = panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      );
+      return Array.from(nodes).filter(
+        (el) => !el.hasAttribute("aria-hidden") && el.tabIndex >= 0
+      );
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeDrawer();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0]!;
+        const last = focusable[focusable.length - 1]!;
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!active || !drawerPanelRef.current?.contains(active)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+          return;
+        }
+        if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      window.clearTimeout(focusTimer);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileOpen, closeDrawer]);
 
   const isOnMapPage = currentPath === "/peta-interaktif";
 
@@ -214,7 +226,7 @@ export function SiteHeader({
             aria-label="Navigasi utama"
             className="hidden min-w-0 flex-1 justify-center lg:flex"
           >
-            <ul className="flex items-center gap-0.5 xl:gap-1">
+            <ul className="flex items-center gap-1 xl:gap-1.5">
               {items.map((item) => {
                 const isActive =
                   item.status === "ready" &&
@@ -230,7 +242,7 @@ export function SiteHeader({
                           "Halaman akan diimplementasikan pada gelombang berikutnya"
                         }
                         data-target-href={item.href}
-                        className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full px-2 text-[13px] font-medium text-li-muted opacity-75 xl:px-2.5 xl:text-[13.5px]"
+                        className="inline-flex min-h-11 cursor-not-allowed items-center rounded-full px-2.5 text-[13px] font-medium text-li-muted opacity-75 xl:px-3 xl:text-[13.5px]"
                       >
                         {item.label}
                       </span>
@@ -245,13 +257,19 @@ export function SiteHeader({
                       prefetch={false}
                       aria-current={isActive ? "page" : undefined}
                       className={cn(
-                        "inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-[13px] transition-[background-color,color,box-shadow] duration-150 xl:px-2.5 xl:text-[13.5px]",
+                        "inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-[13px] transition-[background-color,color,box-shadow] duration-150 xl:px-3 xl:text-[13.5px]",
                         isActive
                           ? "bg-li-soft-blue font-semibold text-li-navy ring-1 ring-inset ring-li-info-border/85 shadow-[0_1px_2px_rgba(16,43,78,0.05)]"
                           : "font-medium text-li-secondary hover:bg-li-surface-muted/90 hover:text-li-navy"
                       )}
                     >
-                      {item.label}
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 shrink-0 rounded-full bg-li-gold"
+                        />
+                      )}
+                      <span>{item.label}</span>
                     </Link>
                   </li>
                 );
@@ -325,7 +343,7 @@ export function SiteHeader({
                 <span
                   className={cn(
                     "block h-[1.75px] w-full origin-center rounded-full bg-current transition-transform duration-200 ease-out",
-                    mobileOpen && "translate-y-6px rotate-45"
+                    mobileOpen && "translate-y-1.5 rotate-45"
                   )}
                 />
                 <span
@@ -337,7 +355,7 @@ export function SiteHeader({
                 <span
                   className={cn(
                     "block h-[1.75px] w-full origin-center rounded-full bg-current transition-transform duration-200 ease-out",
-                    mobileOpen && "-translate-y-6px -rotate-45"
+                    mobileOpen && "-translate-y-1.5 -rotate-45"
                   )}
                 />
               </span>
@@ -350,7 +368,10 @@ export function SiteHeader({
       {/* Mobile Navigation Drawer (strictly layered above floating navbar & AI launcher) */}
       {drawerMounted && (
         <div
-          className="fixed inset-0 z-60 lg:hidden"
+          className={cn(
+            "fixed inset-0 z-60 lg:hidden",
+            !mobileOpen && "pointer-events-none"
+          )}
           role="dialog"
           aria-modal="true"
           aria-label="Menu navigasi SigerScope"
@@ -362,7 +383,7 @@ export function SiteHeader({
               drawerVisible ? "opacity-100" : "opacity-0"
             )}
             aria-hidden="true"
-            onClick={closeDrawer}
+            onClick={() => closeDrawer()}
           />
           <div
             ref={drawerPanelRef}
@@ -386,7 +407,7 @@ export function SiteHeader({
                 ref={closeButtonRef}
                 type="button"
                 aria-label="Tutup menu navigasi"
-                onClick={closeDrawer}
+                onClick={() => closeDrawer()}
                 className="li-pressable inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border text-li-navy hover:bg-li-surface-muted"
               >
                 <svg
@@ -405,7 +426,7 @@ export function SiteHeader({
               </button>
             </div>
 
-            <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto p-4">
+            <nav aria-label="Navigasi seluler" className="flex-1 overflow-y-auto overscroll-contain p-4">
               <ul className="flex flex-col gap-1">
                 {items.map((item, idx) => {
                   const isActive =
@@ -452,7 +473,7 @@ export function SiteHeader({
                         href={item.href}
                         prefetch={false}
                         aria-current={isActive ? "page" : undefined}
-                        onClick={closeDrawer}
+                        onClick={() => closeDrawer({ restoreFocus: false })}
                         className={cn(
                           "flex min-h-12 items-center justify-between rounded-xl px-3.5 text-sm transition-colors",
                           isActive
@@ -474,7 +495,58 @@ export function SiteHeader({
               </ul>
             </nav>
 
-            <div className="border-t border-li-divider bg-li-canvas px-5 py-4 text-xs text-li-secondary">
+            <div className="flex flex-wrap gap-2 border-t border-li-divider px-4 py-3">
+              <button
+                type="button"
+                onClick={() => {
+                  closeDrawer({ restoreFocus: false });
+                  openAiAssistant();
+                }}
+                aria-label="Buka SigerScope AI"
+                className="li-pressable inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-li-border bg-li-canvas px-3.5 text-xs font-semibold text-li-navy hover:border-li-border-strong hover:bg-li-soft-blue"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0 text-li-blue-text"
+                >
+                  <path d="M10 3v2m0 10v2M3 10h2m10 0h2m-2.05-4.95-1.4 1.4m-7.1 7.1-1.4 1.4m0-9.9 1.4 1.4m7.1 7.1 1.4 1.4" />
+                  <circle cx="10" cy="10" r="3" />
+                </svg>
+                <span>Tanya AI</span>
+              </button>
+
+              <Link
+                href={isOnMapPage ? "/metodologi/#unduhan-publik" : "/peta-interaktif/"}
+                prefetch={false}
+                onClick={() => closeDrawer({ restoreFocus: false })}
+                className="li-pressable inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-li-navy px-3.5 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
+              >
+                <span>{isOnMapPage ? "Unduh Data" : "Peta 2025"}</span>
+                <svg
+                  aria-hidden="true"
+                  width="14"
+                  height="14"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M5 10h10m0 0-4-4m4 4-4 4" />
+                </svg>
+              </Link>
+            </div>
+
+            <div className="border-t border-li-divider bg-li-canvas px-5 py-3.5 text-xs text-li-secondary">
               <p className="font-semibold text-li-navy">
                 Data BPS Provinsi Lampung (2021–2025)
               </p>

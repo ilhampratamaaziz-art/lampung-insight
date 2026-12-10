@@ -48,9 +48,10 @@ export function QuickRegionExplorer({ profiles }: QuickRegionExplorerProps) {
           </label>
           <select
             id={selectId}
+            name="quickRegion"
             value={activeProfile.bpsCode}
             onChange={(e) => setSelectedCode(e.target.value as RegionCode)}
-            className="mt-1.5 min-h-11 w-full rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-sm font-medium text-li-navy transition-colors hover:border-li-blue focus-visible:outline-2 focus-visible:outline-li-blue sm:max-w-md"
+            className="mt-1.5 min-h-11 w-full rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-sm font-medium text-li-navy transition-colors hover:border-li-blue sm:max-w-md"
           >
             {profiles.map((p) => (
               <option key={p.bpsCode} value={p.bpsCode}>

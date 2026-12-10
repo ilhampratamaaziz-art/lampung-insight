@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
 import {
@@ -16,21 +16,36 @@ import { OG_IMAGE_PATH, getVerifiedSiteUrl } from "@/lib/seo";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-plus-jakarta-sans",
   display: "swap",
   fallback: ["Segoe UI", "Arial", "sans-serif"],
 });
 
-const inter = Inter({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-inter",
+  weight: ["600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-fraunces",
   display: "swap",
-  fallback: ["Segoe UI", "Arial", "sans-serif"],
+  fallback: ["Georgia", "Times New Roman", "serif"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
+  fallback: ["Cascadia Mono", "Consolas", "monospace"],
 });
 
 const verifiedSiteUrl = getVerifiedSiteUrl();
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#F7F9FC",
+};
 
 export const metadata: Metadata = {
   ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
@@ -87,7 +102,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
     <html
       lang="id"
       data-scroll-behavior="smooth"
-      className={`${plusJakartaSans.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${fraunces.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>

@@ -208,6 +208,13 @@ export function OpeningWelcomeOverlay({
     // Lock primary document scroll for full-screen intro lifecycle
     savedScrollStylesRef.current = captureAndLockDocumentScroll();
 
+    if (
+      overlayRef.current &&
+      (!document.activeElement || !overlayRef.current.contains(document.activeElement))
+    ) {
+      overlayRef.current.focus({ preventScroll: true });
+    }
+
     const preventWheelScroll = (event: WheelEvent) => {
       event.preventDefault();
     };
@@ -224,6 +231,38 @@ export function OpeningWelcomeOverlay({
       if (event.key === "Escape") {
         event.preventDefault();
         dismissOverlay({ goHome: false, instant: true });
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const container = overlayRef.current;
+        if (!container) return;
+        const focusable = Array.from(
+          container.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'
+          )
+        ).filter((el) => !el.hasAttribute("aria-hidden") && el.tabIndex >= 0);
+
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0]!;
+        const last = focusable[focusable.length - 1]!;
+        const active = document.activeElement as HTMLElement | null;
+
+        if (!active || !container.contains(active)) {
+          event.preventDefault();
+          (event.shiftKey ? last : first).focus();
+          return;
+        }
+        if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
         return;
       }
 
@@ -305,7 +344,8 @@ export function OpeningWelcomeOverlay({
       role="dialog"
       aria-modal="true"
       aria-label="Pembuka SigerScope — Mengenal Provinsi Lampung"
-      className="li-welcome-overlay"
+      tabIndex={-1}
+      className="li-welcome-overlay focus:outline-none"
     >
       {/* Layered Cinematic Teluk Lampung Geographic Intelligence Scene */}
       <LampungWelcomeScene />
@@ -338,7 +378,9 @@ export function OpeningWelcomeOverlay({
 
           <h2 className="li-welcome-title font-heading font-extrabold tracking-tight text-white text-balance drop-shadow-[0_4px_18px_rgba(3,12,28,0.78)]">
             Satu Provinsi,{" "}
-            <span className="text-[#F8C846]">15 Realitas.</span>
+            <span className="font-display font-semibold italic text-[#F8C846]">
+              15 Realitas.
+            </span>
           </h2>
 
           <p className="li-welcome-supporting font-heading font-bold tracking-tight text-white/95 drop-shadow-[0_2px_10px_rgba(3,12,28,0.85)]">

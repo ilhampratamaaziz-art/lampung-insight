@@ -25,9 +25,13 @@ export function IndicatorDefinition({
     <Card accent={accent} padding="lg">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="primary">Definisi Resmi BPS</Badge>
-          <Badge variant="neutral">Kode Indikator: {def.id}</Badge>
-          <Badge variant="neutral">BPS var_id={def.bpsVariableId}</Badge>
+          <Badge variant="gold">Definisi Resmi BPS</Badge>
+          <Badge variant="neutral" className="font-mono">
+            Kode Indikator: {def.id}
+          </Badge>
+          <Badge variant="neutral" className="font-mono">
+            BPS var_id={def.bpsVariableId}
+          </Badge>
         </div>
         <Badge variant="success">Sumber: Tabel Resmi BPS</Badge>
       </div>
@@ -37,23 +41,25 @@ export function IndicatorDefinition({
         {plainLanguageExplanation}
       </p>
 
-      <dl className="mt-5 grid grid-cols-1 gap-4 border-t border-li-border-soft pt-5 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <dt className="text-xs font-semibold text-li-secondary">Satuan</dt>
+      <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-li-border-soft pt-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3">
+          <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
+            Satuan
+          </dt>
           <dd className="mt-1 text-sm font-semibold text-li-navy">
             {def.displayUnit} ({def.sourceUnit})
           </dd>
         </div>
-        <div>
-          <dt className="text-xs font-semibold text-li-secondary">
+        <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3">
+          <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
             Periode Referensi
           </dt>
           <dd className="mt-1 text-sm font-semibold text-li-navy">
             {def.referencePeriod}
           </dd>
         </div>
-        <div>
-          <dt className="text-xs font-semibold text-li-secondary">
+        <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3">
+          <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
             Cakupan Observasi
           </dt>
           <dd className="mt-1 text-sm font-semibold text-li-navy tabular-nums">
@@ -61,17 +67,17 @@ export function IndicatorDefinition({
             {prov.yearsCovered.length} tahun)
           </dd>
         </div>
-        <div>
-          <dt className="text-xs font-semibold text-li-secondary">
+        <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3">
+          <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
             Domain &amp; Variabel BPS
           </dt>
-          <dd className="mt-1 text-sm font-semibold text-li-navy tabular-nums">
+          <dd className="mt-1 font-mono text-[13px] font-semibold text-li-navy tabular-nums">
             Domain {def.bpsDomainId} · var_id {def.bpsVariableId}
           </dd>
         </div>
       </dl>
 
-      <div className="mt-4 rounded-xl border border-li-border-soft bg-li-canvas px-4 py-3.5 text-xs leading-relaxed text-li-secondary">
+      <div className="mt-4 rounded-xl border border-li-border bg-li-surface-muted/75 px-4 py-3.5 text-xs leading-relaxed text-li-secondary">
         <p>
           <strong className="font-semibold text-li-navy">Metodologi:</strong>{" "}
           {def.methodology}

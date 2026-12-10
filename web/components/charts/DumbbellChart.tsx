@@ -90,7 +90,7 @@ export function RegionalGapDumbbellChart({
             fontFamily: CHART_FONT_FAMILY,
             fontSize: 11,
           },
-          splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+          splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
           axisLabel: {
             color: CHART_COLORS.textSecondary,
             fontFamily: CHART_FONT_FAMILY,
@@ -190,7 +190,7 @@ export function RegionalGapDumbbellChart({
           fontFamily: CHART_FONT_FAMILY,
           fontSize: isCompact ? 10 : 11,
         },
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,
@@ -230,8 +230,8 @@ export function RegionalGapDumbbellChart({
           stack: "dumbbell",
           silent: true,
           tooltip: { show: false },
-          barWidth: 4,
-          itemStyle: { color: CHART_COLORS.axisLine, borderRadius: 2 },
+          barWidth: 5,
+          itemStyle: { color: CHART_COLORS.axisLine, borderRadius: 99 },
           data: spans,
         },
         {
@@ -254,8 +254,10 @@ export function RegionalGapDumbbellChart({
           symbolSize: 14,
           itemStyle: {
             color: CHART_COLORS.poverty,
-            borderColor: CHART_COLORS.navy,
-            borderWidth: 1.5,
+            borderColor: CHART_COLORS.surface,
+            borderWidth: 2,
+            shadowBlur: 6,
+            shadowColor: "rgba(11, 45, 91, 0.18)",
           },
           data: ordered.map((it) => it.gapLatestYear),
           z: 5,
@@ -479,7 +481,7 @@ export function SensitivityDumbbellChart({
           fontFamily: CHART_FONT_FAMILY,
           fontSize: isCompact ? 10 : 11,
         },
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,
@@ -580,10 +582,10 @@ export function SensitivityDumbbellChart({
             type="button"
             aria-pressed={metric === "pearson"}
             onClick={() => setMetric("pearson")}
-            className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-4 text-xs font-semibold transition-colors ${
+            className={`li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-xs font-semibold transition-colors ${
               metric === "pearson"
-                ? "border-li-navy bg-li-navy text-li-inverse"
-                : "border-li-border-strong bg-li-surface text-li-navy hover:bg-li-surface-muted"
+                ? "border-li-navy bg-li-navy text-li-inverse shadow-li-1"
+                : "border-li-border-strong bg-li-surface text-li-navy hover:border-li-navy hover:bg-li-surface-muted"
             }`}
           >
             Pearson (r) — Utama
@@ -592,10 +594,10 @@ export function SensitivityDumbbellChart({
             type="button"
             aria-pressed={metric === "spearman"}
             onClick={() => setMetric("spearman")}
-            className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-4 text-xs font-semibold transition-colors ${
+            className={`li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-xs font-semibold transition-colors ${
               metric === "spearman"
-                ? "border-li-navy bg-li-navy text-li-inverse"
-                : "border-li-border-strong bg-li-surface text-li-navy hover:bg-li-surface-muted"
+                ? "border-li-navy bg-li-navy text-li-inverse shadow-li-1"
+                : "border-li-border-strong bg-li-surface text-li-navy hover:border-li-navy hover:bg-li-surface-muted"
             }`}
           >
             Spearman (ρ)

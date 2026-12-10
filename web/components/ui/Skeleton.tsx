@@ -18,7 +18,7 @@ const VARIANT_CLASSES: Record<SkeletonVariant, string> = {
 
 export function Skeleton({
   variant = "text",
-  label = "Memuat konten...",
+  label = "Memuat konten…",
   className,
 }: SkeletonProps) {
   return (

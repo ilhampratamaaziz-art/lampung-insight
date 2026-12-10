@@ -28,10 +28,11 @@ export const CHART_COLORS = {
   vizNeutral: "#AAB7C4",
   textPrimary: "#142744",
   textSecondary: "#4C6078",
-  gridLine: "#DCE7F5",
-  axisLine: "#B3D1F5",
+  gridLine: "#E2E8F0",
+  axisLine: "#CBD5E1",
   surface: "#FFFFFF",
-  canvas: "#F7FAFF",
+  canvas: "#F7F9FC",
+  sigerGold: "#D69A37",
   highlightCoral: "#EF4444",
 } as const;
 
@@ -69,8 +70,15 @@ export const INDICATOR_CHART_PALETTE: Readonly<
   },
 });
 
+export const INDICATOR_SPARK_COLORS: Readonly<Record<IndicatorId, string>> =
+  Object.freeze({
+    kemiskinan: CHART_COLORS.poverty,
+    rls: CHART_COLORS.education,
+    uhh: CHART_COLORS.health,
+  });
+
 export const CHART_FONT_FAMILY =
-  'var(--font-inter), "Inter", "Segoe UI", Arial, sans-serif';
+  'var(--font-plus-jakarta-sans), "Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
 
 const TYPOGRAPHIC_MINUS = "\u2212";
 
@@ -127,7 +135,7 @@ export function escapeTooltipHtml(input: string): string {
 
 export const SHARED_TOOLTIP_STYLE: TooltipComponentOption = {
   backgroundColor: CHART_COLORS.surface,
-  borderColor: "#DCE5EE",
+  borderColor: "#B8C7DC",
   borderWidth: 1,
   padding: [11, 14],
   textStyle: {
@@ -136,5 +144,5 @@ export const SHARED_TOOLTIP_STYLE: TooltipComponentOption = {
     fontSize: 12,
   },
   extraCssText:
-    "box-shadow: 0 8px 24px rgba(16, 43, 78, 0.12); border-radius: 12px; max-width: 280px; white-space: normal;",
+    "box-shadow: 0 12px 28px rgba(11, 45, 91, 0.14); border-top: 3px solid #0B2D5B; border-radius: 12px; max-width: 280px; white-space: normal;",
 };

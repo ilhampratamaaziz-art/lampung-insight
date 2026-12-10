@@ -516,6 +516,24 @@ export default function LeafletMapCanvas({
 
   return (
     <div className="relative overflow-hidden rounded-xl border border-li-border bg-li-map-sea shadow-li-1">
+      {/* Cartographic Corner Reticle Hairlines (Decorative Frame Precision) */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1.5 left-1.5 z-10 h-2.5 w-2.5 border-t border-l border-li-navy/30"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1.5 right-1.5 z-10 h-2.5 w-2.5 border-t border-r border-li-navy/30"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-1.5 left-1.5 z-10 h-2.5 w-2.5 border-b border-l border-li-navy/30"
+      />
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 h-2.5 w-2.5 border-r border-b border-li-navy/30"
+      />
+
       {loadState === "loading" && (
         <div className="absolute inset-0 z-30">
           <MapLoadingState />
@@ -535,13 +553,13 @@ export default function LeafletMapCanvas({
       <div className="pointer-events-none absolute top-3 left-3 z-20 flex items-center gap-2">
         <div
           aria-hidden="true"
-          className="flex h-9 w-9 flex-col items-center justify-center rounded-lg border border-li-border bg-li-surface/95 text-[10px] font-bold text-li-navy shadow-li-1"
+          className="flex h-9 w-9 flex-col items-center justify-center rounded-xl border border-li-border-strong bg-li-surface/96 font-mono text-[10px] font-bold text-li-navy shadow-li-1"
           title="Arah Utara"
         >
-          <span className="leading-none">▲</span>
+          <span className="leading-none text-li-amber-text">▲</span>
           <span className="leading-none">U</span>
         </div>
-        <div className="hidden rounded-lg border border-li-border bg-li-surface/95 px-2.5 py-1.5 text-[11px] font-medium text-li-navy shadow-li-1 sm:block">
+        <div className="hidden rounded-xl border border-li-border bg-li-surface/96 px-3 py-1.5 font-mono text-[10.5px] font-semibold text-li-navy shadow-li-1 sm:block">
           BPS Wilkerstat 2025 · Tanpa Basemap Eksternal
         </div>
       </div>
@@ -553,7 +571,7 @@ export default function LeafletMapCanvas({
           onClick={handleZoomIn}
           aria-label="Perbesar peta"
           title="Perbesar peta"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-li-border-strong bg-li-surface/95 text-base font-bold text-li-navy shadow-li-1 transition-colors hover:bg-li-canvas"
+          className="li-pressable flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border-strong bg-li-surface/96 text-base font-bold text-li-navy shadow-li-1 transition-colors hover:border-li-navy hover:bg-li-surface-muted"
         >
           +
         </button>
@@ -562,7 +580,7 @@ export default function LeafletMapCanvas({
           onClick={handleZoomOut}
           aria-label="Perkecil peta"
           title="Perkecil peta"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-li-border-strong bg-li-surface/95 text-base font-bold text-li-navy shadow-li-1 transition-colors hover:bg-li-canvas"
+          className="li-pressable flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border-strong bg-li-surface/96 text-base font-bold text-li-navy shadow-li-1 transition-colors hover:border-li-navy hover:bg-li-surface-muted"
         >
           −
         </button>
@@ -571,7 +589,7 @@ export default function LeafletMapCanvas({
           onClick={handleResetBounds}
           aria-label="100% — Kembalikan tampilan penuh Provinsi Lampung"
           title="100% — Kembalikan tampilan penuh Provinsi Lampung"
-          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-li-border-strong bg-li-surface/95 text-[11px] font-semibold text-li-navy shadow-li-1 transition-colors hover:bg-li-canvas"
+          className="li-pressable flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-li-border-strong bg-li-surface/96 font-mono text-[11px] font-semibold text-li-navy shadow-li-1 transition-colors hover:border-li-navy hover:bg-li-surface-muted"
         >
           100%
         </button>

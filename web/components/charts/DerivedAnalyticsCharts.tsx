@@ -294,10 +294,10 @@ export function DisparityCvGapChart({ derived }: DisparityCvGapChartProps) {
             type="button"
             aria-pressed={viewMode === "cv"}
             onClick={() => setViewMode("cv")}
-            className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-4 text-xs font-semibold transition-colors ${
+            className={`li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-xs font-semibold transition-colors ${
               viewMode === "cv"
-                ? "border-li-navy bg-li-navy text-li-inverse"
-                : "border-li-border-strong bg-li-surface text-li-navy hover:bg-li-surface-muted"
+                ? "border-li-navy bg-li-navy text-li-inverse shadow-li-1"
+                : "border-li-border-strong bg-li-surface text-li-navy hover:border-li-navy hover:bg-li-surface-muted"
             }`}
           >
             Koefisien Variasi (CV %)
@@ -306,10 +306,10 @@ export function DisparityCvGapChart({ derived }: DisparityCvGapChartProps) {
             type="button"
             aria-pressed={viewMode === "gap"}
             onClick={() => setViewMode("gap")}
-            className={`inline-flex min-h-11 cursor-pointer items-center rounded-lg border px-4 text-xs font-semibold transition-colors ${
+            className={`li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border px-4 text-xs font-semibold transition-colors ${
               viewMode === "gap"
-                ? "border-li-navy bg-li-navy text-li-inverse"
-                : "border-li-border-strong bg-li-surface text-li-navy hover:bg-li-surface-muted"
+                ? "border-li-navy bg-li-navy text-li-inverse shadow-li-1"
+                : "border-li-border-strong bg-li-surface text-li-navy hover:border-li-navy hover:bg-li-surface-muted"
             }`}
           >
             Gap Maksimum–Minimum

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Divider, Section } from "@/components/layout";
-import { Badge, Card, StaggerGroup, StaggerItem } from "@/components/ui";
+import { Card, StaggerGroup, StaggerItem } from "@/components/ui";
 import { InteractiveMapExplorer } from "@/components/maps";
 import {
   DataDownloadLinks,
@@ -40,24 +40,16 @@ export default function PetaInteraktifPage() {
       <PageIntro
         title="Peta Interaktif Pembangunan Provinsi Lampung"
         description="Eksplorasi spasial Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020) pada 15 kabupaten/kota Provinsi Lampung menggunakan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1."
-        contextLabel="Peta Interaktif · Tahun Referensi 2025"
         accent="navy"
-        compact
         showYearBadge={false}
         heroArtwork={{
           src: "/images/sigerscope-hero-peta.webp",
-          alt: "Visual editorial lanskap pesisir Teluk Lampung dengan perbukitan hijau, laut biru cerah, dan aksen garis navigasi spasial transparan bernuansa biru-kuning",
+          alt: "Latar visual ekosistem sungai Taman Nasional Way Kambas dengan kawanan gajah sumatera dan menara pantau spasial Provinsi Lampung.",
           layout: "backdrop",
-          objectPosition: "object-right",
-          mobileObjectPosition: "object-[74%_36%]",
-          mobileBlend: "right-subject",
+          objectPosition: "object-[right_72%]",
+          mobileObjectPosition: "object-[76%_72%]",
+          mobileBlend: "top-aperture",
         }}
-        actions={
-          <Badge variant="primary">
-            Referensi Peta: {geoSummary.referenceYear} · Wilkerstat 2025 Periode
-            1
-          </Badge>
-        }
         breadcrumb={[
           { label: "Beranda", href: "/" },
           { label: "Peta Interaktif" },

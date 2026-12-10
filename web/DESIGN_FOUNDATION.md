@@ -8,8 +8,8 @@
 ## 1. Arah Visual & Integrasi Tailwind CSS v4 (CSS-First)
 
 Lampung Insight menerapkan bahasa visual **Swiss Editorial Data Design + Premium Minimalist Dashboard** di atas **Tailwind CSS v4 (`4.3.5`)** dengan `@tailwindcss/postcss` (`4.3.5`) tanpa `tailwind.config.js`:
-- Permukaan *light-first* yang terang dan jernih (`#F5F8FC` kanvas biru es lembut, `#FFFFFF` kartu bersih, `#EAF2F9` & `#F0F5FA` permukaan tint).
-- Kontras merek *Deep Navy* (`#102B4E`) dan spektrum biru editorial (`#174A78`, `#286A9B`, `#3D86B8`) untuk hirarki judul, tombol primer, peta koroplet, dan footer gelap yang berwibawa.
+- Permukaan *light-first* yang terang dan berwibawa (`#F7F9FC` kanvas abu-abu lembut editorial, `#FFFFFF` kartu bersih, `#F1F5F9` permukaan inset terstruktur, dan `#E6F1FF` sorotan biru/laut peta).
+- Kontras merek *Deep Navy* (`#0B2D5B`), spektrum biru editorial (`#114386`, `#1976D2`, `#3B8EE6`), dan sentuhan lokal *Burnished Siger Gold* (`#D69A37` / `#F8C846`) untuk aksen arsitektural Siger & Tapis Lampung.
 - Seluruh token warna, tipografi, radius, elevasi, dan kurva transisi didefinisikan di `:root` pada `web/app/globals.css` dan dipetakan via `@theme inline`.
 
 ---
@@ -20,59 +20,61 @@ Lampung Insight menerapkan bahasa visual **Swiss Editorial Data Design + Premium
 
 | Variabel CSS (`:root`) | Utilitas Tailwind (`@theme inline`) | Hex Aktual | Peran & Catatan Kontras |
 |---|---|---|---|
-| `--li-navy-900` | `li-navy` | `#102B4E` | Warna merek utama, judul `H1–H3`, tombol primer, footer gelap (`14,6:1` di putih) |
-| `--li-navy-800` | `li-navy-hover` | `#174A78` | Status hover tombol primer & Primary Blue editorial (`9,3:1` di putih) |
-| `--li-navy-700` | `li-navy-active` | `#286A9B` | Status active, garis bawah tautan aktif, dan aksen editorial (`5,8:1` di putih) |
-| `--li-blue-600` | `li-blue` | `#286A9B` | Aksen Kemiskinan & cincin fokus `:focus-visible` (`5,8:1`) |
-| `--li-blue-500` | `li-blue-accent` | `#3D86B8` | Aksen interaktif sekunder & sorotan grafik |
-| `--li-blue-700` | `li-blue-text` | `#174A78` | Teks tautan & label Kemiskinan aksesibel (`9,3:1`) |
-| `--li-blue-100` | `li-blue-soft` | `#EAF2F9` | Latar sorotan aktif/navigasi Kemiskinan & tint hero |
-| `--li-blue-on-dark` | `li-blue-on-dark` | `#76A9CE` | Aksen indikator Kemiskinan di atas latar Navy gelap |
-| `--li-green-600` | `li-green` | `#27856A` | Aksen Pendidikan / RLS (`4,5:1`) |
-| `--li-green-700` | `li-green-text` | `#1A6650` | Teks label Pendidikan aksesibel (`≥ 6,4:1`) |
-| `--li-green-100` | `li-green-soft` | `#E8F5F0` | Latar sorotan Pendidikan |
-| `--li-green-on-dark` | `li-green-on-dark` | `#5CC4A3` | Aksen indikator Pendidikan di atas latar Navy gelap |
-| `--li-amber-500` | `li-amber` | `#D69A37` | Aksen grafis non-teks Kesehatan / UHH *(jangan dipakai untuk teks di atas putih)* |
-| `--li-amber-700` | `li-amber-text` | `#8A5A0A` | Teks Kesehatan aksesibel WCAG 2.2 AA (`5,9:1`) |
-| `--li-amber-800` | `li-amber-dark` | `#683D05` | Teks Kesehatan kontras tinggi (`8,8:1`) |
-| `--li-amber-100` | `li-amber-soft` | `#FDF6E7` | Latar sorotan Kesehatan |
-| `--li-gold-accent` | `li-gold` | `#D69A37` | Aksen hangat budaya Siger & Tapis Lampung |
-| `--li-gold-soft` | `li-gold-soft` | `#FDF6E7` | Latar halus aksen emas |
-| `--li-gold-on-dark` | `li-gold-on-dark` | `#F3CA7A` | Teks/titik aksen Kesehatan & Siger di atas Navy gelap |
+| `--li-navy-900` | `li-navy` | `#0B2D5B` | Warna merek utama, judul `H1–H3`, tombol primer, footer gelap |
+| `--li-navy-800` | `li-navy-hover` | `#114386` | Status hover tombol primer & Primary Hover Navy |
+| `--li-navy-700` | `li-navy-active` | `#1976D2` | Brand Blue — status active, garis bawah tautan aktif, dan aksen editorial |
+| `--li-blue-600` | `li-blue` | `#1976D2` | Aksen Kemiskinan & cincin fokus `:focus-visible` |
+| `--li-blue-500` | `li-blue-accent` | `#3B8EE6` | Aksen interaktif sekunder & sorotan grafik |
+| `--li-blue-700` | `li-blue-text` | `#1158A6` | Teks tautan & label Kemiskinan aksesibel WCAG AAA |
+| `--li-blue-100` | `li-blue-soft` | `#E6F1FF` | Latar sorotan aktif/navigasi Kemiskinan & tint hero |
+| `--li-blue-on-dark` | `li-blue-on-dark` | `#7CB9F8` | Aksen indikator Kemiskinan di atas latar Navy gelap |
+| `--li-green-600` | `li-green` | `#10B981` | Aksen grafis Pendidikan / RLS |
+| `--li-green-700` | `li-green-text` | `#047857` | Teks label Pendidikan aksesibel (`≥ 5,4:1`) |
+| `--li-green-100` | `li-green-soft` | `#ECFDF5` | Latar sorotan Pendidikan |
+| `--li-green-on-dark` | `li-green-on-dark` | `#34D399` | Aksen indikator Pendidikan di atas latar Navy gelap |
+| `--li-amber-500` | `li-amber` | `#FFC107` | Aksen grafis non-teks Kesehatan / UHH *(jangan dipakai untuk teks di atas putih)* |
+| `--li-amber-700` | `li-amber-text` | `#8A5A0A` | Teks Kesehatan aksesibel WCAG 2.2 AA (`≥ 6,4:1`) |
+| `--li-amber-800` | `li-amber-dark` | `#683D05` | Teks Kesehatan kontras tinggi |
+| `--li-amber-100` | `li-amber-soft` | `#FFF8DB` | Latar sorotan Kesehatan |
+| `--li-gold-accent` | `li-gold` | `#D69A37` | Aksen hangat budaya Siger & Tapis Lampung (Burnished Siger Gold) |
+| `--li-gold-soft` | `li-gold-soft` | `#FDF8EC` | Latar halus aksen emas |
+| `--li-gold-border` | `li-gold-border` | `#DFC07C` | Garis tepi halus aksen emas |
+| `--li-gold-on-dark` | `li-gold-on-dark` | `#F8C846` | Teks/titik aksen Kesehatan & Siger di atas Navy gelap |
 
 ### 2.2 Permukaan, Teks, Batas & Status Semantik
 
 | Variabel CSS (`:root`) | Utilitas Tailwind | Hex Aktual | Peran |
 |---|---|---|---|
-| `--li-bg-canvas` | `li-canvas` | `#F5F8FC` | Latar kanvas utama halaman (biru es lembut) |
+| `--li-bg-canvas` | `li-canvas` | `#F7F9FC` | Latar kanvas utama halaman (soft editorial gray-white) |
 | `--li-bg-surface` | `li-surface` | `#FFFFFF` | Permukaan kartu, navbar, dialog, tabel |
-| `--li-bg-surface-muted` | `li-surface-muted` | `#F0F5FA` | Header tabel, chip netral, permukaan inset |
-| `--li-bg-soft-blue` | `li-soft-blue` | `#EAF2F9` | Latar badge, sorotan aktif, kartu sekunder |
-| `--li-bg-map-sea` | `li-map-sea` | `#EAF2F9` | Latar perairan peta Leaflet tanpa *basemap* eksternal |
-| `--li-text-heading` | `li-heading` | `#102B4E` | Teks judul |
-| `--li-text-primary` | `li-text` | `#172B42` | Teks isi utama (`14,3:1` di putih) |
-| `--li-text-secondary` | `li-secondary` | `#53667A` | Teks sekunder, subjudul, metadata (`5,9:1` di putih; `≥ 5,1:1` di `#EAF2F9`) |
-| `--li-text-muted` | `li-muted` | `#5F7185` | Teks keterangan minor, placeholder, kode BPS (`4,95:1` di putih) |
+| `--li-bg-surface-muted` | `li-surface-muted` | `#F1F5F9` | Header tabel, chip netral, permukaan inset terstruktur |
+| `--li-bg-soft-blue` | `li-soft-blue` | `#E6F1FF` | Latar badge aktif & sorotan Kemiskinan |
+| `--li-bg-map-sea` | `li-map-sea` | `#E6F1FF` | Latar perairan peta Leaflet tanpa *basemap* eksternal |
+| `--li-text-heading` | `li-heading` | `#0B2D5B` | Teks judul |
+| `--li-text-primary` | `li-text` | `#142744` | Teks isi utama |
+| `--li-text-secondary` | `li-secondary` | `#4C6078` | Teks sekunder, subjudul, metadata (`≥ 5,8:1` di putih/`#F7F9FC`) |
+| `--li-text-muted` | `li-muted` | `#5A6E85` | Teks keterangan minor, placeholder, kode BPS (`≥ 4,9:1` di putih) |
 | `--li-icon-muted` | *(variabel CSS `:root`)* | `#8998A8` | Ikon dekoratif non-teks |
 | `--li-text-inverse` | `li-inverse` | `#FFFFFF` | Teks di atas tombol & footer Navy gelap |
-| `--li-text-inverse-muted` | `li-inverse-muted` | `#C5D6E8` | Teks sekunder kontras tinggi di atas latar Navy gelap (`#102B4E`) |
-| `--li-border-default` | `li-border` | `#DCE5EE` | Garis tepi kartu, kontainer, dan kontrol |
-| `--li-border-soft` | `li-border-soft` | `#E8EEF4` | Pembatas halus internal & pemisah baris |
-| `--li-border-divider` | `li-divider` | `#E3EAF1` | Garis pemisah seksi & *gridline* grafik ECharts |
-| `--li-border-strong` | `li-border-strong` | `#B6C7D8` | Garis tepi kontrol fokus & tombol sekunder |
-| `--li-info-{bg,border,fg}` | `li-info-{bg,border,fg}` | `#EAF2F9` / `#BBD5E8` / `#174A78` | Komponen `Alert` / `Badge` informasi |
-| `--li-success-{bg,border,fg}` | `li-success-{bg,border,fg}` | `#E8F5F0` / `#9FD4C3` / `#1A6650` | Status tervalidasi / berhasil |
-| `--li-warning-{bg,border,fg}` | `li-warning-{bg,border,fg}` | `#FDF6E7` / `#E8C782` / `#7A4E08` | Peringatan metodologi & penyangkalan Wilkerstat |
-| `--li-error-{bg,border,fg}` | `li-error-{bg,border,fg}` | `#FDF1F1` / `#E8B1B1` / `#9E2F2F` | `ErrorState`, `ChartErrorState`, `MapErrorState`, `app/error.tsx` |
+| `--li-text-inverse-muted` | `li-inverse-muted` | `#CBDDF2` | Teks sekunder kontras tinggi di atas latar Navy gelap (`#0B2D5B`) |
+| `--li-border-default` | `li-border` | `#DCE3EE` | Garis tepi kartu, kontainer, dan kontrol |
+| `--li-border-soft` | `li-border-soft` | `#E6ECF5` | Pembatas halus internal & pemisah baris |
+| `--li-border-divider` | `li-divider` | `#DCE3EE` | Garis pemisah seksi & sekat halaman |
+| `--li-border-strong` | `li-border-strong` | `#B8C7DC` | Garis tepi kontrol fokus & tombol sekunder |
+| `--li-info-{bg,border,fg}` | `li-info-{bg,border,fg}` | `#E6F1FF` / `#B3D1F5` / `#0B2D5B` | Komponen `Alert` / `Badge` informasi |
+| `--li-success-{bg,border,fg}` | `li-success-{bg,border,fg}` | `#ECFDF5` / `#6EE7B7` / `#047857` | Status tervalidasi / berhasil |
+| `--li-warning-{bg,border,fg}` | `li-warning-{bg,border,fg}` | `#FFF9E2` / `#F5C736` / `#7A4E08` | Peringatan metodologi & penyangkalan Wilkerstat |
+| `--li-error-{bg,border,fg}` | `li-error-{bg,border,fg}` | `#FEF2F2` / `#FCA5A5` / `#B91C1C` | `ErrorState`, `ChartErrorState`, `MapErrorState`, `app/error.tsx` |
 
 ---
 
 ## 3. Tipografi, Angka, Animasi Scroll & Aksesibilitas Global
 
 - **Font Self-Hosted (`web/app/layout.tsx`):** Menggunakan `next/font/google` yang dibundel statis saat build (nol permintaan runtime ke CDN eksternal, patuh CSP `font-src 'self'`):
-  - `--li-font-heading`: `Plus Jakarta Sans` (`500`, `600`, `700`, `800`) → `Inter` → `Segoe UI` → `Arial` → `sans-serif`
-  - `--li-font-body`: `Inter` (`400`, `500`, `600`, `700`) → `Segoe UI` → `Arial` → `sans-serif`
-  - `--li-font-mono`: `ui-monospace, "Cascadia Mono", Consolas, monospace`
+  - `--li-font-display`: `Fraunces` (`600`, `700`, normal & italic) — aksen penekanan editorial pada tajuk utama
+  - `--li-font-heading`: `Plus Jakarta Sans` (`400`, `500`, `600`, `700`, `800`) → `Segoe UI` → `Arial` → `sans-serif`
+  - `--li-font-body`: `Plus Jakarta Sans` (`400`, `500`, `600`, `700`, `800`) → `Segoe UI` → `Arial` → `sans-serif`
+  - `--li-font-mono`: `JetBrains Mono` (`400`, `500`, `600`) → `ui-monospace` → `Cascadia Mono` → `Consolas` → `monospace`
 - **Skala Tipografi Editorial:** `.li-hero-title` (`34→56px`, *tight tracking* `-0.03em`), `.li-h1` (`28→38px`), `.li-h2` (`22→28px`), `.li-h3` (`17→19px`), `.li-numeric` (`28→36px`, `tabular-nums`).
 - **Angka Statistik:** Wajib memakai `.tabular-nums` (`font-variant-numeric: tabular-nums`) dan pemformat terpusat `@/lib/data/formatters` (koma desimal Indonesia, minus tipografis `−`, `%` tanpa spasi, satuan `Tahun`/`pp`).
 - **Sistem Animasi Scroll Bertahap (`web/components/ui/ScrollReveal.tsx`):**

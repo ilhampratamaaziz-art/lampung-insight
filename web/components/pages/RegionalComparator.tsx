@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Alert, Badge, Card, EmptyState, MiniSparkline } from "@/components/ui";
+import { Alert, Badge, Button, Card, EmptyState, MiniSparkline } from "@/components/ui";
+import { INDICATOR_SPARK_COLORS } from "@/lib/charts/chart-theme";
 import { formatIdNumber } from "@/lib/data/formatters";
 import {
   DEFAULT_COMPARATOR_CODES,
@@ -62,19 +63,19 @@ const INDICATOR_ROWS: readonly {
     id: "kemiskinan",
     label: "Kemiskinan (% · Seri Maret)",
     rankRule: "#1 = kemiskinan terendah",
-    stroke: "#1976D2",
+    stroke: INDICATOR_SPARK_COLORS.kemiskinan,
   },
   {
     id: "rls",
     label: "Pendidikan — RLS (Tahun · Metode Baru)",
     rankRule: "#1 = RLS tertinggi",
-    stroke: "#10B981",
+    stroke: INDICATOR_SPARK_COLORS.rls,
   },
   {
     id: "uhh",
     label: "Kesehatan — UHH (Tahun · LF SP2020)",
     rankRule: "#1 = UHH tertinggi",
-    stroke: "#F59E0B",
+    stroke: INDICATOR_SPARK_COLORS.uhh,
   },
 ];
 
@@ -94,6 +95,7 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
   );
   const [pickerOpen, setPickerOpen] = useState<boolean>(false);
   const [urlNotice, setUrlNotice] = useState<string | null>(null);
+  const [actionHint, setActionHint] = useState<string | null>(null);
 
   const regionsByCode = useMemo(() => {
     const map = new Map<RegionCode, ComparatorRegionRecord>();
@@ -179,6 +181,7 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
     (nextCodes: readonly RegionCode[]) => {
       setSelectedCodes(nextCodes);
       setUrlNotice(null);
+      setActionHint(null);
       pushComparatorUrlState(nextCodes);
     },
     [pushComparatorUrlState]
@@ -188,6 +191,9 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
     (code: RegionCode) => {
       const isSelected = selectedCodes.includes(code);
       if (isSelected && selectedCodes.length <= 1) {
+        setActionHint(
+          "Pertahankan minimal 1 wilayah atau tekan tombol Kosongkan untuk mengatur ulang pilihan."
+        );
         return;
       }
       const nextCodes = isSelected
@@ -281,22 +287,29 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
 
       {/* Selected Active Chips */}
       {selectedRegions.length > 0 && !showRegionPicker && (
-        <div className="flex flex-wrap items-center gap-1.5 text-xs">
-          <span className="font-semibold text-li-secondary">Wilayah aktif:</span>
-          {selectedRegions.map((reg) => (
-            <button
-              key={reg.bpsCode}
-              type="button"
-              aria-label={`Hapus ${reg.canonicalName} dari perbandingan`}
-              onClick={() => toggleRegion(reg.bpsCode)}
-              className="li-pressable inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-li-info-border bg-li-soft-blue px-3.5 text-xs font-semibold text-li-navy hover:border-li-navy hover:bg-li-canvas"
-            >
-              <span>{reg.canonicalName}</span>
-              <span aria-hidden="true" className="text-li-secondary">
-                ×
-              </span>
-            </button>
-          ))}
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs">
+            <span className="font-semibold text-li-secondary">Wilayah aktif:</span>
+            {selectedRegions.map((reg) => (
+              <button
+                key={reg.bpsCode}
+                type="button"
+                aria-label={`Hapus ${reg.canonicalName} dari perbandingan`}
+                onClick={() => toggleRegion(reg.bpsCode)}
+                className="li-pressable inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full border border-li-info-border bg-li-soft-blue px-3.5 text-xs font-semibold text-li-navy hover:border-li-navy hover:bg-li-canvas"
+              >
+                <span>{reg.canonicalName}</span>
+                <span aria-hidden="true" className="text-li-secondary">
+                  ×
+                </span>
+              </button>
+            ))}
+          </div>
+          {actionHint && (
+            <p role="status" aria-live="polite" className="text-xs font-medium text-li-amber-text">
+              {actionHint}
+            </p>
+          )}
         </div>
       )}
 
@@ -340,13 +353,9 @@ export function RegionalComparator({ regions }: RegionalComparatorProps) {
           title="Pilih minimal 2 kabupaten/kota"
           description="Aktifkan sedikitnya dua wilayah di atas atau gunakan salah satu preset cepat untuk menampilkan perbandingan indikator 2021–2025 secara berdampingan."
           action={
-            <button
-              type="button"
-              onClick={() => updateSelectedCodes(PRESETS[0]!.codes)}
-              className="li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-li-navy bg-li-navy px-4 text-xs font-semibold text-li-inverse hover:bg-li-navy-hover"
-            >
+            <Button size="sm" onClick={() => updateSelectedCodes(PRESETS[0]!.codes)}>
               Muat Preset Perbandingan Utama
-            </button>
+            </Button>
           }
         />
       ) : (

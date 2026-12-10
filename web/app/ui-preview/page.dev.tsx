@@ -22,16 +22,17 @@ import {
 import { ShowcaseInteractiveDemo } from "./ShowcaseInteractiveDemo";
 
 const COLOR_SWATCHES = [
-  { name: "Navy (Primary)", hex: "#102B46", bg: "bg-li-navy", fg: "text-li-inverse" },
-  { name: "Blue (Kemiskinan)", hex: "#2875B8", bg: "bg-li-blue", fg: "text-li-inverse" },
-  { name: "Accessible Blue", hex: "#1E5D94", bg: "bg-li-blue-text", fg: "text-li-inverse" },
-  { name: "Green (Pendidikan)", hex: "#16865A", bg: "bg-li-green", fg: "text-li-inverse" },
-  { name: "Accessible Green", hex: "#0F6B47", bg: "bg-li-green-text", fg: "text-li-inverse" },
-  { name: "Amber (Grafis UHH)", hex: "#D99A35", bg: "bg-li-amber", fg: "text-li-navy" },
+  { name: "Navy (Primary)", hex: "#0B2D5B", bg: "bg-li-navy", fg: "text-li-inverse" },
+  { name: "Blue (Kemiskinan)", hex: "#1976D2", bg: "bg-li-blue", fg: "text-li-inverse" },
+  { name: "Accessible Blue", hex: "#1158A6", bg: "bg-li-blue-text", fg: "text-li-inverse" },
+  { name: "Green (Pendidikan)", hex: "#10B981", bg: "bg-li-green", fg: "text-li-navy" },
+  { name: "Accessible Green", hex: "#047857", bg: "bg-li-green-text", fg: "text-li-inverse" },
+  { name: "Siger Gold (Editorial)", hex: "#D69A37", bg: "bg-li-gold", fg: "text-li-navy" },
   { name: "Dark Amber (Teks AA)", hex: "#8A5A0A", bg: "bg-li-amber-text", fg: "text-li-inverse" },
   { name: "Deep Amber (Teks AAA)", hex: "#683D05", bg: "bg-li-amber-dark", fg: "text-li-inverse" },
-  { name: "Light Gray (Canvas)", hex: "#F4F7FA", bg: "bg-li-canvas border border-li-border", fg: "text-li-navy" },
-  { name: "Dark Gray (Text)", hex: "#263746", bg: "bg-li-text", fg: "text-li-inverse" },
+  { name: "Soft Gray Canvas", hex: "#F7F9FC", bg: "bg-li-canvas border border-li-border", fg: "text-li-navy" },
+  { name: "Soft Gray Inset", hex: "#F1F5F9", bg: "bg-li-surface-muted border border-li-border", fg: "text-li-navy" },
+  { name: "Primary Ink", hex: "#142744", bg: "bg-li-text", fg: "text-li-inverse" },
 ] as const;
 
 export default function UiPreviewDevOnlyPage() {
@@ -85,7 +86,7 @@ export default function UiPreviewDevOnlyPage() {
       <Section
         id="tipografi"
         title="2. Skala Tipografi & Tabular Numerals"
-        description="Plus Jakarta Sans (heading), Inter (body), dan fallback Segoe UI."
+        description="Fraunces (editorial emphasis), Plus Jakarta Sans (heading & body), JetBrains Mono (data/kode), dan fallback Segoe UI."
       >
         <Card>
           <Stack gap="sm">
@@ -134,7 +135,7 @@ export default function UiPreviewDevOnlyPage() {
               <Button variant="primary" disabled>
                 Disabled
               </Button>
-              <Button variant="primary" loading loadingLabel="Memuat...">
+              <Button variant="primary" loading loadingLabel="Memuat…">
                 Loading
               </Button>
             </div>
@@ -295,9 +296,9 @@ export default function UiPreviewDevOnlyPage() {
           <Card>
             <h3 className="li-h3">Loading Skeleton Placeholders</h3>
             <Grid cols={3} className="mt-4">
-              <Skeleton variant="card" label="Memuat kartu contoh..." />
-              <Skeleton variant="chart" className="h-36" label="Memuat grafik contoh..." />
-              <Skeleton variant="table" className="h-36" label="Memuat tabel contoh..." />
+              <Skeleton variant="card" label="Memuat kartu contoh…" />
+              <Skeleton variant="chart" className="h-36" label="Memuat grafik contoh…" />
+              <Skeleton variant="table" className="h-36" label="Memuat tabel contoh…" />
             </Grid>
           </Card>
 

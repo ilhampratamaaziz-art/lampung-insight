@@ -14,7 +14,11 @@ export interface SiteFooterProps {
 
 export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
   return (
-    <footer className="mt-auto border-t border-white/10 bg-li-navy text-li-inverse">
+    <footer className="mt-auto bg-li-navy text-li-inverse">
+      <div
+        aria-hidden="true"
+        className="h-[3px] w-full bg-[linear-gradient(90deg,#1976D2_0%,#0B2D5B_64%,#D69A37_64%,#F8C846_100%)]"
+      />
       <Container className="py-12 md:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Column 1: SigerScope Brand Identity & Independence Statement */}
@@ -63,7 +67,7 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
                     <Link
                       href={item.href}
                       prefetch={false}
-                      className="inline-flex min-h-11 items-center text-li-inverse-muted transition-colors duration-150 hover:text-white hover:underline"
+                      className="inline-flex min-h-11 items-center text-li-inverse-muted underline-offset-4 transition-colors duration-150 hover:text-white hover:underline"
                     >
                       {item.label}
                     </Link>
@@ -141,18 +145,18 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
             <p className="mt-3.5 text-xs leading-relaxed text-li-inverse-muted">
               {SITE_IDENTITY.platformScopeNotice}
             </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-2.5">
               <Link
                 href="/metodologi/#unduhan-publik"
                 prefetch={false}
-                className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-semibold text-white hover:border-white/35 hover:bg-white/15"
+                className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white/10 px-4 text-xs font-semibold text-white transition-colors hover:border-white/35 hover:bg-white/15"
               >
                 Akses Unduhan Data
               </Link>
               <Link
                 href="/metodologi/#sumber-data"
                 prefetch={false}
-                className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-white/15 px-4 text-xs font-semibold text-li-inverse-muted hover:border-white/30 hover:text-white"
+                className="li-pressable inline-flex min-h-11 items-center rounded-xl border border-white/20 bg-white/6 px-4 text-xs font-semibold text-white/95 transition-colors hover:border-white/35 hover:bg-white/12 hover:text-white"
               >
                 Sitasi BPS
               </Link>
@@ -160,8 +164,8 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Privacy Bar (keeps safe clearance from fixed bottom-right AI launcher) */}
-        <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-6 text-xs text-li-inverse-muted md:flex-row md:items-center md:justify-between md:pr-44 lg:pr-48">
+        {/* Bottom Copyright & Privacy Bar (keeps safe clearance from fixed bottom-right AI launcher & BackToTopButton) */}
+        <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-6 pb-22 text-xs text-li-inverse-muted md:flex-row md:items-center md:justify-between md:pb-0 md:pr-48 lg:pr-52">
           <p>{SITE_IDENTITY.copyrightNotice}</p>
           <p>{SITE_IDENTITY.privacyNotice}</p>
         </div>

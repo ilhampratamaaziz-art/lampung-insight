@@ -274,13 +274,14 @@ export default function MetodologiPage() {
       <PageIntro
         title="Metodologi & Sumber Data"
         description="Penjelasan terbuka mengenai sumber resmi Badan Pusat Statistik (BPS), definisi indikator, cakupan peta 2025, delapan tahap pemeriksaan data sebelum diterbitkan, metode grafik dan klasifikasi Fisher–Jenks, keterbatasan data, serta akses unduhan publik."
-        contextLabel={`Versi Dataset: ${metadata.datasetVersion}`}
         accent="navy"
+        showYearBadge={false}
         heroArtwork={{
           src: "/images/sigerscope-hero-metodologi.webp",
-          alt: "Ilustrasi 3D editorial proses riset dan metodologi statistik berupa papan dokumen diagram alur kerja, daftar periksa validasi, buku referensi, basis data, dan lensa pembesar bernuansa biru-putih",
-          layout: "split",
-          mobileObjectPosition: "object-[54%_38%]",
+          alt: "Ilustrasi tim peneliti statistik dan surveyor lapangan berdiskusi membaca peta di pendopo terbuka dengan latar perbukitan Provinsi Lampung.",
+          layout: "backdrop",
+          objectPosition: "object-[right_bottom]",
+          mobileObjectPosition: "object-[78%_bottom]",
           mobileBlend: "top-aperture",
         }}
         ctaLink={{ href: "#sumber-data", label: "Pelajari Metodologi" }}
@@ -297,9 +298,11 @@ export default function MetodologiPage() {
           { href: "#pemetaan-sdgs", label: "Pemetaan SDGs" },
           { href: "#cakupan-geografis", label: "Wilkerstat 2025" },
           { href: "#metodologi-validasi", label: "8 Tahap Pemeriksaan" },
+          { href: "#mesin-visualisasi", label: "Metodologi Grafik" },
+          { href: "#klasifikasi-peta", label: "Klasifikasi Fisher–Jenks" },
           { href: "#analisis-turunan", label: "Analisis Turunan" },
           { href: "#glosarium-istilah", label: "Glosarium" },
-          { href: "#klasifikasi-peta", label: "Klasifikasi Fisher–Jenks" },
+          { href: "#keterbatasan-data", label: "Keterbatasan Data" },
           { href: "#unduhan-publik", label: "Unduhan Publik" },
         ]}
       />
@@ -308,32 +311,69 @@ export default function MetodologiPage() {
         {/* Data Source */}
         <Section
           id="sumber-data"
+          kicker="01 · Tata Kelola & Sitasi"
           title="Sumber Data Resmi"
           description="Seluruh data statistik dan geometri dasar bersumber dari Badan Pusat Statistik (BPS) dan disajikan secara independen oleh SigerScope."
           spacing="md"
           animate={false}
         >
-          <Card accent="navy" padding="lg">
-            <div className="flex flex-wrap items-center gap-2">
+          <Card padding="lg" className="relative overflow-hidden">
+            <div aria-hidden="true" className="li-editorial-rule absolute inset-x-0 top-0" />
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <Badge variant="success">
                 Status Data: Lengkap &amp; Konsisten
               </Badge>
-              <Badge variant="neutral">
+              <Badge variant="gold" className="font-mono">
                 Tanggal Ekstraksi Sumber:{" "}
                 {formatIsoDateId(provenance.extractionDate)}
               </Badge>
-              <Badge variant="primary">
+              <Badge variant="primary" className="font-mono">
                 {metadata.totalObservations} Observasi · {metadata.regionCount}{" "}
                 Kab/Kota
               </Badge>
             </div>
+
+            <dl className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-2.5">
+                <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Volume Resmi BPS
+                </dt>
+                <dd className="mt-0.5 font-heading text-base font-extrabold text-li-navy tabular-nums">
+                  {metadata.totalObservations} Observasi
+                </dd>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-2.5">
+                <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Cakupan Geografis
+                </dt>
+                <dd className="mt-0.5 font-heading text-base font-extrabold text-li-navy tabular-nums">
+                  15 Kab/Kota · 5 Tahun
+                </dd>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-2.5">
+                <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Penjaminan Mutu
+                </dt>
+                <dd className="mt-0.5 font-heading text-base font-extrabold text-li-navy tabular-nums">
+                  8 Tahap Fail-Closed
+                </dd>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-2.5">
+                <dt className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Prinsip Analisis
+                </dt>
+                <dd className="mt-0.5 font-heading text-base font-extrabold text-li-navy">
+                  Deskriptif Tanpa Skor Gabungan
+                </dd>
+              </div>
+            </dl>
 
             <p className="mt-4 max-w-prose li-body text-li-text">
               {metadata.platformIdentity.nonAffiliationNotice}{" "}
               {provenance.sourceAttribution}
             </p>
 
-            <div className="mt-5 rounded-xl border border-li-border-soft bg-li-canvas p-4 sm:p-5">
+            <div className="mt-5 rounded-xl border border-li-border bg-li-surface-muted/85 p-4 sm:p-5">
               <h3 className="li-h4">Tentang Dimensi Analisis</h3>
               <p className="mt-1.5 text-sm leading-relaxed text-li-text">
                 Dashboard ini menyajikan gambaran kesejahteraan masyarakat melalui
@@ -371,7 +411,7 @@ export default function MetodologiPage() {
               {indicatorProvenances.map((ind) => (
                 <li
                   key={ind.indicatorId}
-                  className="rounded-xl border border-li-border-soft bg-li-canvas px-4 py-3.5"
+                  className="rounded-xl border border-li-border bg-li-surface-muted/75 px-4 py-3.5"
                 >
                   <p className="font-semibold text-li-navy">
                     {ind.officialName} (domain {ind.domainId}, var_id=
@@ -405,6 +445,7 @@ export default function MetodologiPage() {
         {/* Three Indicator Definitions */}
         <Section
           id="definisi-tiga-indikator"
+          kicker="02 · Spesifikasi Indikator"
           title="Definisi Tiga Indikator Resmi BPS"
           description="Setiap indikator mempertahankan nama resmi, ID variabel BPS, satuan baku, dan metodologi aslinya tanpa pencampuran seri yang tidak kompatibel."
           spacing="sm"
@@ -427,6 +468,7 @@ export default function MetodologiPage() {
         {/* SDGs / TPB Contextual Mapping */}
         <Section
           id="pemetaan-sdgs"
+          kicker="03 · Konteks Pembangunan Global"
           title="Relevansi & Pemetaan SDGs / TPB (Konteks Analisis)"
           description="Keterkaitan tematik antara indikator resmi BPS serta analisis kesenjangan SigerScope terhadap Tujuan Pembangunan Berkelanjutan (SDGs/TPB), dengan pembedaan jelas antara pengukuran langsung dan proksi/konteks analisis."
           spacing="sm"
@@ -436,7 +478,7 @@ export default function MetodologiPage() {
               {SDG_RELEVANCE_MAPPING.map((item) => (
                 <div
                   key={item.goal}
-                  className="rounded-xl border border-li-border-soft bg-li-canvas p-4"
+                  className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
@@ -478,37 +520,38 @@ export default function MetodologiPage() {
         {/* Geographic Scope */}
         <Section
           id="cakupan-geografis"
+          kicker="04 · Peta Wilkerstat 2025"
           title="Cakupan Geografis & Batas Wilkerstat 2025"
           spacing="md"
         >
           <Card accent="navy" padding="lg">
             <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-3.5">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Wilayah Studi
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
                   {metadata.studyArea}
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-3.5">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Cakupan Administratif
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
                   {metadata.geographicCoverage}
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-3.5">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Aset Batas Geografis
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
                   BPS Wilkerstat {geoProvenance.period} ({geoProvenance.crs})
                 </dd>
               </div>
-              <div className="rounded-xl border border-li-border-soft bg-li-canvas p-3.5">
-                <dt className="text-xs font-semibold text-li-secondary">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted p-3.5">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
                   Aturan Penggabungan
                 </dt>
                 <dd className="mt-1 text-sm font-semibold text-li-navy">
@@ -537,6 +580,7 @@ export default function MetodologiPage() {
         {/* Eight Validation Stages */}
         <Section
           id="metodologi-validasi"
+          kicker="05 · Gerbang Mutu Fail-Closed"
           title="Pemeriksaan Mutu Data: Delapan Tahap Sebelum Publikasi"
           description="Sebelum halaman situs diterbitkan, delapan tahap pemeriksaan otomatis mengecek keutuhan seluruh data. Kegagalan pada satu tahap langsung menghentikan penerbitan situs."
           spacing="md"
@@ -546,11 +590,15 @@ export default function MetodologiPage() {
           <StaggerGroup className="grid grid-cols-1 gap-4 md:grid-cols-2">
             {VALIDATION_GATES_OVERVIEW.map((item, idx) => (
               <StaggerItem key={item.gate} index={idx} stepMs={95}>
-                <Card variant="interactive" padding="md" className="h-full">
-                  <div className="flex items-center gap-2.5">
+                <Card variant="default" padding="md" className="relative h-full overflow-hidden">
+                  <div aria-hidden="true" className="li-editorial-rule absolute inset-x-0 top-0 opacity-85" />
+                  <div className="flex items-center gap-2.5 pt-0.5">
+                    <span className="inline-flex h-6 min-w-7 shrink-0 items-center justify-center rounded-md border border-li-gold-border bg-li-gold-soft px-1.5 font-mono text-[11px] font-bold text-li-navy tabular-nums">
+                      {`0${idx + 1}`}
+                    </span>
                     <Badge
                       variant="primary"
-                      className="shrink-0 whitespace-nowrap"
+                      className="shrink-0 whitespace-nowrap font-mono"
                     >
                       {item.gate}
                     </Badge>
@@ -568,6 +616,7 @@ export default function MetodologiPage() {
         {/* Visualization Engine */}
         <Section
           id="mesin-visualisasi"
+          kicker="06 · Metodologi Grafik"
           title="Metodologi Penyajian Grafik Statistik"
           description="Seluruh grafik pada halaman Kemiskinan, Pendidikan, Kesehatan, dan Analisis Data disajikan interaktif dan dilengkapi tabel angka."
           spacing="sm"
@@ -578,54 +627,59 @@ export default function MetodologiPage() {
               <Badge variant="neutral">Sumber Data: Data Resmi BPS</Badge>
               <Badge variant="success">Alternatif Tabel Aksesibel</Badge>
             </div>
-            <ul className="mt-4 list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-li-text">
-              <li>
-                <strong>Keterlacakan Sumber Tunggal:</strong> Seluruh seri titik,
-                garis, batang, dan diagram pencar disusun langsung dari 225
-                observasi data resmi BPS. Perhitungan tampilan pada komponen
-                visualisasi bersifat eksplorasi deskriptif dan bukan rilis
-                statistik resmi tambahan dari BPS.
-              </li>
-              <li>
-                <strong>Definisi Agregasi Grafik Tren:</strong> Garis tren
-                tahunan menampilkan <em>rata-rata aritmetika sederhana</em> atas
-                15 kabupaten/kota (bukan angka agregat resmi tingkat provinsi yang
-                berbobot penduduk).
-              </li>
-              <li>
-                <strong>Integritas Skala Sumbu:</strong> Grafik batang
-                horizontal Kemiskinan dan RLS menggunakan sumbu dasar nol; grafik
-                perbandingan UHH LF SP2020 menggunakan <em>Cleveland Dot Plot</em>{" "}
-                dengan pengungkapan skala kontekstual yang eksplisit agar
-                rentang sempit (73,40–75,86 tahun) terbaca tanpa distorsi
-                panjang batang.
-              </li>
-              <li>
-                <strong>Korelasi &amp; Uji Sensitivitas:</strong> Diagram pencar
-                menampilkan 75 observasi wilayah-tahun tanpa garis regresi dan
-                tidak menyimpulkan sebab-akibat. Uji sensitivitas IQR menandai
-                sementara 10 observasi RLS perkotaan (Bandar Lampung &amp; Metro
-                2021–2025) tanpa menghapus atau mengubah dataset utama.
-              </li>
-            </ul>
+            <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-sm leading-relaxed text-li-text">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Keterlacakan Sumber Tunggal
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                  Seluruh seri titik, garis, batang, dan diagram pencar disusun langsung dari 225 observasi data resmi BPS. Perhitungan tampilan pada komponen visualisasi bersifat eksplorasi deskriptif dan bukan rilis statistik resmi tambahan dari BPS.
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-sm leading-relaxed text-li-text">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Definisi Agregasi Grafik Tren
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                  Garis tren tahunan menampilkan <em>rata-rata aritmetika sederhana</em> atas 15 kabupaten/kota (bukan angka agregat resmi tingkat provinsi yang berbobot penduduk).
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-sm leading-relaxed text-li-text">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Integritas Skala Sumbu
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                  Grafik batang horizontal Kemiskinan dan RLS menggunakan sumbu dasar nol; grafik perbandingan UHH LF SP2020 menggunakan <em>Cleveland Dot Plot</em> dengan pengungkapan skala kontekstual yang eksplisit agar rentang sempit (73,40–75,86 tahun) terbaca tanpa distorsi panjang batang.
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-sm leading-relaxed text-li-text">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Korelasi &amp; Uji Sensitivitas
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                  Diagram pencar menampilkan 75 observasi wilayah-tahun tanpa garis regresi dan tidak menyimpulkan sebab-akibat. Uji sensitivitas IQR menandai sementara 10 observasi RLS perkotaan (Bandar Lampung &amp; Metro 2021–2025) tanpa menghapus atau mengubah dataset utama.
+                </p>
+              </div>
+            </div>
           </Card>
         </Section>
 
         {/* Choropleth Map & Fisher-Jenks Methodology */}
         <Section
           id="klasifikasi-peta"
+          kicker="07 · Klasifikasi Koroplet"
           title="Metodologi Pemetaan Koroplet & Klasifikasi Fisher–Jenks (5 Kelas)"
           description="Penjelasan transparan tentang cara pengelompokan warna pada halaman Peta Interaktif tahun 2025 agar pembaca dapat menafsirkan kelas K1–K5 secara tepat dan objektif."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-5">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="primary">Fisher–Jenks Natural Breaks (k = 5)</Badge>
-              <Badge variant="neutral">Referensi Peta: 2025</Badge>
+              <Badge variant="gold" className="font-mono">Fisher–Jenks Natural Breaks (k = 5)</Badge>
+              <Badge variant="neutral" className="font-mono">Referensi Peta: 2025</Badge>
               <Badge variant="neutral">Peta Offline · Tanpa Peta Latar Eksternal</Badge>
             </div>
 
-            <div className="space-y-2.5 text-sm leading-relaxed text-li-text">
+            <div className="space-y-3.5 text-sm leading-relaxed text-li-text">
               <p>
                 Pada halaman{" "}
                 <AppLink href="/peta-interaktif/">Peta Interaktif</AppLink>,
@@ -636,44 +690,40 @@ export default function MetodologiPage() {
                 </strong>{" "}
                 ke dalam <strong>5 kelas berurutan (K1 hingga K5)</strong>.
               </p>
-              <ul className="list-disc space-y-2 pl-5">
-                <li>
-                  <strong>Pengelompokan Berdasarkan Kemiripan Nilai:</strong>{" "}
-                  Metode Fisher–Jenks membagi data ke dalam beberapa kelompok
-                  berdasarkan kemiripan nilai aktual antarwilayah, bukan membagi
-                  rentang secara kaku dengan lebar sama.
-                </li>
-                <li>
-                  <strong>Meminimalkan Variasi di Dalam Kelompok:</strong>{" "}
-                  Batas antar-kelas dipilih untuk meminimalkan variasi nilai di
-                  dalam setiap kelompok sekaligus memaksimalkan perbedaan antar
-                  kelompok. Kecocokan pengelompokan ini diukur dengan{" "}
-                  <em>Goodness of Variance Fit</em> (GVF, skala 0–1; semakin
-                  mendekati 1 berarti nilai di dalam setiap kelas semakin
-                  seragam).
-                </li>
-                <li>
-                  <strong>Fungsi Kelas K1–K5:</strong> Kelas{" "}
-                  <strong>K1</strong> menunjukkan kelompok dengan rentang angka
-                  terendah, bergerak berurutan hingga <strong>K5</strong> untuk
-                  kelompok dengan rentang angka tertinggi pada indikator yang
-                  sedang aktif. Gradasi warna berurutan memudahkan pembaca
-                  melihat pola sebaran spasial tanpa menghilangkan nilai asli
-                  setiap wilayah.
-                </li>
-                <li>
-                  <strong>Batas Kelas Menyesuaikan Distribusi &amp; Indikator:</strong>{" "}
-                  Rentang angka pada K1–K5 tidak bersifat tetap; batas setiap
-                  kelas berbeda mengikuti distribusi aktual dan indikator yang
-                  dipilih. Sebagai ilustrasi pada data 2025, pada indikator{" "}
-                  <strong>RLS</strong> dua kota (Bandar Lampung 11,11 Tahun dan
-                  Metro 11,19 Tahun) mengelompok terpisah di K5 karena jauh di
-                  atas 13 kabupaten (7,30–8,76 Tahun), sedangkan pada{" "}
-                  <strong>Kemiskinan</strong> batas kelas mengikuti sebaran
-                  5,92%–15,78% sehingga hanya Lampung Utara (15,78%) menempati
-                  K5.
-                </li>
-              </ul>
+              <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+                <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                    Pengelompokan Berdasarkan Kemiripan Nilai
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                    Metode Fisher–Jenks membagi data ke dalam beberapa kelompok berdasarkan kemiripan nilai aktual antarwilayah, bukan membagi rentang secara kaku dengan lebar sama.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                    Meminimalkan Variasi di Dalam Kelompok
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                    Batas antar-kelas dipilih untuk meminimalkan variasi nilai di dalam setiap kelompok sekaligus memaksimalkan perbedaan antar kelompok. Kecocokan pengelompokan ini diukur dengan <em>Goodness of Variance Fit</em> (GVF, skala 0–1; semakin mendekati 1 berarti nilai di dalam setiap kelas semakin seragam).
+                  </p>
+                </div>
+                <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                    Fungsi Kelas K1–K5
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                    Kelas <strong>K1</strong> menunjukkan kelompok dengan rentang angka terendah, bergerak berurutan hingga <strong>K5</strong> untuk kelompok dengan rentang angka tertinggi pada indikator yang sedang aktif. Gradasi warna berurutan memudahkan pembaca melihat pola sebaran spasial tanpa menghilangkan nilai asli setiap wilayah.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4">
+                  <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                    Batas Kelas Menyesuaikan Distribusi &amp; Indikator
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                    Rentang angka pada K1–K5 tidak bersifat tetap; batas setiap kelas berbeda mengikuti distribusi aktual dan indikator yang dipilih. Sebagai ilustrasi pada data 2025, pada indikator <strong>RLS</strong> dua kota (Bandar Lampung 11,11 Tahun dan Metro 11,19 Tahun) mengelompok terpisah di K5 karena jauh di atas 13 kabupaten (7,30–8,76 Tahun), sedangkan pada <strong>Kemiskinan</strong> batas kelas mengikuti sebaran 5,92%–15,78% sehingga hanya Lampung Utara (15,78%) menempati K5.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div
@@ -683,7 +733,7 @@ export default function MetodologiPage() {
               className="overflow-x-auto rounded-xl border border-li-border"
             >
               <table className="w-full min-w-176 border-collapse text-left text-xs">
-                <caption className="border-b border-li-border-soft bg-li-canvas px-4 py-3 text-left font-semibold text-li-navy">
+                <caption className="border-b border-li-border bg-li-surface-muted px-4 py-3 text-left font-semibold text-li-navy">
                   Ringkasan Batas Kelas Fisher–Jenks Aktual pada Peta 2025 (15
                   Kabupaten/Kota)
                 </caption>
@@ -785,66 +835,102 @@ export default function MetodologiPage() {
         {/* Derived Analytics Methodology */}
         <Section
           id="analisis-turunan"
+          kicker="08 · Rumus & Spesifikasi Turunan"
           title="Metodologi Analisis Turunan SigerScope (Kesenjangan, Konvergensi & Tipologi)"
           description="Seluruh perhitungan analitik tambahan dihitung langsung dari 225 observasi data resmi BPS dan disimpan terpisah dari CSV sumber asli BPS."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Badge variant="primary">Simpangan Baku Populasi (N = 15)</Badge>
-              <Badge variant="supporting">Konvergensi Deskriptif (n = 15)</Badge>
+              <Badge variant="primary" className="font-mono">Simpangan Baku Populasi (N = 15)</Badge>
+              <Badge variant="supporting" className="font-mono">Konvergensi Deskriptif (n = 15)</Badge>
               <Badge variant="warning">Bukan Rilis Resmi BPS</Badge>
             </div>
             <p className="text-xs font-semibold text-li-navy">
               Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.
             </p>
-            <ul className="list-disc space-y-2.5 pl-5 text-sm leading-relaxed text-li-text">
-              <li>
-                <strong>Kesenjangan Antarwilayah (CV &amp; Gap 2021–2025):</strong>{" "}
-                Rata-rata aritmetika sederhana 15 wilayah, simpangan baku populasi{" "}
-                <code>σ = √(Σ(xᵢ − μ)² / 15)</code> (konsisten dengan{" "}
-                <code>annual_summary.csv</code>), koefisien variasi{" "}
-                <code>CV = (σ / μ) × 100%</code>, serta rentang maksimum–minimum{" "}
-                (<code>Maks − Min</code>) untuk setiap indikator per tahun.
-              </li>
-              <li>
-                <strong>Konvergensi Deskriptif (2021 vs 2025 − 2021, n = 15):</strong>{" "}
-                Menghitung korelasi Pearson <em>r</em> dan Spearman <em>ρ</em>{" "}
-                (dengan <em>fractional midranks</em> untuk nilai sama) antara nilai
-                awal 2021 dan perubahan absolut <code>Nilai 2025 − Nilai 2021</code>{" "}
-                pada 15 kabupaten/kota. Tidak menggunakan garis regresi maupun klaim
-                sebab-akibat.
-              </li>
-              <li>
-                <strong>Penanganan Nilai Kembar pada Korelasi Spearman:</strong>{" "}
-                Seluruh koefisien korelasi Spearman (<em>pooled</em> n = 75,
-                tahunan n = 15, perubahan 2021–2025 n = 15, konvergensi n = 15,
-                serta uji sensitivitas IQR) dihitung dengan{" "}
-                <strong>peringkat rata-rata pecahan (<em>fractional average ranks / midranks</em>)</strong>{" "}
-                setelah pengurangan desimal eksak berbasis 10, lalu menerapkan
-                rumus korelasi Pearson atas vektor peringkat. Pengurangan desimal
-                eksak menjaga nilai kembar asli (misalnya kenaikan RLS +0,29 dan
-                +0,22 tahun serta kenaikan UHH +0,88 tahun pada 2021–2025) agar
-                tidak terpecah oleh artefak pembulatan biner IEEE-754.
-              </li>
-              <li>
-                <strong>Tipologi Wilayah 2025 Berbasis Median:</strong>{" "}
-                Membandingkan nilai 2025 setiap kabupaten/kota terhadap median 15
-                wilayah tahun 2025 (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54
-                tahun) dengan kriteria ketat: Kemiskinan &gt; median, RLS &lt;
-                median, dan UHH &lt; median. Tipologi ini bersifat indikatif dan
-                bergantung pada batas median; wilayah yang tepat berada pada
-                nilai median (Lampung Tengah dan Lampung Timur) tidak masuk
-                kriteria tantangan pada dimensi tersebut. Tidak ada penggabungan
-                skor komposit.
-              </li>
-            </ul>
+            <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Kesenjangan Antarwilayah (CV &amp; Gap 2021–2025)
+                </h3>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  <code className="rounded border border-li-border bg-li-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-li-navy">
+                    σ = √(Σ(xᵢ − μ)² / 15)
+                  </code>
+                  <code className="rounded border border-li-border bg-li-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-li-navy">
+                    CV = (σ / μ) × 100%
+                  </code>
+                </div>
+                <p className="mt-2">
+                  Rata-rata aritmetika sederhana 15 wilayah, simpangan baku populasi{" "}
+                  <code>σ = √(Σ(xᵢ − μ)² / 15)</code> (konsisten dengan{" "}
+                  <code>annual_summary.csv</code>), koefisien variasi{" "}
+                  <code>CV = (σ / μ) × 100%</code>, serta rentang maksimum–minimum{" "}
+                  (<code>Maks − Min</code>) untuk setiap indikator per tahun.
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Konvergensi Deskriptif (2021 vs 2025 − 2021, n = 15)
+                </h3>
+                <div className="mt-2">
+                  <code className="rounded border border-li-border bg-li-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-li-navy">
+                    Δ = Nilai 2025 − Nilai 2021
+                  </code>
+                </div>
+                <p className="mt-2">
+                  Menghitung korelasi Pearson <em>r</em> dan Spearman <em>ρ</em>{" "}
+                  (dengan <em>fractional midranks</em> untuk nilai sama) antara nilai
+                  awal 2021 dan perubahan absolut <code>Nilai 2025 − Nilai 2021</code>{" "}
+                  pada 15 kabupaten/kota. Tidak menggunakan garis regresi maupun klaim
+                  sebab-akibat.
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Penanganan Nilai Kembar pada Korelasi Spearman
+                </h3>
+                <p className="mt-2">
+                  Seluruh koefisien korelasi Spearman (<em>pooled</em> n = 75,
+                  tahunan n = 15, perubahan 2021–2025 n = 15, konvergensi n = 15,
+                  serta uji sensitivitas IQR) dihitung dengan{" "}
+                  <strong>peringkat rata-rata pecahan (<em>fractional average ranks / midranks</em>)</strong>{" "}
+                  setelah pengurangan desimal eksak berbasis 10, lalu menerapkan
+                  rumus korelasi Pearson atas vektor peringkat. Pengurangan desimal
+                  eksak menjaga nilai kembar asli (misalnya kenaikan RLS +0,29 dan
+                  +0,22 tahun serta kenaikan UHH +0,88 tahun pada 2021–2025) agar
+                  tidak terpecah oleh artefak pembulatan biner IEEE-754.
+                </p>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-xs leading-relaxed text-li-secondary sm:text-sm">
+                <h3 className="font-heading text-xs font-bold uppercase tracking-wide text-li-navy">
+                  Tipologi Wilayah 2025 Berbasis Median
+                </h3>
+                <div className="mt-2">
+                  <code className="rounded border border-li-border bg-li-surface px-2 py-0.5 font-mono text-[11px] font-semibold text-li-navy">
+                    Median 2025: 9,59% · 8,17 th · 74,54 th
+                  </code>
+                </div>
+                <p className="mt-2">
+                  Membandingkan nilai 2025 setiap kabupaten/kota terhadap median 15
+                  wilayah tahun 2025 (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54
+                  tahun) dengan kriteria ketat: Kemiskinan &gt; median, RLS &lt;
+                  median, dan UHH &lt; median. Tipologi ini bersifat indikatif dan
+                  bergantung pada batas median; wilayah yang tepat berada pada
+                  nilai median (Lampung Tengah dan Lampung Timur) tidak masuk
+                  kriteria tantangan pada dimensi tersebut. Tidak ada penggabungan
+                  skor komposit.
+                </p>
+              </div>
+            </div>
           </Card>
         </Section>
 
         {/* Glossary of Statistical & Methodological Terms (Tugas 3) */}
         <Section
           id="glosarium-istilah"
+          kicker="09 · Glosarium Teknis"
           title="Glosarium Istilah Statistik & Metodologi"
           description="Penjelasan bahasa awam untuk istilah teknis yang muncul pada halaman Metodologi, Peta Interaktif, dan Analisis Data."
           spacing="md"
@@ -852,9 +938,9 @@ export default function MetodologiPage() {
         >
           <details
             open
-            className="mb-5 rounded-2xl border border-li-border border-l-4 border-l-li-warning-border bg-li-surface shadow-li-1"
+            className="mb-5 rounded-2xl border border-li-border border-l-4 border-l-li-gold bg-li-surface shadow-li-1"
           >
-            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-sm font-bold text-li-navy select-none transition-colors hover:bg-li-canvas sm:px-5">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-sm font-bold text-li-navy select-none transition-colors hover:bg-li-surface-muted sm:px-5">
               <span>Glosarium Singkat — 8 Istilah Utama (Satu Kalimat per Istilah)</span>
               <span aria-hidden="true" className="text-xs font-semibold text-li-secondary">
                 ▾
@@ -899,6 +985,7 @@ export default function MetodologiPage() {
         {/* Known Limitations */}
         <Section
           id="keterbatasan-data"
+          kicker="10 · Batasan & Kebijakan Pembaruan"
           title="Keterbatasan Data & Kebijakan Pembaruan"
           spacing="sm"
         >
@@ -929,6 +1016,7 @@ export default function MetodologiPage() {
         {/* Public Downloads */}
         <Section
           id="unduhan-publik"
+          kicker="11 · Akses Berkas CSV & JSON"
           title="Unduhan Data & Dokumentasi Publik"
           description="Seluruh berkas sumber resmi BPS di bawah telah diperiksa kelengkapan serta keamanannya (Tahap 8), dan disajikan terpisah dari data turunan hasil perhitungan SigerScope."
           spacing="md"
@@ -936,7 +1024,7 @@ export default function MetodologiPage() {
           <DataDownloadLinks includeDerived />
 
           <details className="mt-5 rounded-2xl border border-li-border bg-li-surface shadow-li-1">
-            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-xs font-bold text-li-navy select-none transition-colors hover:bg-li-canvas sm:px-5 sm:text-sm">
+            <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-3 font-heading text-xs font-bold text-li-navy select-none transition-colors hover:bg-li-surface-muted sm:px-5 sm:text-sm">
               <span>Kode verifikasi berkas (SHA-256)</span>
               <span aria-hidden="true" className="text-xs font-semibold text-li-secondary">
                 ▾

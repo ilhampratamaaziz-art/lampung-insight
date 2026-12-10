@@ -88,7 +88,7 @@ export function ShowcaseInteractiveDemo() {
           />
           <SearchField
             label="Contoh Kolom Pencarian"
-            placeholder="Ketik teks uji..."
+            placeholder="Ketik teks uji…"
             value={searchValue}
             onChange={(event) => setSearchValue(event.target.value)}
             helperText="Tidak terhubung ke dataset pada Wave 4B."

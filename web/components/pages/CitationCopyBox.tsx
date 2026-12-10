@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Card } from "@/components/ui";
+import { useEffect, useRef, useState } from "react";
+import { Button, Card } from "@/components/ui";
 import { formatIsoDateId } from "@/lib/data/formatters";
 
 export interface CitationCopyBoxProps {
@@ -14,6 +14,16 @@ export function CitationCopyBox({
   extractionDate,
 }: CitationCopyBoxProps) {
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const [copied, setCopied] = useState<boolean>(false);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
 
   const formattedExtractionDate = formatIsoDateId(extractionDate);
   const citationText = `Badan Pusat Statistik (BPS) Provinsi Lampung. (2021–2025). Persentase Penduduk Miskin (Seri Maret, var_id=36), Rata-rata Lama Sekolah Metode Baru (var_id=243), dan Umur Harapan Hidup Saat Lahir LF SP2020 (var_id=241) menurut Kabupaten/Kota Provinsi Lampung; Batas Pemetaan Statistik BPS Wilkerstat 2025 Periode 1. Disajikan ulang secara independen oleh SigerScope (${datasetVersion}, ekstraksi ${formattedExtractionDate}).`;
@@ -22,7 +32,15 @@ export function CitationCopyBox({
     try {
       if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(citationText);
+        setCopied(true);
         setStatusMessage("Teks sitasi berhasil disalin ke papan klip.");
+        if (timerRef.current !== null) {
+          window.clearTimeout(timerRef.current);
+        }
+        timerRef.current = window.setTimeout(() => {
+          setCopied(false);
+          timerRef.current = null;
+        }, 2500);
         return;
       }
       setStatusMessage(
@@ -45,13 +63,9 @@ export function CitationCopyBox({
             SigerScope.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={handleCopy}
-          className="li-pressable inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-li-navy bg-li-navy px-4 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
-        >
-          Salin Sitasi BPS
-        </button>
+        <Button size="sm" onClick={handleCopy}>
+          {copied ? "Sitasi Tersalin ✓" : "Salin Sitasi BPS"}
+        </Button>
       </div>
 
       <blockquote className="rounded-xl border border-li-border bg-li-surface p-4 text-xs leading-relaxed text-li-text">

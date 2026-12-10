@@ -195,13 +195,14 @@ export default function AnalisisDataPage() {
       <PageIntro
         title="Analisis Data Pembangunan Lampung"
         description={`Ringkasan deskriptif atas 225 observasi data resmi BPS untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji nilai ekstrem, serta insight dan rekomendasi.`}
-        contextLabel={`Ringkasan Analisis · ${firstYear}–${latestYear}`}
         accent="navy"
+        showYearBadge={false}
         heroArtwork={{
           src: "/images/sigerscope-hero-analisis.webp",
-          alt: "Ilustrasi 3D editorial dasbor analitik statistik berlapis dengan grafik batang, kurva tren, diagram donat, panel kaca transparan, dan lensa pembesar bernuansa biru-putih",
-          layout: "split",
-          mobileObjectPosition: "object-[54%_40%]",
+          alt: "Latar visual lanskap perairan dan perbukitan Provinsi Lampung dengan lapisan grafik batang analitik, kurva tren, dan jejaring data wilayah.",
+          layout: "backdrop",
+          objectPosition: "object-[right_42%]",
+          mobileObjectPosition: "object-[68%_45%]",
           mobileBlend: "top-aperture",
         }}
         ctaLink={{ href: "#kesenjangan-antarwilayah", label: "Lihat Analisis Kesenjangan" }}
@@ -219,6 +220,8 @@ export default function AnalisisDataPage() {
           { href: "#tipologi-wilayah", label: "Tipologi 2025" },
           { href: "#pembanding-wilayah", label: "Pembanding Wilayah" },
           { href: "#visualisasi-analitik", label: "Korelasi & Uji Nilai Ekstrem" },
+          { href: "#ringkasan-korelasi", label: "Ringkasan Korelasi" },
+          { href: "#insight-rekomendasi", label: "Insight & Rekomendasi" },
           { href: "#unduhan-data-turunan", label: "Unduh Data Turunan" },
         ]}
       />
@@ -227,6 +230,7 @@ export default function AnalisisDataPage() {
         {/* 1. Unified Trend & Regional Gap Summary (2021–2025) */}
         <Section
           id="ringkasan-tren"
+          kicker="01 · Tren Umum & Rentang Wilayah"
           title="Bagaimana Tren Umum dan Selisih Antarwilayah Lampung (2021–2025)?"
           technicalNote="Ringkasan Temuan Utama, Tren & Gap (Maksimum–Minimum, 2021–2025)."
           description="Sepanjang 2021–2025, rata-rata 15 wilayah membaik di seluruh sektor: kemiskinan turun dari 12,15% ke 9,55%, lama sekolah naik dari 8,18 ke 8,54 tahun, dan umur harapan hidup naik dari 73,72 ke 74,62 tahun. Ringkasan deskriptif dari 225 observasi data resmi BPS."
@@ -272,14 +276,14 @@ export default function AnalisisDataPage() {
                   return (
                     <StaggerItem key={def.id} index={idx} stepMs={110}>
                       <Card
-                        variant="interactive"
+                        variant="elevated"
                         accent={accent}
                         padding="md"
                         className="flex h-full flex-col justify-between gap-4"
                       >
                         <div className="flex flex-1 flex-col">
                           <div>
-                            <Badge variant="neutral">
+                            <Badge variant="neutral" className="font-mono">
                               Tren {firstYear}–{latestYear} · {def.shortLabel}
                             </Badge>
                             <h3 className="mt-3 li-h4">{plainTitle}</h3>
@@ -326,7 +330,7 @@ export default function AnalisisDataPage() {
                               </p>
                             </details>
 
-                            <div className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-3 text-xs tabular-nums">
+                            <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3 text-xs tabular-nums">
                               <p className="font-semibold text-li-navy">
                                 {gapDiff === 0
                                   ? gapStatusLabel
@@ -371,6 +375,7 @@ export default function AnalisisDataPage() {
         {/* 2. Disparity Analysis (CV & Gap 2021–2025) — Tugas 2A */}
         <Section
           id="kesenjangan-antarwilayah"
+          kicker="02 · Disparitas Wilayah (CV & Gap)"
           title="Seberapa Jauh Perbedaan Antarwilayah Berubah?"
           technicalNote="Analisis Kesenjangan Antarwilayah (Gap & Koefisien Variasi/CV, 2021–2025)."
           description="Perbedaan nilai tertinggi dan terendah untuk kemiskinan menyempit (12,09 ke 9,86 poin persentase), untuk lama sekolah bertahan di 3,89 tahun, sedangkan untuk umur harapan hidup melebar setiap tahun (1,33 ke 1,70 tahun). Perbandingan selisih nilai dan koefisien variasi (CV = simpangan baku populasi / rata-rata × 100%)."
@@ -400,7 +405,7 @@ export default function AnalisisDataPage() {
                         {disp.plainLanguageSummary}
                       </p>
                     </div>
-                    <div className="rounded-lg border border-li-border-soft bg-li-canvas px-3 py-2 text-[11px] text-li-secondary tabular-nums">
+                    <div className="rounded-xl border border-li-border bg-li-surface-muted px-3 py-2 text-[11px] text-li-secondary tabular-nums">
                       <span>
                         Δ CV:{" "}
                         <strong className="font-semibold text-li-navy">
@@ -431,6 +436,7 @@ export default function AnalisisDataPage() {
         {/* 3. Descriptive Convergence Analysis (2021 vs 2025−2021, n=15) — Tugas 2B */}
         <Section
           id="analisis-konvergensi"
+          kicker="03 · Konvergensi Deskriptif"
           title="Apakah Daerah yang Awalnya Tertinggal Menyusul?"
           technicalNote="Analisis Konvergensi Deskriptif (Nilai Awal 2021 vs Perubahan 2021–2025, n = 15 wilayah)."
           description="Secara deskriptif pada 15 wilayah (bukan hubungan sebab-akibat), daerah dengan kemiskinan lebih tinggi pada 2021 cenderung turun lebih besar hingga 2025, lama sekolah belum menunjukkan pola mengejar ketertinggalan yang jelas, sedangkan daerah dengan umur harapan hidup awal lebih tinggi justru bertambah lebih cepat (Metro +1,13 tahun vs Pesisir Barat +0,75 tahun)."
@@ -445,6 +451,7 @@ export default function AnalisisDataPage() {
         {/* 4. 2025 Three-Dimension Median Typology — Tugas 2C */}
         <Section
           id="tipologi-wilayah"
+          kicker="04 · Klasifikasi Median 2025"
           title="Wilayah Mana yang Tertinggal di Beberapa Dimensi?"
           technicalNote="Tipologi Wilayah 2025 Berdasarkan Nilai Tengah (Median) Tiga Dimensi."
           description="Berdasarkan nilai tengah (median) 2025, hanya Pesawaran dan Tanggamus yang menghadapi tantangan di ketiga dimensi sekaligus, diikuti 6 wilayah lain pada dua dimensi—seluruhnya dikelompokkan terpisah tanpa membuat skor gabungan."
@@ -459,9 +466,11 @@ export default function AnalisisDataPage() {
         {/* 5. Interactive Side-by-Side Regional Comparator */}
         <Section
           id="pembanding-wilayah"
+          kicker="05 · Komparator Berdampingan"
           title="Pembanding Kabupaten/Kota Berdampingan (2–4 Wilayah)"
           description="Pilih 2 hingga 4 kabupaten/kota untuk membandingkan capaian 2021–2025, perubahan, dan peringkat deskriptif tunggal pada ketiga indikator BPS tanpa membentuk skor komposit."
           spacing="md"
+          surface="panel"
           animate={false}
         >
           <RegionalComparator regions={comparatorRegions} />
@@ -472,6 +481,7 @@ export default function AnalisisDataPage() {
         {/* 6. Interactive Analytical Visualizations (Gap, Correlation & IQR) */}
         <Section
           id="visualisasi-analitik"
+          kicker="06 · Korelasi Lintas Sektor & Uji IQR"
           title="Grafik Perbedaan Antarwilayah dan Keterkaitan Antarsektor"
           technicalNote="Visualisasi Interaktif Gap, Korelasi (75 Data Gabungan), & Uji Nilai Ekstrem (Aturan IQR)."
           description="Grafik berikut menampilkan selisih antarwilayah serta keterkaitan antarsektor 2021–2025 secara deskriptif (bukan hubungan sebab-akibat); pemisahan sementara Bandar Lampung dan Metro membalik arah hubungan statistik kemiskinan dan lama sekolah. Seluruh data diolah dari 225 observasi data resmi BPS tanpa garis regresi."
@@ -665,6 +675,7 @@ export default function AnalisisDataPage() {
         {/* Analytical Synthesis Bridge */}
         <Section
           id="insight-rekomendasi"
+          kicker="07 · Sintesis Kebijakan"
           title="Sintesis Insight & Tindak Lanjut Rekomendasi"
           description="Tiga temuan analitik utama di bawah merangkum implikasi lintas indikator. Uraian lengkap arah aksi, wilayah sasaran, batas klaim, dan data pendukung lanjutan tersedia terpusat di Beranda."
           spacing="sm"
@@ -721,6 +732,7 @@ export default function AnalisisDataPage() {
         {/* 7. Derived Analytics Downloads (Cleanly Separated from BPS Source CSV) */}
         <Section
           id="unduhan-data-turunan"
+          kicker="08 · Data Terbuka Turunan"
           title="Unduhan Data Turunan Analisis"
           description="Unduh hasil perhitungan kesenjangan (CV & gap), konvergensi 2021–2025, dan tipologi wilayah 2025 dalam format CSV dan JSON terpisah dari CSV sumber asli BPS."
           spacing="sm"

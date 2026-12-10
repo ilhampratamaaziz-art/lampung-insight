@@ -83,26 +83,66 @@ export function MiniSparkline({
           </linearGradient>
         </defs>
       )}
+      <line
+        x1={padX}
+        y1={(height / 2).toFixed(1)}
+        x2={width - padX}
+        y2={(height / 2).toFixed(1)}
+        stroke="#DCE3EE"
+        strokeWidth={1}
+        strokeDasharray="2 3"
+      />
       {showArea && <path d={areaPath} fill={`url(#${gradId})`} />}
       <polyline
         fill="none"
         stroke={strokeColor}
-        strokeWidth={isDetailed ? 2.4 : 2}
+        strokeWidth={isDetailed ? 2.4 : 2.1}
         strokeLinecap="round"
         strokeLinejoin="round"
         points={polylinePoints}
       />
+      {!isDetailed && (
+        <>
+          <circle
+            cx={firstCoord.x}
+            cy={firstCoord.y}
+            r={2.2}
+            fill="#FFFFFF"
+            stroke={strokeColor}
+            strokeWidth={1.5}
+          />
+          <circle
+            cx={lastCoord.x}
+            cy={lastCoord.y}
+            r={5}
+            fill={strokeColor}
+            fillOpacity={0.18}
+          />
+          <circle
+            cx={lastCoord.x}
+            cy={lastCoord.y}
+            r={2.7}
+            fill="#0B2D5B"
+            stroke="#FFFFFF"
+            strokeWidth={1.2}
+          />
+        </>
+      )}
       {isDetailed &&
         coords.map(({ x, y, pt }) => (
-          <circle
-            key={pt.year}
-            cx={x}
-            cy={y}
-            r={pt.year === lastYear ? 4 : 2.6}
-            fill={pt.year === lastYear ? "#0B2D5B" : strokeColor}
-            stroke="#FFFFFF"
-            strokeWidth={1.3}
-          />
+          <g key={pt.year}>
+            {pt.year === lastYear && (
+              <circle cx={x} cy={y} r={6.5} fill={strokeColor} fillOpacity={0.18} />
+            )}
+            <circle
+              cx={x}
+              cy={y}
+              r={pt.year === lastYear ? 4 : 2.6}
+              fill={pt.year === lastYear ? "#0B2D5B" : strokeColor}
+              stroke="#FFFFFF"
+              strokeWidth={1.4}
+            />
+          </g>
         ))}
     </svg>
   );

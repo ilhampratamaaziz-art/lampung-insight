@@ -1,6 +1,6 @@
 "use client";
 
-import { Alert, Skeleton } from "@/components/ui";
+import { Alert, Button, Skeleton } from "@/components/ui";
 
 export function MapLoadingState() {
   return (
@@ -16,7 +16,7 @@ export function MapLoadingState() {
         <Skeleton variant="chart" />
       </div>
       <p className="text-xs font-medium text-li-navy">
-        Memuat peta 15 kabupaten/kota Provinsi Lampung (2025)...
+        Memuat peta 15 kabupaten/kota Provinsi Lampung (2025)…
       </p>
     </div>
   );
@@ -40,13 +40,9 @@ export function MapErrorState({
           </p>
         </Alert>
         <div className="flex justify-center">
-          <button
-            type="button"
-            onClick={onRetry}
-            className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-li-navy bg-li-navy px-4 text-xs font-semibold text-li-inverse transition-colors hover:bg-li-navy-hover"
-          >
+          <Button size="sm" onClick={onRetry}>
             Coba Muat Ulang Peta
-          </button>
+          </Button>
         </div>
       </div>
     </div>

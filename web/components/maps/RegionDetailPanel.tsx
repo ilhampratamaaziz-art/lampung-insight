@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Badge, Card } from "@/components/ui";
+import { Badge, Button, Card } from "@/components/ui";
 import { MiniSparkline } from "@/components/ui/MiniSparkline";
+import { INDICATOR_SPARK_COLORS } from "@/lib/charts/chart-theme";
 import { formatIdNumber } from "@/lib/data/formatters";
 import type { IndicatorId } from "@/types/data.types";
 import {
@@ -47,88 +48,96 @@ export function RegionDetailPanel({
     );
 
     return (
-      <div aria-live="polite" className="space-y-4">
-        <Card padding="md" className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-heading text-sm font-bold text-li-navy">
-              Ringkasan Data
-            </p>
-            <Badge variant="primary">2025 · {activeCfg.shortLabel}</Badge>
-          </div>
-
-          {/* Primary Provincial Simple-Mean Highlight */}
-          <div className="rounded-xl border border-li-border-soft bg-li-canvas p-4">
-            <p className="font-heading text-3xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[2.15rem]">
-              {formatMapValueId(activeSummary.mean2025, activeCfg.displayUnit)}
-            </p>
-            <p className="mt-1.5 text-xs font-semibold text-li-text">
-              Rata-rata 15 Kab/Kota · {activeCfg.officialName} (2025)
-            </p>
-            <p className="mt-1 text-[11px] text-li-secondary tabular-nums">
-              Rentang (Gap Maks − Min):{" "}
-              <strong className="font-semibold text-li-navy">
-                {formatIdNumber(activeSummary.gap2025, 2)}{" "}
-                {activeCfg.changeUnitShort}
-              </strong>
-            </p>
-          </div>
-
-          {/* Highest & Lowest Region Visual Comparison Bars */}
-          <div className="space-y-3 text-xs">
-            <div className="rounded-xl border border-li-border-soft bg-li-surface p-3.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[11px] font-semibold text-li-secondary">
-                  Wilayah Tertinggi
-                </span>
-                <span className="font-heading text-sm font-bold text-li-navy tabular-nums">
-                  {formatMapValueId(activeSummary.max2025, activeCfg.displayUnit)}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs font-bold text-li-navy">
-                {activeSummary.maxRegion}
+      <div aria-live="polite" className="space-y-3">
+        <Card
+          padding="sm"
+          className="relative flex flex-col justify-between overflow-hidden space-y-2.5 lg:min-h-109"
+        >
+          <div aria-hidden="true" className="li-editorial-rule absolute inset-x-0 top-0" />
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+              <p className="font-heading text-sm font-bold text-li-navy">
+                Ringkasan Data
               </p>
-              <div
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-li-soft-blue"
-              >
-                <div className="h-full w-full rounded-full bg-li-navy-hover" />
-              </div>
+              <Badge variant="gold" className="font-mono">
+                2025 · {activeCfg.shortLabel}
+              </Badge>
             </div>
 
-            <div className="rounded-xl border border-li-border-soft bg-li-surface p-3.5">
-              <div className="flex items-baseline justify-between gap-2">
-                <span className="text-[11px] font-semibold text-li-secondary">
-                  Wilayah Terendah
-                </span>
-                <span className="font-heading text-sm font-bold text-li-navy tabular-nums">
-                  {formatMapValueId(activeSummary.min2025, activeCfg.displayUnit)}
-                </span>
-              </div>
-              <p className="mt-0.5 text-xs font-bold text-li-navy">
-                {activeSummary.minRegion}
+            {/* Primary Provincial Simple-Mean Highlight */}
+            <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3">
+              <p className="font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.85rem]">
+                {formatMapValueId(activeSummary.mean2025, activeCfg.displayUnit)}
               </p>
-              <div
-                aria-hidden="true"
-                className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-li-soft-blue"
-              >
+              <p className="mt-1 text-xs font-semibold text-li-text">
+                Rata-rata 15 Kab/Kota · {activeCfg.officialName} (2025)
+              </p>
+              <p className="mt-1 text-[11px] text-li-secondary tabular-nums">
+                Rentang (Gap Maks − Min):{" "}
+                <strong className="font-semibold text-li-navy">
+                  {formatIdNumber(activeSummary.gap2025, 2)}{" "}
+                  {activeCfg.changeUnitShort}
+                </strong>
+              </p>
+            </div>
+
+            {/* Highest & Lowest Region Visual Comparison Bars */}
+            <div className="space-y-2 text-xs">
+              <div className="rounded-xl border border-li-border-soft bg-li-surface p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-li-secondary">
+                    Wilayah Tertinggi
+                  </span>
+                  <span className="font-heading text-sm font-bold text-li-navy tabular-nums">
+                    {formatMapValueId(activeSummary.max2025, activeCfg.displayUnit)}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs font-bold text-li-navy">
+                  {activeSummary.maxRegion}
+                </p>
                 <div
-                  className="h-full rounded-full bg-li-blue-accent"
-                  style={{ width: `${minBarPct}%` }}
-                />
+                  aria-hidden="true"
+                  className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-li-soft-blue"
+                >
+                  <div className="h-full w-full rounded-full bg-li-navy-hover" />
+                </div>
+              </div>
+
+              <div className="rounded-xl border border-li-border-soft bg-li-surface p-3">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-semibold text-li-secondary">
+                    Wilayah Terendah
+                  </span>
+                  <span className="font-heading text-sm font-bold text-li-navy tabular-nums">
+                    {formatMapValueId(activeSummary.min2025, activeCfg.displayUnit)}
+                  </span>
+                </div>
+                <p className="mt-0.5 text-xs font-bold text-li-navy">
+                  {activeSummary.minRegion}
+                </p>
+                <div
+                  aria-hidden="true"
+                  className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-li-soft-blue"
+                >
+                  <div
+                    className="h-full rounded-full bg-li-blue-accent"
+                    style={{ width: `${minBarPct}%` }}
+                  />
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="border-t border-li-border-soft pt-3.5">
-            <h3 className="font-heading text-sm font-bold text-li-navy">
+          <div className="border-t border-li-border-soft pt-2.5">
+            <h3 className="font-heading text-xs font-bold text-li-navy">
               Pilih Kabupaten/Kota pada Peta
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-li-secondary">
+            <p className="mt-1 text-[11.5px] leading-relaxed text-li-secondary">
               Klik salah satu dari 15 poligon pada peta, gunakan daftar wilayah,
               atau buka tab <strong>Tabel 15 Wilayah</strong> untuk melihat
               profil lengkap ketiga indikator BPS dan tren 2021–2025.
             </p>
-            <p className="mt-2 text-[11px] leading-relaxed text-li-muted">
+            <p className="mt-1.5 text-[10.5px] leading-snug text-li-muted">
               Rata-rata adalah rata-rata aritmetika sederhana 15 kabupaten/kota
               (bukan agregat provinsi berbobot penduduk).
             </p>
@@ -140,12 +149,7 @@ export function RegionDetailPanel({
 
   const activeProfile = selectedRegion.indicators[indicatorId];
   const otherIndicators = MAP_INDICATOR_ORDER.filter((id) => id !== indicatorId);
-  const accentColor =
-    indicatorId === "kemiskinan"
-      ? "#1976D2"
-      : indicatorId === "rls"
-        ? "#10B981"
-        : "#F59E0B";
+  const accentColor = INDICATOR_SPARK_COLORS[indicatorId];
 
   return (
     <div aria-live="polite" className="space-y-4">
@@ -174,24 +178,16 @@ export function RegionDetailPanel({
 
         {/* Action Buttons: Focus on Map + Reset */}
         <div className="mt-3.5 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={onFocusSelected}
-            className="li-pressable inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-xl border border-li-navy bg-li-navy px-3.5 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
-          >
+          <Button size="sm" onClick={onFocusSelected} className="flex-1">
             Fokus ke Wilayah
-          </button>
-          <button
-            type="button"
-            onClick={onClearSelection}
-            className="li-pressable inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-xs font-semibold text-li-navy hover:border-li-navy hover:bg-li-surface-muted"
-          >
+          </Button>
+          <Button variant="secondary" size="sm" onClick={onClearSelection}>
             Reset Pilihan
-          </button>
+          </Button>
         </div>
 
         {/* Highlighted Active Indicator 2025 */}
-        <div className="mt-4 rounded-xl border border-li-border-soft bg-li-canvas p-4">
+        <div className="mt-4 rounded-xl border border-li-border bg-li-surface-muted p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-li-navy">
               {activeCfg.officialName} (2025)

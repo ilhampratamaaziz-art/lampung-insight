@@ -48,7 +48,7 @@ export function InsightsAndRecommendations({
             <StaggerItem key={item.id} index={idx} stepMs={90}>
               <Card
                 as="article"
-                variant="interactive"
+                variant="elevated"
                 accent={item.accent}
                 padding="md"
                 className="flex h-full flex-col justify-between gap-4"
@@ -156,7 +156,7 @@ export function InsightsAndRecommendations({
             <StaggerItem key={rec.id} index={idx} stepMs={90}>
               <Card
                 as="article"
-                variant="interactive"
+                variant="elevated"
                 accent={rec.accent}
                 padding="md"
                 className="flex h-full flex-col justify-between gap-4"

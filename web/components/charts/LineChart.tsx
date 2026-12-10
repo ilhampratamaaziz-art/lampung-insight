@@ -15,6 +15,7 @@ import type { LampungChartOption } from "@/lib/charts/echarts-core";
 import { ChartContainer } from "@/components/charts/ChartContainer";
 import { ChartEmptyState } from "@/components/charts/ChartStates";
 import { EChartsRenderer } from "@/components/charts/EChartsRenderer";
+import { Button } from "@/components/ui";
 import type { IndicatorAccent } from "@/types/ui.types";
 
 export interface IndicatorTrendChartProps {
@@ -138,6 +139,10 @@ export function IndicatorTrendChart({
           borderColor: palette.border,
           borderWidth: 1.5,
         },
+        areaStyle: {
+          color: palette.primary,
+          opacity: 0.08,
+        },
         z: 5,
       });
     }
@@ -200,6 +205,7 @@ export function IndicatorTrendChart({
         type: "category",
         data: yearLabels,
         axisLine: { lineStyle: { color: CHART_COLORS.axisLine } },
+        axisTick: { show: false },
         axisLabel: {
           color: CHART_COLORS.textPrimary,
           fontFamily: CHART_FONT_FAMILY,
@@ -218,7 +224,7 @@ export function IndicatorTrendChart({
         },
         min: scaleConfig.min,
         max: scaleConfig.max,
-        splitLine: { lineStyle: { color: CHART_COLORS.gridLine } },
+        splitLine: { lineStyle: { color: CHART_COLORS.gridLine, type: "dashed" } },
         axisLabel: {
           color: CHART_COLORS.textSecondary,
           fontFamily: CHART_FONT_FAMILY,
@@ -264,7 +270,7 @@ export function IndicatorTrendChart({
       accessibleTableLabel={`Lihat tabel ringkasan tren tahunan ${data.shortLabel} (${data.periodLabel})`}
       controls={
         <>
-          <div className="flex min-w-55 flex-1 flex-col gap-1">
+          <div className="flex w-full min-w-0 flex-col gap-1 sm:min-w-55 sm:flex-1">
             <label
               htmlFor={selectId}
               className="text-xs font-semibold text-li-navy"
@@ -273,9 +279,10 @@ export function IndicatorTrendChart({
             </label>
             <select
               id={selectId}
+              name="compareRegion"
               value={selectedRegion}
               onChange={(e) => setSelectedRegion(e.target.value)}
-              className="min-h-11 rounded-lg border border-li-border-strong bg-li-surface px-3 text-sm text-li-text focus-visible:outline-2 focus-visible:outline-li-blue"
+              className="min-h-11 rounded-xl border border-li-border-strong bg-li-surface px-3 text-sm text-li-text transition-colors hover:border-li-blue"
             >
               <option value="">Tampilkan rata-rata &amp; rentang saja</option>
               {data.regionSeries.map((reg) => (
@@ -286,13 +293,13 @@ export function IndicatorTrendChart({
             </select>
           </div>
           {selectedRegion && (
-            <button
-              type="button"
+            <Button
+              variant="secondary"
+              size="sm"
               onClick={() => setSelectedRegion("")}
-              className="inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-li-border-strong bg-li-surface px-4 text-xs font-semibold text-li-navy hover:bg-li-surface-muted"
             >
               Reset Pilihan
-            </button>
+            </Button>
           )}
         </>
       }

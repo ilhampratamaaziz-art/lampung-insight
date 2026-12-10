@@ -15,11 +15,11 @@ export interface KPICardProps {
   readonly className?: string;
 }
 
-const ACCENT_ICON_BG: Record<IndicatorAccent, string> = {
-  navy: "bg-li-blue-soft text-li-navy",
-  poverty: "bg-li-blue-soft text-li-blue-text",
-  education: "bg-li-green-soft text-li-green-text",
-  health: "bg-li-amber-soft text-li-amber-text",
+const ACCENT_RING_BG: Record<IndicatorAccent, string> = {
+  navy: "bg-li-surface-muted ring-1 ring-inset ring-li-border text-li-navy",
+  poverty: "bg-li-blue-soft ring-1 ring-inset ring-li-info-border text-li-blue-text",
+  education: "bg-li-green-soft ring-1 ring-inset ring-li-success-border text-li-green-text",
+  health: "bg-li-gold-soft ring-1 ring-inset ring-li-gold-border text-li-amber-text",
 };
 
 const ACCENT_DOT: Record<IndicatorAccent, string> = {
@@ -43,7 +43,7 @@ export function KPICard({
   return (
     <Card
       as="article"
-      variant="interactive"
+      variant="default"
       padding="md"
       className={cn("flex h-full flex-col justify-between gap-4", className)}
     >
@@ -53,12 +53,12 @@ export function KPICard({
             aria-hidden="true"
             className={cn(
               "inline-flex size-7 shrink-0 items-center justify-center rounded-lg",
-              ACCENT_ICON_BG[accent]
+              ACCENT_RING_BG[accent]
             )}
           >
             <span className={cn("size-2 rounded-full", ACCENT_DOT[accent])} />
           </span>
-          <span className="shrink-0 rounded-full bg-li-surface-muted px-2.5 py-0.5 text-[11px] font-semibold text-li-secondary tabular-nums">
+          <span className="shrink-0 rounded-full border border-li-border bg-li-surface-muted px-2.5 py-0.5 font-mono text-[11px] font-semibold text-li-secondary tabular-nums">
             {referenceYear}
           </span>
         </div>
@@ -88,7 +88,7 @@ export function KPICard({
       </div>
 
       {(sourceLabel || isFixture) && (
-        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-[11px] font-medium text-li-secondary">
+        <div className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 font-mono text-[11px] font-medium text-li-secondary">
           {sourceLabel && <span>{sourceLabel}</span>}
           {isFixture && <Badge variant="warning">Contoh Fixture Uji</Badge>}
         </div>

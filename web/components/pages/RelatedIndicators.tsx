@@ -98,7 +98,7 @@ export function RelatedIndicators({
       {items.map((item, idx) => (
         <StaggerItem key={item.href} index={idx} stepMs={85}>
           <Card
-            variant="interactive"
+            variant="elevated"
             accent={item.accent}
             className="flex h-full flex-col justify-between gap-4"
           >

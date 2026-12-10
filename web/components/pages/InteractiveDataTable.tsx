@@ -109,15 +109,31 @@ export function InteractiveDataTable({
           >
             Cari Kabupaten/Kota atau Kode BPS
           </label>
-          <input
-            id={searchId}
-            type="search"
-            maxLength={60}
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Contoh: Metro, Lampung Utara, 1806"
-            className="min-h-11 rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-sm text-li-text placeholder:text-li-muted transition-colors hover:border-li-blue focus-visible:outline-2 focus-visible:outline-li-blue"
-          />
+          <div className="relative flex items-center">
+            <input
+              id={searchId}
+              name="regionSearch"
+              type="search"
+              autoComplete="off"
+              spellCheck={false}
+              maxLength={60}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Contoh: Metro, Lampung Utara, 1806…"
+              className="min-h-11 w-full rounded-xl border border-li-border-strong bg-li-surface pr-12 pl-3.5 text-sm text-li-text placeholder:text-li-muted transition-colors hover:border-li-blue"
+            />
+            {query.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Hapus kata kunci pencarian"
+                title="Hapus kata kunci"
+                className="li-pressable absolute right-0 inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-r-xl text-sm font-bold text-li-secondary hover:text-li-navy"
+              >
+                ×
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
@@ -156,7 +172,7 @@ export function InteractiveDataTable({
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-li-secondary">
-        <p>
+        <p aria-live="polite">
           Menampilkan{" "}
           <strong className="font-semibold text-li-navy">
             {filteredAndSorted.length}
@@ -180,7 +196,7 @@ export function InteractiveDataTable({
       {filteredAndSorted.length === 0 ? (
         <EmptyState
           title="Wilayah tidak ditemukan"
-          description={`Tidak ada kabupaten/kota yang cocok dengan pencarian "${query}" pada filter terpilih.`}
+          description={`Tidak ada kabupaten/kota yang cocok dengan pencarian “${query}” pada filter terpilih.`}
           action={
             <button
               type="button"
@@ -199,7 +215,7 @@ export function InteractiveDataTable({
           role="region"
           aria-label={tableCaption}
           tabIndex={0}
-          className="overflow-x-auto rounded-2xl border border-li-border bg-li-surface shadow-li-1 focus-visible:outline-2 focus-visible:outline-li-blue"
+          className="overflow-x-auto rounded-2xl border border-li-border bg-li-surface shadow-li-1"
         >
           <table className="w-full min-w-176 border-collapse text-left text-sm">
             <caption className="border-b border-li-border-soft bg-li-canvas px-5 py-3.5 text-left text-xs font-semibold text-li-navy">
@@ -278,7 +294,7 @@ export function InteractiveDataTable({
               {filteredAndSorted.map((row) => (
                 <tr
                   key={row.bpsCode}
-                  className="transition-colors hover:bg-li-canvas"
+                  className="odd:bg-li-surface even:bg-li-canvas/55 transition-colors hover:bg-li-soft-blue/40"
                 >
                   <th
                     scope="row"
@@ -291,10 +307,10 @@ export function InteractiveDataTable({
                           : `/peta-interaktif/?wilayah=${row.bpsCode}`
                       }
                       prefetch={false}
-                      className="inline-flex min-h-11 items-center rounded-sm py-1.5 font-semibold transition-colors hover:text-li-blue-text hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-li-blue"
+                      className="inline-flex min-h-11 items-center rounded-sm py-1.5 font-semibold transition-colors hover:text-li-blue-text hover:underline"
                     >
                       <span>{row.canonicalName}</span>
-                      <span className="ml-2 text-xs font-normal text-li-secondary tabular-nums">
+                      <span className="ml-2 font-mono text-[11px] font-normal text-li-secondary tabular-nums">
                         ({row.bpsCode})
                       </span>
                     </Link>

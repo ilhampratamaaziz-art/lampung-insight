@@ -262,15 +262,17 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
         </Alert>
       )}
 
-      {/* Clean White Swiss Editorial Map Control Bar */}
-      <Card padding="sm" className="space-y-3 sm:px-5 sm:py-3.5">
-        <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
+      {/* Clean White Editorial Map Command Bar */}
+      <Card padding="sm" className="space-y-3 border-t-2 border-t-li-navy sm:px-5 sm:py-4">
+        <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           {/* Indicator Pill Switcher (Reference-aligned Deep Navy Active Pill) */}
-          <div
-            role="group"
-            aria-label="Pilih indikator peta koroplet 2025"
-            className="flex flex-wrap items-center gap-1.5"
-          >
+          <div className="space-y-1">
+            <p className="li-kicker">Indikator Peta</p>
+            <div
+              role="group"
+              aria-label="Pilih indikator peta koroplet 2025"
+              className="flex flex-wrap items-center gap-1.5"
+            >
             {MAP_INDICATOR_ORDER.map((indId) => {
               const cfg = MAP_INDICATOR_CONFIGS[indId];
               const isActive = indicatorId === indId;
@@ -290,22 +292,23 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                 </button>
               );
             })}
+            </div>
           </div>
 
           {/* Year Reference Selector (Locked to 2025 — Transparent Historical Boundary Notice) */}
           <div className="flex flex-col gap-1 sm:items-end">
             <div
               aria-label="Tahun referensi geospasial"
-              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap sm:overflow-visible sm:pb-0"
+              className="flex flex-wrap items-center gap-1.5"
             >
-              <span className="hidden text-xs font-semibold text-li-secondary sm:inline">
+              <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary sm:inline">
                 Tahun Peta:
               </span>
               {MAP_YEAR_OPTIONS.map((yr) =>
                 yr.available ? (
                   <span
                     key={yr.year}
-                    className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-li-info-border bg-li-soft-blue px-3 text-xs font-bold text-li-navy tabular-nums sm:px-3.5"
+                    className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-li-gold-border bg-li-gold-soft px-3 font-mono text-xs font-bold text-li-navy tabular-nums sm:px-3.5"
                   >
                     {yr.year} ({yr.statusLabel})
                   </span>
@@ -342,6 +345,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             </label>
             <select
               id={regionSelectId}
+              name="mapRegion"
               value={selectedRegionCode ?? ""}
               onChange={(e) => {
                 const val = e.target.value as RegionCode | "";
@@ -351,7 +355,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                   handleSelectRegion(val, true);
                 }
               }}
-              className="min-h-11 w-full rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-sm text-li-text transition-colors hover:border-li-blue focus-visible:outline-2 focus-visible:outline-li-blue"
+              className="min-h-11 w-full rounded-xl border border-li-border-strong bg-li-surface px-3.5 text-sm text-li-text transition-colors hover:border-li-blue"
             >
               <option value="">
                 Semua 15 Kabupaten/Kota (Tampilan Provinsi)
@@ -410,13 +414,13 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
       </Card>
 
       {/* Primary Split Workspace: Map Canvas (8 cols) + Synced Summary/Detail & Table Panel (4 cols) */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 items-start gap-4 lg:grid-cols-12">
         <div
           ref={mapViewportRef}
           data-testid="map-viewport"
-          className="space-y-3.5 lg:col-span-8"
+          className="lg:col-span-8"
         >
-          <div className="overflow-hidden rounded-2xl border border-li-border bg-li-surface p-2 shadow-li-1">
+          <div className="overflow-hidden rounded-2xl border border-li-border bg-li-surface p-2 shadow-li-2 ring-1 ring-inset ring-li-navy/5">
             {mapReadyToMount ? (
               <LeafletMapCanvas
                 indicatorId={indicatorId}
@@ -430,44 +434,6 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             ) : (
               <MapLoadingState />
             )}
-          </div>
-
-          <FisherJenksLegend
-            indicatorId={indicatorId}
-            classCounts={activeSummary.classCounts}
-            activeClassFilter={activeClassFilter}
-            onToggleClass={setActiveClassFilter}
-          />
-
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-li-border-soft bg-li-surface px-4 py-2.5 text-xs text-li-secondary shadow-li-1">
-            <span>
-              <strong className="font-semibold text-li-navy">
-                Indikator Aktif:
-              </strong>{" "}
-              {activeCfg.officialName} ({activeCfg.methodLabel})
-            </span>
-            <span className="tabular-nums">
-              {data.featureCount} poligon · {data.crs} · Tahun{" "}
-              {data.referenceYear}
-            </span>
-          </div>
-
-          <div className="rounded-2xl border border-li-border border-t-2 border-t-li-navy bg-li-surface px-5 py-4 shadow-li-1">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-heading text-xs font-bold text-li-navy">
-                Pola Spasial 2025 ·{" "}
-                {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].headline}
-              </p>
-              <span className="text-xs font-semibold text-li-blue-text tabular-nums">
-                {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].standoutRegions}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs leading-relaxed text-li-text">
-              {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].patternSummary}
-            </p>
-            <p className="mt-1 text-[11px] text-li-secondary">
-              {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].cautionNote}
-            </p>
           </div>
         </div>
 
@@ -527,7 +493,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                     </div>
                   </div>
 
-                  <div className="max-h-115 overflow-y-auto rounded-xl border border-li-border">
+                  <div className="max-h-104 overflow-y-auto rounded-xl border border-li-border">
                     <table className="w-full border-collapse text-left text-xs">
                       <thead className="sticky top-0 z-10 bg-li-surface-muted text-li-navy">
                         <tr className="border-b border-li-border">
@@ -555,8 +521,8 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                               key={reg.kodeWilayah}
                               className={
                                 isSelected
-                                  ? "bg-li-soft-blue"
-                                  : "transition-colors hover:bg-li-canvas"
+                                  ? "border-l-2 border-l-li-gold bg-li-soft-blue"
+                                  : "transition-colors hover:bg-li-surface-muted/70"
                               }
                             >
                               <td className="px-2.5 py-2 font-semibold text-li-secondary tabular-nums">
@@ -601,6 +567,48 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
               );
             }}
           />
+        </div>
+      </div>
+
+      {/* Full-Width Legend, Active Layer & Spatial Insight Strip (clears bottom void cleanly) */}
+      <div className="space-y-3.5">
+        <FisherJenksLegend
+          indicatorId={indicatorId}
+          classCounts={activeSummary.classCounts}
+          activeClassFilter={activeClassFilter}
+          onToggleClass={setActiveClassFilter}
+        />
+
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-li-border-soft bg-li-surface px-4 py-2.5 text-xs text-li-secondary shadow-li-1">
+          <span>
+            <strong className="font-semibold text-li-navy">
+              Indikator Aktif:
+            </strong>{" "}
+            {activeCfg.officialName} ({activeCfg.methodLabel})
+          </span>
+          <span className="tabular-nums">
+            {data.featureCount} poligon · {data.crs} · Tahun{" "}
+            {data.referenceYear}
+          </span>
+        </div>
+
+        <div className="relative overflow-hidden rounded-2xl border border-li-border bg-li-surface px-5 py-4 shadow-li-1">
+          <div aria-hidden="true" className="li-editorial-rule absolute inset-x-0 top-0" />
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+            <p className="font-heading text-xs font-bold text-li-navy">
+              Pola Spasial 2025 ·{" "}
+              {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].headline}
+            </p>
+            <span className="font-mono text-xs font-semibold text-li-blue-text tabular-nums">
+              {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].standoutRegions}
+            </span>
+          </div>
+          <p className="mt-1.5 text-xs leading-relaxed text-li-text">
+            {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].patternSummary}
+          </p>
+          <p className="mt-1 text-[11px] text-li-secondary">
+            {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].cautionNote}
+          </p>
         </div>
       </div>
 

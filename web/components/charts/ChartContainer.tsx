@@ -50,13 +50,13 @@ export function ChartContainer({
       />
 
       {controls && (
-        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-li-border-soft bg-li-canvas px-4 py-3">
+        <div className="flex flex-wrap items-end gap-3 rounded-xl border border-li-border bg-li-surface-muted px-4 py-3">
           {controls}
         </div>
       )}
 
       {readingGuide && (
-        <p className="border-l-2 border-li-warning-border pl-3 text-xs leading-relaxed text-li-secondary">
+        <p className="border-l-2 border-l-li-gold pl-3 text-xs leading-relaxed text-li-secondary">
           <strong className="font-semibold text-li-navy">Panduan baca:</strong>{" "}
           {readingGuide}
         </p>
@@ -91,21 +91,21 @@ export function ChartContainer({
         )}
 
         {accessibleTable && (
-          <details className="rounded-xl border border-li-border bg-li-canvas">
+          <details className="overflow-hidden rounded-xl border border-li-border bg-li-surface-muted/85">
             <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 py-2 text-xs font-semibold text-li-navy select-none transition-colors hover:bg-li-surface-muted">
               <span>{accessibleTableLabel}</span>
               <span aria-hidden="true" className="text-li-secondary">
                 ▾
               </span>
             </summary>
-            <div className="border-t border-li-border-soft bg-li-surface p-3.5">
+            <div className="border-t border-li-border bg-li-surface p-3.5">
               {accessibleTable}
             </div>
           </details>
         )}
 
-        <figcaption className="border-t border-li-border-soft pt-3 text-[11px] leading-relaxed text-li-secondary">
-          <strong className="font-semibold text-li-navy">Sumber:</strong>{" "}
+        <figcaption className="border-t border-li-border-soft pt-3 font-mono text-[11px] leading-relaxed text-li-secondary">
+          <strong className="font-sans font-semibold text-li-navy">Sumber:</strong>{" "}
           {sourceAttribution}
         </figcaption>
       </div>

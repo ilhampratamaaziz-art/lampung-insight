@@ -6,6 +6,7 @@ export type SectionSpacing = "sm" | "md" | "lg";
 
 export interface SectionHeaderProps {
   readonly id?: string;
+  readonly kicker?: string;
   readonly title: string;
   readonly technicalNote?: string;
   readonly description?: string;
@@ -15,6 +16,7 @@ export interface SectionHeaderProps {
 
 export function SectionHeader({
   id,
+  kicker,
   title,
   technicalNote,
   description,
@@ -29,11 +31,20 @@ export function SectionHeader({
       )}
     >
       <div className="max-w-2xl">
+        {kicker && (
+          <div className="mb-2 flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="li-kicker-bar h-0.5 w-6 rounded-full bg-li-gold"
+            />
+            <span className="li-kicker">{kicker}</span>
+          </div>
+        )}
         <h2 id={id} className="li-h2 text-balance">
           {title}
         </h2>
         {technicalNote && (
-          <p className="mt-1 text-xs font-medium text-li-secondary">
+          <p className="mt-1 font-mono text-[11px] font-medium text-li-secondary">
             {technicalNote}
           </p>
         )}
@@ -48,11 +59,13 @@ export function SectionHeader({
 
 export interface SectionProps {
   readonly id?: string;
+  readonly kicker?: string;
   readonly title?: string;
   readonly technicalNote?: string;
   readonly description?: string;
   readonly action?: ReactNode;
   readonly spacing?: SectionSpacing;
+  readonly surface?: "canvas" | "panel";
   readonly animate?: boolean;
   readonly animateHeader?: boolean;
   readonly bodyVariant?: MotionVariant;
@@ -68,11 +81,13 @@ const SPACING_CLASSES: Record<SectionSpacing, string> = {
 
 export function Section({
   id,
+  kicker,
   title,
   technicalNote,
   description,
   action,
   spacing = "md",
+  surface = "canvas",
   animate = true,
   animateHeader,
   bodyVariant = "card",
@@ -86,6 +101,7 @@ export function Section({
     title || description ? (
       <SectionHeader
         id={headingId}
+        kicker={kicker}
         title={title ?? ""}
         technicalNote={technicalNote}
         description={description}
@@ -97,18 +113,23 @@ export function Section({
     <section
       id={id}
       aria-labelledby={headingId}
-      className={cn(SPACING_CLASSES[spacing], className)}
+      className={cn(
+        SPACING_CLASSES[spacing],
+        surface === "panel" &&
+          "sm:my-2 sm:rounded-3xl sm:border sm:border-li-border-soft sm:bg-li-surface/80 sm:px-6 md:px-8 sm:shadow-[0_2px_14px_-4px_rgba(11,45,91,0.04)]",
+        className
+      )}
     >
       {headerNode &&
         (shouldAnimateHeader ? (
-          <ScrollReveal variant="text" durationMs={680}>
+          <ScrollReveal variant="text" durationMs={500}>
             {headerNode}
           </ScrollReveal>
         ) : (
           headerNode
         ))}
       {animate ? (
-        <ScrollReveal variant={bodyVariant} delayMs={100} durationMs={720}>
+        <ScrollReveal variant={bodyVariant} delayMs={70} durationMs={540}>
           {children}
         </ScrollReveal>
       ) : (
