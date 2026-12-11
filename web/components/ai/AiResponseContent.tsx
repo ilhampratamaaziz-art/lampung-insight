@@ -120,7 +120,25 @@ export interface AiResponseContentProps {
   readonly response: AiVerifiedResponse;
   readonly providerHeader: AiServiceProviderHeader;
   readonly onFollowUpClick: (prompt: string) => void;
+  readonly previousUserPrompt?: string;
   readonly disabled?: boolean;
+}
+
+const CLARIFICATION_INDICATOR_CHOICES = [
+  { label: "Kemiskinan", queryToken: "Kemiskinan" },
+  { label: "RLS", queryToken: "Rata-rata Lama Sekolah (RLS)" },
+  { label: "UHH", queryToken: "Umur Harapan Hidup (UHH)" },
+] as const;
+
+function buildIndicatorClarificationPrompt(
+  previousUserPrompt: string | undefined,
+  choice: (typeof CLARIFICATION_INDICATOR_CHOICES)[number]
+): string {
+  const cleaned = previousUserPrompt?.trim();
+  if (!cleaned) {
+    return `Tampilkan data ${choice.queryToken} 15 kabupaten/kota Lampung tahun 2025.`;
+  }
+  return `${cleaned} (indikator: ${choice.queryToken})`;
 }
 
 function getModeBadge(
@@ -199,9 +217,97 @@ export function AiResponseContent({
   response,
   providerHeader,
   onFollowUpClick,
+  previousUserPrompt,
   disabled = false,
 }: AiResponseContentProps) {
   const modeBadge = getModeBadge(response, providerHeader);
+
+  // Clarification responses must show ONLY one clarifying question + indicator/option buttons
+  // (never "Temuan Utama" or "Batasan Metodologi").
+  if (response.status === "clarification_required") {
+    const showIndicatorButtons =
+      response.capability !== "relationship_analysis" &&
+      response.capability !== "regional_comparison";
+
+    return (
+      <div className="space-y-3 text-left">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span
+            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold ${modeBadge.className}`}
+          >
+            {modeBadge.label}
+          </span>
+        </div>
+
+        <p className="text-[13.5px] leading-[1.62] text-li-text">
+          {response.summary}
+        </p>
+
+        {showIndicatorButtons ? (
+          <div
+            data-testid="ai-clarification-indicator-buttons"
+            className="flex flex-wrap gap-1.5"
+            role="group"
+            aria-label="Pilih indikator BPS untuk melanjutkan pertanyaan"
+          >
+            {CLARIFICATION_INDICATOR_CHOICES.map((choice) => (
+              <button
+                key={choice.label}
+                type="button"
+                disabled={disabled}
+                onClick={() =>
+                  onFollowUpClick(
+                    buildIndicatorClarificationPrompt(
+                      previousUserPrompt,
+                      choice
+                    )
+                  )
+                }
+                className="li-pressable min-h-11 cursor-pointer rounded-lg border border-li-border bg-li-surface px-3 py-1.5 text-[12.5px] font-semibold text-li-navy hover:border-li-blue hover:bg-li-soft-blue disabled:cursor-not-allowed disabled:opacity-55"
+              >
+                {choice.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          response.followUpSuggestions.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {response.followUpSuggestions.slice(0, 3).map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  disabled={disabled}
+                  onClick={() => onFollowUpClick(suggestion)}
+                  className="li-pressable min-h-11 cursor-pointer rounded-lg border border-li-border bg-li-surface px-2.5 py-1.5 text-left text-[12px] font-medium text-li-navy hover:border-li-blue hover:bg-li-soft-blue disabled:cursor-not-allowed disabled:opacity-55"
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          )
+        )}
+      </div>
+    );
+  }
+
+  // Ensure follow-up suggestions never leak into keyFindings / Batasan Metodologi
+  const followUpNormalizedSet = new Set(
+    response.followUpSuggestions.map((s) => s.trim().toLowerCase())
+  );
+  const filteredFindings = response.keyFindings.filter((finding) => {
+    const detailNorm = finding.detail.trim().toLowerCase();
+    if (followUpNormalizedSet.has(detailNorm)) return false;
+    if (
+      finding.classification === "scope_boundary" &&
+      (detailNorm.endsWith("?") ||
+        /\b(?:pertanyaan\s+lanjutan|klarifikasi\s+diperlukan)\b/i.test(
+          finding.title
+        ))
+    ) {
+      return false;
+    }
+    return true;
+  });
 
   return (
     <div className="space-y-3 text-left">
@@ -230,13 +336,13 @@ export function AiResponseContent({
       </div>
 
       {/* Tier 2: Temuan Utama */}
-      {response.keyFindings.length > 0 && (
+      {filteredFindings.length > 0 && (
         <div>
           <p className="mb-1.5 text-[10.5px] font-bold uppercase tracking-wide text-li-secondary">
             Temuan Utama
           </p>
           <ul className="space-y-2" aria-label="Temuan utama">
-            {response.keyFindings.map((finding, idx) => (
+            {filteredFindings.map((finding, idx) => (
               <li
                 key={`${finding.title}-${idx}`}
                 className={`rounded-r-lg border border-l-[3px] border-li-border-soft bg-li-canvas/70 px-3 py-2 ${getFindingAccentClass(

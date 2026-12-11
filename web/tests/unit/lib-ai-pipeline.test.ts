@@ -808,5 +808,62 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
         expect(bad.mode, q).toBe("deterministic_fallback");
       }
     });
+
+    it("normalizes Indonesian suffixes & synonyms across 8 core bugs + 10 everyday variations without false clarifications", () => {
+      const bugCases = [
+        { q: "Wilayah mana yang kemiskinannya tertinggi tahun 2025?", mustContain: ["Lampung Utara", "15,78%"] },
+        { q: "Daerah paling miskin 2025?", mustContain: ["Lampung Utara", "15,78%"] },
+        { q: "Kemiskinan terendah 2025", mustContain: ["Mesuji", "5,92%"] },
+        { q: "Lama sekolah tertingginya di mana?", mustContain: ["Metro", "11,19"] },
+        { q: "Harapan hidup paling rendah 2025", mustContain: ["Mesuji", "74,16"] },
+        { q: "Bagaimana gap UHH 2021 ke 2025?", mustContain: ["1,33", "1,70"] },
+      ];
+
+      for (const tc of bugCases) {
+        const route = routeUserQuery(tc.q);
+        expect(route.status, tc.q).toBe("routed");
+        if (route.status !== "routed") continue;
+        const bundle = executeRoutedAnalysis(route);
+        const narrated = narrateAnalysisBundle(bundle, "deterministic_fallback");
+        expect(narrated.status, tc.q).toBe("ok");
+        for (const fragment of tc.mustContain) {
+          expect(narrated.summary, `${tc.q} missing ${fragment}`).toContain(fragment);
+        }
+      }
+
+      const oosRoute = routeUserQuery("Siapa juara Piala Dunia?");
+      expect(oosRoute.status).toBe("out_of_scope");
+
+      const clarRoute = routeUserQuery("Wilayah mana yang paling tinggi?");
+      expect(clarRoute.status).toBe("clarification_required");
+      if (clarRoute.status === "clarification_required") {
+        expect(clarRoute.reason).toBe("missing_indicator");
+        const clarResp = narrateRouteBoundary(clarRoute);
+        expect(clarResp.keyFindings).toHaveLength(0);
+      }
+
+      // 10 everyday Indonesian variations spanning Kemiskinan, RLS/pendidikan/sekolah, UHH/AHH/kesehatan
+      const everydayQueries = [
+        "Mana daerah dengan persentase miskin paling sedikit di Lampung 2025?",
+        "Urutan angka kemiskinan kabupaten/kota Lampung tahun 2025?",
+        "Kabupaten mana yang penduduk miskinnya terbesar tahun 2025?",
+        "Bagaimana kemiskinannya Kabupaten Pesawaran periode 2021–2025?",
+        "Sekolah paling rendah di Lampung 2025 ada di mana?",
+        "Berapakah rata-rata lama sekolah Kota Bandar Lampung pada 2025?",
+        "Bagaimana ranking pendidikan Lampung tahun 2025?",
+        "Daerah mana yang RLS-nya terbaik 2025?",
+        "Usia harapan hidup tertinggi 2025 di wilayah mana?",
+        "Berapakah AHH dan kesehatan warga Kota Metro tahun 2025?",
+      ];
+
+      for (const eq of everydayQueries) {
+        const r = routeUserQuery(eq);
+        expect(r.status, `Must not require clarification: ${eq}`).toBe("routed");
+      }
+
+      // Clicking clarification option combined prompt never falls back to clarification
+      const resolvedClar = routeUserQuery("Wilayah mana yang paling tinggi? (indikator: Kemiskinan)");
+      expect(resolvedClar.status).toBe("routed");
+    });
   });
 });

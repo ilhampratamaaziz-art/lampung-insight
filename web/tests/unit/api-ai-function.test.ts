@@ -929,4 +929,206 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       expect(oosBody.mode).toBe("scope_refusal");
     });
   });
+
+  describe("9. Production Bug Regression — Natural Indonesian Suffixes, Clarifications & Dual-Mode Parity", () => {
+    it("passes all 8 benchmark queries in BOTH LLM-grounded mode and deterministic fallback mode", async () => {
+      const llmSpecs = [
+        {
+          q: "Wilayah mana yang kemiskinannya tertinggi tahun 2025?",
+          indicatorId: "kemiskinan" as const,
+          regionCode: "1806" as const,
+          regionName: "Lampung Utara",
+          period: "2025",
+          numericValue: 15.78,
+          unit: "%",
+          evidenceRef: "rank_obs:kemiskinan:1806:2025",
+          summary: "Pada tahun 2025 menurut BPS Provinsi Lampung, Kabupaten Lampung Utara mencatat kemiskinan tertinggi sebesar 15,78%.",
+          expectText: "15,78%",
+          expectRegion: "Lampung Utara",
+        },
+        {
+          q: "Daerah paling miskin 2025?",
+          indicatorId: "kemiskinan" as const,
+          regionCode: "1806" as const,
+          regionName: "Lampung Utara",
+          period: "2025",
+          numericValue: 15.78,
+          unit: "%",
+          evidenceRef: "rank_obs:kemiskinan:1806:2025",
+          summary: "Berdasarkan data BPS Provinsi Lampung tahun 2025, daerah dengan persentase penduduk miskin tertinggi adalah Lampung Utara sebesar 15,78%.",
+          expectText: "15,78%",
+          expectRegion: "Lampung Utara",
+        },
+        {
+          q: "Kemiskinan terendah 2025",
+          indicatorId: "kemiskinan" as const,
+          regionCode: "1811" as const,
+          regionName: "Mesuji",
+          period: "2025",
+          numericValue: 5.92,
+          unit: "%",
+          evidenceRef: "rank_obs:kemiskinan:1811:2025",
+          summary: "Berdasarkan data BPS Provinsi Lampung tahun 2025, Kabupaten Mesuji mencatat persentase penduduk miskin terendah sebesar 5,92%.",
+          expectText: "5,92%",
+          expectRegion: "Mesuji",
+        },
+        {
+          q: "Lama sekolah tertingginya di mana?",
+          indicatorId: "rls" as const,
+          regionCode: "1872" as const,
+          regionName: "Metro",
+          period: "2025",
+          numericValue: 11.19,
+          unit: "Tahun",
+          evidenceRef: "rank_obs:rls:1872:2025",
+          summary: "Menurut BPS Provinsi Lampung tahun 2025, Kota Metro memiliki Rata-rata Lama Sekolah tertinggi sebesar 11,19 tahun.",
+          expectText: "11,19",
+          expectRegion: "Metro",
+        },
+        {
+          q: "Harapan hidup paling rendah 2025",
+          indicatorId: "uhh" as const,
+          regionCode: "1811" as const,
+          regionName: "Mesuji",
+          period: "2025",
+          numericValue: 74.16,
+          unit: "Tahun",
+          evidenceRef: "rank_obs:uhh:1811:2025",
+          summary: "Menurut data LF SP2020 BPS Provinsi Lampung tahun 2025, Kabupaten Mesuji memiliki Umur Harapan Hidup terendah sebesar 74,16 tahun.",
+          expectText: "74,16",
+          expectRegion: "Mesuji",
+        },
+        {
+          q: "Bagaimana gap UHH 2021 ke 2025?",
+          indicatorId: "uhh" as const,
+          regionCode: "ALL_15" as const,
+          regionName: "Seluruh 15 Kabupaten/Kota Lampung",
+          period: "2025",
+          numericValue: 1.7,
+          unit: "Tahun",
+          evidenceRef: "rank_gap:uhh:2025",
+          summary: "Data BPS Provinsi Lampung menunjukkan gap UHH melebar dari 1,33 tahun pada 2021 menjadi 1,70 tahun pada 2025.",
+          expectText: "1,70",
+          expectRegion: "1,33",
+        },
+      ];
+
+      for (const spec of llmSpecs) {
+        // Mode A: Deterministic Fallback (no API key)
+        const detRes = await handleAiRequest(makePostRequest({ message: spec.q }), {});
+        expect(detRes.status).toBe(200);
+        const detBody = (await detRes.json()) as AiVerifiedResponse;
+        expect(detBody.status, `Fallback ${spec.q}`).toBe("ok");
+        expect(detBody.mode).toBe("deterministic_fallback");
+        expect(detBody.summary).toContain(spec.expectText);
+        expect(detBody.summary).toContain(spec.expectRegion);
+
+        // Mode B: Mocked Gemini LLM Grounded
+        const fetchMock = vi.fn<FetchLike>().mockResolvedValue(
+          new Response(
+            JSON.stringify({
+              candidates: [
+                {
+                  finishReason: "STOP",
+                  content: {
+                    parts: [
+                      {
+                        text: JSON.stringify({
+                          summary: spec.summary,
+                          keyFindings: [
+                            {
+                              title: "Temuan BPS Terverifikasi",
+                              detail: spec.summary,
+                              classification: "descriptive_fact",
+                            },
+                            {
+                              title: "Pertanyaan lanjutan",
+                              detail: "Apakah Anda ingin membandingkan wilayah lain?",
+                              classification: "scope_boundary",
+                            },
+                          ],
+                          claims: [
+                            {
+                              claimId: "c1",
+                              indicatorId: spec.indicatorId,
+                              regionCode: spec.regionCode,
+                              regionName: spec.regionName,
+                              period: spec.period,
+                              numericValue: spec.numericValue,
+                              unit: spec.unit,
+                              calculationMethod: "Observasi langsung BPS",
+                              evidenceRef: spec.evidenceRef,
+                              statement: spec.summary,
+                            },
+                            ...(spec.q.includes("gap UHH")
+                              ? [
+                                  {
+                                    claimId: "c2",
+                                    indicatorId: "uhh",
+                                    regionCode: "ALL_15",
+                                    regionName: "Seluruh 15 Kabupaten/Kota Lampung",
+                                    period: "2021",
+                                    numericValue: 1.33,
+                                    unit: "Tahun",
+                                    calculationMethod: "Rentang maksimum - minimum",
+                                    evidenceRef: "rank_gap:uhh:2021",
+                                    statement: "Gap UHH tahun 2021 adalah 1,33 Tahun.",
+                                  },
+                                ]
+                              : []),
+                          ],
+                          followUpSuggestions: [
+                            "Tampilkan peringkat tahun 2025.",
+                          ],
+                        }),
+                      },
+                    ],
+                  },
+                },
+              ],
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } }
+          )
+        );
+
+        const llmRes = await handleAiRequest(
+          makePostRequest({ message: spec.q }),
+          { GEMINI_API_KEY: FAKE_GEMINI_KEY },
+          { fetchImpl: fetchMock }
+        );
+        expect(llmRes.status).toBe(200);
+        const llmBody = (await llmRes.json()) as AiVerifiedResponse;
+        expect(llmBody.status, `LLM ${spec.q}`).toBe("ok");
+        expect(llmBody.mode, `LLM mode ${spec.q}`).toBe("llm_grounded");
+        expect(llmBody.summary).toContain(spec.expectText);
+        expect(llmBody.summary).toContain(spec.expectRegion);
+        // Smuggled follow-up inside scope_boundary must never survive into keyFindings
+        expect(
+          llmBody.keyFindings.some((f) => f.title === "Pertanyaan lanjutan")
+        ).toBe(false);
+      }
+
+      // Case 7 & 8 (Zero-LLM boundary)
+      const spyZero = vi.fn<FetchLike>();
+      const worldCupRes = await handleAiRequest(
+        makePostRequest({ message: "Siapa juara Piala Dunia?" }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY },
+        { fetchImpl: spyZero }
+      );
+      const worldCupBody = (await worldCupRes.json()) as AiVerifiedResponse;
+      expect(worldCupBody.status).toBe("out_of_scope");
+      expect(spyZero).not.toHaveBeenCalled();
+
+      const missingIndRes = await handleAiRequest(
+        makePostRequest({ message: "Wilayah mana yang paling tinggi?" }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY },
+        { fetchImpl: spyZero }
+      );
+      const missingIndBody = (await missingIndRes.json()) as AiVerifiedResponse;
+      expect(missingIndBody.status).toBe("clarification_required");
+      expect(missingIndBody.keyFindings).toHaveLength(0);
+      expect(missingIndBody.followUpSuggestions).toEqual(["Kemiskinan", "RLS", "UHH"]);
+      expect(spyZero).not.toHaveBeenCalled();
+    });
+  });
 });

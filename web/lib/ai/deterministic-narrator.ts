@@ -1076,13 +1076,7 @@ export function narrateRouteBoundary(
     capability: route.detectedIntent,
     mode: "clarification" as const,
     summary: route.message,
-    keyFindings: Object.freeze([
-      {
-        title: "Klarifikasi Diperlukan",
-        detail: route.clarifyingQuestions.join(" "),
-        classification: "scope_boundary" as const,
-      },
-    ]),
+    keyFindings: Object.freeze([]),
     evidence: Object.freeze([]),
     provenance: buildProvenanceMetadata(),
     followUpSuggestions: route.clarifyingQuestions,

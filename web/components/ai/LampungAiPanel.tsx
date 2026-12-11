@@ -719,6 +719,14 @@ export function LampungAiPanel({
                           response={msg.response}
                           providerHeader={msg.providerHeader ?? "unknown"}
                           onFollowUpClick={handlePromptSelect}
+                          previousUserPrompt={(() => {
+                            for (let j = index - 1; j >= 0; j -= 1) {
+                              if (messages[j]?.role === "user") {
+                                return messages[j]!.content;
+                              }
+                            }
+                            return undefined;
+                          })()}
                           disabled={isSending}
                         />
                       ) : (

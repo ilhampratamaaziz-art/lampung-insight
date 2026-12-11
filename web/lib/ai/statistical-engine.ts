@@ -1071,6 +1071,20 @@ export function computeRankingProfile(
   if (gapComparison) {
     evidence.push(
       Object.freeze({
+        evidenceId: `rank_gap:${indicatorId}:${gapComparison.baselineYear}`,
+        indicatorId,
+        indicatorOfficialName: indicator.officialName,
+        bpsVariableId: indicator.bpsVariableId,
+        regionCode: "ALL_15" as const,
+        regionName: "Seluruh 15 Kabupaten/Kota Lampung",
+        period: String(gapComparison.baselineYear),
+        numericValue: gapComparison.baselineGap,
+        formattedValue: `${formatIdNumber(gapComparison.baselineGap, 2)} ${indicator.id === "kemiskinan" ? "pp" : "Tahun"}`,
+        unit: indicator.changeUnit,
+        calculationMethod: "Rentang maksimum − minimum (n = 15)",
+        source: sourceLabel,
+      }),
+      Object.freeze({
         evidenceId: `rank_gap_change:${indicatorId}:${gapComparison.baselineYear}_${gapComparison.targetYear}`,
         indicatorId,
         indicatorOfficialName: indicator.officialName,

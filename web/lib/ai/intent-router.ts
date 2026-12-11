@@ -118,7 +118,10 @@ const UNSUPPORTED_VARIABLE_RULES: readonly RegexRule[] = [
 const UNSUPPORTED_GRANULARITY_RULES: readonly RegexRule[] = [
   { label: "tingkat kecamatan", pattern: /\bkecamatan\b/i },
   { label: "tingkat desa/kelurahan", pattern: /\b(?:desa|kelurahan|kampung|pekon|dusun)\b/i },
-  { label: "tingkat RT/RW", pattern: /\b(?:rt\/rw|rukun\s+tetangga|rukun\s+warga)\b/i },
+  {
+    label: "tingkat RT/RW",
+    pattern: /\b(?:rt(?:\s*\/\s*|\s+)rw|rukun\s+tetangga|rukun\s+warga)\b/i,
+  },
   {
     label: "agregat nasional / luar Provinsi Lampung",
     pattern: /\b(?:nasional|seluruh\s+indonesia|rata[\s-]+rata\s+indonesia|pulau\s+sumatera)\b/i,
@@ -146,7 +149,7 @@ const GENERAL_OUT_OF_SCOPE_RULES: readonly RegexRule[] = [
   {
     label: "hiburan / olahraga / kuliner",
     pattern:
-      /\b(?:film|musik|lagu|lirik|artis|selebriti|sepak\s+bola|bola|olahraga|skor\s+pertandingan|resep|masakan|kuliner)\b/i,
+      /\b(?:film|musik|lagu|lirik|artis|selebriti|sepak\s+bola|bola|olahraga|piala\s+dunia|world\s+cup|juara\b|liga\b|olimpiade|skor\s+pertandingan|resep|masakan|kuliner)\b/i,
   },
   {
     label: "pemrograman / teknologi umum",
@@ -248,6 +251,82 @@ function matchPureGreeting(normalized: string): GreetingRouteResult | null {
   return null;
 }
 
+const PROTECTED_SUFFIX_WORDS = new Set([
+  "sekolah",
+  "jumlah",
+  "masalah",
+  "istilah",
+  "sebelah",
+  "wilayah",
+  "daerah",
+  "sejarah",
+  "wabah",
+  "ibadah",
+  "lelah",
+  "kalah",
+  "salah",
+  "belah",
+  "celah",
+  "olah",
+  "telaah",
+  "punya",
+  "hanya",
+  "tanya",
+  "dunia",
+  "makna",
+  "rencana",
+  "angka",
+  "angkah",
+  "langkah",
+  "kah",
+  "pun",
+  "punah",
+  "ampun",
+  "bangun",
+  "tahun",
+  "menurun",
+  "turun",
+  "piala",
+  "juara",
+  "mana",
+]);
+
+/**
+ * Normalizes user text for Indonesian intent/entity matching:
+ * lowercase, removes surrounding/token punctuation, and strips common
+ * Indonesian clitics/particles (-nya, -kah, -lah, -pun) while protecting real roots
+ * like "sekolah", "jumlah", "wilayah", "daerah", "punya", "hanya", and "tahun".
+ */
+function normalizeIndonesianQueryText(rawQuery: string): string {
+  const lowered = rawQuery
+    .trim()
+    .toLowerCase()
+    .replace(/[\u2013\u2014\u2212]/g, "-")
+    .replace(/-(nya|kah|lah|pun)\b/g, "")
+    .replace(/[?!,;:"'()\[\]{}/]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (!lowered) return "";
+
+  return lowered
+    .split(" ")
+    .map((rawToken) => {
+      // Preserve decimals like 15.78 or acronyms like next.js while stripping trailing sentence dots
+      const cleanToken = /^\d+\.\d+$/.test(rawToken) || rawToken === "next.js"
+        ? rawToken
+        : rawToken.replace(/\.+$/g, "");
+      if (!cleanToken) return "";
+      if (cleanToken.length < 5 || PROTECTED_SUFFIX_WORDS.has(cleanToken)) {
+        return cleanToken;
+      }
+      const stripped = cleanToken.replace(/(?:nya|kah|lah|pun)$/i, "");
+      return stripped.length >= 2 ? stripped : cleanToken;
+    })
+    .filter((t) => t.length > 0)
+    .join(" ");
+}
+
 const KNOWN_NON_LAMPUNG_REGIONS: readonly string[] = [
   "jakarta",
   "bandung",
@@ -327,6 +406,36 @@ const GENERIC_ADMIN_FOLLOWERS = new Set([
   "teridentifikasi",
   "sasaran",
   "prioritas",
+  "termiskin",
+  "miskin",
+  "kemiskinan",
+  "sejahtera",
+  "sekolah",
+  "rls",
+  "pendidikan",
+  "uhh",
+  "ahh",
+  "kesehatan",
+  "harapan",
+  "usia",
+  "umur",
+  "lama",
+  "tinggi",
+  "rendah",
+  "besar",
+  "kecil",
+  "banyak",
+  "sedikit",
+  "terbanyak",
+  "tinggal",
+  "berada",
+  "unggul",
+  "maju",
+  "mencatat",
+  "mengalami",
+  "angka",
+  "nilai",
+  "persentase",
 ]);
 
 interface RegionAliasEntry {
@@ -369,17 +478,17 @@ const INDICATOR_PATTERNS: readonly {
   {
     id: "kemiskinan",
     pattern:
-      /\b(?:persentase\s+penduduk\s+miskin|tingkat\s+kemiskinan|angka\s+kemiskinan|penduduk\s+miskin|kemiskinan|miskin|poverty)\b/i,
+      /\b(?:persentase\s+penduduk\s+miskin|persentase\s+miskin|angka\s+kemiskinan|tingkat\s+kemiskinan|penduduk\s+miskin|termiskin|kemiskinan|miskin|poverty)\b/i,
   },
   {
     id: "rls",
     pattern:
-      /\b(?:rata[\s-]+rata\s+lama\s+sekolah|lama\s+sekolah|rls|pendidikan|education)\b/i,
+      /\b(?:rata[\s-]+rata\s+lama\s+sekolah|lama\s+sekolah|rls|pendidikan|sekolah|education)\b/i,
   },
   {
     id: "uhh",
     pattern:
-      /\b(?:umur\s+harapan\s+hidup|angka\s+harapan\s+hidup|harapan\s+hidup|uhh|ahh|kesehatan|health)\b/i,
+      /\b(?:umur\s+harapan\s+hidup|angka\s+harapan\s+hidup|usia\s+harapan\s+hidup|harapan\s+hidup|uhh|ahh|kesehatan|health)\b/i,
   },
 ];
 
@@ -570,7 +679,7 @@ export function routeUserQuery(
   pageContext?: PageContextHint
 ): IntentRouteResult {
   const trimmed = rawQuery.trim();
-  const normalized = trimmed.replace(/\s+/g, " ").toLowerCase();
+  const normalized = normalizeIndonesianQueryText(trimmed);
 
   const emptyEntities: ParsedEntities = Object.freeze({
     indicators: Object.freeze([]),
@@ -801,7 +910,7 @@ export function routeUserQuery(
       normalized
     );
   const isRankingQuery =
-    /\b(?:peringkat|ranking|rank|tertinggi|terendah|terbaik|terburuk|teratas|terbawah|urutan|gap|kesenjangan|rentang)\b/i.test(
+    /\b(?:peringkat|ranking|rank|urutan|tertinggi|terendah|paling\s+tinggi|paling\s+rendah|terbesar|terkecil|terbanyak|paling\s+banyak|paling\s+sedikit|paling\s+miskin|termiskin|paling\s+sejahtera|paling\s+lama|paling\s+singkat|paling\s+sebentar|paling\s+panjang|paling\s+pendek|paling\s+baik|paling\s+buruk|terbaik|terburuk|teratas|terbawah|gap|kesenjangan|rentang)\b/i.test(
       normalized
     );
   const isTrendQuery =
@@ -816,7 +925,7 @@ export function routeUserQuery(
   // Rule 0 (Priority): Verified Methodology / Concept Guide (when user asks how metrics/methods work,
   // not a numeric lookup, ranking, trend, or year comparison)
   const asksQuantitativeData =
-    /\b(?:berapa|nilai|angka|peringkat|ranking|rank|tertinggi|terendah|terbaik|terburuk|tren|trend|perkembangan|perubahan|bandingkan|perbandingan|komparasi)\b/i.test(
+    /\b(?:berapa|nilai|angka|peringkat|ranking|rank|urutan|tertinggi|terendah|paling\s+tinggi|paling\s+rendah|terbesar|terkecil|terbanyak|paling\s+banyak|paling\s+sedikit|paling\s+miskin|termiskin|terbaik|terburuk|tren|trend|perkembangan|perubahan|bandingkan|perbandingan|komparasi|gap|kesenjangan)\b/i.test(
       normalized
     ) ||
     validYears.length > 0 ||
@@ -989,12 +1098,8 @@ export function routeUserQuery(
         "missing_indicator",
         "insight_generator",
         entities,
-        "Mohon tentukan indikator yang ingin diperingkatkan: Kemiskinan, Rata-rata Lama Sekolah (RLS), atau Umur Harapan Hidup (UHH).",
-        [
-          "Tampilkan peringkat Kemiskinan 15 kabupaten/kota tahun 2025.",
-          "Wilayah mana dengan RLS tertinggi dan terendah pada 2025?",
-          "Bagaimana perubahan gap UHH antara 2021 dan 2025?",
-        ]
+        "Indikator mana yang ingin Anda lihat dari data BPS Lampung (Kemiskinan, RLS, atau UHH)?",
+        ["Kemiskinan", "RLS", "UHH"]
       );
     }
     return Object.freeze({
@@ -1017,11 +1122,8 @@ export function routeUserQuery(
         "missing_indicator",
         "insight_generator",
         entities,
-        "Mohon tentukan indikator untuk analisis tren 2021–2025: Kemiskinan, Rata-rata Lama Sekolah (RLS), atau Umur Harapan Hidup (UHH).",
-        [
-          "Bagaimana tren Kemiskinan Provinsi Lampung (rata-rata 15 kab/kota) 2021–2025?",
-          "Bagaimana tren RLS Kabupaten Lampung Timur 2021–2025?",
-        ]
+        "Indikator mana yang ingin dilihat trennya untuk 2021–2025 (Kemiskinan, RLS, atau UHH)?",
+        ["Kemiskinan", "RLS", "UHH"]
       );
     }
     return Object.freeze({
@@ -1045,13 +1147,9 @@ export function routeUserQuery(
         "data_assistant",
         entities,
         effectiveRegions.length === 1
-          ? `Indikator apa yang ingin Anda lihat untuk ${effectiveRegions[0]!.canonicalName}? Pilihan tersedia: Kemiskinan (%), RLS (Tahun), atau UHH (Tahun).`
-          : "Mohon sebutkan indikator yang ingin dicek: Kemiskinan, Rata-rata Lama Sekolah (RLS), atau Umur Harapan Hidup (UHH).",
-        [
-          `Berapa persentase kemiskinan ${effectiveRegions[0]?.canonicalName ?? "Lampung Utara"} tahun 2025?`,
-          `Berapa RLS ${effectiveRegions[0]?.canonicalName ?? "Metro"} tahun 2025?`,
-          `Berapa UHH ${effectiveRegions[0]?.canonicalName ?? "Mesuji"} tahun 2025?`,
-        ]
+          ? `Indikator apa yang ingin Anda lihat untuk ${effectiveRegions[0]!.canonicalName}?`
+          : "Indikator apa yang ingin Anda lihat (Kemiskinan, RLS, atau UHH)?",
+        ["Kemiskinan", "RLS", "UHH"]
       );
     }
 
@@ -1119,12 +1217,7 @@ export function routeUserQuery(
     "ambiguous_intent",
     null,
     entities,
-    "Pertanyaan belum cukup spesifik untuk menentukan jenis analisis atau indikator. Mohon sebutkan indikator (Kemiskinan, RLS, atau UHH) serta wilayah/analisis yang diinginkan.",
-    [
-      "Berapa tingkat kemiskinan Lampung Utara pada tahun 2025?",
-      "Bandingkan Kota Metro dan Kabupaten Mesuji pada ketiga indikator tahun 2025.",
-      "Deteksi pencilan IQR pada indikator Rata-rata Lama Sekolah (RLS).",
-      "Analisis korelasi Kemiskinan dan RLS periode 2021–2025.",
-    ]
+    "Indikator mana yang ingin Anda analisis dari data BPS Lampung (Kemiskinan, RLS, atau UHH)?",
+    ["Kemiskinan", "RLS", "UHH"]
   );
 }

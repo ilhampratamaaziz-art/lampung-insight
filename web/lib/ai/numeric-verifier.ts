@@ -379,9 +379,12 @@ function collectAllowedNumbersFromBundle(
 }
 
 function extractNumericLiteralsFromProse(text: string): number[] {
+  // Exclude fixed BPS methodology identifiers (e.g., "LF SP2020" / "SP2020") so
+  // quoting official indicator names passes while standalone out-of-range year "2020" still fails.
+  const withoutMethodCodes = text.replace(/\b(?:lf\s+)?sp\s*2020\b/gi, " ");
   // Match Indonesian thousands-grouped numbers (e.g., 1.500 or 1.250.000,50) BEFORE plain decimals
   // so fabricated budgets/counts like "Rp 1.500 miliar" parse as 1500 instead of 1.5.
-  const matches = text.match(
+  const matches = withoutMethodCodes.match(
     /[-+\u2212]?\d{1,3}(?:\.\d{3})+(?:,\d+)?|[-+\u2212]?\d+(?:[.,]\d+)?/g
   );
   if (!matches) return [];
@@ -672,21 +675,34 @@ export function verifyNarrativeOrFallback(
     });
   }
 
+  // Strip any accidental follow-up prompts leaked into scope_boundary findings by upstream LLM
+  const cleanedKeyFindings: VerifiedKeyFinding[] = candidate.keyFindings
+    .filter((f) => {
+      if (f.classification !== "scope_boundary") return true;
+      const trimmedDetail = f.detail.trim();
+      const trimmedTitle = f.title.trim();
+      const isAccidentalQuestion =
+        trimmedDetail.endsWith("?") ||
+        /\b(?:pertanyaan\s+lanjutan|klarifikasi\s+diperlukan)\b/i.test(
+          trimmedTitle
+        );
+      return !isAccidentalQuestion;
+    })
+    .map((f) =>
+      Object.freeze({
+        title: f.title.trim(),
+        detail: f.detail.trim(),
+        classification: f.classification,
+      })
+    );
+
   // Verified candidate narrative inherits exact comparisonTable/recommendations/evidence/provenance from deterministic engine
   const groundedResponse: AiVerifiedResponse = Object.freeze({
     status: "ok" as const,
     capability: bundle.capability,
     mode: "llm_grounded" as const,
     summary: candidate.summary.trim(),
-    keyFindings: Object.freeze(
-      candidate.keyFindings.map((f) =>
-        Object.freeze({
-          title: f.title.trim(),
-          detail: f.detail.trim(),
-          classification: f.classification,
-        })
-      )
-    ),
+    keyFindings: Object.freeze(cleanedKeyFindings),
     evidence: bundle.evidence,
     ...(deterministicFallback.comparisonTable
       ? { comparisonTable: deterministicFallback.comparisonTable }

@@ -429,4 +429,61 @@ describe("LampungAiPanel & AiResponseContent integration tests (Phase 2C)", () =
     expect(scrollRegion.className).toContain("overflow-x-auto");
     expect(scrollRegion.className).toContain("overscroll-x-contain");
   });
+
+  it("renders clarification with single question + Kemiskinan/RLS/UHH buttons and ZERO Temuan Utama or Batasan Metodologi", () => {
+    const onSend = vi.fn();
+    const clarificationResponse: AiVerifiedResponse = {
+      status: "clarification_required",
+      capability: "insight_generator",
+      mode: "clarification",
+      summary:
+        "Indikator mana yang ingin Anda lihat dari data BPS Lampung (Kemiskinan, RLS, atau UHH)?",
+      keyFindings: [],
+      evidence: [],
+      provenance: DETERMINISTIC_RESPONSE.provenance,
+      followUpSuggestions: ["Kemiskinan", "RLS", "UHH"],
+    };
+
+    const messages: AiChatMessage[] = [
+      { id: "u1", role: "user", content: "Wilayah mana yang paling tinggi?" },
+      {
+        id: "a1",
+        role: "assistant",
+        content: clarificationResponse.summary,
+        response: clarificationResponse,
+        providerHeader: "deterministic",
+      },
+    ];
+
+    render(
+      <LampungAiPanel
+        open={true}
+        onClose={vi.fn()}
+        messages={messages}
+        isSending={false}
+        serviceStatus="deterministic_mode"
+        pageContextView={buildPageAiContext("/")}
+        onSendMessage={onSend}
+        onNewConversation={vi.fn()}
+        onRetryMessage={vi.fn()}
+      />
+    );
+
+    expect(screen.getByText("Perlu Klarifikasi")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Indikator mana yang ingin Anda lihat dari data BPS Lampung (Kemiskinan, RLS, atau UHH)?"
+      )
+    ).toBeInTheDocument();
+    expect(screen.queryByText("Temuan Utama")).not.toBeInTheDocument();
+    expect(screen.queryByText(/Batasan Metodologi/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Detail Statistik/i)).not.toBeInTheDocument();
+
+    const btnGroup = screen.getByTestId("ai-clarification-indicator-buttons");
+    expect(btnGroup).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Kemiskinan" }));
+    expect(onSend).toHaveBeenCalledWith(
+      "Wilayah mana yang paling tinggi? (indikator: Kemiskinan)"
+    );
+  });
 });

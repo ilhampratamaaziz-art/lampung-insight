@@ -616,4 +616,132 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     await textarea.press("Enter");
     await expect(dialog.getByText("Di Luar Cakupan Dataset").first()).toBeVisible();
   });
+
+  test("Regression — sufiks Indonesia, sinonim indikator, pemisahan klarifikasi & mode LLM/cadangan lulus semua kasus uji", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    let mode: "llm" | "fallback" = "fallback";
+    await page.route("**/api/ai", async (route) => {
+      if (mode === "fallback") {
+        await route.fulfill({ status: 404, body: "Not Found" });
+        return;
+      }
+      const reqBody = route.request().postDataJSON() as { message?: string };
+      const q = (reqBody?.message ?? "").toLowerCase();
+      if (q.includes("piala dunia")) {
+        await route.fulfill({
+          status: 200,
+          headers: { "Content-Type": "application/json", "X-Lampung-AI-Provider": "deterministic", "X-Lampung-AI-Mode": "scope_refusal" },
+          body: JSON.stringify({
+            status: "out_of_scope",
+            capability: null,
+            mode: "scope_refusal",
+            summary: "Maaf, pertanyaan di luar cakupan SigerScope.",
+            keyFindings: [],
+            evidence: [],
+            provenance: { datasetVersion: "v1.0.0", sourceCsvSha256: "abc", sourceInstitution: "BPS", coveragePeriod: "2021–2025", regionCount: 15, methodologyNotes: [], limitations: [] },
+            followUpSuggestions: [],
+          }),
+        });
+        return;
+      }
+      if (q === "wilayah mana yang paling tinggi?") {
+        await route.fulfill({
+          status: 200,
+          headers: { "Content-Type": "application/json", "X-Lampung-AI-Provider": "deterministic", "X-Lampung-AI-Mode": "clarification" },
+          body: JSON.stringify({
+            status: "clarification_required",
+            capability: "insight_generator",
+            mode: "clarification",
+            summary: "Indikator mana yang ingin Anda lihat dari data BPS Lampung (Kemiskinan, RLS, atau UHH)?",
+            keyFindings: [],
+            evidence: [],
+            provenance: { datasetVersion: "v1.0.0", sourceCsvSha256: "abc", sourceInstitution: "BPS", coveragePeriod: "2021–2025", regionCount: 15, methodologyNotes: [], limitations: [] },
+            followUpSuggestions: ["Kemiskinan", "RLS", "UHH"],
+          }),
+        });
+        return;
+      }
+      const answerMap: [string, string][] = [
+        ["kemiskinannya", "Pada 2025, Lampung Utara mencatat kemiskinan tertinggi sebesar 15,78%."],
+        ["paling miskin", "Pada 2025, Lampung Utara mencatat penduduk miskin tertinggi sebesar 15,78%."],
+        ["terendah", "Pada 2025, Mesuji mencatat kemiskinan terendah sebesar 5,92%."],
+        ["lama sekolah", "Pada 2025, Metro mencatat Rata-rata Lama Sekolah tertinggi sebesar 11,19 tahun."],
+        ["harapan hidup", "Pada 2025, Mesuji mencatat UHH terendah sebesar 74,16 tahun."],
+        ["gap uhh", "Gap UHH melebar dari 1,33 tahun (2021) menjadi 1,70 tahun (2025)."],
+      ];
+      const summary = answerMap.find(([k]) => q.includes(k))?.[1] ?? "Lampung Utara 15,78%";
+      await route.fulfill({
+        status: 200,
+        headers: {
+          "Content-Type": "application/json",
+          "X-Lampung-AI-Provider": "gemini",
+          "X-Lampung-AI-Mode": "llm_grounded",
+          "X-Lampung-AI-Verified": "true",
+        },
+        body: JSON.stringify({
+          status: "ok",
+          capability: "insight_generator",
+          mode: "llm_grounded",
+          summary,
+          keyFindings: [{ title: "Fakta Utama BPS", detail: summary, classification: "descriptive_fact" }],
+          evidence: [],
+          provenance: { datasetVersion: "v1.0.0", sourceCsvSha256: "abc", sourceInstitution: "BPS Provinsi Lampung", coveragePeriod: "2021–2025", regionCount: 15, methodologyNotes: [], limitations: ["Data bersifat deskriptif."] },
+          followUpSuggestions: ["Bandingkan Metro dan Lampung Utara."],
+        }),
+      });
+    });
+
+    await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
+    await page.getByTestId("ai-assistant-launcher").click();
+    const dialog = page.getByTestId("ai-assistant-dialog");
+    const textarea = dialog.getByLabel(/Tulis pertanyaan analisis data/i);
+
+    const cases = [
+      { q: "Wilayah mana yang kemiskinannya tertinggi tahun 2025?", expectRe: /Lampung Utara[\s\S]*15,78%/ },
+      { q: "Daerah paling miskin 2025?", expectRe: /Lampung Utara[\s\S]*15,78%/ },
+      { q: "Kemiskinan terendah 2025", expectRe: /Mesuji[\s\S]*5,92%/ },
+      { q: "Lama sekolah tertingginya di mana?", expectRe: /Metro[\s\S]*11,19/ },
+      { q: "Harapan hidup paling rendah 2025", expectRe: /Mesuji[\s\S]*74,16/ },
+      { q: "Bagaimana gap UHH 2021 ke 2025?", expectRe: /1,33[\s\S]*1,70/ },
+    ];
+
+    for (const activeMode of ["fallback", "llm"] as const) {
+      mode = activeMode;
+      for (const tc of cases) {
+        await textarea.fill(tc.q);
+        await textarea.press("Enter");
+        const assistantMsgs = dialog.locator('[data-message-role="assistant"]');
+        await expect(assistantMsgs.last()).toContainText(tc.expectRe);
+        await expect(assistantMsgs.last().getByText("Perlu Klarifikasi")).toHaveCount(0);
+      }
+
+      // Out-of-scope test
+      await textarea.fill("Siapa juara Piala Dunia?");
+      await textarea.press("Enter");
+      await expect(dialog.locator('[data-message-role="assistant"]').last()).toContainText("Di Luar Cakupan Dataset");
+
+      // Clarification without indicator -> no Temuan Utama / Batasan Metodologi, shows 3 indicator buttons
+      await textarea.fill("Wilayah mana yang paling tinggi?");
+      await textarea.press("Enter");
+      const clarCard = dialog.locator('[data-message-role="assistant"]').last();
+      await expect(clarCard).toContainText("Perlu Klarifikasi");
+      await expect(clarCard.getByText("Temuan Utama")).toHaveCount(0);
+      await expect(clarCard.getByText(/Batasan Metodologi/i)).toHaveCount(0);
+      await expect(clarCard.getByTestId("ai-clarification-indicator-buttons")).toBeVisible();
+      await expect(clarCard.getByRole("button", { name: "Kemiskinan", exact: true })).toBeVisible();
+      await expect(clarCard.getByRole("button", { name: "RLS", exact: true })).toBeVisible();
+      await expect(clarCard.getByRole("button", { name: "UHH", exact: true })).toBeVisible();
+
+      // Clicking "Kemiskinan" resolves cleanly
+      await clarCard.getByRole("button", { name: "Kemiskinan", exact: true }).click();
+      await expect(dialog.locator('[data-message-role="assistant"]').last()).toContainText(/Lampung Utara[\s\S]*15,78%/);
+
+      await dialog.getByRole("button", { name: "Mulai percakapan baru" }).click();
+    }
+  });
 });
