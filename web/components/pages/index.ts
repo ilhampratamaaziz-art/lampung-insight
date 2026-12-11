@@ -1,5 +1,10 @@
 export { YearLabel, type YearLabelProps } from "./YearLabel";
 export {
+  HomeHero,
+  type HomeHeroProps,
+  type HomeHeroLink,
+} from "./HomeHero";
+export {
   PageIntro,
   type PageIntroProps,
   type PageIntroHeroPhoto,

@@ -12,12 +12,11 @@ import {
 } from "@/components/ui";
 import {
   DataSourceNote,
+  HomeHero,
   InsightsAndRecommendations,
-  PageIntro,
   QuickRegionExplorer,
   type QuickRegionProfile,
 } from "@/components/pages";
-import { SITE_IDENTITY } from "@/config/site.config";
 import { INDICATOR_SPARK_COLORS } from "@/lib/charts/chart-theme";
 import {
   compareYears,
@@ -353,40 +352,37 @@ export default function HomePage() {
   return (
     <>
       {/* ================================================================
-          HERO SECTION — Unified Editorial Right-Bleed Banner
+          HERO SECTION — Enlarged Full-Bleed Menara Siger Canvas (/)
          ================================================================ */}
-      <PageIntro
-        title={
-          SITE_IDENTITY.headline.includes("15 Realitas.") ? (
-            <>
-              Satu Provinsi,{" "}
-              <span className="li-hero-emphasis text-li-navy">
-                15 Realitas.
-              </span>
-            </>
-          ) : (
-            SITE_IDENTITY.headline
-          )
-        }
+      <HomeHero
+        contextLabel={`Regional Development Intelligence · ${firstYear}–${latestYear}`}
+        titlePrefix="Satu Provinsi,"
+        titleEmphasis="15 Realitas."
         description={`Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di ${summary.regionCount} Kabupaten/Kota Lampung, ${firstYear}–${latestYear}. Ringkasan independen berbasis ${summary.totalObservations} observasi data BPS.`}
-        accent="navy"
-        showYearBadge={false}
-        heroArtwork={{
-          src: "/images/sigerscope-hero-beranda.webp",
-          alt: "Latar visual menampilkan Menara Siger di perbukitan Bakauheni dan kapal feri di perairan Selat Sunda, Provinsi Lampung.",
-          layout: "backdrop",
-          objectPosition: "object-[right_65%]",
-          mobileObjectPosition: "object-[80%_52%]",
-          mobileBlend: "right-subject",
-        }}
-        ctaLink={{
+        primaryCta={{
           href: "/analisis-data/#kesenjangan-antarwilayah",
           label: "Jelajahi Dashboard Analisis",
         }}
-        secondaryCtaLink={{
+        secondaryCta={{
           href: "/peta-interaktif/",
           label: "Lihat Peta Interaktif",
         }}
+        metadataItems={[
+          {
+            label: "Cakupan",
+            value: `${summary.regionCount} Kab/Kota (${regencyCount} Kab, ${cityCount} Kota)`,
+          },
+          {
+            label: "Dataset",
+            value: `${summary.totalObservations} Observasi BPS`,
+          },
+          {
+            label: "Periode",
+            value: `${firstYear}–${latestYear}`,
+          },
+        ]}
+        imageSrc="/images/sigerscope-hero-beranda.webp"
+        imageAlt="Latar visual menampilkan Menara Siger di perbukitan Bakauheni dan kapal feri di perairan Selat Sunda, Provinsi Lampung."
       />
 
       {/* ================================================================

@@ -166,6 +166,7 @@ export function SiteHeader({
   }, [mobileOpen, closeDrawer]);
 
   const isOnMapPage = currentPath === "/peta-interaktif";
+  const isHomePage = currentPath === "/";
 
   const openAiAssistant = () => {
     if (typeof window !== "undefined") {
@@ -178,7 +179,7 @@ export function SiteHeader({
       <header
         className={cn(
           "pointer-events-none z-40 w-full px-3 pt-2.5 pb-1.5 sm:px-5 sm:pt-3.5 lg:px-8",
-          sticky ? "sticky top-0" : "relative"
+          sticky ? (isHomePage ? "fixed inset-x-0 top-0" : "sticky top-0") : "relative"
         )}
       >
         <div
