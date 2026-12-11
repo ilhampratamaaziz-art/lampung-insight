@@ -3,6 +3,8 @@ import type { NavItem } from "@/types/ui.types";
 export const SITE_IDENTITY = {
   name: "SigerScope",
   headline: "Satu Provinsi, 15 Realitas.",
+  problemSubtitle:
+    "Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025",
   category: "Regional Development Intelligence",
   competitionSubtheme: "Sosial dan Kependudukan",
   subtitle: "Regional Development Intelligence",

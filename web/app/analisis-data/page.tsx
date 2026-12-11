@@ -666,6 +666,41 @@ export default function AnalisisDataPage() {
                   </tbody>
                 </table>
               </div>
+
+              <div className="mt-5 rounded-xl border border-li-info-border/80 bg-li-soft-blue/45 p-4 text-xs leading-relaxed text-li-text sm:text-sm">
+                <h4 className="font-heading text-sm font-bold text-li-navy">
+                  Penjelasan Bahasa Awam: Mengapa Korelasi Kemiskinan–RLS Berbalik dari −0,22 Menjadi +0,43?
+                </h4>
+                <p className="mt-2">
+                  Saat seluruh 15 wilayah digabung (75 observasi),{" "}
+                  <strong>Bandar Lampung dan Metro</strong> berada di kelompok berbeda
+                  jauh (lama sekolah sekitar 11 tahun dan kemiskinan relatif rendah
+                  6,44–9,11%). Posisi dua kota yang terpisah jauh inilah yang menarik
+                  korelasi gabungan tampak negatif (<strong>−0,22</strong> atau{" "}
+                  <span className="tabular-nums">−0,2223</span>).
+                </p>
+                <p className="mt-2">
+                  Ketika 2 kota tersebut tidak dihitung sementara (tersisa 13
+                  kabupaten, 65 observasi), arah hubungan justru berbalik positif
+                  menjadi <strong>+0,43</strong> (
+                  <span className="tabular-nums">+0,4273</span>; dan{" "}
+                  <span className="tabular-nums">+0,5541</span> pada potongan 2025).
+                  Pasalnya, di antara 13 kabupaten ada wilayah seperti{" "}
+                  <strong>Mesuji</strong> yang pada 2025 mencatat kemiskinan
+                  terendah (5,92%) sekaligus rata-rata lama sekolah terendah (7,30
+                  tahun), sehingga pola kabupaten berbeda dari klaster perkotaan.
+                </p>
+                <p className="mt-2 font-medium text-li-navy">
+                  Karena jumlah daerah pembanding sangat kecil (
+                  <span className="tabular-nums">n = 13–15 wilayah</span>), koefisien
+                  korelasi menjadi tidak stabil dan sangat peka terhadap satu–dua
+                  wilayah ekstrem. Karena itu, angka ini{" "}
+                  <strong>tidak menunjukkan hubungan sebab-akibat</strong>. Pada
+                  grafik sebar di Bagian 06, observasi Bandar Lampung dan Metro
+                  ditandai khusus berbentuk belah ketupat emas agar pemisahan klaster
+                  kota terlihat jelas.
+                </p>
+              </div>
             </Card>
           </div>
         </Section>

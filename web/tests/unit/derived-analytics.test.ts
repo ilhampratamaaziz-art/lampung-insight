@@ -44,7 +44,7 @@ describe("Derived Development Analytics (Wave 1 — CV, Gap, Convergence, 2025 T
     expect(derived.sourceObservationCount).toBe(225);
     expect(derived.regionCount).toBe(15);
     expect(derived.attributionLabel).toBe(
-      "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS."
+      "Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS."
     );
   });
 
@@ -177,13 +177,13 @@ describe("Derived Development Analytics (Wave 1 — CV, Gap, Convergence, 2025 T
     for (const entry of DERIVED_PUBLIC_DOWNLOADS) {
       expect(entry.publicPath.startsWith("/data/derived/")).toBe(true);
       expect(entry.derivedLabel).toBe(
-        "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS."
+        "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS."
       );
       const diskPath = path.join(WEB_ROOT, "public", entry.publicPath.slice(1));
       expect(fs.existsSync(diskPath)).toBe(true);
       const content = fs.readFileSync(diskPath, "utf8");
       expect(content).toContain(
-        "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS."
+        "Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS."
       );
     }
   });

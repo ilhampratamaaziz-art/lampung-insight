@@ -65,11 +65,11 @@ export function DataDownloadLinks({
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <p className="font-heading text-sm font-bold text-li-navy">
-                Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.
+                Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.
               </p>
               <p className="mt-0.5 text-xs text-li-secondary">
                 Disimpan terpisah dari CSV sumber asli BPS. Dihitung oleh
-                Lampung Insight dari data BPS, bukan rilis resmi BPS.
+                SigerScope dari data BPS, bukan rilis resmi BPS.
               </p>
             </div>
             <Badge variant="primary">Hasil Olahan Independen</Badge>
@@ -83,7 +83,7 @@ export function DataDownloadLinks({
                 formatLabel={entry.format}
                 description={`${entry.description} Cakupan tahun: ${entry.yearCoverage}.`}
                 href={entry.publicPath}
-                attributionNote="Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS. Tidak dicampur dengan CSV sumber otoritatif BPS."
+                attributionNote="Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS. Tidak dicampur dengan CSV sumber otoritatif BPS."
               />
             ))}
           </Stack>

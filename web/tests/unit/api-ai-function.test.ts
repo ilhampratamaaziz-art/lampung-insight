@@ -300,7 +300,7 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       const nonDomainBody = (await nonDomainRes.json()) as AiVerifiedResponse;
       expect(nonDomainBody.status).toBe("out_of_scope");
       expect(nonDomainBody.mode).toBe("scope_refusal");
-      expect(nonDomainBody.summary).toContain("Lampung Insight");
+      expect(nonDomainBody.summary).toContain("SigerScope");
       expect(fetchSpy).not.toHaveBeenCalled();
 
       const morningRes = await handleAiRequest(
@@ -863,6 +863,70 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       } finally {
         warnSpy.mockRestore();
       }
+    });
+  });
+
+  describe("8. Langkah 2 — Guaranteed deterministic fallback without raw errors or stack traces", () => {
+    it("handles missing API keys, 429 quota errors on both providers, >10s timeouts, and out-of-scope queries gracefully", async () => {
+      const prompt = "Berapa kemiskinan Lampung Utara tahun 2025?";
+
+      // 1) Tanpa GEMINI_API_KEY & GROQ_API_KEY
+      const noKeyRes = await handleAiRequest(makePostRequest({ message: prompt }), {});
+      expect(noKeyRes.status).toBe(200);
+      const noKeyBody = (await noKeyRes.json()) as AiVerifiedResponse;
+      expect(noKeyBody.mode).toBe("deterministic_fallback");
+      expect(noKeyBody.summary).toContain("15,78%");
+      expect(JSON.stringify(noKeyBody)).not.toMatch(
+        /TypeError:|ReferenceError:|SyntaxError:|Error:\s|\bat\s+\S+\s+\([^)]*:\d+:\d+\)/
+      );
+
+      // 2) Error 429 (habis kuota) pada Gemini maupun Groq
+      const fetch429Both = vi.fn<FetchLike>().mockResolvedValue(
+        new Response("Quota exhausted 429", { status: 429 })
+      );
+      const res429 = await handleAiRequest(
+        makePostRequest({ message: prompt }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
+        { fetchImpl: fetch429Both }
+      );
+      expect(res429.status).toBe(200);
+      const body429 = (await res429.json()) as AiVerifiedResponse;
+      expect(body429.mode).toBe("deterministic_fallback");
+      expect(body429.summary).toContain("15,78%");
+      expect(JSON.stringify(body429)).not.toContain("Quota exhausted");
+
+      // 3) Timeout pada kedua provider -> fallback ke deterministic-narrator
+      const timeoutFetch = vi.fn<FetchLike>().mockImplementation((_u, init) =>
+        new Promise<Response>((_res, rej) => {
+          init?.signal?.addEventListener("abort", () => {
+            const err = new Error("Aborted");
+            err.name = "AbortError";
+            rej(err);
+          });
+        })
+      );
+      const resTimeout = await handleAiRequest(
+        makePostRequest({ message: prompt }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
+        { fetchImpl: timeoutFetch, geminiTimeoutMs: 15, groqTimeoutMs: 15 }
+      );
+      expect(resTimeout.status).toBe(200);
+      const bodyTimeout = (await resTimeout.json()) as AiVerifiedResponse;
+      expect(bodyTimeout.mode).toBe("deterministic_fallback");
+      expect(bodyTimeout.summary).toContain("15,78%");
+
+      // 4) Pertanyaan di luar cakupan (tanpa panggilan LLM)
+      const spyOos = vi.fn<FetchLike>();
+      const oosRes = await handleAiRequest(
+        makePostRequest({ message: "Berapa APBD dan tingkat inflasi nasional?" }),
+        { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
+        { fetchImpl: spyOos }
+      );
+      expect(oosRes.status).toBe(200);
+      expect(spyOos).not.toHaveBeenCalled();
+      const oosBody = (await oosRes.json()) as AiVerifiedResponse;
+      expect(oosBody.status).toBe("out_of_scope");
+      expect(oosBody.mode).toBe("scope_refusal");
     });
   });
 });

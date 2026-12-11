@@ -59,9 +59,9 @@ export interface PageAiContextView {
 
 export const CORE_STARTER_PROMPTS: readonly string[] = Object.freeze([
   "Bagaimana perkembangan kemiskinan di Lampung?",
-  "Bandingkan kondisi pendidikan antarwilayah.",
+  "Bandingkan RLS Kota Metro dan Kabupaten Mesuji tahun 2025.",
   "Wilayah mana yang memiliki angka harapan hidup tertinggi?",
-  "Apa perubahan paling penting dari 2021 hingga 2025?",
+  "Apa rekomendasi prioritas dari data kemiskinan, RLS, dan UHH 2021–2025?",
 ]);
 
 function normalizePathname(rawPathname: string | null | undefined): string {
@@ -163,25 +163,27 @@ export function buildPageAiContext(
       break;
 
     case "/peta-interaktif/": {
-      activeYear = 2025;
+      activeYear = queryYear ?? 2025;
       const selectedRegionName =
         queryRegions.length === 1
           ? REGION_CODE_TO_LABEL[queryRegions[0]!]
           : null;
       pageLabel = selectedRegionName
-        ? `Peta 2025 · ${selectedRegionName}`
-        : "Peta Interaktif 2025";
+        ? `Peta ${activeYear} · ${selectedRegionName}`
+        : `Peta Interaktif ${activeYear}`;
       contextSummary = selectedRegionName
-        ? `Konteks spasial 2025 terfokus pada ${selectedRegionName}. Anda bebas menanyakan wilayah atau indikator lain.`
-        : "Konteks spasial 15 kabupaten/kota tahun 2025 (BPS Wilkerstat 2025 Periode 1).";
+        ? `Konteks spasial ${activeYear} terfokus pada ${selectedRegionName} (batas Wilkerstat 2025 Periode 1). Anda bebas menanyakan tahun atau wilayah lain.`
+        : `Konteks spasial 15 kabupaten/kota tahun ${activeYear} pada peta koroplet 2021–2025 (batas BPS Wilkerstat 2025 Periode 1).`;
       contextualPrompts = selectedRegionName
         ? [
             `Bagaimana tren kemiskinan ${selectedRegionName} periode 2021–2025?`,
-            `Bandingkan ${selectedRegionName} dan Metro tahun 2025`,
+            selectedRegionName === "Metro"
+              ? `Bandingkan Metro dan Lampung Utara tahun ${activeYear}`
+              : `Bandingkan ${selectedRegionName} dan Metro tahun ${activeYear}`,
           ]
         : [
-            "Bandingkan Bandar Lampung, Metro, dan Lampung Utara tahun 2025",
-            "Tampilkan peringkat kemiskinan 15 kabupaten/kota tahun 2025",
+            `Bandingkan Bandar Lampung, Metro, dan Lampung Utara tahun ${activeYear}`,
+            `Tampilkan peringkat kemiskinan 15 kabupaten/kota tahun ${activeYear}`,
           ];
       break;
     }

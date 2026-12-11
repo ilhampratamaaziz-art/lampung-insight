@@ -32,9 +32,9 @@ const DEFAULT_DATA_ROOT = path.resolve(DEFAULT_WEB_ROOT, "..", "data");
 export const SOURCE_CSV_SHA256_BASELINE =
   "fbc477529221ba2182f451bf061e13dbd3158fce2903181d3875245891b94ffe";
 export const DERIVED_ATTRIBUTION_LABEL =
-  "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.";
+  "Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.";
 export const DERIVED_DOWNLOAD_LABEL =
-  "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.";
+  "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.";
 export const CONVERGENCE_WARNING =
   "Analisis ini bersifat deskriptif dengan 15 wilayah. Hasilnya tidak membuktikan hubungan sebab-akibat dan tidak dapat langsung digeneralisasikan.";
 export const DATASET_VERSION = "v1.0.0-bps2021_2025-geo2025_1";

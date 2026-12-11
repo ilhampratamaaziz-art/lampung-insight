@@ -182,15 +182,7 @@ export function LampungAiAssistantLoader() {
           providerHeader: result.providerHeader,
         };
         setMessages((prev) => [...prev, assistantMessage]);
-      } else {
-        if (
-          result.code === "BACKEND_UNAVAILABLE" ||
-          result.code === "NETWORK_ERROR" ||
-          result.code === "SERVER_ERROR"
-        ) {
-          setServiceStatus("unavailable");
-        }
-
+      } else if (result.code === "INVALID_INPUT") {
         const errorMessage: AiChatMessage = {
           id: `e-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
           role: "assistant",
@@ -203,6 +195,43 @@ export function LampungAiAssistantLoader() {
           },
         };
         setMessages((prev) => [...prev, errorMessage]);
+      } else {
+        // Automatic dataset-grounded fallback whenever API key is missing, rate-limited (429),
+        // timed out (> 10s), or backend fails — never expose raw error messages or stack traces.
+        try {
+          const { runClientDeterministicFallback } = await import(
+            "@/lib/ai-client/deterministic-fallback"
+          );
+          const fallbackResponse = runClientDeterministicFallback(
+            trimmed,
+            pageContextView.contextHint
+          );
+          setServiceStatus("deterministic_mode");
+          const assistantMessage: AiChatMessage = {
+            id: `a-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            role: "assistant",
+            content: fallbackResponse.summary,
+            response: fallbackResponse,
+            providerHeader: "deterministic",
+          };
+          setMessages((prev) => [...prev, assistantMessage]);
+        } catch {
+          setServiceStatus("unavailable");
+          const safeErrorMessage: AiChatMessage = {
+            id: `e-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            role: "assistant",
+            content:
+              "Maaf, asisten data sedang memproses ulang permintaan Anda. Silakan coba kembali.",
+            error: {
+              code: "FALLBACK_RETRY",
+              message:
+                "Maaf, asisten data sedang memproses ulang permintaan Anda. Silakan coba kembali.",
+              retryable: true,
+              retryPrompt: trimmed,
+            },
+          };
+          setMessages((prev) => [...prev, safeErrorMessage]);
+        }
       }
     },
     [pageContextView.contextHint]

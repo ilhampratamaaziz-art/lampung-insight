@@ -142,7 +142,7 @@ function getModeBadge(
   }
   if (response.mode === "deterministic_fallback") {
     return {
-      label: "Mode Deterministik BPS",
+      label: "Mode jawaban otomatis berbasis data",
       className: "border-li-info-border bg-li-info-bg text-li-info-fg",
     };
   }

@@ -38,9 +38,9 @@ const ALL_DESTINATIONS: readonly RelatedDestination[] = [
   {
     href: "/peta-interaktif/",
     label: "Peta Interaktif",
-    category: "Geospasial 2025",
+    category: "Geospasial 2021–2025",
     summary:
-      "Cakupan spasial Wilkerstat 2025 Periode 1 dan unduhan GeoJSON tergabung.",
+      "Peta koroplet tahunan 2021–2025 di atas batas Wilkerstat 2025 Periode 1 beserta unduhan GeoJSON.",
     accent: "navy",
   },
   {

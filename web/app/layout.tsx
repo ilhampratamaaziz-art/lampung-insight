@@ -49,8 +49,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
-  title: `${SITE_IDENTITY.name} — ${SITE_IDENTITY.subtitle}`,
-  description: SITE_IDENTITY.mandatoryFooterDescription,
+  title: `${SITE_IDENTITY.headline.replace(/\.$/, "")} — ${SITE_IDENTITY.problemSubtitle} | ${SITE_IDENTITY.name}`,
+  description: `${SITE_IDENTITY.problemSubtitle}. Dashboard publik independen (bukan situs resmi BPS) berbasis 225 observasi data resmi BPS.`,
   icons: {
     icon: [
       { url: "/images/sigerscope-favicon-32.png", sizes: "32x32", type: "image/png" },
@@ -92,7 +92,7 @@ interface RootLayoutProps {
   readonly children: ReactNode;
 }
 
-const WELCOME_PREPAINT_SCRIPT = `(function(){try{document.cookie='li_welcome_seen=; Path=/; Max-Age=0; SameSite=Lax';var nav=performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];var navType=nav?nav.type:'navigate';var seen=false;try{seen=sessionStorage.getItem('li_visit_active')==='1';}catch(e){}var ref=document.referrer||'';var sameOriginRef=false;try{sameOriginRef=Boolean(ref)&&new URL(ref).origin===window.location.origin;}catch(e){}var isNewVisit=navType!=='reload'&&navType!=='back_forward'&&(!seen||!sameOriginRef);if(isNewVisit){document.documentElement.dataset.liWelcome='active';}try{sessionStorage.setItem('li_visit_active','1');}catch(e){}}catch(e){}})();`;
+const WELCOME_PREPAINT_SCRIPT = `(function(){try{document.cookie='li_welcome_seen=; Path=/; Max-Age=0; SameSite=Lax';var isDemo=false;try{isDemo=new URLSearchParams(window.location.search).get('demo')==='1';}catch(e){}if(isDemo){try{sessionStorage.setItem('li_visit_active','1');}catch(e){}return;}var seen=false;try{seen=sessionStorage.getItem('li_visit_active')==='1';}catch(e){}if(!seen){document.documentElement.dataset.liWelcome='active';try{sessionStorage.setItem('li_visit_active','1');}catch(e){}}}catch(e){}})();`;
 
 export default function RootLayout({ children }: RootLayoutProps) {
   const datasetSummary = getDatasetSummary();

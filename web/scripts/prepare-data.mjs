@@ -280,7 +280,7 @@ function parseArgs(argv) {
 }
 
 function buildPublicSourceMethodologyDoc(metadata) {
-  return `# Sumber Data dan Metodologi — Lampung Insight
+  return `# Sumber Data dan Metodologi — SigerScope
 
 **Identitas Platform:** ${metadata.platformIdentity.name} — ${metadata.platformIdentity.subtitle}  
 **Versi Dataset:** \`${metadata.datasetVersion}\`  
@@ -294,7 +294,7 @@ function buildPublicSourceMethodologyDoc(metadata) {
 
 ## 1. Sumber Data Resmi
 
-Seluruh indikator statistik pada **Lampung Insight** bersumber dari **Badan Pusat Statistik (BPS)** melalui BPS Web API (domain \`1800\` — Provinsi Lampung) dan diverifikasi silang terhadap tabel serta publikasi resmi BPS Provinsi Lampung.
+Seluruh indikator statistik pada **SigerScope** bersumber dari **Badan Pusat Statistik (BPS)** melalui BPS Web API (domain \`1800\` — Provinsi Lampung) dan diverifikasi silang terhadap tabel serta publikasi resmi BPS Provinsi Lampung.
 
 ## 2. Definisi Indikator yang Disetujui
 
@@ -319,7 +319,7 @@ Aset geospasial \`lampung_indicators_2025.geojson\` menggunakan **Peta Wilayah K
 
 ## 5. Rujukan Sitasi
 
-> Badan Pusat Statistik Provinsi Lampung. Data indikator Persentase Penduduk Miskin (\`var_id=36\`), Rata-rata Lama Sekolah Metode Baru (\`var_id=243\`), dan Umur Harapan Hidup Saat Lahir LF SP2020 (\`var_id=241\`) Tahun 2021–2025 serta Peta Wilkerstat Kabupaten/Kota 2025 Periode 1. Diakses dan disusun melalui Lampung Insight (\`${metadata.datasetVersion}\`).
+> Badan Pusat Statistik Provinsi Lampung. Data indikator Persentase Penduduk Miskin (\`var_id=36\`), Rata-rata Lama Sekolah Metode Baru (\`var_id=243\`), dan Umur Harapan Hidup Saat Lahir LF SP2020 (\`var_id=241\`) Tahun 2021–2025 serta Peta Wilkerstat Kabupaten/Kota 2025 Periode 1. Diakses dan disusun melalui SigerScope (\`${metadata.datasetVersion}\`).
 `;
 }
 
@@ -541,7 +541,7 @@ export function prepareData(options = {}) {
       geometrySimplified: false,
       legalBoundaryDisclaimer: WILKERSTAT_BOUNDARY_DISCLAIMER,
       dataSourceAttribution:
-        "Sumber data statistik: Badan Pusat Statistik (BPS) Provinsi Lampung (domain 1800, var_id 36, 243, 241). Lampung Insight merupakan platform independen dan bukan situs resmi BPS.",
+        "Sumber data statistik: Badan Pusat Statistik (BPS) Provinsi Lampung (domain 1800, var_id 36, 243, 241). SigerScope merupakan platform independen dan bukan situs resmi BPS.",
     },
     features: joinedFeatures,
   };
@@ -576,7 +576,7 @@ export function prepareData(options = {}) {
     schemaVersion: "1.0.0",
     datasetVersion: DATASET_VERSION,
     platformIdentity: {
-      name: "Lampung Insight",
+      name: "SigerScope",
       subtitle: "Interactive Regional Development Dashboard",
       status: "Interactive Regional Development Dashboard independen",
       nonAffiliationNotice:
@@ -598,7 +598,7 @@ export function prepareData(options = {}) {
     updatePolicyNotice:
       "Dataset pada rilis ini bersifat statis (snapshot data resmi BPS 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.",
     sourceAttribution:
-      "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). Lampung Insight adalah platform visualisasi data independen.",
+      "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). SigerScope adalah platform visualisasi data independen.",
     geographicDisclaimer: WILKERSTAT_BOUNDARY_DISCLAIMER,
     knownLimitations: [
       "Dataset mencakup 15 kabupaten/kota Provinsi Lampung tahun 2021–2025 dan tidak memuat agregat Provinsi Lampung berbobot penduduk di dalam 225 baris observasi.",
@@ -782,7 +782,7 @@ export function prepareData(options = {}) {
     publicDownloads: [
       {
         id: "integrated-csv",
-        title: "Dataset Terpadu Lampung Insight 2021–2025 (CSV)",
+        title: "Dataset Terpadu SigerScope 2021–2025 (CSV)",
         format: "CSV",
         publicPath: "/data/lampung_insight_dataset.csv",
         description:

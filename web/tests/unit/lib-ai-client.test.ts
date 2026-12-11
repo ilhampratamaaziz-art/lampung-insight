@@ -9,6 +9,7 @@ import {
   buildPageAiContext,
   CORE_STARTER_PROMPTS,
 } from "@/lib/ai-client/page-context";
+import { runClientDeterministicFallback } from "@/lib/ai-client/deterministic-fallback";
 import type { AiVerifiedResponse } from "@/lib/ai/types";
 
 const MOCK_VALID_RESPONSE: AiVerifiedResponse = {
@@ -269,6 +270,40 @@ describe("AI Client Helpers — Page Context & Same-Origin API Client (Phase 2C)
       );
       expect(timeoutErr.ok).toBe(false);
       if (!timeoutErr.ok) expect(timeoutErr.code).toBe("TIMEOUT");
+    });
+
+    it("answers EVERY clickable starter prompt cleanly via deterministic fallback without requiring API keys", () => {
+      const routes = [
+        ["/", ""],
+        ["/kemiskinan/", ""],
+        ["/pendidikan/", ""],
+        ["/kesehatan/", ""],
+        ["/peta-interaktif/", ""],
+        ["/peta-interaktif/", "wilayah=1872"],
+        ["/analisis-data/", ""],
+        ["/metodologi/", ""],
+      ] as const;
+
+      for (const [pathname, query] of routes) {
+        const ctx = buildPageAiContext(pathname, new URLSearchParams(query));
+        const allPrompts = [...CORE_STARTER_PROMPTS, ...ctx.contextualPrompts];
+        for (const prompt of allPrompts) {
+          const resp = runClientDeterministicFallback(prompt, ctx.contextHint);
+          expect(
+            resp.status,
+            `Prompt '${prompt}' on ${pathname}?${query} failed in fallback mode`
+          ).toBe("ok");
+          expect(resp.mode).toBe("deterministic_fallback");
+          expect(resp.summary).toContain("BPS");
+        }
+      }
+
+      // Out-of-scope refusal still holds deterministically
+      const refused = runClientDeterministicFallback(
+        "Siapa pemenang piala dunia?"
+      );
+      expect(refused.status).toBe("out_of_scope");
+      expect(refused.mode).toBe("scope_refusal");
     });
   });
 });

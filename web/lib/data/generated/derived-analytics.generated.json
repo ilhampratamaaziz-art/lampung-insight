@@ -4,8 +4,8 @@
   "sourceObservationCount": 225,
   "regionCount": 15,
   "period": "2021–2025",
-  "attributionLabel": "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.",
-  "downloadLabel": "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+  "attributionLabel": "Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.",
+  "downloadLabel": "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.",
   "methodology": {
     "stdDevDefinition": "population",
     "stdDevFormula": "sigma = sqrt((1/N) * sum((x_i - mean)^2)), N = 15 seluruh kabupaten/kota Provinsi Lampung",

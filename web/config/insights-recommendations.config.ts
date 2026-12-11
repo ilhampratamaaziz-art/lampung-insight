@@ -38,7 +38,11 @@ export interface EvidenceBasedRecommendation {
   readonly title: string;
   readonly plainSummary: string;
   readonly linkedInsightId: string;
+  readonly problemFromData: string;
+  readonly concreteStep: string;
   readonly targetRegions: readonly string[];
+  readonly secondaryTargetTag?: string;
+  readonly monitoringIndicator: string;
   readonly dataBasis: string;
   readonly actionDirection: string;
   readonly interpretationBoundary: string;
@@ -79,9 +83,9 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       dataEvidence:
         "Rata-rata sederhana 15 kabupaten/kota turun dari 12,15% (2021) menjadi 9,55% (2025), dengan penurunan terbesar di Pesawaran (−4,18 pp) dan terkecil di Tulang Bawang Barat (−1,60 pp). Selisih wilayah tertinggi dan terendah menyempit 2,23 poin persentase (12,09 → 9,86 pp), tetapi sebaran perbedaan relatif antarwilayah (koefisien variasi/CV) naik dari 26,19% menjadi 27,89% dan Lampung Utara tetap tertinggi setiap tahun (15,78% pada 2025; 2,67 kali Mesuji 5,92%).",
       meaning:
-        "Bagi pembangunan daerah, perbaikan merata belum menghapus konsentrasi kemiskinan di klaster wilayah tertentu: empat kabupaten (Lampung Utara, Lampung Timur, Pesisir Barat, Lampung Selatan) masih mencatat angka di atas 12% pada 2025.",
+        "Meski seluruh daerah membaik, kantong kemiskinan tinggi masih bertahan: empat kabupaten (Lampung Utara, Lampung Timur, Pesisir Barat, dan Lampung Selatan) tetap di atas 12% pada 2025.",
       limitation:
-        "Angka ini merupakan rata-rata sederhana 15 kab/kota (bukan agregat provinsi berbobot penduduk). CV dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS, dan bersifat deskriptif—tidak membuktikan efektivitas program tunggal.",
+        "Angka ini merupakan rata-rata sederhana 15 kab/kota (bukan agregat provinsi berbobot penduduk). CV dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS, dan bersifat deskriptif—tidak membuktikan efektivitas program tunggal.",
       sourceAndPeriod: "BPS Prov. Lampung · Seri Maret · 2021–2025",
       detailHref: "/kemiskinan/",
     },
@@ -93,7 +97,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       title:
         "Gap lama sekolah tertinggi–terendah tetap 3,89 tahun, sementara selisih rata-rata kota dan kabupaten menyempit tipis (3,20 ke 3,01 tahun)",
       plainSummary:
-        "Jarak antara wilayah tertinggi (Metro) dan terendah (Mesuji) tidak berubah di 3,89 tahun pada 2021 dan 2025, namun selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun seiring sedikit meratanya perbedaan antarwilayah (ukuran sebaran relatif/CV turun dari 13,99% ke 12,88%).",
+        "Jarak lama sekolah Metro (tertinggi) dan Mesuji (terendah) tercatat 3,89 tahun pada 2021 dan kembali 3,89 tahun pada 2025. Meski begitu, selisih rata-rata 2 kota dan 13 kabupaten turun tipis dari 3,20 menjadi 3,01 tahun seiring sebaran antardaerah sedikit merapat.",
       headlineStat: "3,89 Tahun",
       headlineUnit:
         "Gap maks–min 2021 & 2025 (selisih rata-rata kota–kab: 3,20 → 3,01 thn)",
@@ -102,7 +106,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       meaning:
         "Bagi pemerataan pendidikan Lampung, kenaikan di sebagian besar kabupaten mulai sedikit mengurangi jarak rata-rata terhadap kota, namun belum mengubah jarak ekstrem antarwilayah. Membaca angka gabungan tanpa memisahkan kota dan kabupaten tetap berisiko menimbulkan tafsir yang keliru.",
       limitation:
-        "Rata-rata lama sekolah mengukur akumulasi pendidikan formal penduduk usia 25+ (bukan mutu pembelajaran sekolah tahun berjalan). CV dan selisih rata-rata kota–kabupaten dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS.",
+        "Rata-rata lama sekolah mengukur akumulasi pendidikan formal penduduk usia 25+ (bukan mutu pembelajaran sekolah tahun berjalan). CV dan selisih rata-rata kota–kabupaten dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.",
       sourceAndPeriod: "BPS Prov. Lampung · Metode Baru · 2021–2025",
       detailHref: "/pendidikan/",
     },
@@ -115,15 +119,15 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
         "Umur harapan hidup membaik di seluruh daerah, tetapi kesenjangan antarwilayah melebar setiap tahun",
       plainSummary:
         "Capaian kesehatan meningkat merata, namun daerah yang sudah lebih tinggi bertambah lebih cepat daripada daerah yang masih rendah.",
-      headlineStat: "+0,37 Tahun",
+      headlineStat: "Gap 1,33 → 1,70 tahun",
       headlineUnit:
-        "Gap melebar tiap tahun: 1,33 → 1,36 → 1,43 → 1,53 → 1,70 tahun",
+        "Jarak maks–min melebar setiap tahun (+0,37 thn pelebaran gap; mean UHH naik +0,90 thn)",
       dataEvidence:
         "Rata-rata sederhana umur harapan hidup meningkat +0,90 tahun dari 73,72 (2021) menjadi 74,62 tahun (2025) di seluruh 15 kabupaten/kota, sementara gap maksimum–minimum melebar setiap tahun (1,33 hingga 1,70 tahun) dan CV naik dari 0,46% ke 0,58%. Pola antarwilayah menunjukkan daerah yang awalnya sudah lebih tinggi justru bertambah lebih cepat (korelasi nilai awal terhadap perubahan bernilai positif kuat: Pearson +0,8533; Spearman +0,9184; n = 15): Kota Metro tumbuh paling cepat (+1,13 tahun ke 75,86), sedangkan Pesisir Barat paling lambat (+0,75 tahun ke 74,21) dan Mesuji bertahan terendah (74,16 tahun).",
       meaning:
-        "Bagi pemerataan kesehatan masyarakat, perbaikan umum tetap menyisakan risiko pelebaran ketertinggalan relatif pada wilayah pesisir dan timur-utara apabila laju peningkatan tidak berimbang.",
+        "Jika laju kenaikan di wilayah pesisir dan timur-utara tetap lebih lambat, ketertinggalannya dari wilayah dengan capaian tertinggi berisiko semakin jauh.",
       limitation:
-        "Umur harapan hidup (LF SP2020) adalah estimasi mortalitas populasi, bukan prediksi usia individu. CV dan korelasi konvergensi dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS, dan tidak membuktikan penyebab medis secara kausal.",
+        "Umur harapan hidup (LF SP2020) adalah estimasi mortalitas populasi, bukan prediksi usia individu. CV dan korelasi konvergensi dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS, dan tidak membuktikan penyebab medis secara kausal.",
       sourceAndPeriod: "BPS Prov. Lampung · LF SP2020 · 2021–2025",
       detailHref: "/kesehatan/",
     },
@@ -133,39 +137,49 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
   Object.freeze([
     {
       id: "rec-kemiskinan-spasial",
-      priorityLabel: "Pertimbangan 1 · Klaster Kemiskinan & Tantangan Multidimensi",
+      priorityLabel: "Pertimbangan 1 · Klaster Kemiskinan >12% & Penurunan Lambat",
       accent: "poverty",
       title:
-        "Prioritaskan penelaahan kondisi lokal pada wilayah kemiskinan >12% dan wilayah tantangan tiga dimensi",
+        "Prioritaskan penelaahan kondisi lokal pada wilayah kemiskinan >12% dan evaluasi wilayah penurunan lambat",
       plainSummary:
-        "Fokuskan perhatian pada kabupaten dengan tingkat kemiskinan di atas 12% serta dua wilayah yang menghadapi tantangan di ketiga dimensi sekaligus.",
+        "Fokuskan perhatian pada empat kabupaten dengan tingkat kemiskinan di atas 12%, serta telusuri Tulang Bawang Barat yang mencatat penurunan paling lambat sejak 2021.",
       linkedInsightId: "insight-kemiskinan",
+      problemFromData:
+        "Empat kabupaten masih bertahan di atas 12% pada 2025 dengan Lampung Utara (15,78%) mencapai 2,67 kali Mesuji (5,92%), sedangkan Tulang Bawang Barat mencatat penurunan paling lambat di provinsi (−1,60 pp dari 8,32% menjadi 6,72%).",
+      concreteStep:
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): petakan kantong kemiskinan hingga tingkat kecamatan/desa dan tinjau kesesuaian program ekonomi serta perlindungan sosial di empat kabupaten >12%. Selain itu, telusuri penyebab penurunan lambat di Tulang Bawang Barat dibandingkan capaian Pesawaran (−4,18 pp).",
       targetRegions: [
         "Lampung Utara (15,78%)",
         "Lampung Timur (12,15%)",
         "Pesisir Barat (12,13%)",
         "Lampung Selatan (12,05%)",
-        "Tulang Bawang Barat (−1,60 pp)",
-        "Pesawaran & Tanggamus (3 dimensi)",
       ],
+      secondaryTargetTag:
+        "Penurunan paling lambat (di luar >12%): Tulang Bawang Barat (−1,60 pp; 2025: 6,72%)",
+      monitoringIndicator:
+        "Persentase Penduduk Miskin (%) tahunan BPS per kabupaten/kota serta laju penurunan tahunan (poin persentase) pada empat kabupaten >12% dan Tulang Bawang Barat.",
       dataBasis:
-        "Berdasarkan indikator Penduduk Miskin (%) 2021–2025 dan tipologi median 2025, empat kabupaten tetap di atas 12% (Lampung Utara tertinggi setiap tahun), Tulang Bawang Barat mencatat penurunan paling lambat (−1,60 pp dibanding Pesawaran −4,18 pp), sementara Pesawaran dan Tanggamus memenuhi kriteria tantangan pada ketiga dimensi indikator sekaligus.",
+        "Berdasarkan indikator Penduduk Miskin (%) 2021–2025 dan tipologi median 2025, empat kabupaten tetap di atas 12% (Lampung Utara tertinggi setiap tahun), sementara Tulang Bawang Barat mencatat penurunan paling lambat (−1,60 pp dibanding Pesawaran −4,18 pp).",
       actionDirection:
-        "Temuan ini berguna sebagai rujukan awal untuk memetakan kondisi kemiskinan tingkat kecamatan/desa, meninjau mata pencaharian lokal pada klaster beban tinggi, dan mempelajari faktor pendukung penurunan lebih cepat di Pesawaran.",
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): memetakan kondisi kemiskinan tingkat kecamatan/desa, meninjau mata pencaharian lokal pada klaster >12%, serta menelaah kendala di Tulang Bawang Barat dan faktor penurunan di Pesawaran.",
       interpretationBoundary:
-        "Temuan ini menjadi rujukan awal prioritas wilayah berbasis data deskriptif, bukan keputusan resmi dan tidak dapat memprediksi hasil program tanpa evaluasi lanjutan.",
+        "Rujukan awal prioritas wilayah berbasis data deskriptif BPS 2021–2025, bukan keputusan resmi, tidak mengklaim sebab-akibat, dan tidak dapat memprediksi hasil program tanpa evaluasi lapangan.",
       supportingDataNote:
         "Penetapan rencana operasional di lapangan memerlukan data pendukung di luar dataset ini, seperti data kemiskinan tingkat kecamatan/desa, struktur lapangan kerja lokal, dan cakupan perlindungan sosial.",
     },
     {
       id: "rec-pendidikan-kabupaten",
-      priorityLabel: "Pertimbangan 2 · Pemerataan Lama Sekolah Kabupaten",
+      priorityLabel: "Pertimbangan 2 · Pemerataan Lama Sekolah Kabupaten (<8 Tahun)",
       accent: "education",
       title:
-        "Pisahkan pembacaan capaian pendidikan kota vs kabupaten dan tinjau 6 kabupaten dengan lama sekolah <8 tahun",
+        "Pisahkan pembacaan pendidikan kota vs kabupaten dan fokuskan kajian di 6 kabupaten dengan lama sekolah <8 tahun",
       plainSummary:
         "Evaluasi pendidikan di Lampung sebaiknya memisahkan kondisi perkotaan dan kabupaten agar kebutuhan 6 kabupaten dengan lama sekolah di bawah 8 tahun tidak tertutup angka rata-rata.",
       linkedInsightId: "insight-pendidikan",
+      problemFromData:
+        "Selisih rata-rata lama sekolah tertinggi–terendah tercatat 3,89 tahun pada 2021 dan kembali 3,89 tahun pada 2025 (Metro 11,19 vs Mesuji 7,30 tahun), serta 6 kabupaten masih berada di bawah 8,00 tahun pada 2025.",
+      concreteStep:
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): sajikan pemantauan capaian kota dan kabupaten secara terpisah, kaji perluasan program pendidikan kesetaraan orang dewasa (Paket B/C melalui PKBM), serta perkuat pencegahan putus sekolah jenjang SMP/SMA di 6 kabupaten tersebut.",
       targetRegions: [
         "Mesuji (7,30 tahun)",
         "Tanggamus (7,63 tahun)",
@@ -174,37 +188,45 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
         "Way Kanan (7,91 tahun)",
         "Lampung Selatan (7,98 tahun)",
       ],
+      monitoringIndicator:
+        "Rata-rata Lama Sekolah (RLS Metode Baru, tahun) tahunan per kabupaten/kota, jumlah kabupaten dengan RLS < 8,00 tahun, serta penyempitan jarak rata-rata kabupaten terhadap kota.",
       dataBasis:
         "Berdasarkan indikator Rata-rata Lama Sekolah (tahun) 2021–2025, gap maksimum–minimum tetap 3,89 tahun (perubahan gap: 0,00 tahun), selisih rata-rata 2 kota terhadap 13 kabupaten menyempit tipis dari 3,20 menjadi 3,01 tahun (sebaran relatif/CV 13,99% → 12,88%), belum tampak pola mengejar ketertinggalan yang jelas antarwilayah (korelasi konvergensi: Pearson −0,3533; Spearman −0,1289), dan 6 kabupaten masih berada di bawah 8,00 tahun pada 2025.",
       actionDirection:
-        "Pemantauan pendidikan sebaiknya disajikan terpisah antara kota dan kabupaten, disertai peninjauan akses pendidikan kesetaraan penduduk dewasa (usia 25+) serta kelanjutan jenjang menengah di 6 kabupaten dengan lama sekolah di bawah 8 tahun.",
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): pemantauan pendidikan disajikan terpisah antara kota dan kabupaten, disertai kajian akses pendidikan kesetaraan orang dewasa (Paket B/C) dan kelanjutan jenjang menengah di 6 kabupaten < 8 tahun.",
       interpretationBoundary:
-        "Rata-rata lama sekolah tidak mengukur kualitas pengajaran di kelas dan korelasi pendidikan–kemiskinan tidak membuktikan efektivitas intervensi tunggal.",
+        "Rata-rata lama sekolah mengukur penduduk usia 25+ dan tidak mengukur kualitas pengajaran di kelas; korelasi deskriptif tidak membuktikan efektivitas intervensi tunggal.",
       supportingDataNote:
         "Perancangan langkah teknis memerlukan data pendukung di luar dataset ini, seperti Angka Partisipasi Murni/Kasar (APM/APK) jenjang SMP/SMA, sebaran satuan pendidikan, dan kapasitas layanan pendidikan kesetaraan (PKBM).",
     },
     {
       id: "rec-kesehatan-gap",
-      priorityLabel: "Pertimbangan 3 · Pelebaran Jarak Umur Harapan Hidup",
+      priorityLabel: "Pertimbangan 3 · Penguatan Kesehatan Dasar di Wilayah UHH Rendah & Lambat",
       accent: "health",
       title:
-        "Gunakan tren pelebaran jarak umur harapan hidup sebagai sinyal pemantauan wilayah pertumbuhan lambat",
+        "Perkuat pemantauan dan layanan kesehatan dasar pada wilayah dengan UHH terendah dan kenaikan paling lambat",
       plainSummary:
         "Wilayah dengan umur harapan hidup terendah dan kenaikan paling lambat perlu dipantau lebih dekat agar jarak capaian kesehatan tidak terus menjauh.",
       linkedInsightId: "insight-kesehatan",
+      problemFromData:
+        "Meskipun rata-rata UHH naik +0,90 tahun, jarak antarwilayah melebar setiap tahun (1,33 → 1,36 → 1,43 → 1,53 → 1,70 tahun) karena daerah dengan UHH rendah tumbuh lebih lambat (Pesisir Barat +0,75 thn; Mesuji +0,76 thn) dibanding Kota Metro (+1,13 thn).",
+      concreteStep:
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): penguatan layanan kesehatan dasar (puskesmas, kesehatan ibu-anak, imunisasi dasar, dan sanitasi lingkungan) serta penelusuran hambatan akses rujukan pada wilayah ber-UHH terendah dan kenaikannya paling lambat.",
       targetRegions: [
-        "Mesuji (74,16 tahun)",
+        "Mesuji (74,16 tahun; +0,76 thn)",
         "Pesisir Barat (74,21 tahun; +0,75 thn)",
-        "Lampung Barat (74,24 tahun)",
-        "Pesawaran (74,30 tahun; 3 dimensi)",
-        "Tanggamus (74,39 tahun; 3 dimensi)",
+        "Lampung Barat (74,24 tahun; +0,77 thn)",
+        "Pesawaran (74,30 tahun; +0,80 thn)",
+        "Tanggamus (74,39 tahun; +0,88 thn)",
       ],
+      monitoringIndicator:
+        "Umur Harapan Hidup (UHH LF SP2020, tahun) tahunan per kabupaten/kota, laju kenaikan tahunan di wilayah prioritas, dan penyempitan jarak UHH tertinggi–terendah.",
       dataBasis:
         "Berdasarkan indikator Umur Harapan Hidup (tahun) 2021–2025, gap antarwilayah melebar setiap tahun (1,33 → 1,70 tahun), sebaran relatif (CV) naik (0,46% → 0,58%), dan pola antarwilayah menunjukkan jarak antardaerah cenderung melebar (divergensi deskriptif: Pearson +0,8533; Spearman +0,9184; n = 15).",
       actionDirection:
-        "Temuan ini menjadi sinyal awal untuk meninjau pemerataan layanan kesehatan dasar, kesehatan ibu-anak, dan sanitasi di wilayah dengan capaian terendah, kenaikan lambat, serta tantangan tiga dimensi (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, dan Tanggamus).",
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): meninjau pemerataan layanan kesehatan dasar, kesehatan ibu-anak, dan sanitasi di wilayah dengan capaian terendah dan pertumbuhan paling lambat (Mesuji, Pesisir Barat, Lampung Barat, Pesawaran, Tanggamus).",
       interpretationBoundary:
-        "Perbedaan umur harapan hidup agregat bersifat deskriptif dan tidak membuktikan penyebab klinis tunggal maupun keberhasilan layanan tertentu.",
+        "Perbedaan umur harapan hidup agregat bersifat deskriptif berbasis estimasi mortalitas populasi (LF SP2020), bukan keputusan resmi, dan tidak membuktikan penyebab klinis tunggal.",
       supportingDataNote:
         "Analisis kesehatan operasional memerlukan data pendukung di luar dataset ini, seperti angka kematian ibu dan bayi (AKI/AKB), ketersediaan fasilitas puskesmas dan rumah sakit rujukan, serta rasio tenaga kesehatan setempat.",
     },
@@ -215,16 +237,24 @@ export const ACTION_RECOMMENDATIONS: readonly EvidenceBasedRecommendation[] =
       title:
         "Jadikan Pesawaran dan Tanggamus fokus penelaahan lintas indikator pada ketiga dimensi pembangunan",
       plainSummary:
-        "Dalam tipologi median 2025, Pesawaran dan Tanggamus adalah dua satu-satunya wilayah yang menghadapi tantangan di kemiskinan, pendidikan, dan kesehatan sekaligus—dengan catatan beberapa selisih tipis terhadap batas median.",
+        "Dalam tipologi median 2025, hanya dua wilayah yang menghadapi tantangan di kemiskinan, pendidikan, dan kesehatan sekaligus—yakni Pesawaran dan Tanggamus, dengan catatan beberapa selisih tipis terhadap batas median.",
       linkedInsightId: "insight-kemiskinan",
+      problemFromData:
+        "Terhadap nilai tengah (median) 15 wilayah tahun 2025 (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54 tahun), hanya Pesawaran dan Tanggamus yang sekaligus berada di atas median kemiskinan dan di bawah median RLS maupun UHH.",
+      concreteStep:
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): sinkronisasi program pengentasan kemiskinan, pendidikan kesetaraan dewasa (Paket B/C), dan penguatan layanan kesehatan dasar secara terpadu di Pesawaran dan Tanggamus, sambil memantau enam kabupaten dengan tantangan di dua dimensi.",
       targetRegions: [
         "Pesawaran (Miskin 10,93% [+1,34 pp]; RLS 8,01 [−0,16 thn]; UHH 74,30 [−0,24 thn] vs median)",
         "Tanggamus (Miskin 10,10% [+0,51 pp]; RLS 7,63 [−0,54 thn]; UHH 74,39 [−0,15 thn] vs median)",
       ],
+      secondaryTargetTag:
+        "Pantauan 2 dimensi (6 kabupaten): Lampung Barat, Lampung Selatan, Lampung Utara, Mesuji, Pesisir Barat, Tulang Bawang",
+      monitoringIndicator:
+        "Perubahan tahunan Kemiskinan (%), RLS (tahun), dan UHH (tahun) secara simultan di Pesawaran dan Tanggamus dibandingkan median provinsi.",
       dataBasis:
-        "Dihitung oleh Lampung Insight dari data BPS 2025 terhadap median 15 kabupaten/kota (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54 tahun): hanya Pesawaran dan Tanggamus memenuhi kriteria tantangan pada ketiga dimensi sekaligus. Namun selisih Pesawaran pada RLS (−0,16 tahun) dan Tanggamus pada UHH (−0,15 tahun) cukup tipis dari median, sementara Lampung Tengah (tepat di median kemiskinan 9,59% dan RLS 8,17 tahun) serta Lampung Timur (tepat di median UHH 74,54 tahun) tidak masuk kategori tantangan pada dimensi tersebut.",
+        "Dihitung oleh SigerScope dari data BPS 2025 terhadap median 15 kabupaten/kota (Kemiskinan 9,59%, RLS 8,17 tahun, UHH 74,54 tahun): hanya Pesawaran dan Tanggamus memenuhi kriteria tantangan pada ketiga dimensi sekaligus. Namun selisih Pesawaran pada RLS (−0,16 tahun) dan Tanggamus pada UHH (−0,15 tahun) cukup tipis dari median, sementara Lampung Tengah (tepat di median kemiskinan 9,59% dan RLS 8,17 tahun) serta Lampung Timur (tepat di median UHH 74,54 tahun) tidak masuk kategori tantangan pada dimensi tersebut.",
       actionDirection:
-        "Penanganan lintas sektor ekonomi, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus perlu dilihat bersamaan, sambil tetap memantau 6 kabupaten dengan tantangan dua dimensi (Lampung Barat, Lampung Selatan, Lampung Utara, Mesuji, Pesisir Barat, Tulang Bawang).",
+        "Opsi untuk dikaji berdasarkan data deskriptif (bukan keputusan resmi): penanganan lintas sektor ekonomi, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus dilihat bersamaan, sambil tetap memantau 6 kabupaten dengan tantangan dua dimensi.",
       interpretationBoundary:
         "Pengelompokan ini hanya gambaran awal berdasarkan nilai tengah (median) 2025—bukan skor gabungan atau keputusan resmi, tidak membuktikan sebab-akibat antarindikator, dan tidak memuat perhitungan anggaran.",
       supportingDataNote:
@@ -289,30 +319,30 @@ export const SPATIAL_INSIGHT_BY_INDICATOR: Readonly<
     indicatorId: "kemiskinan",
     headline: "Konsentrasi Kemiskinan 2025: 4 Kabupaten di Atas 12%",
     patternSummary:
-      "Sebaran beban kemiskinan tertinggi terkonsentrasi pada Lampung Utara (K5: 15,78%) serta klaster K4 (Lampung Timur 12,15%, Pesisir Barat 12,13%, Lampung Selatan 12,05%), sementara timur-utara (Mesuji 5,92%) dan dua kota berada di kelas K1.",
+      "Dengan batas kelas gabungan 2021–2025, beban kemiskinan tertinggi 2025 bertahan pada Lampung Utara (K4: 15,78%, turun dari K5 19,63% pada 2021) dan kelompok K3 (Lampung Timur 12,15%, Pesisir Barat 12,13%, Lampung Selatan 12,05%), sedangkan Mesuji (5,92%) dan dua kota bergeser ke K1.",
     standoutRegions:
-      "Tertinggi: Lampung Utara (15,78%) · Terendah: Mesuji (5,92%) · Gap: 9,86 pp",
+      "Tertinggi 2025: Lampung Utara (15,78%) · Terendah: Mesuji (5,92%) · Gap: 9,86 pp",
     cautionNote:
-      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9815) menampilkan posisi relatif tahun 2025 saja; perubahan 2021–2025 tersedia di panel detail wilayah.",
+      "Batas kelas Fisher–Jenks (ketepatan pengelompokan GVF 0,9509) dihitung sama dari gabungan data 5 tahun (2021–2025, 75 observasi) agar perubahan warna antartahun dapat dibandingkan; rincian lintas tahun tersedia di panel detail wilayah.",
   },
   rls: {
     indicatorId: "rls",
     headline: "Klaster Perkotaan Pendidikan 2025 Terpisah Tajam (>11 Tahun)",
     patternSummary:
-      "Hanya 2 kota (Metro 11,19 tahun & Bandar Lampung 11,11 tahun) menempati kelas K5, sedangkan seluruh 13 kabupaten berada di rentang 7,30–8,76 tahun (K1–K4) dengan Mesuji terendah di timur laut.",
+      "Hanya 2 kota (Metro 11,19 tahun & Bandar Lampung 11,11 tahun) selalu menempati kelas K5 sepanjang 2021–2025, sedangkan 13 kabupaten tetap berada di kelas K1–K4 (7,08–8,76 tahun) dengan Mesuji di K1 (7,30 tahun pada 2025).",
     standoutRegions:
-      "Tertinggi: Metro (11,19 Tahun) · Terendah: Mesuji (7,30 Tahun) · Gap: 3,89 Tahun",
+      "Tertinggi 2025: Metro (11,19 Tahun) · Terendah: Mesuji (7,30 Tahun) · Gap: 3,89 Tahun",
     cautionNote:
-      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9932) mencerminkan perbedaan kota–kabupaten (gap 3,89 tahun pada 2021 dan 2025; perubahan gap: 0,00 tahun; sempat 3,80 pada 2024) yang juga memengaruhi arah korelasi saat dua kota bernilai jauh lebih tinggi dipisahkan pada halaman Analisis Data.",
+      "Batas kelas Fisher–Jenks gabungan 5 tahun (ketepatan pengelompokan GVF 0,9909) mencerminkan perbedaan kota–kabupaten (gap 3,89 tahun pada 2021 dan 2025; perubahan gap: 0,00 tahun; sempat 3,80 pada 2024) yang juga memengaruhi arah korelasi saat dua kota dipisahkan di Analisis Data.",
   },
   uhh: {
     indicatorId: "uhh",
     headline: "Kesenjangan Spasial Kesehatan 2025: Kota Unggul, Pesisir & Timur Lebih Rendah",
     patternSummary:
-      "Kota Metro (75,86 tahun, K5) dan Bandar Lampung (75,21 tahun, K4) memimpin, diikuti koridor tengah-selatan (Pringsewu 74,92; Lampung Selatan 74,84), sedangkan Mesuji (74,16) dan Pesisir Barat (74,21) berada di kelas K1.",
+      "Menggunakan batas gabungan 2021–2025, Kota Metro (75,86 tahun) dan Bandar Lampung (75,21 tahun) mencapai kelas K5 pada 2025, diikuti Pringsewu (74,92) dan Lampung Selatan (74,84) di K4, sedangkan Mesuji (74,16) dan Pesisir Barat (74,21) bergerak naik dari K1 (2021) ke K3 (2025).",
     standoutRegions:
-      "Tertinggi: Metro (75,86 Tahun) · Terendah: Mesuji (74,16 Tahun) · Gap: 1,70 Tahun",
+      "Tertinggi 2025: Metro (75,86 Tahun) · Terendah: Mesuji (74,16 Tahun) · Gap: 1,70 Tahun",
     cautionNote:
-      "Pengelompokan kelas peta Fisher–Jenks (ketepatan pengelompokan GVF 0,9753) memakai seri resmi LF SP2020; rentang gap melebar setiap tahun: 1,33 (2021), 1,36 (2022), 1,43 (2023), 1,53 (2024), hingga 1,70 tahun (2025).",
+      "Batas kelas Fisher–Jenks gabungan 5 tahun (ketepatan pengelompokan GVF 0,9377) memakai seri resmi LF SP2020; rentang gap antartertinggi–terendah melebar setiap tahun: 1,33 (2021), 1,36 (2022), 1,43 (2023), 1,53 (2024), hingga 1,70 tahun (2025).",
   },
 });

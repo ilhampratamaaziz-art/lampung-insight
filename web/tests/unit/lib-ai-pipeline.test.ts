@@ -239,7 +239,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       if (kasusC.status === "greeting") {
         const resp = narrateRouteBoundary(kasusC);
         expect(resp.summary).toBe(
-          "Selamat malam! Silakan tanyakan apa pun seputar data Lampung Insight."
+          "Selamat malam! Silakan tanyakan apa pun seputar data SigerScope."
         );
       }
 
@@ -364,7 +364,7 @@ describe("Lampung Insight AI — Intent Router, Narrator & Structured Verifier (
       }
 
       // General methodology without naming specific indicators
-      const general = routeUserQuery("Bagaimana metodologi dan validasi data Lampung Insight?");
+      const general = routeUserQuery("Bagaimana metodologi dan validasi data SigerScope?");
       expect(general.status).toBe("methodology_guide");
       if (general.status === "methodology_guide") {
         expect(general.topic).toBe("general_methodology");

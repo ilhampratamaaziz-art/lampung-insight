@@ -5,8 +5,9 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import { Alert, Badge, Card, Tabs } from "@/components/ui";
 import { SPATIAL_INSIGHT_BY_INDICATOR } from "@/config/insights-recommendations.config";
 import { WILKERSTAT_DISCLAIMER } from "@/config/site.config";
-import type { IndicatorId, RegionCode } from "@/types/data.types";
+import type { ApprovedYear, IndicatorId, RegionCode } from "@/types/data.types";
 import {
+  MAP_DEFAULT_YEAR,
   MAP_INDICATOR_CONFIGS,
   MAP_INDICATOR_ORDER,
   MAP_YEAR_OPTIONS,
@@ -43,22 +44,17 @@ interface MapNoticeState {
   readonly message: string;
 }
 
-const HISTORICAL_YEAR_NOTICE: MapNoticeState = {
-  title: "Cakupan Peta Geospasial — Referensi Tahun 2025",
-  message:
-    "Peta interaktif ini menggunakan data batas wilayah resmi BPS (BPS Wilkerstat 2025 Periode 1) untuk tahun 2025 saja. Cakupan batas geografis historis 2021–2024 belum tersedia di peta; data historis 2021–2024 tersedia lengkap pada grafik dan tabel di halaman Indikator serta Analisis Data.",
-};
-
 const INVALID_URL_NOTICE: MapNoticeState = {
   title: "Informasi Parameter Tautan Peta",
   message:
-    "Parameter wilayah atau indikator pada tautan tidak dikenali; menampilkan tampilan default Kemiskinan 2025.",
+    "Parameter tahun, wilayah, atau indikator pada tautan tidak dikenali; menampilkan tampilan default yang valid.",
 };
 
 export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
   const regionSelectId = useId();
 
   const [indicatorId, setIndicatorId] = useState<IndicatorId>("kemiskinan");
+  const [activeYear, setActiveYear] = useState<ApprovedYear>(MAP_DEFAULT_YEAR);
   const [selectedRegionCode, setSelectedRegionCode] =
     useState<RegionCode | null>(null);
   const [activeClassFilter, setActiveClassFilter] =
@@ -113,14 +109,13 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
     (search: string) => {
       const parsed = parseMapSearchParams(search, data.regions);
       setIndicatorId(parsed.indicatorId);
+      setActiveYear(parsed.selectedYear);
       setSelectedRegionCode(parsed.selectedRegionCode);
       setActiveClassFilter(null);
       if (parsed.selectedRegionCode) {
         setActivePanelTab("detail");
       }
-      if (parsed.noticeType === "historical_year") {
-        setMapNotice(HISTORICAL_YEAR_NOTICE);
-      } else if (parsed.noticeType === "invalid_url") {
+      if (parsed.noticeType === "invalid_url") {
         setMapNotice(INVALID_URL_NOTICE);
       } else {
         setMapNotice(null);
@@ -151,7 +146,11 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
   }, [applyUrlSearchToState]);
 
   const pushMapUrlState = useCallback(
-    (nextIndicator: IndicatorId, nextRegion: RegionCode | null) => {
+    (
+      nextIndicator: IndicatorId,
+      nextRegion: RegionCode | null,
+      nextYear: ApprovedYear
+    ) => {
       if (typeof window === "undefined") return;
       const currentFull = `${window.location.pathname}${window.location.search}${window.location.hash}`;
       const nextFull = buildMapQueryUrl(
@@ -159,7 +158,8 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
         window.location.search,
         window.location.hash,
         nextIndicator,
-        nextRegion
+        nextRegion,
+        nextYear
       );
       if (nextFull !== currentFull) {
         window.history.pushState(null, "", nextFull);
@@ -173,12 +173,12 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
       if (event.key === "Escape") {
         setSelectedRegionCode(null);
         setActiveClassFilter(null);
-        pushMapUrlState(indicatorId, null);
+        pushMapUrlState(indicatorId, null, activeYear);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [indicatorId, pushMapUrlState]);
+  }, [indicatorId, activeYear, pushMapUrlState]);
 
   const handleSelectIndicator = useCallback(
     (nextId: IndicatorId) => {
@@ -186,9 +186,20 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
       setIndicatorId(nextId);
       setActiveClassFilter(null);
       setMapNotice(null);
-      pushMapUrlState(nextId, selectedRegionCode);
+      pushMapUrlState(nextId, selectedRegionCode, activeYear);
     },
-    [selectedRegionCode, pushMapUrlState]
+    [selectedRegionCode, activeYear, pushMapUrlState]
+  );
+
+  const handleSelectYear = useCallback(
+    (nextYear: ApprovedYear) => {
+      setMapReadyToMount(true);
+      setActiveYear(nextYear);
+      setActiveClassFilter(null);
+      setMapNotice(null);
+      pushMapUrlState(indicatorId, selectedRegionCode, nextYear);
+    },
+    [indicatorId, selectedRegionCode, pushMapUrlState]
   );
 
   const handleSelectRegion = useCallback(
@@ -197,19 +208,19 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
       setSelectedRegionCode(code);
       setActivePanelTab("detail");
       setMapNotice(null);
-      pushMapUrlState(indicatorId, code);
+      pushMapUrlState(indicatorId, code, activeYear);
       if (shouldFocus) {
         setFocusNonce((n) => n + 1);
       }
     },
-    [indicatorId, pushMapUrlState]
+    [indicatorId, activeYear, pushMapUrlState]
   );
 
   const handleClearSelection = useCallback(() => {
     setSelectedRegionCode(null);
     setActiveClassFilter(null);
-    pushMapUrlState(indicatorId, null);
-  }, [indicatorId, pushMapUrlState]);
+    pushMapUrlState(indicatorId, null, activeYear);
+  }, [indicatorId, activeYear, pushMapUrlState]);
 
   const handleFocusSelected = useCallback(() => {
     if (selectedRegionCode) {
@@ -218,10 +229,15 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
   }, [selectedRegionCode]);
 
   const activeCfg = MAP_INDICATOR_CONFIGS[indicatorId];
-  const activeSummary = data.indicatorSummaries[indicatorId];
+  const activeSummary = data.indicatorSummariesByYear[activeYear][indicatorId];
   const selectedRegion = selectedRegionCode
     ? regionsByCode[selectedRegionCode] ?? null
     : null;
+
+  const chronologicalYears = useMemo(
+    () => [...MAP_YEAR_OPTIONS].sort((a, b) => a.year - b.year),
+    []
+  );
 
   const sortedRegions = useMemo(() => {
     const list = [...data.regions];
@@ -233,15 +249,16 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
     if (sortBy === "value") {
       return list.sort(
         (a, b) =>
-          b.indicators[indicatorId].value2025 -
-          a.indicators[indicatorId].value2025
+          b.indicators[indicatorId].byYear[activeYear].value -
+          a.indicators[indicatorId].byYear[activeYear].value
       );
     }
     return list.sort(
       (a, b) =>
-        a.indicators[indicatorId].rank2025 - b.indicators[indicatorId].rank2025
+        a.indicators[indicatorId].byYear[activeYear].rank -
+        b.indicators[indicatorId].byYear[activeYear].rank
     );
-  }, [data.regions, indicatorId, sortBy]);
+  }, [data.regions, indicatorId, activeYear, sortBy]);
 
   return (
     <div className="space-y-4">
@@ -270,7 +287,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             <p className="li-kicker">Indikator Peta</p>
             <div
               role="group"
-              aria-label="Pilih indikator peta koroplet 2025"
+              aria-label="Pilih indikator peta koroplet 2021–2025"
               className="flex flex-wrap items-center gap-1.5"
             >
             {MAP_INDICATOR_ORDER.map((indId) => {
@@ -295,44 +312,38 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             </div>
           </div>
 
-          {/* Year Reference Selector (Locked to 2025 — Transparent Historical Boundary Notice) */}
+          {/* Year Selector (2021–2025 with fixed unified 5-year Fisher-Jenks breaks) */}
           <div className="flex flex-col gap-1 sm:items-end">
             <div
-              aria-label="Tahun referensi geospasial"
+              role="group"
+              aria-label="Pilih tahun data peta (2021–2025)"
               className="flex flex-wrap items-center gap-1.5"
             >
               <span className="hidden font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary sm:inline">
                 Tahun Peta:
               </span>
-              {MAP_YEAR_OPTIONS.map((yr) =>
-                yr.available ? (
-                  <span
-                    key={yr.year}
-                    className="inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full border border-li-gold-border bg-li-gold-soft px-3 font-mono text-xs font-bold text-li-navy tabular-nums sm:px-3.5"
-                  >
-                    {yr.year} ({yr.statusLabel})
-                  </span>
-                ) : (
+              {chronologicalYears.map((yr) => {
+                const isSelectedYear = activeYear === yr.year;
+                return (
                   <button
                     key={yr.year}
                     type="button"
-                    aria-disabled="true"
-                    title="Terkunci: geometri BPS Wilkerstat hanya tersedia untuk tahun 2025 (data 2021–2024 tersedia di grafik dan tabel)"
-                    onClick={() => setMapNotice(HISTORICAL_YEAR_NOTICE)}
-                    className="inline-flex min-h-11 shrink-0 cursor-not-allowed items-center gap-1 rounded-full border border-dashed border-li-border bg-li-surface-muted px-2.5 text-xs font-medium text-li-secondary opacity-65 tabular-nums hover:opacity-90 sm:px-3"
+                    aria-pressed={isSelectedYear}
+                    onClick={() => handleSelectYear(yr.year)}
+                    className={`li-pressable inline-flex min-h-11 shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full border px-3 font-mono text-xs font-bold tabular-nums sm:px-3.5 ${
+                      isSelectedYear
+                        ? "border-li-gold-border bg-li-gold-soft text-li-navy ring-1 ring-li-gold-border/60 shadow-li-1"
+                        : "border-li-border bg-li-surface text-li-secondary hover:border-li-border-strong hover:bg-li-surface-muted hover:text-li-navy"
+                    }`}
                   >
-                    <span aria-hidden="true" className="text-[10px]">
-                      🔒
-                    </span>
-                    <span>{yr.year}</span>
+                    {yr.year}
                   </button>
-                )
-              )}
+                );
+              })}
             </div>
             <p className="text-[11px] text-li-secondary">
-              Peta terkunci pada <strong>2025</strong> (Wilkerstat 2025 Periode
-              1); data 2021–2024 tersedia di grafik &amp; tabel halaman
-              Indikator dan Analisis Data.
+              Menampilkan data tahun <strong>{activeYear}</strong> di atas batas
+              BPS Wilkerstat 2025 Periode 1.
             </p>
           </div>
         </div>
@@ -424,6 +435,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             {mapReadyToMount ? (
               <LeafletMapCanvas
                 indicatorId={indicatorId}
+                activeYear={activeYear}
                 regionsByCode={regionsByCode}
                 selectedRegionCode={selectedRegionCode}
                 activeClassFilter={activeClassFilter}
@@ -451,6 +463,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                 return (
                   <RegionDetailPanel
                     indicatorId={indicatorId}
+                    activeYear={activeYear}
                     selectedRegion={selectedRegion}
                     activeSummary={activeSummary}
                     onFocusSelected={handleFocusSelected}
@@ -463,7 +476,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                 <Card padding="sm" className="space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-heading text-xs font-bold text-li-navy">
-                      15 Kabupaten/Kota ({activeCfg.shortLabel} 2025)
+                      15 Kabupaten/Kota ({activeCfg.shortLabel} {activeYear})
                     </p>
                     <div className="flex items-center gap-1">
                       <span className="text-[11px] text-li-secondary">
@@ -504,7 +517,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                             Wilayah
                           </th>
                           <th scope="col" className="px-2.5 py-2.5 text-right">
-                            Nilai 2025
+                            Nilai {activeYear}
                           </th>
                           <th scope="col" className="px-2.5 py-2.5 text-center">
                             Kelas
@@ -513,7 +526,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                       </thead>
                       <tbody className="divide-y divide-li-border-soft bg-li-surface">
                         {sortedRegions.map((reg) => {
-                          const prof = reg.indicators[indicatorId];
+                          const snap = reg.indicators[indicatorId].byYear[activeYear];
                           const isSelected =
                             selectedRegionCode === reg.kodeWilayah;
                           return (
@@ -526,7 +539,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                               }
                             >
                               <td className="px-2.5 py-2 font-semibold text-li-secondary tabular-nums">
-                                {prof.rank2025}
+                                {snap.rank}
                               </td>
                               <th scope="row" className="px-2.5 py-1 font-medium">
                                 <button
@@ -541,20 +554,20 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
                               </th>
                               <td className="whitespace-nowrap px-2.5 py-2 text-right font-semibold text-li-navy tabular-nums">
                                 {formatMapValueId(
-                                  prof.value2025,
+                                  snap.value,
                                   activeCfg.displayUnit,
-                                  prof.rawPrecision2025
+                                  snap.rawPrecision
                                 )}
                               </td>
                               <td className="px-2.5 py-2 text-center">
                                 <span
                                   className="inline-flex rounded-md px-1.5 py-0.5 text-[10px] font-bold"
                                   style={{
-                                    backgroundColor: prof.classColor,
-                                    color: prof.classTextColor,
+                                    backgroundColor: snap.classColor,
+                                    color: snap.classTextColor,
                                   }}
                                 >
-                                  {prof.classId}
+                                  {snap.classId}
                                 </span>
                               </td>
                             </tr>
@@ -574,6 +587,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
       <div className="space-y-3.5">
         <FisherJenksLegend
           indicatorId={indicatorId}
+          activeYear={activeYear}
           classCounts={activeSummary.classCounts}
           activeClassFilter={activeClassFilter}
           onToggleClass={setActiveClassFilter}
@@ -587,8 +601,8 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
             {activeCfg.officialName} ({activeCfg.methodLabel})
           </span>
           <span className="tabular-nums">
-            {data.featureCount} poligon · {data.crs} · Tahun{" "}
-            {data.referenceYear}
+            {data.featureCount} poligon · {data.crs} · Data Tahun{" "}
+            {activeYear} · Batas {data.geometryPeriod}
           </span>
         </div>
 
@@ -596,7 +610,7 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
           <div aria-hidden="true" className="li-editorial-rule absolute inset-x-0 top-0" />
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
             <p className="font-heading text-xs font-bold text-li-navy">
-              Pola Spasial 2025 ·{" "}
+              Pola Spasial 2021–2025 ·{" "}
               {SPATIAL_INSIGHT_BY_INDICATOR[indicatorId].headline}
             </p>
             <span className="font-mono text-xs font-semibold text-li-blue-text tabular-nums">
@@ -621,7 +635,9 @@ export function InteractiveMapExplorer({ data }: InteractiveMapExplorerProps) {
         <p className="mt-1 text-xs">{data.legalBoundaryDisclaimer}</p>
         <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px]">
           <Badge variant="neutral">Sumber: BPS RI &amp; BPS Prov. Lampung</Badge>
-          <Badge variant="neutral">Tahun Referensi Peta: 2025</Badge>
+          <Badge variant="neutral">
+            Rentang Data Peta: 2021–2025 (Geometri Wilkerstat 2025)
+          </Badge>
         </div>
       </Alert>
     </div>

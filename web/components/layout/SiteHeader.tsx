@@ -309,7 +309,7 @@ export function SiteHeader({
               prefetch={false}
               className="li-pressable hidden min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-li-navy px-3.5 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover xl:inline-flex"
             >
-              <span>{isOnMapPage ? "Unduh Data" : "Peta 2025"}</span>
+              <span>{isOnMapPage ? "Unduh Data" : "Peta Interaktif"}</span>
               <svg
                 aria-hidden="true"
                 width="14"
@@ -529,7 +529,7 @@ export function SiteHeader({
                 onClick={() => closeDrawer({ restoreFocus: false })}
                 className="li-pressable inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-xl bg-li-navy px-3.5 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
               >
-                <span>{isOnMapPage ? "Unduh Data" : "Peta 2025"}</span>
+                <span>{isOnMapPage ? "Unduh Data" : "Peta Interaktif"}</span>
                 <svg
                   aria-hidden="true"
                   width="14"

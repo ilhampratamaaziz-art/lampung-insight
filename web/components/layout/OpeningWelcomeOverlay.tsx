@@ -199,7 +199,12 @@ export function OpeningWelcomeOverlay({
 
     const root = document.documentElement;
     if (root.dataset.liWelcome !== "active" || dismissed) {
+      let rafId: number | null = null;
+      if (root.dataset.liWelcome !== "active" && !dismissed) {
+        rafId = window.requestAnimationFrame(() => ensureUnlockedOnHistory());
+      }
       return () => {
+        if (rafId !== null) window.cancelAnimationFrame(rafId);
         window.removeEventListener("pageshow", ensureUnlockedOnHistory);
         window.removeEventListener("popstate", handlePopState);
       };
@@ -447,6 +452,14 @@ export function OpeningWelcomeOverlay({
               >
                 <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
               </svg>
+            </button>
+            <button
+              type="button"
+              onClick={() => dismissOverlay({ goHome: false })}
+              disabled={isExiting}
+              className="li-welcome-cta-secondary"
+            >
+              Lewati
             </button>
           </div>
         </div>

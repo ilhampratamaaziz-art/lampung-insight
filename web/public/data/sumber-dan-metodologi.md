@@ -1,6 +1,6 @@
-# Sumber Data dan Metodologi — Lampung Insight
+# Sumber Data dan Metodologi — SigerScope
 
-**Identitas Platform:** Lampung Insight — Interactive Regional Development Dashboard  
+**Identitas Platform:** SigerScope — Interactive Regional Development Dashboard  
 **Versi Dataset:** `v1.0.0-bps2021_2025-geo2025_1`  
 **Cakupan Wilayah:** 15 Kabupaten/Kota di Provinsi Lampung (13 Kabupaten dan 2 Kota)  
 **Cakupan Tahun:** 2021–2025 (225 observasi)  
@@ -12,7 +12,7 @@
 
 ## 1. Sumber Data Resmi
 
-Seluruh indikator statistik pada **Lampung Insight** bersumber dari **Badan Pusat Statistik (BPS)** melalui BPS Web API (domain `1800` — Provinsi Lampung) dan diverifikasi silang terhadap tabel serta publikasi resmi BPS Provinsi Lampung.
+Seluruh indikator statistik pada **SigerScope** bersumber dari **Badan Pusat Statistik (BPS)** melalui BPS Web API (domain `1800` — Provinsi Lampung) dan diverifikasi silang terhadap tabel serta publikasi resmi BPS Provinsi Lampung.
 
 ## 2. Definisi Indikator yang Disetujui
 
@@ -37,4 +37,4 @@ Aset geospasial `lampung_indicators_2025.geojson` menggunakan **Peta Wilayah Ker
 
 ## 5. Rujukan Sitasi
 
-> Badan Pusat Statistik Provinsi Lampung. Data indikator Persentase Penduduk Miskin (`var_id=36`), Rata-rata Lama Sekolah Metode Baru (`var_id=243`), dan Umur Harapan Hidup Saat Lahir LF SP2020 (`var_id=241`) Tahun 2021–2025 serta Peta Wilkerstat Kabupaten/Kota 2025 Periode 1. Diakses dan disusun melalui Lampung Insight (`v1.0.0-bps2021_2025-geo2025_1`).
+> Badan Pusat Statistik Provinsi Lampung. Data indikator Persentase Penduduk Miskin (`var_id=36`), Rata-rata Lama Sekolah Metode Baru (`var_id=243`), dan Umur Harapan Hidup Saat Lahir LF SP2020 (`var_id=241`) Tahun 2021–2025 serta Peta Wilkerstat Kabupaten/Kota 2025 Periode 1. Diakses dan disusun melalui SigerScope (`v1.0.0-bps2021_2025-geo2025_1`).

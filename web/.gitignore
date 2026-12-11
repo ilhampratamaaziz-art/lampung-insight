@@ -9,6 +9,11 @@ out/
 
 # Test & QA artifacts
 coverage/
+COVERAGE/
+audit_report*.md
+AUDIT_*.md
+audit-*.json
+*prod-verify*.json
 playwright-report/
 test-results/
 

@@ -15,7 +15,7 @@ export const AI_ENDPOINT_PATH = "/api/ai";
 export const CLIENT_MAX_MESSAGE_CHARS = 600;
 export const CLIENT_MAX_HISTORY_TURNS = 4;
 export const CLIENT_MAX_HISTORY_ITEM_CHARS = 400;
-export const CLIENT_REQUEST_TIMEOUT_MS = 18_000;
+export const CLIENT_REQUEST_TIMEOUT_MS = 10_000;
 
 export interface AiClientHistoryTurn {
   readonly role: "user" | "assistant";

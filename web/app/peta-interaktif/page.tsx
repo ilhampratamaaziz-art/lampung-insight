@@ -17,13 +17,13 @@ import { buildInteractiveMap2025Data } from "@/lib/maps";
 import { buildPageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Peta Interaktif Pembangunan Provinsi Lampung (2025)",
+  title: "Peta Interaktif Pembangunan Provinsi Lampung (2021–2025)",
   description:
-    "Peta koroplet interaktif 15 kabupaten/kota Provinsi Lampung tahun 2025 berbasis BPS Wilkerstat 2025 Periode 1 dan klasifikasi Fisher–Jenks 5 kelas.",
+    "Peta koroplet interaktif 15 kabupaten/kota Provinsi Lampung tahun 2021–2025 berbasis batas BPS Wilkerstat 2025 Periode 1 dan klasifikasi Fisher–Jenks 5 kelas.",
   pathname: "/peta-interaktif/",
   keywords: [
     "peta interaktif Lampung",
-    "peta koroplet Lampung 2025",
+    "peta koroplet Lampung 2021–2025",
     "Wilkerstat 2025",
     "GeoJSON Lampung",
     "peta pembangunan Lampung",
@@ -39,7 +39,7 @@ export default function PetaInteraktifPage() {
     <>
       <PageIntro
         title="Peta Interaktif Pembangunan Provinsi Lampung"
-        description="Eksplorasi spasial Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020) pada 15 kabupaten/kota Provinsi Lampung menggunakan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1."
+        description="Eksplorasi spasial tahunan (2021–2025) Kemiskinan, Pendidikan (RLS), dan Kesehatan (UHH LF SP2020) pada 15 kabupaten/kota Provinsi Lampung menggunakan batas pemetaan statistik BPS Wilkerstat 2025 Periode 1."
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -64,8 +64,7 @@ export default function PetaInteraktifPage() {
           className="li-hero-enter py-4 md:py-5"
         >
           <h2 id="kanvas-peta-heading" className="sr-only">
-            Peta Sebaran Wilayah 15 Kabupaten/Kota Provinsi Lampung (
-            {geoSummary.referenceYear})
+            Peta Sebaran Wilayah 15 Kabupaten/Kota Provinsi Lampung (2021–2025)
           </h2>
           <InteractiveMapExplorer data={mapData} />
         </section>
@@ -132,10 +131,10 @@ export default function PetaInteraktifPage() {
                   Tahun Data Peta
                 </p>
                 <p className="mt-2 font-heading text-2xl font-extrabold text-li-navy tabular-nums">
-                  {geoSummary.referenceYear}
+                  2021–{geoSummary.referenceYear}
                 </p>
                 <p className="mt-1 text-xs text-li-secondary tabular-nums">
-                  {geoSummary.matchedIndicatorValues} kecocokan nilai indikator
+                  5 tahun eksplorasi ({geoSummary.matchedIndicatorValues} nilai terverifikasi di GeoJSON 2025)
                 </p>
               </Card>
             </StaggerItem>

@@ -48,16 +48,18 @@ export const MAP_CANVAS_COLORS = {
   noDataFill: "#CBD5E1",
 } as const;
 
+export const MAP_DEFAULT_YEAR = 2025 as const;
+
 export const MAP_YEAR_OPTIONS: readonly {
   readonly year: ApprovedYear;
   readonly available: boolean;
   readonly statusLabel: string;
 }[] = Object.freeze([
   { year: 2025, available: true, statusLabel: "Tersedia" },
-  { year: 2024, available: false, statusLabel: "Belum tersedia di peta" },
-  { year: 2023, available: false, statusLabel: "Belum tersedia di peta" },
-  { year: 2022, available: false, statusLabel: "Belum tersedia di peta" },
-  { year: 2021, available: false, statusLabel: "Belum tersedia di peta" },
+  { year: 2024, available: true, statusLabel: "Tersedia" },
+  { year: 2023, available: true, statusLabel: "Tersedia" },
+  { year: 2022, available: true, statusLabel: "Tersedia" },
+  { year: 2021, available: true, statusLabel: "Tersedia" },
 ]);
 
 /**
@@ -91,45 +93,45 @@ export const MAP_INDICATOR_CONFIGS: Readonly<
     methodLabel: "Seri Maret · var_id 36",
     rankDirectionNote: "Peringkat #1 = persentase kemiskinan terendah",
     preferredDirection: "lower",
-    gvf: "0,9815",
+    gvf: "0,9509",
     classes: freezeClasses([
       {
         id: "K1",
         min: 5.92,
-        max: 6.83,
-        rangeLabel: "5,92% – 6,83%",
+        max: 8.67,
+        rangeLabel: "5,92% – 8,67%",
         fillHex: "#E3EFF8",
         textHex: "#102B46",
       },
       {
         id: "K2",
-        min: 6.84,
-        max: 8.48,
-        rangeLabel: "6,84% – 8,48%",
+        min: 8.68,
+        max: 11.44,
+        rangeLabel: "8,68% – 11,44%",
         fillHex: "#ABD0EB",
         textHex: "#102B46",
       },
       {
         id: "K3",
-        min: 8.49,
-        max: 10.52,
-        rangeLabel: "8,49% – 10,52%",
+        min: 11.45,
+        max: 13.34,
+        rangeLabel: "11,45% – 13,34%",
         fillHex: "#5FA2D3",
         textHex: "#102B46",
       },
       {
         id: "K4",
-        min: 10.53,
-        max: 13.96,
-        rangeLabel: "10,53% – 13,96%",
+        min: 13.35,
+        max: 16.35,
+        rangeLabel: "13,35% – 16,35%",
         fillHex: "#2875B8",
         textHex: "#FFFFFF",
       },
       {
         id: "K5",
-        min: 13.97,
-        max: 15.78,
-        rangeLabel: "13,97% – 15,78%",
+        min: 16.36,
+        max: 19.63,
+        rangeLabel: "16,36% – 19,63%",
         fillHex: "#0F385E",
         textHex: "#FFFFFF",
       },
@@ -147,45 +149,45 @@ export const MAP_INDICATOR_CONFIGS: Readonly<
     methodLabel: "Metode Baru · var_id 243",
     rankDirectionNote: "Peringkat #1 = Rata-rata Lama Sekolah tertinggi",
     preferredDirection: "higher",
-    gvf: "0,9932",
+    gvf: "0,9909",
     classes: freezeClasses([
       {
         id: "K1",
-        min: 7.3,
-        max: 7.46,
-        rangeLabel: "7,30 – 7,46 Tahun",
+        min: 7.08,
+        max: 7.47,
+        rangeLabel: "7,08 – 7,47 Tahun",
         fillHex: "#E2F3EC",
         textHex: "#102B46",
       },
       {
         id: "K2",
-        min: 7.47,
-        max: 7.86,
-        rangeLabel: "7,47 – 7,86 Tahun",
+        min: 7.48,
+        max: 7.85,
+        rangeLabel: "7,48 – 7,85 Tahun",
         fillHex: "#A6DBC5",
         textHex: "#102B46",
       },
       {
         id: "K3",
-        min: 7.87,
-        max: 8.32,
-        rangeLabel: "7,87 – 8,32 Tahun",
+        min: 7.86,
+        max: 8.27,
+        rangeLabel: "7,86 – 8,27 Tahun",
         fillHex: "#52B38C",
         textHex: "#102B46",
       },
       {
         id: "K4",
-        min: 8.33,
-        max: 9.93,
-        rangeLabel: "8,33 – 9,93 Tahun",
+        min: 8.28,
+        max: 9.85,
+        rangeLabel: "8,28 – 9,85 Tahun",
         fillHex: "#16865A",
         textHex: "#FFFFFF",
       },
       {
         id: "K5",
-        min: 9.94,
+        min: 9.86,
         max: 11.19,
-        rangeLabel: "9,94 – 11,19 Tahun",
+        rangeLabel: "9,86 – 11,19 Tahun",
         fillHex: "#0A472F",
         textHex: "#FFFFFF",
       },
@@ -203,45 +205,45 @@ export const MAP_INDICATOR_CONFIGS: Readonly<
     methodLabel: "LF SP2020 · var_id 241",
     rankDirectionNote: "Peringkat #1 = Umur Harapan Hidup tertinggi",
     preferredDirection: "higher",
-    gvf: "0,9753",
+    gvf: "0,9377",
     classes: freezeClasses([
       {
         id: "K1",
-        min: 74.16,
-        max: 74.47,
-        rangeLabel: "74,16 – 74,47 Tahun",
+        min: 73.4,
+        max: 73.76,
+        rangeLabel: "73,40 – 73,76 Tahun",
         fillHex: "#FBF0D9",
         textHex: "#102B46",
       },
       {
         id: "K2",
-        min: 74.48,
-        max: 74.77,
-        rangeLabel: "74,48 – 74,77 Tahun",
+        min: 73.77,
+        max: 74.09,
+        rangeLabel: "73,77 – 74,09 Tahun",
         fillHex: "#F1CF8A",
         textHex: "#102B46",
       },
       {
         id: "K3",
-        min: 74.78,
-        max: 75.06,
-        rangeLabel: "74,78 – 75,06 Tahun",
+        min: 74.1,
+        max: 74.49,
+        rangeLabel: "74,10 – 74,49 Tahun",
         fillHex: "#DA9F39",
         textHex: "#102B46",
       },
       {
         id: "K4",
-        min: 75.07,
-        max: 75.53,
-        rangeLabel: "75,07 – 75,53 Tahun",
+        min: 74.5,
+        max: 75.03,
+        rangeLabel: "74,50 – 75,03 Tahun",
         fillHex: "#AC6D11",
         textHex: "#FFFFFF",
       },
       {
         id: "K5",
-        min: 75.54,
+        min: 75.04,
         max: 75.86,
-        rangeLabel: "75,54 – 75,86 Tahun",
+        rangeLabel: "75,04 – 75,86 Tahun",
         fillHex: "#683D05",
         textHex: "#FFFFFF",
       },
@@ -255,11 +257,90 @@ export const MAP_INDICATOR_ORDER: readonly IndicatorId[] = Object.freeze([
   "uhh",
 ]);
 
+export interface FisherJenksBreakSummary {
+  readonly gvf: string;
+  readonly boundaries: readonly { readonly min: number; readonly max: number }[];
+}
+
 /**
- * Classifies a 2025 numeric observation strictly into its approved Wave 3C.3
- * Fisher–Jenks (k = 5) class using upper-bound thresholds so no boundary value falls through.
+ * Exact 1D Fisher–Jenks (Ckmeans) dynamic programming optimal breaks over sorted values.
+ * Used to verify the pooled 5-year (2021–2025, n = 75) choropleth breakpoints.
  */
-export function classifyIndicatorValue2025(
+export function computeFisherJenksSummary(
+  values: readonly number[],
+  k = 5
+): FisherJenksBreakSummary {
+  const sorted = [...values].sort((a, b) => a - b);
+  const n = sorted.length;
+  const mat1 = Array.from({ length: n + 1 }, () => new Array<number>(k + 1).fill(0));
+  const mat2 = Array.from({ length: n + 1 }, () =>
+    new Array<number>(k + 1).fill(Number.POSITIVE_INFINITY)
+  );
+  for (let i = 1; i <= k; i += 1) {
+    mat1[1]![i] = 1;
+    mat2[1]![i] = 0;
+  }
+  for (let l = 2; l <= n; l += 1) {
+    let sum = 0;
+    let sumSq = 0;
+    let w = 0;
+    for (let m = 1; m <= l; m += 1) {
+      const i3 = l - m + 1;
+      const val = sorted[i3 - 1] ?? 0;
+      w += 1;
+      sum += val;
+      sumSq += val * val;
+      const variance = sumSq - (sum * sum) / w;
+      const i4 = i3 - 1;
+      if (i4 !== 0) {
+        for (let j = 2; j <= k; j += 1) {
+          if ((mat2[l]![j] ?? Number.POSITIVE_INFINITY) >= variance + (mat2[i4]![j - 1] ?? 0)) {
+            mat1[l]![j] = i3;
+            mat2[l]![j] = variance + (mat2[i4]![j - 1] ?? 0);
+          }
+        }
+      }
+    }
+    mat1[l]![1] = 1;
+    mat2[l]![1] = sumSq - (sum * sum) / w;
+  }
+  const sdam = mat2[n]![1] ?? 1;
+  const sdcm = mat2[n]![k] ?? 0;
+  const gvfNum = sdam > 0 ? 1 - sdcm / sdam : 1;
+
+  let idx = n;
+  const spans: { readonly start: number; readonly end: number }[] = [];
+  for (let j = k; j >= 1; j -= 1) {
+    const startOneBased = j === 1 ? 1 : (mat1[idx]![j] ?? 1);
+    spans.unshift({ start: startOneBased - 1, end: idx - 1 });
+    idx = startOneBased - 1;
+  }
+
+  const boundaries = spans.map((sp, i) => {
+    const rawMin = sorted[sp.start] ?? 0;
+    const rawMax = sorted[sp.end] ?? 0;
+    const prevMax = i > 0 ? (sorted[spans[i - 1]!.end] ?? rawMin) : null;
+    const nextMin = i + 1 < spans.length ? (sorted[spans[i + 1]!.start] ?? rawMax) : null;
+
+    const min =
+      prevMax !== null ? Number((Math.floor(((prevMax + rawMin) / 2) * 100) / 100 + 0.01).toFixed(2)) : rawMin;
+    const max =
+      nextMin !== null ? Number((Math.floor(((rawMax + nextMin) / 2) * 100) / 100).toFixed(2)) : rawMax;
+    return { min, max };
+  });
+
+  return {
+    gvf: gvfNum.toFixed(4).replace(".", ","),
+    boundaries,
+  };
+}
+
+/**
+ * Classifies an observation (any year 2021–2025) strictly into the unified
+ * pooled 5-year Fisher–Jenks (k = 5) class using upper-bound thresholds so classes
+ * remain directly comparable across years.
+ */
+export function classifyIndicatorValue(
   indicatorId: IndicatorId,
   value: number
 ): FisherJenksClassSpec {
@@ -272,6 +353,9 @@ export function classifyIndicatorValue2025(
   }
   return classes[classes.length - 1]!;
 }
+
+/** Alias preserved for backwards compatibility. */
+export const classifyIndicatorValue2025 = classifyIndicatorValue;
 
 /**
  * Canonical URL query slug for an indicator (`kemiskinan` | `pendidikan` | `kesehatan`).
@@ -336,16 +420,23 @@ export function resolveMapRegionParam(
 
 export interface ParsedMapUrlState {
   readonly indicatorId: IndicatorId;
+  readonly selectedYear: ApprovedYear;
   readonly selectedRegionCode: RegionCode | null;
-  readonly noticeType: "historical_year" | "invalid_url" | null;
+  readonly noticeType: "invalid_url" | null;
 }
 
-const HISTORICAL_MAP_YEARS = new Set(["2021", "2022", "2023", "2024"]);
+const AVAILABLE_MAP_YEARS_SET = new Set(["2021", "2022", "2023", "2024", "2025"]);
+
+export function resolveMapYearParam(raw: string | null): ApprovedYear | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!AVAILABLE_MAP_YEARS_SET.has(trimmed)) return null;
+  return Number(trimmed) as ApprovedYear;
+}
 
 /**
  * Pure parser for `/peta-interaktif/` URL query parameters (`?indikator=`, `?wilayah=`, `?tahun=`).
- * Preserves any valid indicator and valid region even if another parameter is invalid.
- * Distinguishes valid historical years (`2021`–`2024`) from invalid `?tahun=` values.
+ * Preserves any valid indicator, valid year (`2021`–`2025`), and valid region even if another parameter is invalid.
  */
 export function parseMapSearchParams(
   search: string,
@@ -361,9 +452,9 @@ export function parseMapSearchParams(
   const rawYr = params.get("tahun");
 
   let indicatorId: IndicatorId = "kemiskinan";
+  let selectedYear: ApprovedYear = MAP_DEFAULT_YEAR;
   let selectedRegionCode: RegionCode | null = null;
   let invalidDetected = false;
-  let historicalYearDetected = false;
 
   if (rawInd !== null && rawInd.trim() !== "") {
     const resolvedInd = resolveMapIndicatorParam(rawInd);
@@ -384,27 +475,19 @@ export function parseMapSearchParams(
   }
 
   if (rawYr !== null && rawYr.trim() !== "") {
-    const normalizedYr = rawYr.trim();
-    if (normalizedYr === "2025") {
-      // Reference year 2025 — valid, no notice needed
-    } else if (HISTORICAL_MAP_YEARS.has(normalizedYr)) {
-      historicalYearDetected = true;
+    const resolvedYr = resolveMapYearParam(rawYr);
+    if (resolvedYr !== null) {
+      selectedYear = resolvedYr;
     } else {
       invalidDetected = true;
     }
   }
 
-  let noticeType: "historical_year" | "invalid_url" | null = null;
-  if (historicalYearDetected) {
-    noticeType = "historical_year";
-  } else if (invalidDetected) {
-    noticeType = "invalid_url";
-  }
-
   return {
     indicatorId,
+    selectedYear,
     selectedRegionCode,
-    noticeType,
+    noticeType: invalidDetected ? "invalid_url" : null,
   };
 }
 
@@ -416,7 +499,8 @@ export function buildMapQueryUrl(
   currentSearch: string,
   hash: string,
   indicatorId: IndicatorId,
-  selectedRegionCode: RegionCode | null
+  selectedRegionCode: RegionCode | null,
+  selectedYear?: ApprovedYear
 ): string {
   const params = new URLSearchParams(currentSearch);
   params.set("indikator", toMapIndicatorParam(indicatorId));
@@ -424,6 +508,9 @@ export function buildMapQueryUrl(
     params.set("wilayah", selectedRegionCode);
   } else {
     params.delete("wilayah");
+  }
+  if (selectedYear !== undefined) {
+    params.set("tahun", String(selectedYear));
   }
   const qs = params.toString();
   return `${pathname}${qs ? `?${qs}` : ""}${hash}`;

@@ -79,8 +79,9 @@ const ROUTES = [
     path: "/peta-interaktif/",
     mustContain: [
       "Wilkerstat 2025 Periode 1",
-      "Tertinggi: Lampung Utara (15,78%)",
+      "Tertinggi 2025: Lampung Utara (15,78%)",
       "Terendah: Mesuji (5,92%)",
+      "gabungan data 5 tahun",
     ],
   },
   {

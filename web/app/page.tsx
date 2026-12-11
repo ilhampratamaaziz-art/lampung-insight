@@ -41,9 +41,10 @@ import type { IndicatorId } from "@/types/data.types";
 import type { IndicatorAccent } from "@/types/ui.types";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Beranda — Satu Provinsi, 15 Realitas",
+  title:
+    "Satu Provinsi, 15 Realitas — Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025",
   description:
-    "Regional Development Intelligence berbasis data resmi BPS untuk menganalisis kesejahteraan masyarakat melalui indikator kemiskinan, pendidikan (RLS), dan kesehatan (UHH) di 15 kabupaten/kota Provinsi Lampung periode 2021–2025.",
+    "Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025. Dashboard independen (bukan situs resmi BPS) berbasis 225 observasi data resmi BPS.",
   pathname: "/",
   keywords: [
     "SigerScope",
@@ -370,7 +371,7 @@ export default function HomePage() {
             SITE_IDENTITY.headline
           )
         }
-        description={`Ringkasan independen dari data resmi BPS untuk membaca arah dan kesenjangan kemiskinan, pendidikan (RLS), serta kesehatan (UHH) di ${summary.regionCount} kabupaten/kota Provinsi Lampung periode ${firstYear}–${latestYear}.`}
+        description={`Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di ${summary.regionCount} Kabupaten/Kota Lampung, ${firstYear}–${latestYear}. Ringkasan independen berbasis ${summary.totalObservations} observasi data resmi BPS.`}
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -416,15 +417,26 @@ export default function HomePage() {
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-li-text sm:text-[13.5px]">
             SigerScope adalah dashboard publik independen (bukan situs
-            resmi BPS) yang menyajikan data kesejahteraan masyarakat Provinsi
-            Lampung pada 15 kabupaten/kota periode 2021–2025 dari sumber resmi
-            Badan Pusat Statistik (BPS). Dashboard ini disusun untuk warga,
-            jurnalis, peneliti, dan perencana daerah yang ingin memahami
-            perkembangan kemiskinan, pendidikan, dan kesehatan antardaerah
-            secara terbuka. Di sini Anda dapat melihat peta wilayah tahun 2025,
-            membandingkan capaian antarwilayah, dan membaca temuan utama beserta
-            rujukan awalnya.
+            resmi BPS) pada subtema <strong>Sosial dan Kependudukan</strong>.
+            Platform ini menyajikan data BPS 2021–2025 untuk 15 kabupaten/kota
+            di Lampung agar warga, jurnalis, peneliti, dan perencana daerah mudah
+            memantau perkembangan kemiskinan, pendidikan, dan kesehatan melalui
+            peta, perbandingan wilayah, serta temuan utama.
           </p>
+          <div className="mt-3 rounded-xl border border-li-info-border/70 bg-li-soft-blue/40 px-4 py-3 text-xs leading-relaxed text-li-text sm:text-[13px]">
+            <strong className="font-semibold text-li-navy">
+              Mengapa Kesenjangan Antarwilayah Penting untuk Perencanaan Daerah?
+            </strong>{" "}
+            Angka rata-rata provinsi sering menutupi perbedaan tajam antardaerah,
+            sehingga kebijakan satu ukuran untuk semua berisiko tidak tepat sasaran.
+            Pada data BPS 2025, persentase penduduk miskin di Lampung Utara (15,78%)
+            tercatat 2,67 kali lebih tinggi daripada Mesuji (5,92%), sementara enam
+            kabupaten masih mencatat rata-rata lama sekolah di bawah 8 tahun. Pada
+            aspek kesehatan, selisih umur harapan hidup tertinggi–terendah justru
+            melebar setiap tahun dari 1,33 tahun (2021) menjadi 1,70 tahun (2025),
+            sehingga penentuan prioritas wilayah membutuhkan penelaahan terarah sesuai
+            kebutuhan tiap daerah.
+          </div>
         </section>
 
         <div
@@ -532,12 +544,12 @@ export default function HomePage() {
         </div>
 
         <p className="mt-3 text-center text-xs leading-relaxed text-li-secondary sm:text-left">
-          Rata-rata 3 indikator di atas merupakan rata-rata sederhana{" "}
+          Angka ketiga indikator di atas adalah rata-rata sederhana{" "}
           {summary.regionCount} kabupaten/kota (bukan agregat provinsi berbobot
-          penduduk); teks perubahan hijau menandakan perbaikan (kemiskinan turun
-          dalam satuan <strong className="font-semibold text-li-navy">pp</strong>
-          /persentase poin; RLS &amp; UHH naik dalam tahun), dan seluruh hasil
-          merupakan rujukan awal dari data BPS, bukan keputusan resmi.{" "}
+          penduduk). Angka hijau menunjukkan perbaikan (kemiskinan turun dalam{" "}
+          <strong className="font-semibold text-li-navy">pp</strong>/poin
+          persentase; RLS dan UHH naik dalam tahun)—seluruhnya rujukan awal
+          data BPS, bukan keputusan resmi.{" "}
           <Link
             href="/metodologi/#keterbatasan-data"
             prefetch={false}
@@ -659,43 +671,54 @@ export default function HomePage() {
             <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
               <div className="rounded-xl border border-li-border bg-li-surface-muted p-4 text-xs leading-relaxed text-li-text">
                 <p className="font-heading text-xs font-bold uppercase tracking-wide text-li-blue-text">
-                  1. Perubahan Selisih Antarwilayah 2021–2025 (Gap &amp; CV)
+                  1. Perubahan Jarak Antarwilayah 2021–2025
                 </p>
-                <p className="mt-1.5">
-                  Selisih tertinggi–terendah penduduk miskin menyempit dari{" "}
-                  <strong className="font-semibold text-li-navy tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2021, 2)}
-                  </strong>{" "}
-                  menjadi{" "}
-                  <strong className="font-semibold text-li-navy tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2025, 2)} pp
-                  </strong>
-                  , namun koefisien variasi relatif naik (
-                  <span className="tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.kemiskinan.cv2021, 2)}% →{" "}
-                    {formatIdNumber(derived.disparity.indicators.kemiskinan.cv2025, 2)}%
-                  </span>
-                  ). Gap rata-rata lama sekolah tetap{" "}
-                  <strong className="font-semibold text-li-navy tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.rls.gap2025, 2)} tahun
-                  </strong>{" "}
-                  (perubahan 0,00 tahun; CV turun{" "}
-                  <span className="tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.rls.cv2021, 2)}% →{" "}
-                    {formatIdNumber(derived.disparity.indicators.rls.cv2025, 2)}%
-                  </span>
-                  ), sedangkan kesenjangan umur harapan hidup melebar baik dari
-                  gap (
-                  <span className="tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.uhh.gap2021, 2)} →{" "}
-                    {formatIdNumber(derived.disparity.indicators.uhh.gap2025, 2)} tahun
-                  </span>
-                  ) maupun CV (
-                  <span className="tabular-nums">
-                    {formatIdNumber(derived.disparity.indicators.uhh.cv2021, 2)}% →{" "}
-                    {formatIdNumber(derived.disparity.indicators.uhh.cv2025, 2)}%
-                  </span>
-                  ).
+                <ul className="mt-2 list-disc space-y-1.5 pl-4">
+                  <li>
+                    <strong>Kemiskinan:</strong> selisih tertinggi–terendah
+                    menyempit dari{" "}
+                    <strong className="font-semibold text-li-navy tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2021, 2)}
+                    </strong>{" "}
+                    menjadi{" "}
+                    <strong className="font-semibold text-li-navy tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.kemiskinan.gap2025, 2)} pp
+                    </strong>
+                    , tetapi jarak relatif antardaerah masih melebar.
+                  </li>
+                  <li>
+                    <strong>Pendidikan (RLS):</strong> selisih tertinggi–terendah{" "}
+                    <strong className="font-semibold text-li-navy tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.rls.gap2025, 2)} tahun
+                    </strong>{" "}
+                    pada 2021 dan kembali{" "}
+                    <span className="tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.rls.gap2025, 2)} tahun
+                    </span>{" "}
+                    pada 2025, meski sebaran antarwilayah mulai menyempit tipis.
+                  </li>
+                  <li>
+                    <strong>Kesehatan (UHH):</strong> jarak tertinggi–terendah
+                    melebar setiap tahun dari{" "}
+                    <strong className="font-semibold text-li-navy tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.uhh.gap2021, 2)}
+                    </strong>{" "}
+                    menjadi{" "}
+                    <strong className="font-semibold text-li-navy tabular-nums">
+                      {formatIdNumber(derived.disparity.indicators.uhh.gap2025, 2)} tahun
+                    </strong>
+                    .
+                  </li>
+                </ul>
+                <p className="mt-2.5">
+                  <Link
+                    href="/analisis-data/#perbandingan-kesenjangan"
+                    prefetch={false}
+                    className="inline-flex items-center gap-1 font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+                  >
+                    <span>lihat detail teknis</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
                 </p>
               </div>
 
@@ -894,7 +917,7 @@ export default function HomePage() {
                             </Badge>
                           </div>
 
-                          <h3 className="mt-3 li-h3 lg:min-h-[3.25rem]">
+                          <h3 className="mt-3 li-h3 lg:min-h-13">
                             {cardMeta.plainLabel}
                           </h3>
 

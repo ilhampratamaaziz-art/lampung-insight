@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type {
+  ApprovedYear,
   IndicatorId,
   JoinedGeoFeature,
   JoinedGeoFeatureCollection,
@@ -11,6 +12,7 @@ import type {
 } from "@/types/data.types";
 import {
   MAP_CANVAS_COLORS,
+  MAP_DEFAULT_YEAR,
   MAP_INDICATOR_CONFIGS,
   formatMapValueId,
   type FisherJenksClassId,
@@ -25,6 +27,7 @@ import { MapErrorState, MapLoadingState } from "@/components/maps/MapStates";
 
 export interface LeafletMapCanvasProps {
   readonly indicatorId: IndicatorId;
+  readonly activeYear?: ApprovedYear;
   readonly regionsByCode: Readonly<Record<string, MapRegion2025Record>>;
   readonly selectedRegionCode: RegionCode | null;
   readonly activeClassFilter: FisherJenksClassId | null;
@@ -42,10 +45,12 @@ type RegionPolygonLayer = L.Polygon & {
  */
 function buildSafeTooltipElement(
   region: MapRegion2025Record,
-  indicatorId: IndicatorId
+  indicatorId: IndicatorId,
+  activeYear: ApprovedYear
 ): HTMLDivElement {
   const cfg = MAP_INDICATOR_CONFIGS[indicatorId];
   const prof = region.indicators[indicatorId];
+  const snap = prof.byYear[activeYear];
 
   const wrap = document.createElement("div");
   wrap.className = "li-map-tooltip-body";
@@ -63,20 +68,20 @@ function buildSafeTooltipElement(
   const valRow = document.createElement("div");
   valRow.className = "li-map-tooltip-val";
   valRow.textContent = formatMapValueId(
-    prof.value2025,
+    snap.value,
     cfg.displayUnit,
-    prof.rawPrecision2025
+    snap.rawPrecision
   );
   wrap.appendChild(valRow);
 
   const meta = document.createElement("div");
   meta.className = "li-map-tooltip-meta";
-  meta.textContent = `Tahun 2025 (${cfg.methodLabel})`;
+  meta.textContent = `Tahun ${activeYear} (${cfg.methodLabel})`;
   wrap.appendChild(meta);
 
   const rank = document.createElement("div");
   rank.className = "li-map-tooltip-rank";
-  rank.textContent = `Kelas ${prof.classId} (${prof.classRangeLabel}) · Peringkat #${prof.rank2025} dari 15`;
+  rank.textContent = `Kelas ${snap.classId} (${snap.classRangeLabel}) · Peringkat #${snap.rank} dari 15`;
   wrap.appendChild(rank);
 
   return wrap;
@@ -133,6 +138,7 @@ function computeCollectionBounds(
  */
 export default function LeafletMapCanvas({
   indicatorId,
+  activeYear = MAP_DEFAULT_YEAR,
   regionsByCode,
   selectedRegionCode,
   activeClassFilter,
@@ -149,6 +155,7 @@ export default function LeafletMapCanvas({
 
   // Refs for latest props inside Leaflet DOM event callbacks
   const indicatorRef = useRef<IndicatorId>(indicatorId);
+  const yearRef = useRef<ApprovedYear>(activeYear);
   const selectedRef = useRef<RegionCode | null>(selectedRegionCode);
   const classFilterRef = useRef<FisherJenksClassId | null>(activeClassFilter);
   const regionsRef = useRef(regionsByCode);
@@ -156,11 +163,19 @@ export default function LeafletMapCanvas({
 
   useEffect(() => {
     indicatorRef.current = indicatorId;
+    yearRef.current = activeYear;
     selectedRef.current = selectedRegionCode;
     classFilterRef.current = activeClassFilter;
     regionsRef.current = regionsByCode;
     onSelectRef.current = onSelectRegion;
-  }, [indicatorId, selectedRegionCode, activeClassFilter, regionsByCode, onSelectRegion]);
+  }, [
+    indicatorId,
+    activeYear,
+    selectedRegionCode,
+    activeClassFilter,
+    regionsByCode,
+    onSelectRegion,
+  ]);
 
   const [loadState, setLoadState] = useState<"loading" | "ready" | "error">("loading");
   const [errorMessage, setErrorMessage] = useState<string>("");
@@ -171,6 +186,7 @@ export default function LeafletMapCanvas({
     (
       code: RegionCode,
       activeInd: IndicatorId,
+      year: ApprovedYear,
       selectedCode: RegionCode | null,
       classFilter: FisherJenksClassId | null,
       isHovered = false
@@ -184,9 +200,9 @@ export default function LeafletMapCanvas({
           weight: 1.2,
         };
       }
-      const prof = reg.indicators[activeInd];
+      const snap = reg.indicators[activeInd].byYear[year];
       const isSelected = selectedCode === code;
-      const matchesClass = classFilter === null || prof.classId === classFilter;
+      const matchesClass = classFilter === null || snap.classId === classFilter;
 
       let fillOpacity = 0.95;
       if (classFilter !== null) {
@@ -196,7 +212,7 @@ export default function LeafletMapCanvas({
       }
 
       return {
-        fillColor: prof.classColor,
+        fillColor: snap.classColor,
         fillOpacity,
         color: isSelected
           ? MAP_CANVAS_COLORS.borderSelected
@@ -289,7 +305,7 @@ export default function LeafletMapCanvas({
         if (cancelled || !map) return;
 
         const layerMap = new Map<RegionCode, RegionPolygonLayer>();
-        const initialStyleKey = `${indicatorRef.current}|${selectedRef.current ?? ""}|${classFilterRef.current ?? ""}`;
+        const initialStyleKey = `${indicatorRef.current}|${yearRef.current}|${selectedRef.current ?? ""}|${classFilterRef.current ?? ""}`;
 
         const geoLayer = L.geoJSON(undefined, {
           style: (feature) => {
@@ -306,6 +322,7 @@ export default function LeafletMapCanvas({
             return computePolygonStyle(
               code,
               indicatorRef.current,
+              yearRef.current,
               selectedRef.current,
               classFilterRef.current,
               false
@@ -320,7 +337,8 @@ export default function LeafletMapCanvas({
             const reg = regionsRef.current[code];
             if (reg) {
               polyLayer.bindTooltip(
-                () => buildSafeTooltipElement(reg, indicatorRef.current),
+                () =>
+                  buildSafeTooltipElement(reg, indicatorRef.current, yearRef.current),
                 {
                   sticky: true,
                   direction: "auto",
@@ -336,6 +354,7 @@ export default function LeafletMapCanvas({
                   computePolygonStyle(
                     code,
                     indicatorRef.current,
+                    yearRef.current,
                     selectedRef.current,
                     classFilterRef.current,
                     true
@@ -348,6 +367,7 @@ export default function LeafletMapCanvas({
                   computePolygonStyle(
                     code,
                     indicatorRef.current,
+                    yearRef.current,
                     selectedRef.current,
                     classFilterRef.current,
                     false
@@ -430,7 +450,7 @@ export default function LeafletMapCanvas({
     const layerMap = layersByCodeRef.current;
     if (layerMap.size === 0) return;
 
-    const styleKey = `${indicatorId}|${selectedRegionCode ?? ""}|${activeClassFilter ?? ""}`;
+    const styleKey = `${indicatorId}|${activeYear}|${selectedRegionCode ?? ""}|${activeClassFilter ?? ""}`;
     if (lastStyledKeyRef.current === styleKey) return;
     lastStyledKeyRef.current = styleKey;
 
@@ -439,6 +459,7 @@ export default function LeafletMapCanvas({
         computePolygonStyle(
           code,
           indicatorId,
+          activeYear,
           selectedRegionCode,
           activeClassFilter,
           false
@@ -446,7 +467,9 @@ export default function LeafletMapCanvas({
       );
       const reg = regionsByCode[code];
       if (reg && polyLayer.getTooltip()) {
-        polyLayer.setTooltipContent(buildSafeTooltipElement(reg, indicatorId));
+        polyLayer.setTooltipContent(
+          buildSafeTooltipElement(reg, indicatorId, activeYear)
+        );
       }
     });
 
@@ -455,6 +478,7 @@ export default function LeafletMapCanvas({
     }
   }, [
     indicatorId,
+    activeYear,
     selectedRegionCode,
     activeClassFilter,
     regionsByCode,
@@ -544,7 +568,7 @@ export default function LeafletMapCanvas({
       <div
         ref={mapHostRef}
         role="region"
-        aria-label={`Peta koroplet interaktif ${MAP_INDICATOR_CONFIGS[indicatorId].officialName} pada 15 kabupaten/kota Provinsi Lampung tahun 2025`}
+        aria-label={`Peta koroplet interaktif ${MAP_INDICATOR_CONFIGS[indicatorId].officialName} pada 15 kabupaten/kota Provinsi Lampung tahun ${activeYear}`}
         data-feature-count={renderedFeatureCount}
         className="li-leaflet-map h-85 w-full md:h-110 lg:h-135"
       />
@@ -560,7 +584,7 @@ export default function LeafletMapCanvas({
           <span className="leading-none">U</span>
         </div>
         <div className="hidden rounded-xl border border-li-border bg-li-surface/96 px-3 py-1.5 font-mono text-[10.5px] font-semibold text-li-navy shadow-li-1 sm:block">
-          BPS Wilkerstat 2025 · Tanpa Basemap Eksternal
+          Batas BPS Wilkerstat 2025 · Tanpa Basemap Eksternal
         </div>
       </div>
 

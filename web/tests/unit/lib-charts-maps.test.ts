@@ -22,7 +22,8 @@ import {
   MAP_INDICATOR_ORDER,
   MAP_YEAR_OPTIONS,
   buildMapQueryUrl,
-  classifyIndicatorValue2025,
+  classifyIndicatorValue,
+  computeFisherJenksSummary,
   formatMapChangeId,
   formatMapValueId,
   parseMapSearchParams,
@@ -120,17 +121,18 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
     vi.restoreAllMocks();
   });
 
-  it("classifies 2025 values strictly into Wave 3C.3 Fisher-Jenks classes and validates URL params", () => {
+  it("classifies 2021–2025 values strictly into pooled 5-year Fisher-Jenks classes and validates URL params", () => {
     expect(MAP_INDICATOR_ORDER).toEqual(["kemiskinan", "rls", "uhh"]);
-    expect(MAP_YEAR_OPTIONS.filter((y) => y.available)).toHaveLength(1);
+    expect(MAP_YEAR_OPTIONS.filter((y) => y.available)).toHaveLength(5);
     expect(MAP_INDICATOR_CONFIGS.kemiskinan.classes).toHaveLength(5);
 
-    expect(classifyIndicatorValue2025("kemiskinan", 5.92).id).toBe("K1");
-    expect(classifyIndicatorValue2025("kemiskinan", 15.78).id).toBe("K5");
-    expect(classifyIndicatorValue2025("rls", 11.19).id).toBe("K5");
-    expect(classifyIndicatorValue2025("rls", 7.3).id).toBe("K1");
-    expect(classifyIndicatorValue2025("uhh", 75.86).id).toBe("K5");
-    expect(classifyIndicatorValue2025("uhh", 74.16).id).toBe("K1");
+    expect(classifyIndicatorValue("kemiskinan", 5.92).id).toBe("K1");
+    expect(classifyIndicatorValue("kemiskinan", 15.78).id).toBe("K4");
+    expect(classifyIndicatorValue("kemiskinan", 19.63).id).toBe("K5");
+    expect(classifyIndicatorValue("rls", 11.19).id).toBe("K5");
+    expect(classifyIndicatorValue("rls", 7.3).id).toBe("K1");
+    expect(classifyIndicatorValue("uhh", 75.86).id).toBe("K5");
+    expect(classifyIndicatorValue("uhh", 73.4).id).toBe("K1");
 
     expect(toMapIndicatorParam("kemiskinan")).toBe("kemiskinan");
     expect(toMapIndicatorParam("rls")).toBe("pendidikan");
@@ -157,6 +159,7 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
       parseMapSearchParams("?indikator=pendidikan&wilayah=tidak-ada", sampleRegions)
     ).toEqual({
       indicatorId: "rls",
+      selectedYear: 2025,
       selectedRegionCode: null,
       noticeType: "invalid_url",
     });
@@ -164,6 +167,7 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
       parseMapSearchParams("?indikator=kesehatan&wilayah=1872", sampleRegions)
     ).toEqual({
       indicatorId: "uhh",
+      selectedYear: 2025,
       selectedRegionCode: "1872",
       noticeType: null,
     });
@@ -171,21 +175,24 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
       parseMapSearchParams("?indikator=kemiskinan&tahun=2023", sampleRegions)
     ).toEqual({
       indicatorId: "kemiskinan",
+      selectedYear: 2023,
       selectedRegionCode: null,
-      noticeType: "historical_year",
+      noticeType: null,
     });
     expect(
-      parseMapSearchParams("?indikator=pendidikan&wilayah=1872&tahun=2025", sampleRegions)
+      parseMapSearchParams("?indikator=pendidikan&wilayah=1872&tahun=2021", sampleRegions)
     ).toEqual({
       indicatorId: "rls",
+      selectedYear: 2021,
       selectedRegionCode: "1872",
       noticeType: null,
     });
-    // Invalid ?tahun= values must trigger invalid_url (not historical_year) while preserving valid indikator/wilayah
+    // Invalid ?tahun= values must trigger invalid_url while preserving valid indikator/wilayah and defaulting selectedYear to 2025
     expect(
       parseMapSearchParams("?indikator=kesehatan&wilayah=1871&tahun=abc", sampleRegions)
     ).toEqual({
       indicatorId: "uhh",
+      selectedYear: 2025,
       selectedRegionCode: "1871",
       noticeType: "invalid_url",
     });
@@ -193,6 +200,7 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
       parseMapSearchParams("?indikator=kemiskinan&tahun=2020", sampleRegions)
     ).toEqual({
       indicatorId: "kemiskinan",
+      selectedYear: 2025,
       selectedRegionCode: null,
       noticeType: "invalid_url",
     });
@@ -251,6 +259,9 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
     expect(
       buildMapQueryUrl("/peta-interaktif/", "?utm_source=demo&wilayah=1872", "", "uhh", null)
     ).toBe("/peta-interaktif/?utm_source=demo&indikator=kesehatan");
+    expect(
+      buildMapQueryUrl("/peta-interaktif/", "?utm_source=demo", "", "kemiskinan", "1872", 2021)
+    ).toBe("/peta-interaktif/?utm_source=demo&indikator=kemiskinan&wilayah=1872&tahun=2021");
 
     expect(formatMapValueId(6.44, "%", "6.44")).toBe("6,44%");
     expect(formatMapValueId(11.19, "Tahun")).toBe("11,19 Tahun");
@@ -260,23 +271,48 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
     expect(formatMapChangeId(null, "pp")).toBe("Tidak tersedia");
   });
 
-  it("builds deterministic 15-region 2025 map payload matching Wave 2C rankings and Wave 3C.3 class counts", () => {
+  it("builds deterministic 15-region 2021–2025 map payload matching unified pooled Fisher-Jenks breakpoints", () => {
     const payload = buildInteractiveMap2025Data();
     expect(payload.referenceYear).toBe(2025);
+    expect(payload.availableYears).toEqual([2021, 2022, 2023, 2024, 2025]);
     expect(payload.featureCount).toBe(15);
     expect(payload.matchedIndicatorValues).toBe(45);
     expect(payload.regions).toHaveLength(15);
     expect(payload.legalBoundaryDisclaimer).toContain("Wilkerstat");
+
+    // Mathematical proof: configured breakpoints and GVF match live DP on all 75 pooled values per indicator
+    for (const indId of MAP_INDICATOR_ORDER) {
+      const pooled75 = payload.regions.flatMap((r) =>
+        r.indicators[indId].series.map((p) => p.value)
+      );
+      expect(pooled75).toHaveLength(75);
+      const computed = computeFisherJenksSummary(pooled75, 5);
+      expect(MAP_INDICATOR_CONFIGS[indId].gvf).toBe(computed.gvf);
+      MAP_INDICATOR_CONFIGS[indId].classes.forEach((cls, i) => {
+        expect(cls.min).toBe(computed.boundaries[i]!.min);
+        expect(cls.max).toBe(computed.boundaries[i]!.max);
+      });
+    }
 
     const metro = payload.regions.find((r) => r.kodeWilayah === "1872");
     expect(metro?.indicators.kemiskinan.rank2025).toBe(2);
     expect(metro?.indicators.rls.rank2025).toBe(1);
     expect(metro?.indicators.uhh.rank2025).toBe(1);
     expect(metro?.indicators.rls.series).toHaveLength(5);
+    expect(metro?.indicators.kemiskinan.byYear[2021].value).toBe(8.93);
+    expect(metro?.indicators.kemiskinan.byYear[2021].classId).toBe("K2");
+    expect(metro?.indicators.kemiskinan.byYear[2025].classId).toBe("K1");
 
     expect(payload.indicatorSummaries.kemiskinan.classCounts).toEqual({
-      K1: 3,
-      K2: 3,
+      K1: 6,
+      K2: 5,
+      K3: 3,
+      K4: 1,
+      K5: 0,
+    });
+    expect(payload.indicatorSummariesByYear[2021].kemiskinan.classCounts).toEqual({
+      K1: 2,
+      K2: 4,
       K3: 4,
       K4: 4,
       K5: 1,
@@ -288,12 +324,26 @@ describe("Interactive map config, 2025 data builder & GeoJSON loader (lib/maps/)
       K4: 5,
       K5: 2,
     });
-    expect(payload.indicatorSummaries.uhh.classCounts).toEqual({
-      K1: 7,
-      K2: 4,
+    expect(payload.indicatorSummariesByYear[2021].rls.classCounts).toEqual({
+      K1: 3,
+      K2: 6,
       K3: 2,
+      K4: 2,
+      K5: 2,
+    });
+    expect(payload.indicatorSummaries.uhh.classCounts).toEqual({
+      K1: 0,
+      K2: 0,
+      K3: 7,
+      K4: 6,
+      K5: 2,
+    });
+    expect(payload.indicatorSummariesByYear[2021].uhh.classCounts).toEqual({
+      K1: 10,
+      K2: 3,
+      K3: 1,
       K4: 1,
-      K5: 1,
+      K5: 0,
     });
   });
 

@@ -157,7 +157,7 @@ function narrateRegionalTrend(
         ? ` Perubahan absolut tercatat ${result.formattedAbsoluteChange} (atau ${formatSigned(result.relativePercentChange, 2)}% relatif terhadap ${first.year}).`
         : "";
 
-  const summary = `Sepanjang ${result.fromYear}–${result.toYear}, ${result.indicator.officialName} pada ${result.scopeLabel} ${classificationText[result.classification!]} dari ${first.formattedValue} (${first.year}) menjadi ${last.formattedValue} (${last.year}), dengan perubahan absolut ${result.formattedAbsoluteChange} (rata-rata ${result.formattedAverageAnnualChange}/tahun).${unitDistinction}${meanCaveat}`;
+  const summary = `Berdasarkan data resmi BPS Provinsi Lampung sepanjang ${result.fromYear}–${result.toYear}, ${result.indicator.officialName} pada ${result.scopeLabel} ${classificationText[result.classification!]} dari ${first.formattedValue} (${first.year}) menjadi ${last.formattedValue} (${last.year}), dengan perubahan absolut ${result.formattedAbsoluteChange} (rata-rata ${result.formattedAverageAnnualChange}/tahun).${unitDistinction}${meanCaveat}`;
 
   const table: VerifiedComparisonTable = Object.freeze({
     caption: `Seri Tahunan ${result.indicator.shortLabel} — ${result.scopeLabel} (${result.fromYear}–${result.toYear})`,
@@ -271,7 +271,7 @@ function narrateRankingProfile(
       } menjadi ${formatIdNumber(result.gapComparison.targetGap, 2)} ${unitShort}.${rlsInsight2Note}`
     : "";
 
-  const summary = `Pada tahun ${result.year}, peringkat ${result.indicator.officialName} (${result.rankRule}) menempatkan ${result.topRegions.join(", ")} di posisi #${topEntry.rank} (${topEntry.formattedValue}) dan ${result.bottomRegions.join(", ")} di posisi terbawah #${bottomEntry.rank} (${bottomEntry.formattedValue}), dengan rentang (gap) ${formatIdNumber(result.gap, 2)} ${unitShort}. Rata-rata aritmetika sederhana 15 kabupaten/kota (bukan agregat provinsi berbobot penduduk) tercatat sebesar ${formatIndicatorValue(result.simpleMean, result.indicator.id)}.${gapSentence}`;
+  const summary = `Berdasarkan data resmi BPS Provinsi Lampung pada tahun ${result.year}, peringkat ${result.indicator.officialName} (${result.rankRule}) menempatkan ${result.topRegions.join(", ")} di posisi #${topEntry.rank} (${topEntry.formattedValue}) dan ${result.bottomRegions.join(", ")} di posisi terbawah #${bottomEntry.rank} (${bottomEntry.formattedValue}), dengan rentang (gap) ${formatIdNumber(result.gap, 2)} ${unitShort}. Rata-rata aritmetika sederhana 15 kabupaten/kota (bukan agregat provinsi berbobot penduduk) tercatat sebesar ${formatIndicatorValue(result.simpleMean, result.indicator.id)}.${gapSentence}`;
 
   const findings: VerifiedKeyFinding[] = [
     {
@@ -397,7 +397,7 @@ function narrateRegionalComparison(
     return `${slice.indicator.shortLabel} (${slice.unit}): unggul ${leader}, ${diffText}`;
   });
 
-  const summary = `Perbandingan ${result.regions.length} wilayah pada tahun ${result.year} (${regionNames}): ${sliceSummaries.join("; ")}.${urbanRuralSentence} ${result.unitSeparationNote}`;
+  const summary = `Berdasarkan data resmi BPS Provinsi Lampung, perbandingan ${result.regions.length} wilayah pada tahun ${result.year} (${regionNames}): ${sliceSummaries.join("; ")}.${urbanRuralSentence} ${result.unitSeparationNote}`;
 
   const findings: VerifiedKeyFinding[] = result.slices.map((slice) => ({
     title: `${slice.indicator.officialName} (${slice.unit}, ${slice.year})`,
@@ -627,7 +627,7 @@ function narrateRelationship(
     ? ` Peringatan sensitivitas: mengecualikan sementara ${result.sensitivity.excludedCount} observasi bertanda IQR (n = ${result.sensitivity.fullN} → ${result.sensitivity.sensitivityN}) membalik tanda korelasi Pearson dari ${formatSigned(result.sensitivity.pearsonFull!, 4)} menjadi ${formatSigned(result.sensitivity.pearsonSensitivity!, 4)} (Spearman: ${formatSigned(result.sensitivity.spearmanFull!, 4)} → ${formatSigned(result.sensitivity.spearmanSensitivity!, 4)}).`
     : ` Pada uji sensitivitas IQR (mengecualikan sementara ${result.sensitivity.excludedCount} observasi bertanda IQR, n = ${result.sensitivity.sensitivityN}), Pearson berubah dari ${formatSigned(result.sensitivity.pearsonFull!, 4)} menjadi ${formatSigned(result.sensitivity.pearsonSensitivity!, 4)} tanpa pembalikan tanda.`;
 
-  const summary = `${causationPrefix}Secara korelasi deskriptif pada pasangan ${result.pairLabel} (2021–2025), korelasi pooled (n = ${result.pooled.sampleSize}) menghasilkan Pearson r = ${formatSigned(result.pooled.pearsonR, 4)} dan Spearman rho = ${formatSigned(result.pooled.spearmanRho, 4)}, sedangkan korelasi perubahan 2021–2025 (n = ${result.change2021To2025.sampleSize}) mencatat Pearson r = ${formatSigned(result.change2021To2025.pearsonR!, 4)} dan Spearman rho = ${formatSigned(result.change2021To2025.spearmanRho!, 4)}.${reversalSentence} Korelasi deskriptif ini tidak membuktikan hubungan sebab-akibat maupun bukti inferensial yang kuat.`;
+  const summary = `${causationPrefix}Berdasarkan data resmi BPS Provinsi Lampung secara korelasi deskriptif pada pasangan ${result.pairLabel} (2021–2025), korelasi pooled (n = ${result.pooled.sampleSize}) menghasilkan Pearson r = ${formatSigned(result.pooled.pearsonR, 4)} dan Spearman rho = ${formatSigned(result.pooled.spearmanRho, 4)}, sedangkan korelasi perubahan 2021–2025 (n = ${result.change2021To2025.sampleSize}) mencatat Pearson r = ${formatSigned(result.change2021To2025.pearsonR!, 4)} dan Spearman rho = ${formatSigned(result.change2021To2025.spearmanRho!, 4)}.${reversalSentence} Korelasi deskriptif ini tidak membuktikan hubungan sebab-akibat maupun bukti inferensial yang kuat.`;
 
   const findings: VerifiedKeyFinding[] = [
     {
@@ -733,7 +733,7 @@ function narrateRecommendations(
   const includeCrossIndicatorTypology = result.signals.length === 3;
 
   const summary = includeCrossIndicatorTypology
-    ? `Berdasarkan posisi peringkat 2025, tren 2021–2025, dan tipologi median tiga dimensi pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal per indikator ditambah 1 fokus lintas indikator untuk Pesawaran dan Tanggamus (dua wilayah dengan tantangan pada ketiga dimensi sekaligus). Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`
+    ? `Berdasarkan posisi peringkat 2025, tren 2021–2025, dan tipologi median tiga dimensi pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal per indikator ditambah 1 fokus lintas indikator untuk Pesawaran dan Tanggamus (hanya dua wilayah dengan tantangan pada ketiga dimensi sekaligus). Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`
     : `Berdasarkan posisi peringkat 2025 dan tren 2021–2025 pada ${result.scopeLabel}, teridentifikasi ${result.signals.length} sinyal area investigasi prioritas. Seluruh rekomendasi ini bersifat indikasi fokus telaah lanjutan berbasis data deskriptif BPS (dengan rata-rata sederhana 15 kab/kota), bukan keputusan kebijakan definitif, dan memerlukan verifikasi data eksternal sebelum intervensi.`;
 
   const findings: VerifiedKeyFinding[] = result.signals.map((sig) => ({
@@ -773,7 +773,7 @@ function narrateRecommendations(
         targetArea:
           "Prioritas Lintas Dimensi (Tipologi Median 2025) — Pesawaran & Tanggamus",
         evidenceBasis:
-          "Satu-satunya 2 kabupaten dengan tantangan di ketiga dimensi terhadap median 2025 (Kemiskinan 9,59%, RLS 8,17 thn, UHH 74,54 thn): Pesawaran (10,93% [+1,34 pp]; 8,01 [−0,16 thn]; 74,30 [−0,24 thn]) dan Tanggamus (10,10% [+0,51 pp]; 7,63 [−0,54 thn]; 74,39 [−0,15 thn]). Tipologi bersifat indikatif; Lampung Tengah dan Lampung Timur berada tepat di median.",
+          "Hanya dua wilayah (Pesawaran dan Tanggamus) dengan tantangan di ketiga dimensi terhadap median 2025 (Kemiskinan 9,59%, RLS 8,17 thn, UHH 74,54 thn): Pesawaran (10,93% [+1,34 pp]; 8,01 [−0,16 thn]; 74,30 [−0,24 thn]) dan Tanggamus (10,10% [+0,51 pp]; 7,63 [−0,54 thn]; 74,39 [−0,15 thn]). Tipologi bersifat indikatif; Lampung Tengah dan Lampung Timur berada tepat di median.",
         suggestedInvestigation:
           "Temuan ini dapat menjadi bahan pertimbangan untuk menelaah koordinasi lintas sektor kemiskinan, pendidikan dewasa, dan kesehatan dasar di Pesawaran dan Tanggamus secara terpadu, tanpa klaim sebab-akibat.",
         requiredExternalData: Object.freeze([
@@ -854,7 +854,7 @@ export function narrateRouteBoundary(
   if (route.status === "greeting") {
     let summary: string;
     if (route.greetingKind === "time_of_day") {
-      summary = `${route.greetingLead}! Silakan tanyakan apa pun seputar data Lampung Insight.`;
+      summary = `${route.greetingLead}! Silakan tanyakan apa pun seputar data SigerScope.`;
     } else if (route.greetingKind === "how_are_you") {
       summary = `${route.greetingLead}! Saya siap membantu kamu mengeksplorasi data Lampung. Ada yang ingin dibahas?`;
     } else if (route.greetingKind === "salam") {
@@ -908,7 +908,7 @@ export function narrateRouteBoundary(
             },
             {
               title: "Seri yang Dilarang Dicampur & Batasan",
-              detail: `Demi konsistensi seri 2021–2025, dataset melarang pencampuran dengan: ${def.prohibitedSubstitutions.join(", ")}. Lampung Insight menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
+              detail: `Demi konsistensi seri 2021–2025, dataset melarang pencampuran dengan: ${def.prohibitedSubstitutions.join(", ")}. SigerScope menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
               classification: "scope_boundary" as const,
             },
           ]),
@@ -935,7 +935,7 @@ export function narrateRouteBoundary(
           status: "ok" as const,
           capability: "data_assistant" as const,
           mode: "deterministic_primary" as const,
-          summary: `Lampung Insight menggunakan seri resmi BPS untuk ${joinedLabels} — ${seriesNotes.join(" ")}`,
+          summary: `SigerScope menggunakan seri resmi BPS untuk ${joinedLabels} — ${seriesNotes.join(" ")}`,
           keyFindings: Object.freeze([
             ...defs.map((def) => ({
               title: `Metodologi & Batasan — ${def.shortLabel}`,
@@ -944,7 +944,7 @@ export function narrateRouteBoundary(
             })),
             {
               title: "Konvensi Agregat & Ruang Lingkup",
-              detail: `${APPROVED_EDA_REFERENCE.simpleMeanNotice} Lampung Insight menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
+              detail: `${APPROVED_EDA_REFERENCE.simpleMeanNotice} SigerScope menyajikan seri observasi resmi BPS tanpa menghitung ulang rumus primer mikro BPS.`,
               classification: "scope_boundary" as const,
             },
           ]),
@@ -1018,8 +1018,8 @@ export function narrateRouteBoundary(
 
     const isFisherJenks = route.topic === "fisher_jenks";
     const summary = isFisherJenks
-      ? "Peta interaktif Lampung Insight menggunakan klasifikasi Fisher–Jenks 5 kelas (optimal natural breaks) atas batas resmi BPS Wilkerstat 2025 Periode 1 untuk 15 kabupaten/kota."
-      : "Lampung Insight mengolah 225 observasi resmi BPS Provinsi Lampung (15 kabupaten/kota × 5 tahun 2021–2025 × 3 indikator: Kemiskinan Seri Maret var_id=36, RLS Metode Baru var_id=243, dan UHH LF SP2020 var_id=241) dengan validasi 8 gerbang pra-build.";
+      ? "Peta interaktif SigerScope menggunakan klasifikasi Fisher–Jenks 5 kelas dengan batas gabungan 5 tahun (2021–2025, 75 observasi) di atas geometri batas BPS Wilkerstat 2025 Periode 1 untuk 15 kabupaten/kota."
+      : "SigerScope mengolah 225 observasi resmi BPS Provinsi Lampung (15 kabupaten/kota × 5 tahun 2021–2025 × 3 indikator: Kemiskinan Seri Maret var_id=36, RLS Metode Baru var_id=243, dan UHH LF SP2020 var_id=241) dengan validasi 8 gerbang pra-build.";
 
     return Object.freeze({
       status: "ok" as const,
@@ -1029,10 +1029,10 @@ export function narrateRouteBoundary(
       keyFindings: Object.freeze([
         {
           title: isFisherJenks
-            ? "Klasifikasi Spasial Fisher–Jenks 5 Kelas"
+            ? "Klasifikasi Spasial Fisher–Jenks 5 Kelas (Gabungan 5 Tahun)"
             : "Integritas Dataset & Seri Resmi BPS",
           detail: isFisherJenks
-            ? "Klasifikasi membagi 15 kabupaten/kota ke dalam 5 kelas (K1–K5) dengan meminimalkan varians dalam kelas dan menguji Goodness of Variance Fit (GVF: Kemiskinan 0,9815; RLS 0,9932; UHH 0,9753). Geometri peta mengacu pada batas pemetaan statistik BPS Wilkerstat 2025 Periode 1 (bukan penetapan batas hukum/administrasi daerah)."
+            ? "Klasifikasi membagi sebaran 5 tahun (2021–2025) ke dalam 5 kelas tetap (K1–K5) dengan meminimalkan varians dalam kelas dan menguji Goodness of Variance Fit (GVF gabungan 5 tahun: Kemiskinan 0,9509; RLS 0,9909; UHH 0,9377) sehingga warna peta antartahun dapat dibandingkan langsung. Geometri peta mengacu pada batas pemetaan statistik BPS Wilkerstat 2025 Periode 1 (bukan penetapan batas hukum/administrasi daerah)."
             : "Seluruh seri dijaga konsistensinya tanpa mencampur Kemiskinan September, RLS metode lama (var_id=44), HLS, maupun UHH SP2010 (var_id=43). Rata-rata tahunan memakai rata-rata aritmetika sederhana 15 kabupaten/kota (bukan agregat provinsi berbobot penduduk).",
           classification: "scope_boundary" as const,
         },

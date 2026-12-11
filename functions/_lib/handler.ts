@@ -117,7 +117,7 @@ export async function handleAiRequest(
       return errorResponse(
         429,
         "RATE_LIMITED",
-        "Terlalu banyak permintaan ke Lampung Insight AI. Mohon tunggu sebentar sebelum mencoba lagi.",
+        "Terlalu banyak permintaan ke SigerScope AI. Mohon tunggu sebentar sebelum mencoba lagi.",
         env,
         {
           "Retry-After": String(rateCheck.retryAfterSeconds),

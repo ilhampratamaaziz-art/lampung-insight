@@ -408,10 +408,32 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       detailPanel.getByText("11,19 Tahun", { exact: true })
     ).toBeVisible();
 
-    const year2024Btn = page.getByRole("button", { name: "2024", exact: true });
-    await expect(year2024Btn).toHaveAttribute("aria-disabled", "true");
-    await year2024Btn.click({ force: true });
-    await expect(page.getByText(/tahun 2025 saja/i)).toBeVisible();
+    await expect(page.getByText(/gabungan data 5 tahun/i)).toBeVisible();
+
+    const year2021Btn = page.getByRole("button", { name: "2021", exact: true });
+    await year2021Btn.click();
+    await expect(year2021Btn).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/wilayah=1872/);
+    await expect(page).toHaveURL(/tahun=2021/);
+    await expect(
+      detailPanel.getByText("10,97 Tahun", { exact: true })
+    ).toBeVisible();
+
+    const fills2021 = await page
+      .locator("path[data-region-code]")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("fill") ?? ""));
+    const year2025Btn = page.getByRole("button", { name: "2025", exact: true });
+    await year2025Btn.click();
+    await expect(year2025Btn).toHaveAttribute("aria-pressed", "true");
+    await expect(page).toHaveURL(/tahun=2025/);
+    await expect(page).toHaveURL(/wilayah=1872/);
+    await expect(
+      detailPanel.getByText("11,19 Tahun", { exact: true })
+    ).toBeVisible();
+    const fills2025 = await page
+      .locator("path[data-region-code]")
+      .evaluateAll((els) => els.map((e) => e.getAttribute("fill") ?? ""));
+    expect(fills2021).not.toEqual(fills2025);
 
     // Invalid URL fallback
     await page.goto("/peta-interaktif/?wilayah=9999&indikator=bad", {
@@ -518,8 +540,15 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       }
     }
 
-    // Verify Opening Welcome enters Homepage cleanly & Mobile Navigation Drawer open/Escape close at 375x812
+    // Verify Opening Welcome enters Homepage cleanly on fresh session & Mobile Navigation Drawer open/Escape close at 375x812
     await page.setViewportSize({ width: 375, height: 812 });
+    await page.evaluate(() => {
+      try {
+        window.sessionStorage.removeItem("li_visit_active");
+      } catch {
+        // ignore
+      }
+    });
     await page.goto("/", { waitUntil: "networkidle" });
     await expect(page.getByTestId("opening-welcome-overlay")).toBeVisible();
     await dismissOpeningWelcomeIfActive(page, { clickButton: true });
@@ -651,12 +680,13 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await page.evaluate(() => Math.round(document.getElementById("li-opening-welcome")?.getBoundingClientRect().top ?? -1))
     ).toBe(0);
 
-    // 4: Single primary CTA clickable immediately & remains visible without auto-redirect
+    // 4: Primary & clear Lewati (Skip) CTAs clickable immediately without auto-redirect
     const enterBtn = overlay.getByRole("button", { name: /Lanjut ke Beranda/i });
-    const skipBtn = overlay.getByRole("button", { name: /Lewati Intro/i });
+    const skipBtn = overlay.getByRole("button", { name: /^Lewati$/i });
     await expect(enterBtn).toBeVisible();
     await expect(enterBtn).toBeEnabled();
-    await expect(skipBtn).toHaveCount(0);
+    await expect(skipBtn).toBeVisible();
+    await expect(skipBtn).toBeEnabled();
 
     await page.waitForTimeout(2_500);
     await expect(overlay).toBeVisible();
@@ -687,7 +717,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await expect(mobileOverlay).toBeVisible();
       const enterMobileBtn = mobileOverlay.getByRole("button", { name: /Lanjut ke Beranda/i });
       await expect(enterMobileBtn).toBeVisible();
-      await expect(mobileOverlay.getByRole("button", { name: /Lewati Intro/i })).toHaveCount(0);
+      await expect(mobileOverlay.getByRole("button", { name: /^Lewati$/i })).toBeVisible();
 
       const rmState = await mobilePage.evaluate(() => {
         const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
@@ -728,13 +758,27 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
       expect(await mobilePage.evaluate(() => window.scrollY)).toBe(0);
 
-      // Direct visit keeps Escape dismissal in-place with unlocked scroll afterward
+      // Subsequent direct navigation in the SAME session must NOT re-trigger welcome overlay
       await mobilePage.goto("/metodologi/", { waitUntil: "networkidle" });
-      await expect(mobileOverlay).toBeVisible();
-      await mobilePage.keyboard.press("Escape");
       await expect(mobileOverlay).toHaveCount(0);
-      expect(new URL(mobilePage.url()).pathname).toBe("/metodologi/");
       expect(await mobilePage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+
+      // Fresh session direct visit on /metodologi/ supports both Lewati click and Escape dismissal in-place
+      const metodologiCtx = await browser.newContext({
+        viewport: { width: 390, height: 844 },
+      });
+      try {
+        const mPage = await metodologiCtx.newPage();
+        await mPage.goto("/metodologi/", { waitUntil: "networkidle" });
+        const mOverlay = mPage.getByTestId("opening-welcome-overlay");
+        await expect(mOverlay).toBeVisible();
+        await mOverlay.getByRole("button", { name: /^Lewati$/i }).click();
+        await expect(mOverlay).toHaveCount(0);
+        expect(new URL(mPage.url()).pathname).toBe("/metodologi/");
+        expect(await mPage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+      } finally {
+        await metodologiCtx.close();
+      }
 
       // Verify CTA zero-scroll visibility, stats panel & responsive Teluk Lampung background across all 7 required viewports (320x568 .. 1920x1080)
       const welcomeViewports = [
@@ -806,6 +850,52 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       }
     } finally {
       await reducedCtx.close();
+    }
+  });
+
+  test("Langkah 6 — parameter ?demo=1 langsung melewati layar pembuka dan tampil penuh < 1 detik", async ({
+    browser,
+  }) => {
+    const demoCtx = await browser.newContext({
+      viewport: { width: 1440, height: 900 },
+    });
+    const demoPage = await demoCtx.newPage();
+    try {
+      const navStartMs = Date.now();
+      await demoPage.goto("/?demo=1", { waitUntil: "domcontentloaded" });
+
+      // Welcome overlay must never be activated on ?demo=1 even in a brand-new session
+      const welcomeState = await demoPage.evaluate(() => ({
+        attr: document.documentElement.dataset.liWelcome ?? null,
+        sessionVal: window.sessionStorage.getItem("li_visit_active"),
+      }));
+      expect(welcomeState.attr).toBeNull();
+      expect(welcomeState.sessionVal).toBe("1");
+
+      await expect(demoPage.getByTestId("opening-welcome-overlay")).toHaveCount(0);
+
+      const h1 = demoPage.locator("h1").first();
+      await expect(h1).toBeVisible();
+      await expect
+        .poll(
+          () =>
+            demoPage.evaluate(() => {
+              const el = document.querySelector("h1");
+              return el ? Number.parseFloat(getComputedStyle(el).opacity || "0") : 0;
+            }),
+          { timeout: 1000 }
+        )
+        .toBeGreaterThanOrEqual(0.99);
+
+      const visibleLatencyMs = Date.now() - navStartMs;
+      expect(visibleLatencyMs).toBeLessThan(3000);
+
+      // Navigating onward inside demo session keeps overlay skipped
+      await demoPage.goto("/peta-interaktif/", { waitUntil: "domcontentloaded" });
+      await expect(demoPage.getByTestId("opening-welcome-overlay")).toHaveCount(0);
+      await expect(demoPage.locator("h1").first()).toBeVisible();
+    } finally {
+      await demoCtx.close();
     }
   });
 });

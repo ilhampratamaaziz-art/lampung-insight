@@ -2,7 +2,7 @@
   "schemaVersion": "1.0.0",
   "datasetVersion": "v1.0.0-bps2021_2025-geo2025_1",
   "platformIdentity": {
-    "name": "Lampung Insight",
+    "name": "SigerScope",
     "subtitle": "Interactive Regional Development Dashboard",
     "status": "Interactive Regional Development Dashboard independen",
     "nonAffiliationNotice": "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah."
@@ -26,7 +26,7 @@
   "extractionDate": "2026-11-25",
   "validationStatus": "LOLOS",
   "updatePolicyNotice": "Dataset pada rilis ini bersifat statis (snapshot data resmi BPS 2021–2025) dan bukan data real-time. Tidak ada pembaruan otomatis; pembaruan dataset hanya dilakukan melalui siklus validasi ulang manual setelah rilis resmi BPS terbaru.",
-  "sourceAttribution": "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). Lampung Insight adalah platform visualisasi data independen.",
+  "sourceAttribution": "Sumber data: Badan Pusat Statistik (BPS) Republik Indonesia dan BPS Provinsi Lampung (BPS Web API domain 1800). SigerScope adalah platform visualisasi data independen.",
   "geographicDisclaimer": "BPS Wilkerstat 2025 Periode 1 merupakan batas pemetaan statistik BPS yang memiliki relasi kode wilayah dengan kode administrasi Kemendagri 2025. Sumber ini bukan pengganti penetapan batas wilayah administratif hukum definitif oleh instansi yang berwenang.",
   "knownLimitations": [
     "Dataset mencakup 15 kabupaten/kota Provinsi Lampung tahun 2021–2025 dan tidak memuat agregat Provinsi Lampung berbobot penduduk di dalam 225 baris observasi.",
@@ -241,7 +241,7 @@
   "publicDownloads": [
     {
       "id": "integrated-csv",
-      "title": "Dataset Terpadu Lampung Insight 2021–2025 (CSV)",
+      "title": "Dataset Terpadu SigerScope 2021–2025 (CSV)",
       "format": "CSV",
       "publicPath": "/data/lampung_insight_dataset.csv",
       "description": "Dataset terproses dari data resmi BPS berisi 225 observasi (15 kabupaten/kota × 5 tahun × 3 indikator BPS) dengan skema 6 kolom baku.",
@@ -258,8 +258,8 @@
       "description": "Peta Wilkerstat 2025 Periode 1 (15 fitur MultiPolygon, EPSG:4326) tergabung dengan 45 nilai indikator Kemiskinan, RLS, dan UHH tahun 2025.",
       "yearCoverage": "2025",
       "recordOrFeatureCount": 15,
-      "sha256": "3e3f55370d43a89645121b9659bc4a7ef5c9b1c93da74a35459300c00a731184",
-      "sizeBytes": 1692979
+      "sha256": "708b03b3464dfe0f12bce617e3db87ab709e249a2a5c07a030ce40bc353d952f",
+      "sizeBytes": 1692974
     },
     {
       "id": "public-metadata-json",
@@ -280,8 +280,8 @@
       "description": "Ringkasan sumber BPS, definisi variabel, batasan metodologi, penyangkalan batas geografis, dan panduan sitasi untuk pengguna publik.",
       "yearCoverage": "2021–2025",
       "recordOrFeatureCount": null,
-      "sha256": "f1d12e49ddc3675aa40b82efadea7e88bc09c8879f2d1304b229f411f6e0bf40",
-      "sizeBytes": 3233
+      "sha256": "bbeae3908b016f8a2efc1cc59e0399f3e307c5a62257dded1b2d4f8db523e0b1",
+      "sizeBytes": 3213
     }
   ]
 }

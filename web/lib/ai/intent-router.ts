@@ -174,11 +174,11 @@ const METHODOLOGY_TOPIC_PATTERN =
   /\b(?:fisher[\s-]*jenks|jenks|metodologi|metode\s+(?:pengolahan|pengukuran|penghitungan|perhitungan|baru)|penghitungan|perhitungan|pengukuran|cara\s+(?:menghitung|mengukur|pengukuran|hitung|ukur)|diukur|dihitung|menghitung|mengukur|definisi|wilkerstat|geojson|gvf|sumber\s+data|validasi\s+data|pembobotan|arti\s+tipologi)\b/i;
 
 const SCOPE_BOUNDARY_REFUSAL_MESSAGE =
-  "Maaf, saya dirancang khusus untuk membantu analisis data pembangunan Provinsi Lampung. Saya belum dapat menjawab pertanyaan di luar cakupan Lampung Insight. Kamu bisa bertanya tentang kemiskinan, pendidikan, kesehatan, atau perbandingan kondisi kabupaten/kota di Lampung.";
+  "Maaf, saya dirancang khusus untuk membantu analisis data pembangunan Provinsi Lampung. Saya belum dapat menjawab pertanyaan di luar cakupan SigerScope. Kamu bisa bertanya tentang kemiskinan, pendidikan, kesehatan, atau perbandingan kondisi kabupaten/kota di Lampung.";
 
 function matchPureGreeting(normalized: string): GreetingRouteResult | null {
   const cleaned = normalized.replace(/[!?.,]+$/g, "").trim();
-  const addresseeSuffix = "(?:[,\\s]+(?:lampung\\s+insight|ai|asisten|bot|kak|min))?";
+  const addresseeSuffix = "(?:[,\\s]+(?:sigerscope|lampung\\s+insight|ai|asisten|bot|kak|min))?";
 
   const timeMatch = cleaned.match(
     new RegExp(`^(?:halo+|hai+)[,\\s]+selamat\\s+(pagi|siang|sore|malam)${addresseeSuffix}$|^selamat\\s+(pagi|siang|sore|malam)${addresseeSuffix}$`, "i")
@@ -667,7 +667,7 @@ export function routeUserQuery(
       [
         "Berapa persentase kemiskinan Kota Bandar Lampung pada tahun 2025?",
         "Bagaimana perbandingan RLS dan UHH di 15 kabupaten/kota Lampung?",
-        "Apa wilayah prioritas berdasarkan analisis data Lampung Insight?",
+        "Apa wilayah prioritas berdasarkan analisis data SigerScope?",
       ]
     );
   }
@@ -676,7 +676,7 @@ export function routeUserQuery(
       "prohibited_series_substitution",
       prohibitedSeries,
       entities,
-      `Permintaan menyebut seri indikator yang dilarang dicampur atau tidak tersedia dalam dataset ini (${prohibitedSeries.join(", ")}). Dataset Lampung Insight hanya memuat Persentase Penduduk Miskin Seri Maret (var_id=36), RLS Metode Baru (var_id=243), dan UHH LF SP2020 (var_id=241).`,
+      `Permintaan menyebut seri indikator yang dilarang dicampur atau tidak tersedia dalam dataset ini (${prohibitedSeries.join(", ")}). Dataset SigerScope hanya memuat Persentase Penduduk Miskin Seri Maret (var_id=36), RLS Metode Baru (var_id=243), dan UHH LF SP2020 (var_id=241).`,
       [
         "Berapa Persentase Penduduk Miskin Lampung Utara tahun 2025?",
         "Bagaimana tren RLS (Metode Baru) di Kota Metro 2021–2025?",
@@ -690,7 +690,7 @@ export function routeUserQuery(
       "unsupported_variable",
       unsupportedVariables,
       entities,
-      `Variabel yang ditanyakan (${unsupportedVariables.join(", ")}) tidak tersedia dalam dataset Lampung Insight. Dataset tervalidasi hanya mencakup 3 indikator resmi BPS Provinsi Lampung: Persentase Penduduk Miskin (%), Rata-rata Lama Sekolah / RLS (Tahun), dan Umur Harapan Hidup / UHH (Tahun) periode 2021–2025.`,
+      `Variabel yang ditanyakan (${unsupportedVariables.join(", ")}) tidak tersedia dalam dataset SigerScope. Dataset tervalidasi hanya mencakup 3 indikator resmi BPS Provinsi Lampung: Persentase Penduduk Miskin (%), Rata-rata Lama Sekolah / RLS (Tahun), dan Umur Harapan Hidup / UHH (Tahun) periode 2021–2025.`,
       [
         "Tampilkan peringkat Kemiskinan 15 kabupaten/kota Lampung tahun 2025.",
         "Analisis hubungan antara Kemiskinan dan UHH periode 2021–2025.",
@@ -704,7 +704,7 @@ export function routeUserQuery(
       "unsupported_granularity",
       unsupportedGranularity,
       entities,
-      `Cakupan geografis yang diminta (${unsupportedGranularity.join(", ")}) berada di luar cakupan dataset. Lampung Insight hanya menyediakan data tingkat kabupaten/kota untuk 15 kabupaten/kota di Provinsi Lampung.`,
+      `Cakupan geografis yang diminta (${unsupportedGranularity.join(", ")}) berada di luar cakupan dataset. SigerScope hanya menyediakan data tingkat kabupaten/kota untuk 15 kabupaten/kota di Provinsi Lampung.`,
       [
         "Berapa tingkat kemiskinan Kota Bandar Lampung pada 2025?",
         "Bandingkan Mesuji dan Lampung Utara pada ketiga indikator tahun 2025.",
@@ -730,7 +730,7 @@ export function routeUserQuery(
       "unsupported_year",
       invalidYears.map(String),
       entities,
-      `Tahun ${invalidYears.join(", ")} berada di luar cakupan dataset tervalidasi. Data BPS yang tersedia pada Lampung Insight hanya mencakup tahun ${APPROVED_YEARS[0]}–${APPROVED_YEARS[APPROVED_YEARS.length - 1]}.`,
+      `Tahun ${invalidYears.join(", ")} berada di luar cakupan dataset tervalidasi. Data BPS yang tersedia pada SigerScope hanya mencakup tahun ${APPROVED_YEARS[0]}–${APPROVED_YEARS[APPROVED_YEARS.length - 1]}.`,
       [
         "Berapa kemiskinan Lampung Utara pada tahun 2025?",
         "Bagaimana perubahan RLS Lampung Timur dari 2021 ke 2025?",
@@ -743,7 +743,7 @@ export function routeUserQuery(
       "forecast_or_prediction",
       forecastSignals,
       entities,
-      "Lampung Insight hanya menyajikan analisis deskriptif historis atas data resmi BPS periode 2021–2025 dan tidak menyediakan prediksi atau proyeksi tahun mendatang.",
+      "SigerScope hanya menyajikan analisis deskriptif historis atas data resmi BPS periode 2021–2025 dan tidak menyediakan prediksi atau proyeksi tahun mendatang.",
       [
         "Bagaimana tren perubahan kemiskinan Lampung periode 2021–2025?",
         "Wilayah mana yang mencatat penurunan kemiskinan terbesar selama 2021–2025?",
@@ -1103,7 +1103,7 @@ export function routeUserQuery(
   if (!hasDomainSignal) {
     return buildOutOfScopeResult(
       "out_of_domain_topic",
-      ["topik di luar cakupan Lampung Insight"],
+      ["topik di luar cakupan SigerScope"],
       entities,
       SCOPE_BOUNDARY_REFUSAL_MESSAGE,
       [

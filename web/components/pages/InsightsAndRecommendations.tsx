@@ -35,9 +35,9 @@ export function InsightsAndRecommendations({
               Tiga Temuan Utama (Dari Data ke Insight)
             </h3>
             <p className="mt-1 max-w-2xl text-sm text-li-secondary">
-              Setiap temuan dibuka dengan ringkasan bahasa sederhana, diikuti
-              detail angka dan batas metodologi yang dapat dibuka sesuai
-              kebutuhan.
+              {mode === "compact"
+                ? "Setiap temuan disajikan dalam bahasa sederhana beserta maknanya, disertai tautan lihat detail teknis ke halaman Analisis Data."
+                : "Setiap temuan dibuka dengan ringkasan bahasa sederhana, diikuti detail angka dan batas metodologi yang dapat dibuka sesuai kebutuhan."}
             </p>
           </div>
           <Badge variant="primary">3 Insight Terverifikasi</Badge>
@@ -84,35 +84,49 @@ export function InsightsAndRecommendations({
                 </div>
 
                 <div className="mt-auto space-y-3 pt-1">
-                  {/* Layer 2: Technical Detail & Methodological Boundaries */}
-                  <details
-                    open={mode === "full"}
-                    className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
-                  >
-                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
-                      <span>Detail Teknis, Angka &amp; Batas Klaim</span>
-                      <span
-                        aria-hidden="true"
-                        className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
-                      >
-                        ▾
+                  {mode === "full" ? (
+                    <details
+                      open
+                      className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
+                    >
+                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
+                        <span>Detail Teknis, Angka &amp; Batas Klaim</span>
+                        <span
+                          aria-hidden="true"
+                          className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+                        >
+                          ▾
+                        </span>
+                      </summary>
+                      <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                        <p className="text-li-text">
+                          <strong className="font-semibold text-li-navy">
+                            Bukti Angka:
+                          </strong>{" "}
+                          {item.dataEvidence}
+                        </p>
+                        <p className="text-li-secondary">
+                          <strong className="font-semibold text-li-navy">
+                            Batas Interpretasi:
+                          </strong>{" "}
+                          {item.limitation}
+                        </p>
+                      </div>
+                    </details>
+                  ) : (
+                    <div className="flex items-center justify-between gap-2 rounded-xl border border-li-border-soft bg-li-surface-muted/70 px-3.5 py-2 text-xs">
+                      <span className="text-li-secondary">
+                        Perhitungan statistik lanjutan tersedia di halaman Analisis Data.
                       </span>
-                    </summary>
-                    <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
-                      <p className="text-li-text">
-                        <strong className="font-semibold text-li-navy">
-                          Bukti Angka:
-                        </strong>{" "}
-                        {item.dataEvidence}
-                      </p>
-                      <p className="text-li-secondary">
-                        <strong className="font-semibold text-li-navy">
-                          Batas Interpretasi:
-                        </strong>{" "}
-                        {item.limitation}
-                      </p>
+                      <Link
+                        href="/analisis-data/#perbandingan-kesenjangan"
+                        prefetch={false}
+                        className="shrink-0 font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+                      >
+                        lihat detail teknis →
+                      </Link>
                     </div>
-                  </details>
+                  )}
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-xs">
                     <span className="text-li-secondary">
@@ -168,14 +182,29 @@ export function InsightsAndRecommendations({
 
                   <h4 className="li-h4">{rec.title}</h4>
 
-                  {/* Layer 1: Plain-Language Lead */}
+                  {/* Layer 1: Structured Problem -> Step -> Target -> Monitoring -> Boundary */}
                   <p className="rounded-xl border border-li-border-soft bg-li-canvas px-3.5 py-2.5 text-sm font-medium leading-relaxed text-li-navy">
                     {rec.plainSummary}
                   </p>
 
+                  <div className="space-y-2 text-xs leading-relaxed text-li-text">
+                    <p>
+                      <strong className="font-semibold text-li-navy">
+                        Masalah (dari data):
+                      </strong>{" "}
+                      {rec.problemFromData}
+                    </p>
+                    <p>
+                      <strong className="font-semibold text-li-navy">
+                        Usulan langkah konkret:
+                      </strong>{" "}
+                      {rec.concreteStep}
+                    </p>
+                  </div>
+
                   <div>
                     <p className="text-xs font-semibold text-li-navy">
-                      Wilayah Relevan:
+                      Wilayah sasaran:
                     </p>
                     <div className="mt-1.5 flex flex-wrap gap-1.5">
                       {rec.targetRegions.map((reg) => (
@@ -187,20 +216,36 @@ export function InsightsAndRecommendations({
                         </span>
                       ))}
                     </div>
+                    {rec.secondaryTargetTag && (
+                      <p className="mt-1.5 inline-flex rounded-lg border border-li-warning-border/70 bg-li-soft-amber/50 px-2.5 py-1 text-[11px] font-medium text-li-navy">
+                        {rec.secondaryTargetTag}
+                      </p>
+                    )}
                   </div>
 
-                  <p className="text-sm leading-relaxed text-li-text">
-                    {rec.actionDirection}
-                  </p>
+                  <div className="space-y-2 rounded-xl border border-li-border-soft bg-li-surface-muted/50 px-3.5 py-2.5 text-xs leading-relaxed text-li-secondary">
+                    <p>
+                      <strong className="font-semibold text-li-navy">
+                        Indikator untuk memantau keberhasilan:
+                      </strong>{" "}
+                      {rec.monitoringIndicator}
+                    </p>
+                    <p>
+                      <strong className="font-semibold text-li-navy">
+                        Batas klaim:
+                      </strong>{" "}
+                      {rec.interpretationBoundary}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Layer 2: Technical Evidence & Boundaries */}
+                {/* Layer 2: Technical Evidence & Additional Support Data */}
                 <details
                   open={mode === "full"}
                   className="group mt-auto rounded-xl border border-li-border-soft bg-li-surface-muted/70"
                 >
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
-                    <span>Dasar Indikator, Batas Klaim &amp; Data Lanjutan</span>
+                    <span>Data Pendukung Lanjutan &amp; Dasar Statistik</span>
                     <span
                       aria-hidden="true"
                       className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
@@ -209,18 +254,14 @@ export function InsightsAndRecommendations({
                     </span>
                   </summary>
                   <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
-                    <p className="text-li-secondary">
-                      <strong className="font-semibold text-li-navy">
-                        Dasar Temuan:
-                      </strong>{" "}
-                      {rec.dataBasis}
-                    </p>
-                    <p className="text-li-secondary">
-                      <strong className="font-semibold text-li-navy">
-                        Batas Klaim:
-                      </strong>{" "}
-                      {rec.interpretationBoundary}
-                    </p>
+                    {mode === "full" && (
+                      <p className="text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Dasar Temuan Teknis:
+                        </strong>{" "}
+                        {rec.dataBasis}
+                      </p>
+                    )}
                     <p className="rounded-lg border border-li-border-soft bg-li-surface px-3 py-2 text-li-secondary">
                       <strong className="font-semibold text-li-navy">
                         Data Pendukung Lanjutan:

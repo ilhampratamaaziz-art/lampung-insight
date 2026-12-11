@@ -75,6 +75,7 @@ function useScrollReveal(
       }
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
+      window.removeEventListener("hashchange", onScroll);
       window.removeEventListener("li:welcome-exit", onWelcomeReady);
       window.removeEventListener("li:welcome-complete", onWelcomeReady);
     };
@@ -135,6 +136,7 @@ function useScrollReveal(
       observer.observe(node);
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll, { passive: true });
+      window.addEventListener("hashchange", onScroll, { passive: true });
     };
 
     const onWelcomeReady = () => {

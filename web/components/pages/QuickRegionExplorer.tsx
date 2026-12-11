@@ -107,7 +107,7 @@ export function QuickRegionExplorer({ profiles }: QuickRegionExplorerProps) {
               prefetch={false}
               className="li-pressable inline-flex min-h-11 items-center rounded-xl bg-li-navy px-4 text-xs font-semibold text-li-inverse shadow-li-1 hover:bg-li-navy-hover"
             >
-              Fokus di Peta 2025 →
+              Fokus di Peta →
             </Link>
             <Link
               href={`/analisis-data/?wilayah=${activeProfile.bpsCode}#pembanding-wilayah`}
@@ -172,7 +172,7 @@ export function QuickRegionExplorer({ profiles }: QuickRegionExplorerProps) {
         <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-li-secondary">
           <p>
             Klik wilayah mana saja untuk memuat pratinjau cepat, atau buka
-            langsung di Peta Interaktif 2025.
+            langsung di Peta Interaktif (2021–2025).
           </p>
           <span className="tabular-nums">
             Diurutkan menurut kode BPS (1801–1872), bukan peringkat

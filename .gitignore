@@ -36,8 +36,13 @@ web/out/
 next-env.d.ts
 web/AGENTS.md
 
-# Coverage, test, QA & local handoff archives
+# Coverage, test, audit & local handoff archives
 coverage/
+COVERAGE/
+audit_report*.md
+AUDIT_*.md
+audit-*.json
+*prod-verify*.json
 playwright-report/
 test-results/
 WEBSITE_AUDIT_SCREENSHOTS/

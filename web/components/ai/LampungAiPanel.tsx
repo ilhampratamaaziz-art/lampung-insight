@@ -66,7 +66,7 @@ function getAvailabilityBadge(status: AiServiceStatus): {
     case "deterministic_mode":
       return {
         dotClass: "bg-li-blue",
-        label: "Mode Deterministik BPS",
+        label: "Mode jawaban otomatis berbasis data",
       };
     case "unavailable":
       return {
@@ -464,7 +464,7 @@ export function LampungAiPanel({
                     alt=""
                     width={36}
                     height={27}
-                    className="h-[22px] w-[29px] object-contain"
+                    className="h-5.5 w-7.25 object-contain"
                   />
                 </span>
               </span>
@@ -838,6 +838,9 @@ export function LampungAiPanel({
                 {draft.length}/{CLIENT_MAX_MESSAGE_CHARS}
               </span>
             </div>
+            <p className="mt-1.5 rounded-lg border border-li-warning-border/60 bg-li-soft-amber/40 px-2.5 py-1 text-[11px] font-medium text-li-navy">
+              Jawaban AI bisa keliru. Periksa angka di dashboard.
+            </p>
           </form>
         </footer>
       </div>

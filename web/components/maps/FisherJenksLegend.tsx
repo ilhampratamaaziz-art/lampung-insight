@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { IndicatorId } from "@/types/data.types";
+import type { ApprovedYear, IndicatorId } from "@/types/data.types";
 import {
   MAP_INDICATOR_CONFIGS,
   type FisherJenksClassId,
@@ -9,17 +9,19 @@ import {
 
 export interface FisherJenksLegendProps {
   readonly indicatorId: IndicatorId;
+  readonly activeYear?: ApprovedYear;
   readonly classCounts: Readonly<Record<FisherJenksClassId, number>>;
   readonly activeClassFilter: FisherJenksClassId | null;
   readonly onToggleClass: (classId: FisherJenksClassId | null) => void;
 }
 
 /**
- * Interactive 5-class Fisher–Jenks choropleth legend using exact Wave 3C.3 thresholds.
+ * Interactive 5-class Fisher–Jenks choropleth legend using pooled 5-year thresholds (2021–2025).
  * Clicking a class pill highlights only the polygons belonging to that class.
  */
 export function FisherJenksLegend({
   indicatorId,
+  activeYear = 2025,
   classCounts,
   activeClassFilter,
   onToggleClass,
@@ -31,7 +33,7 @@ export function FisherJenksLegend({
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
           <p className="font-heading text-xs font-bold text-li-navy">
-            Legenda Klasifikasi Fisher–Jenks (5 Kelas · GVF = {cfg.gvf})
+            Legenda Klasifikasi Fisher–Jenks (5 Kelas · GVF = {cfg.gvf} · Tahun {activeYear})
           </p>
           <span className="text-[11px] text-li-secondary">
             · Klik kelas untuk menyaring sorotan peta
@@ -102,32 +104,42 @@ export function FisherJenksLegend({
         })}
       </div>
 
-      <p className="mt-2.5 border-l-2 border-l-li-gold pl-2.5 text-[11px] leading-relaxed text-li-secondary">
-        {cfg.preferredDirection === "lower" ? (
-          <>
-            <strong className="font-semibold text-li-navy">
-              Cara baca warna &amp; satuan:
-            </strong>{" "}
-            warna lebih terang menunjukkan persentase penduduk miskin lebih
-            rendah (lebih baik), sedangkan warna lebih gelap menunjukkan
-            persentase lebih tinggi; satuan perubahan{" "}
-            <strong className="font-semibold text-li-navy">pp</strong> berarti
-            persentase poin (selisih langsung antar angka persen).
-          </>
-        ) : (
-          <>
-            <strong className="font-semibold text-li-navy">
-              Cara baca warna:
-            </strong>{" "}
-            warna lebih gelap menunjukkan nilai{" "}
-            {cfg.id === "rls"
-              ? "Rata-rata Lama Sekolah (RLS)"
-              : "Umur Harapan Hidup (UHH)"}{" "}
-            lebih tinggi (lebih baik), sedangkan warna lebih terang menunjukkan
-            nilai lebih rendah.
-          </>
-        )}
-      </p>
+      <div className="mt-2.5 space-y-1.5 border-l-2 border-l-li-gold pl-2.5 text-[11px] leading-relaxed text-li-secondary">
+        <p>
+          <strong className="font-semibold text-li-navy">
+            Skala pembanding antartahun:
+          </strong>{" "}
+          Batas kelas Fisher–Jenks dihitung sama dari gabungan data 5 tahun
+          (2021–2025, 75 observasi per indikator) supaya perubahan warna
+          antartahun dapat dibandingkan secara langsung.
+        </p>
+        <p>
+          {cfg.preferredDirection === "lower" ? (
+            <>
+              <strong className="font-semibold text-li-navy">
+                Cara baca warna &amp; satuan:
+              </strong>{" "}
+              warna lebih terang menunjukkan persentase penduduk miskin lebih
+              rendah (lebih baik), sedangkan warna lebih gelap menunjukkan
+              persentase lebih tinggi; satuan perubahan{" "}
+              <strong className="font-semibold text-li-navy">pp</strong> berarti
+              persentase poin (selisih langsung antar angka persen).
+            </>
+          ) : (
+            <>
+              <strong className="font-semibold text-li-navy">
+                Cara baca warna:
+              </strong>{" "}
+              warna lebih gelap menunjukkan nilai{" "}
+              {cfg.id === "rls"
+                ? "Rata-rata Lama Sekolah (RLS)"
+                : "Umur Harapan Hidup (UHH)"}{" "}
+              lebih tinggi (lebih baik), sedangkan warna lebih terang menunjukkan
+              nilai lebih rendah.
+            </>
+          )}
+        </p>
+      </div>
     </div>
   );
 }

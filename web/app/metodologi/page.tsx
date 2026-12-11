@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Container, Divider, Section } from "@/components/layout";
+import { SITE_IDENTITY } from "@/config/site.config";
 import {
   Alert,
   AppLink,
@@ -273,7 +274,7 @@ export default function MetodologiPage() {
     <>
       <PageIntro
         title="Metodologi & Sumber Data"
-        description="Penjelasan terbuka mengenai sumber resmi Badan Pusat Statistik (BPS), definisi indikator, cakupan peta 2025, delapan tahap pemeriksaan data sebelum diterbitkan, metode grafik dan klasifikasi Fisher–Jenks, keterbatasan data, serta akses unduhan publik."
+        description="Penjelasan terbuka mengenai sumber resmi Badan Pusat Statistik (BPS), definisi indikator, cakupan peta 2021–2025, delapan tahap pemeriksaan data sebelum diterbitkan, metode grafik dan klasifikasi Fisher–Jenks, keterbatasan data, serta akses unduhan publik."
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -304,6 +305,8 @@ export default function MetodologiPage() {
           { href: "#glosarium-istilah", label: "Glosarium" },
           { href: "#keterbatasan-data", label: "Keterbatasan Data" },
           { href: "#unduhan-publik", label: "Unduhan Publik" },
+          { href: "#ai-disclosure", label: "AI Disclosure" },
+          { href: "#tim-pengembang", label: "Tim" },
         ]}
       />
 
@@ -322,6 +325,9 @@ export default function MetodologiPage() {
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <Badge variant="success">
                 Status Data: Lengkap &amp; Konsisten
+              </Badge>
+              <Badge variant="primary">
+                Subtema: {SITE_IDENTITY.competitionSubtheme}
               </Badge>
               <Badge variant="gold" className="font-mono">
                 Tanggal Ekstraksi Sumber:{" "}
@@ -374,11 +380,17 @@ export default function MetodologiPage() {
             </p>
 
             <div className="mt-5 rounded-xl border border-li-border bg-li-surface-muted/85 p-4 sm:p-5">
-              <h3 className="li-h4">Tentang Dimensi Analisis</h3>
+              <h3 className="li-h4">
+                Tentang Dimensi Analisis (Subtema: {SITE_IDENTITY.competitionSubtheme})
+              </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-li-text">
-                Dashboard ini menyajikan gambaran kesejahteraan masyarakat melalui
-                tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan, di 15
-                kabupaten/kota Provinsi Lampung selama periode 2021–2025.
+                Dalam kerangka subtema{" "}
+                <strong className="font-semibold text-li-navy">
+                  {SITE_IDENTITY.competitionSubtheme}
+                </strong>
+                , dashboard SigerScope menyajikan gambaran kesejahteraan masyarakat
+                melalui tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan, di
+                15 kabupaten/kota Provinsi Lampung selama periode 2021–2025.
                 Ringkasan ini disusun untuk memperlihatkan perbedaan kondisi dan
                 kesenjangan antardaerah sebagai rujukan awal dari data BPS,
                 bukan keputusan resmi.
@@ -406,31 +418,48 @@ export default function MetodologiPage() {
               </ul>
             </div>
 
-            <h3 className="mt-6 li-h4">Rujukan Resmi BPS</h3>
+            <h3 className="mt-6 li-h4">Rujukan Resmi BPS (Tabel, URL &amp; Periode Rilis)</h3>
             <ul className="mt-3 space-y-2.5 text-sm">
-              {indicatorProvenances.map((ind) => (
-                <li
-                  key={ind.indicatorId}
-                  className="rounded-xl border border-li-border bg-li-surface-muted/75 px-4 py-3.5"
-                >
-                  <p className="font-semibold text-li-navy">
-                    {ind.officialName} (domain {ind.domainId}, var_id=
-                    {ind.variableId})
-                  </p>
-                  <p className="mt-0.5 text-xs text-li-secondary">
-                    Tabel/Publikasi pembanding: {ind.source.officialTableName} ·{" "}
-                    {ind.crossCheckSummary}
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-4 text-xs">
-                    <AppLink href={ind.source.officialComparisonUrl} external>
-                      Sumber Pembanding Resmi BPS
-                    </AppLink>
-                    <AppLink href={ind.source.documentationUrl} external>
-                      Dokumentasi BPS Web API
-                    </AppLink>
-                  </div>
-                </li>
-              ))}
+              {indicatorProvenances.map((ind) => {
+                const releaseLabel =
+                  ind.indicatorId === "kemiskinan"
+                    ? "Periode Referensi/Rilis: Seri Maret tahunan (2021–2025) · Ekstraksi Web API: 25 November 2026"
+                    : ind.indicatorId === "rls"
+                      ? "Periode Referensi/Rilis: Tahunan Metode Baru (2021–2025) · Ekstraksi Web API: 25 November 2026"
+                      : "Periode Referensi/Rilis: Tahunan LF SP2020 (2021–2025) · Publikasi IPM Lampung 2025 rilis 24 April 2026 · Ekstraksi: 25 November 2026";
+                return (
+                  <li
+                    key={ind.indicatorId}
+                    className="rounded-xl border border-li-border bg-li-surface-muted/75 px-4 py-3.5"
+                  >
+                    <p className="font-semibold text-li-navy">
+                      {ind.officialName} (domain {ind.domainId}, var_id=
+                      {ind.variableId})
+                    </p>
+                    <p className="mt-0.5 text-xs text-li-secondary">
+                      Judul Tabel/Publikasi BPS: {ind.source.officialTableName} ·{" "}
+                      {ind.crossCheckSummary}
+                    </p>
+                    <p className="mt-0.5 text-xs font-medium text-li-navy">
+                      {releaseLabel}
+                    </p>
+                    <div className="mt-2 flex flex-wrap gap-4 text-xs">
+                      <AppLink href={ind.source.officialComparisonUrl} external>
+                        Tautan Tabel/Publikasi Resmi BPS
+                      </AppLink>
+                      <AppLink href={ind.source.documentationUrl} external>
+                        Dokumentasi BPS Web API
+                      </AppLink>
+                      <a
+                        href="#unduhan-publik"
+                        className="font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+                      >
+                        Unduh Dataset CSV →
+                      </a>
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </Card>
 
@@ -669,13 +698,13 @@ export default function MetodologiPage() {
           id="klasifikasi-peta"
           kicker="07 · Klasifikasi Koroplet"
           title="Metodologi Pemetaan Koroplet & Klasifikasi Fisher–Jenks (5 Kelas)"
-          description="Penjelasan transparan tentang cara pengelompokan warna pada halaman Peta Interaktif tahun 2025 agar pembaca dapat menafsirkan kelas K1–K5 secara tepat dan objektif."
+          description="Penjelasan transparan tentang cara pengelompokan warna pada halaman Peta Interaktif periode 2021–2025 agar pembaca dapat menafsirkan kelas K1–K5 secara tepat dan objektif."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-5">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="gold" className="font-mono">Fisher–Jenks Natural Breaks (k = 5)</Badge>
-              <Badge variant="neutral" className="font-mono">Referensi Peta: 2025</Badge>
+              <Badge variant="neutral" className="font-mono">Batas Gabungan: 2021–2025 (75 obs.)</Badge>
               <Badge variant="neutral">Peta Offline · Tanpa Peta Latar Eksternal</Badge>
             </div>
 
@@ -683,12 +712,15 @@ export default function MetodologiPage() {
               <p>
                 Pada halaman{" "}
                 <AppLink href="/peta-interaktif/">Peta Interaktif</AppLink>,
-                nilai 15 kabupaten/kota Provinsi Lampung tahun 2025 dikelompokkan
-                menggunakan metode{" "}
+                nilai 15 kabupaten/kota Provinsi Lampung pada tahun terpilih
+                (2021–2025) dikelompokkan menggunakan metode{" "}
                 <strong className="text-li-navy">
                   Fisher–Jenks (<em>Natural Breaks</em>)
                 </strong>{" "}
-                ke dalam <strong>5 kelas berurutan (K1 hingga K5)</strong>.
+                ke dalam <strong>5 kelas berurutan (K1 hingga K5)</strong>{" "}
+                dengan batas kelas yang dihitung sama dari gabungan data 5 tahun
+                (75 observasi per indikator) agar perubahan warna antartahun
+                dapat dibandingkan langsung.
               </p>
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2">
                 <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4">
@@ -728,19 +760,18 @@ export default function MetodologiPage() {
 
             <div
               role="region"
-              aria-label="Tabel batas kelas Fisher-Jenks k=5 untuk tiga indikator tahun 2025"
+              aria-label="Tabel batas kelas Fisher-Jenks k=5 gabungan 5 tahun (2021-2025)"
               tabIndex={0}
               className="overflow-x-auto rounded-xl border border-li-border"
             >
               <table className="w-full min-w-176 border-collapse text-left text-xs">
                 <caption className="border-b border-li-border bg-li-surface-muted px-4 py-3 text-left font-semibold text-li-navy">
-                  Ringkasan Batas Kelas Fisher–Jenks Aktual pada Peta 2025 (15
-                  Kabupaten/Kota)
+                  Ringkasan Batas Kelas Fisher–Jenks Gabungan 5 Tahun (2021–2025, 75 Observasi per Indikator; Contoh Jumlah Wilayah Tahun 2025)
                 </caption>
                 <thead>
                   <tr className="border-b border-li-border bg-li-surface-muted text-li-navy">
                     <th scope="col" className="px-3.5 py-2.5">
-                      Indikator (2025)
+                      Indikator (2021–2025)
                     </th>
                     <th scope="col" className="px-3 py-2.5 text-right">
                       GVF
@@ -795,7 +826,7 @@ export default function MetodologiPage() {
                               </span>
                             </div>
                             <span className="mt-0.5 block text-[11px] text-li-secondary">
-                              {counts[cls.id]} wilayah
+                              {counts[cls.id]} wilayah (2025)
                             </span>
                           </td>
                         ))}
@@ -824,7 +855,7 @@ export default function MetodologiPage() {
                 <li>
                   <strong>Tidak Menyimpulkan Hubungan Sebab-Akibat:</strong>{" "}
                   Kemiripan warna atau kedekatan lokasi antarkabupaten/kota pada
-                  peta 2025 bersifat deskriptif dan tidak membuktikan penyebab
+                  peta interaktif bersifat deskriptif dan tidak membuktikan penyebab
                   kondisi sosial-ekonomi maupun dampak kebijakan tertentu.
                 </li>
               </ul>
@@ -1055,6 +1086,114 @@ export default function MetodologiPage() {
               </ul>
             </div>
           </details>
+        </Section>
+
+        <Divider />
+
+        {/* AI Assistance Disclosure */}
+        <Section
+          id="ai-disclosure"
+          kicker="12 · Transparansi Pengembangan"
+          title="AI Assistance Disclosure"
+          description="Sesuai prinsip integritas kompetisi, SigerScope mendokumentasikan secara terbuka pemanfaatan alat AI selama pengembangan maupun di dalam fitur Tanya AI."
+          spacing="sm"
+        >
+          <Card padding="lg" className="space-y-4">
+            <div
+              role="region"
+              aria-label="Tabel keterbukaan penggunaan alat AI"
+              tabIndex={0}
+              className="overflow-x-auto rounded-xl border border-li-border"
+            >
+              <table className="w-full min-w-160 border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-li-border bg-li-surface-muted text-xs font-semibold text-li-navy">
+                    <th scope="col" className="px-4 py-3">
+                      Tools AI
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Tujuan
+                    </th>
+                    <th scope="col" className="px-4 py-3">
+                      Bagian karya
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-li-border-soft bg-li-surface text-xs leading-relaxed text-li-text sm:text-sm">
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-li-navy">
+                      Gemini (Google Antigravity)
+                    </th>
+                    <td className="px-4 py-3">
+                      Coding, debugging, refactor, penulisan test
+                    </td>
+                    <td className="px-4 py-3">
+                      Seluruh kode frontend, Pages Functions, skrip data
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-li-navy">
+                      Claude (Anthropic)
+                    </th>
+                    <td className="px-4 py-3">
+                      Review karya terhadap guidebook, penyusunan prompt perbaikan, perbaikan bahasa
+                    </td>
+                    <td className="px-4 py-3">
+                      Struktur konten, rekomendasi, teks halaman
+                    </td>
+                  </tr>
+                  <tr>
+                    <th scope="row" className="px-4 py-3 font-semibold text-li-navy">
+                      Gemini API / Groq API
+                    </th>
+                    <td className="px-4 py-3">
+                      Mesin fitur Tanya AI (dibatasi ke dataset)
+                    </td>
+                    <td className="px-4 py-3">
+                      Panel Tanya AI
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <Alert variant="info" title="Batasan Ketat Penggunaan AI terhadap Data BPS">
+              Seluruh angka dihitung oleh skrip dari data BPS, bukan dihasilkan AI; AI tidak dipakai untuk membuat data atau referensi.
+              Semua 225 observasi bersumber langsung dari BPS Web API serta tabel resmi BPS Provinsi Lampung, dikunci dengan hash SHA-256, dan divalidasi oleh 8 gerbang pemeriksaan otomatis.
+            </Alert>
+          </Card>
+        </Section>
+
+        <Divider />
+
+        {/* Team Section */}
+        <Section
+          id="tim-pengembang"
+          kicker="13 · Identitas Pengembang"
+          title="Tim Pengembang"
+          description="Informasi tim penyusun untuk keikutsertaan AI &amp; Coding Dashboard Challenge 2026 (subtema Sosial dan Kependudukan)."
+          spacing="sm"
+        >
+          <Card padding="lg" accent="navy">
+            <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-4 py-3">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Nama Tim
+                </dt>
+                <dd className="mt-1 font-heading text-base font-extrabold text-li-navy">
+                  Tim Trio Ombak
+                </dd>
+              </div>
+              <div className="rounded-xl border border-li-border bg-li-surface-muted px-4 py-3">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-wide text-li-secondary">
+                  Asal Perguruan Tinggi
+                </dt>
+                <dd className="mt-1 font-heading text-base font-extrabold text-li-navy">
+                  Universitas Teknokrat Indonesia
+                </dd>
+              </div>
+            </dl>
+          </Card>
         </Section>
 
         <Section spacing="sm">

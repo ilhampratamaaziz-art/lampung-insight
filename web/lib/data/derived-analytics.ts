@@ -4,7 +4,7 @@
  * BPS CSV via `web/scripts/compute-derived-analytics.mjs`.
  *
  * Mandatory label:
- * "Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS."
+ * "Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS."
  */
 
 import type { ApprovedYear, IndicatorId, RegionCode, RegionName } from "@/types/data.types";
@@ -241,7 +241,7 @@ export const DERIVED_PUBLIC_DOWNLOADS: readonly DerivedPublicDownloadEntry[] =
       description:
         "Keluaran terstruktur lengkap (CV & gap 2021–2025, korelasi konvergensi n=15, dan tipologi median 2025) beserta dokumentasi rumus dan batas klaim.",
       yearCoverage: "2021–2025",
-      derivedLabel: "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+      derivedLabel: "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.",
     },
     {
       id: "derived-disparity-csv",
@@ -251,7 +251,7 @@ export const DERIVED_PUBLIC_DOWNLOADS: readonly DerivedPublicDownloadEntry[] =
       description:
         "Rata-rata, simpangan baku populasi (N=15), koefisien variasi (CV), minimum, maksimum, dan gap tiap tahun 2021–2025 untuk ketiga indikator.",
       yearCoverage: "2021–2025",
-      derivedLabel: "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+      derivedLabel: "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.",
     },
     {
       id: "derived-convergence-csv",
@@ -261,7 +261,7 @@ export const DERIVED_PUBLIC_DOWNLOADS: readonly DerivedPublicDownloadEntry[] =
       description:
         "Pasangan nilai awal 2021 dan perubahan (2025 − 2021) untuk 15 kabupaten/kota beserta korelasi Pearson dan Spearman (n=15) tiap indikator.",
       yearCoverage: "2021–2025",
-      derivedLabel: "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+      derivedLabel: "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.",
     },
     {
       id: "derived-typology-csv",
@@ -271,7 +271,7 @@ export const DERIVED_PUBLIC_DOWNLOADS: readonly DerivedPublicDownloadEntry[] =
       description:
         "Klasifikasi transparan 15 kabupaten/kota terhadap median 2025 pada Kemiskinan (>9,59%), RLS (<8,17 tahun), dan UHH (<74,54 tahun).",
       yearCoverage: "2025",
-      derivedLabel: "Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.",
+      derivedLabel: "Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.",
     },
   ]);
 

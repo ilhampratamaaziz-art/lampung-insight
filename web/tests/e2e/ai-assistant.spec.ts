@@ -315,13 +315,15 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
       )
     ).toHaveLength(0);
 
-    // Send second question -> triggers 429 error -> click Coba Lagi -> succeeds with deterministic fallback
+    // Send second question -> simulated 429 triggers automatic dataset-grounded fallback without showing raw error alert
     const textarea = dialog.getByLabel(/Tulis pertanyaan analisis data/i);
     await textarea.fill("Bagaimana tren RLS Metro?");
     await textarea.press("Enter");
-    await expect(dialog.getByRole("alert")).toBeVisible();
-    await dialog.getByRole("button", { name: "Coba Lagi" }).click();
-    await expect(dialog.getByText("Mode Deterministik BPS").first()).toBeVisible();
+    await expect(dialog.getByRole("alert")).toHaveCount(0);
+    await expect(
+      dialog.getByText("Mode jawaban otomatis berbasis data").first()
+    ).toBeVisible();
+    await expect(dialog.getByText(/10,97/).first()).toBeVisible();
 
     // Focus trap test: Tab & Shift+Tab stay inside dialog
     for (let i = 0; i < 10; i += 1) {
@@ -542,5 +544,76 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
 
     await closeBtn.click();
     await expect(dialog).toHaveCount(0);
+  });
+
+  test("Langkah 2 — otomatis memakai mode cadangan saat tanpa key/404, error 429, timeout >10 detik, dan menolak pertanyaan di luar cakupan", async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    let mode: "missing" | "429" | "timeout" = "missing";
+    await page.route("**/api/ai", async (route) => {
+      if (mode === "missing") {
+        await route.fulfill({ status: 404, body: "Not Found" });
+        return;
+      }
+      if (mode === "429") {
+        await route.fulfill({ status: 429, body: "Quota exceeded stack: fail" });
+        return;
+      }
+      // Simulate >10 detik hang; client times out cleanly at 10_000ms and runs fallback
+      await new Promise((r) => setTimeout(r, 11_000));
+      await route.abort("timedout");
+    });
+
+    await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
+    await page.getByTestId("ai-assistant-launcher").click();
+    const dialog = page.getByTestId("ai-assistant-dialog");
+    await expect(dialog).toBeVisible();
+
+    // 1) Semua 4 contoh pertanyaan klikable terjawab oleh mode cadangan
+    const starters = [
+      "Bagaimana perkembangan kemiskinan di Lampung?",
+      "Bandingkan RLS Kota Metro dan Kabupaten Mesuji tahun 2025.",
+      "Wilayah mana yang memiliki angka harapan hidup tertinggi?",
+      "Apa rekomendasi prioritas dari data kemiskinan, RLS, dan UHH 2021–2025?",
+    ];
+    for (const q of starters) {
+      await dialog.getByRole("button", { name: q }).click();
+      await expect(
+        dialog.getByText("Mode jawaban otomatis berbasis data").last()
+      ).toBeVisible();
+      await expect(dialog.getByRole("alert")).toHaveCount(0);
+      await dialog.getByRole("button", { name: "Mulai percakapan baru" }).click();
+    }
+
+    // 2) Simulasi error 429
+    mode = "429";
+    const textarea = dialog.getByLabel(/Tulis pertanyaan analisis data/i);
+    await textarea.fill("Berapa kemiskinan Lampung Utara tahun 2025?");
+    await textarea.press("Enter");
+    await expect(
+      dialog.getByText("Mode jawaban otomatis berbasis data").last()
+    ).toBeVisible();
+    await expect(dialog.getByText(/15,78%/).first()).toBeVisible();
+    await expect(dialog.getByText(/stack|Quota exceeded/i)).toHaveCount(0);
+
+    // 3) Simulasi timeout >10 detik
+    mode = "timeout";
+    await textarea.fill("Berapa UHH Metro tahun 2025?");
+    await textarea.press("Enter");
+    await expect(dialog.getByText(/75,86/).first()).toBeVisible({
+      timeout: 16_000,
+    });
+    await expect(
+      dialog.getByText("Mode jawaban otomatis berbasis data").last()
+    ).toBeVisible();
+
+    // 4) Pertanyaan di luar cakupan
+    await textarea.fill("Siapa pemenang piala dunia tahun ini?");
+    await textarea.press("Enter");
+    await expect(dialog.getByText("Di Luar Cakupan Dataset").first()).toBeVisible();
   });
 });

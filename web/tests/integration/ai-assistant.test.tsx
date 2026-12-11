@@ -97,6 +97,9 @@ describe("LampungAiPanel & AiResponseContent integration tests (Phase 2C)", () =
       )
     ).toBeInTheDocument();
     expect(screen.getByText("Sektor Kemiskinan")).toBeInTheDocument();
+    expect(
+      screen.getByText("Jawaban AI bisa keliru. Periksa angka di dashboard.")
+    ).toBeInTheDocument();
 
     // Starter prompt click triggers send
     fireEvent.click(
@@ -167,7 +170,9 @@ describe("LampungAiPanel & AiResponseContent integration tests (Phase 2C)", () =
       />
     );
 
-    expect(screen.getAllByText("Mode Deterministik BPS").length).toBeGreaterThanOrEqual(1);
+    expect(
+      screen.getAllByText("Mode jawaban otomatis berbasis data").length
+    ).toBeGreaterThanOrEqual(1);
     expect(
       screen.getByText("Matriks Perbandingan Wilayah Tahun 2025")
     ).toBeInTheDocument();

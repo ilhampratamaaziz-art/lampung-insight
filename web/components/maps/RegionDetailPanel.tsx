@@ -5,8 +5,9 @@ import { Badge, Button, Card } from "@/components/ui";
 import { MiniSparkline } from "@/components/ui/MiniSparkline";
 import { INDICATOR_SPARK_COLORS } from "@/lib/charts/chart-theme";
 import { formatIdNumber } from "@/lib/data/formatters";
-import type { IndicatorId } from "@/types/data.types";
+import type { ApprovedYear, IndicatorId } from "@/types/data.types";
 import {
+  MAP_DEFAULT_YEAR,
   MAP_INDICATOR_CONFIGS,
   MAP_INDICATOR_ORDER,
   formatMapChangeId,
@@ -19,6 +20,7 @@ import type {
 
 export interface RegionDetailPanelProps {
   readonly indicatorId: IndicatorId;
+  readonly activeYear?: ApprovedYear;
   readonly selectedRegion: MapRegion2025Record | null;
   readonly activeSummary: MapIndicator2025Summary;
   readonly onFocusSelected: () => void;
@@ -32,6 +34,7 @@ export interface RegionDetailPanelProps {
  */
 export function RegionDetailPanel({
   indicatorId,
+  activeYear = MAP_DEFAULT_YEAR,
   selectedRegion,
   activeSummary,
   onFocusSelected,
@@ -60,7 +63,7 @@ export function RegionDetailPanel({
                 Ringkasan Data
               </p>
               <Badge variant="gold" className="font-mono">
-                2025 · {activeCfg.shortLabel}
+                {activeYear} · {activeCfg.shortLabel}
               </Badge>
             </div>
 
@@ -70,7 +73,7 @@ export function RegionDetailPanel({
                 {formatMapValueId(activeSummary.mean2025, activeCfg.displayUnit)}
               </p>
               <p className="mt-1 text-xs font-semibold text-li-text">
-                Rata-rata 15 Kab/Kota · {activeCfg.officialName} (2025)
+                Rata-rata 15 Kab/Kota · {activeCfg.officialName} ({activeYear})
               </p>
               <p className="mt-1 text-[11px] text-li-secondary tabular-nums">
                 Rentang (Gap Maks − Min):{" "}
@@ -148,6 +151,7 @@ export function RegionDetailPanel({
   }
 
   const activeProfile = selectedRegion.indicators[indicatorId];
+  const activeSnapshot = activeProfile.byYear[activeYear];
   const otherIndicators = MAP_INDICATOR_ORDER.filter((id) => id !== indicatorId);
   const accentColor = INDICATOR_SPARK_COLORS[indicatorId];
 
@@ -186,42 +190,42 @@ export function RegionDetailPanel({
           </Button>
         </div>
 
-        {/* Highlighted Active Indicator 2025 */}
+        {/* Highlighted Active Indicator */}
         <div className="mt-4 rounded-xl border border-li-border bg-li-surface-muted p-4">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-semibold text-li-navy">
-              {activeCfg.officialName} (2025)
+              {activeCfg.officialName} ({activeYear})
             </span>
             <span
               className="inline-flex items-center rounded-md px-2 py-0.5 text-[11px] font-bold"
               style={{
-                backgroundColor: activeProfile.classColor,
-                color: activeProfile.classTextColor,
+                backgroundColor: activeSnapshot.classColor,
+                color: activeSnapshot.classTextColor,
               }}
             >
-              {activeProfile.classId}
+              {activeSnapshot.classId}
             </span>
           </div>
 
           <p className="mt-2 font-heading text-3xl font-extrabold tracking-tight text-li-navy tabular-nums">
             {formatMapValueId(
-              activeProfile.value2025,
+              activeSnapshot.value,
               activeCfg.displayUnit,
-              activeProfile.rawPrecision2025
+              activeSnapshot.rawPrecision
             )}
           </p>
 
           <dl className="mt-3 space-y-1.5 text-xs text-li-secondary">
             <div className="flex justify-between gap-2">
-              <dt>Peringkat Deskriptif 2025:</dt>
+              <dt>Peringkat Deskriptif {activeYear}:</dt>
               <dd className="font-semibold text-li-navy tabular-nums">
-                #{activeProfile.rank2025} dari 15
+                #{activeSnapshot.rank} dari 15
               </dd>
             </div>
             <div className="flex justify-between gap-2">
               <dt>Kelas Fisher–Jenks:</dt>
               <dd className="font-semibold text-li-navy tabular-nums">
-                {activeProfile.classId} ({activeProfile.classRangeLabel})
+                {activeSnapshot.classId} ({activeSnapshot.classRangeLabel})
               </dd>
             </div>
             <div className="flex justify-between gap-2">
@@ -271,14 +275,14 @@ export function RegionDetailPanel({
           </div>
         )}
 
-        {/* Profile of the Other Two Indicators (2025) */}
+        {/* Profile of the Other Two Indicators */}
         <div className="mt-4 space-y-2 border-t border-li-border-soft pt-3.5">
           <p className="text-xs font-semibold text-li-navy">
-            Profil 2 Indikator Lainnya (Tahun 2025)
+            Profil 2 Indikator Lainnya (Tahun {activeYear})
           </p>
           {otherIndicators.map((indId) => {
             const cfg = MAP_INDICATOR_CONFIGS[indId];
-            const prof = selectedRegion.indicators[indId];
+            const snap = selectedRegion.indicators[indId].byYear[activeYear];
             return (
               <div
                 key={indId}
@@ -289,14 +293,14 @@ export function RegionDetailPanel({
                     {cfg.shortLabel}
                   </p>
                   <p className="text-[11px] text-li-secondary tabular-nums">
-                    Kelas {prof.classId} · Peringkat #{prof.rank2025}/15
+                    Kelas {snap.classId} · Peringkat #{snap.rank}/15
                   </p>
                 </div>
                 <p className="shrink-0 font-heading text-sm font-bold text-li-navy tabular-nums">
                   {formatMapValueId(
-                    prof.value2025,
+                    snap.value,
                     cfg.displayUnit,
-                    prof.rawPrecision2025
+                    snap.rawPrecision
                   )}
                 </p>
               </div>
@@ -308,7 +312,7 @@ export function RegionDetailPanel({
         <div className="mt-4 space-y-2 border-t border-li-border-soft pt-3 text-[11px] text-li-secondary">
           <p>
             <strong className="font-semibold text-li-navy">Sumber:</strong>{" "}
-            {activeProfile.source} · Tahun 2025.
+            {activeProfile.source} · Tahun {activeYear}.
           </p>
           <div className="flex flex-wrap gap-3 pt-1 text-xs font-semibold">
             <Link

@@ -141,58 +141,6 @@ function HeroActionLink({
 }
 
 /**
- * Shared mobile-only integrated hero background image layer with uniform height
- * and seamless bottom gradient feathering across all 7 primary routes.
- */
-function HeroMobileBackdropLayer({
-  src,
-  objectPosition,
-  blend = "right-subject",
-}: {
-  readonly src: string;
-  readonly objectPosition?: string;
-  readonly blend?: MobileHeroBlend;
-}) {
-  if (blend === "top-aperture") {
-    return (
-      <div
-        aria-hidden="true"
-        className="li-hero-backdrop li-hero-backdrop-mask-bottom pointer-events-none absolute inset-x-0 top-0 h-60 sm:h-64 md:hidden"
-      >
-        <Image
-          src={src}
-          alt=""
-          width={1024}
-          height={438}
-          priority
-          className={cn("h-full w-full object-cover", objectPosition ?? "object-center")}
-        />
-        <div className="absolute inset-x-0 top-0 h-10 bg-linear-to-b from-li-canvas/55 via-li-canvas/20 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-li-canvas from-14% via-li-canvas/78 via-55% to-transparent" />
-      </div>
-    );
-  }
-
-  return (
-    <div
-      aria-hidden="true"
-      className="li-hero-backdrop li-hero-backdrop-mask-bottom pointer-events-none absolute inset-x-0 top-0 h-60 sm:h-64 md:hidden"
-    >
-      <Image
-        src={src}
-        alt=""
-        width={1024}
-        height={438}
-        priority
-        className={cn("h-full w-full object-cover", objectPosition ?? "object-right")}
-      />
-      <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7F9FC_0%,rgba(247,249,252,0.97)_44%,rgba(247,249,252,0.72)_58%,rgba(247,249,252,0)_74%)]" />
-      <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-li-canvas from-30% via-li-canvas/94 via-68% to-transparent" />
-    </div>
-  );
-}
-
-/**
  * Shared editorial text, breadcrumb, pill, heading, description, and CTA stack
  * so vertical rhythm, typography, and hero height match cleanly across all 7 pages.
  */
@@ -326,21 +274,20 @@ export function PageIntro({
         }
       : null;
 
-  // 1. Unified Right-Bleed Editorial Hero Banner (shared across all 7 primary routes)
+  // 1. Unified Responsive Editorial Hero Banner (single Image DOM element across mobile + desktop)
   if (heroVisual) {
+    const responsiveObjectPos =
+      heroVisual.mobileObjectPosition &&
+      heroVisual.mobileObjectPosition !== heroVisual.objectPosition
+        ? `${heroVisual.mobileObjectPosition} md:${heroVisual.objectPosition ?? "object-right"}`
+        : (heroVisual.objectPosition ?? heroVisual.mobileObjectPosition ?? "object-right");
+
     return (
       <section className="li-editorial-hero-bg relative overflow-hidden border-b border-li-divider md:flex md:min-h-80 md:items-center">
-        {/* Mobile (< md): Integrated Top/Right Panoramic Backdrop with uniform height */}
-        <HeroMobileBackdropLayer
-          src={heroVisual.src}
-          objectPosition={heroVisual.mobileObjectPosition ?? heroVisual.objectPosition}
-          blend={heroVisual.mobileBlend}
-        />
-
-        {/* Tablet & Desktop (md+): Unified Right-Bleed Visual Backdrop matched to 2.34:1 ultrawide frames */}
+        {/* Single responsive backdrop image rendered once in DOM (mobile top panorama -> desktop right bleed) */}
         <div
           aria-hidden="true"
-          className="li-hero-backdrop li-hero-backdrop-mask-right pointer-events-none absolute inset-y-0 right-0 hidden md:block md:w-[58%] lg:w-[62%] xl:w-[64%]"
+          className="li-hero-backdrop li-hero-backdrop-mask-responsive pointer-events-none absolute inset-x-0 top-0 h-60 sm:h-64 md:inset-y-0 md:left-auto md:right-0 md:h-auto md:w-[58%] lg:w-[62%] xl:w-[64%]"
         >
           <Image
             src={heroVisual.src}
@@ -348,12 +295,20 @@ export function PageIntro({
             width={1024}
             height={438}
             priority
-            className={cn(
-              "h-full w-full object-cover",
-              heroVisual.objectPosition ?? "object-right"
-            )}
+            className={cn("h-full w-full object-cover", responsiveObjectPos)}
           />
-          <div className="absolute inset-0 bg-linear-to-r from-li-canvas/65 from-0% via-li-canvas/15 via-14% to-transparent to-28%" />
+          {heroVisual.mobileBlend === "top-aperture" ? (
+            <>
+              <div className="absolute inset-x-0 top-0 h-10 bg-linear-to-b from-li-canvas/55 via-li-canvas/20 to-transparent md:hidden" />
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-li-canvas from-14% via-li-canvas/78 via-55% to-transparent md:hidden" />
+            </>
+          ) : (
+            <>
+              <div className="absolute inset-0 bg-[linear-gradient(104deg,#F7F9FC_0%,rgba(247,249,252,0.97)_44%,rgba(247,249,252,0.72)_58%,rgba(247,249,252,0)_74%)] md:hidden" />
+              <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-t from-li-canvas from-30% via-li-canvas/94 via-68% to-transparent md:hidden" />
+            </>
+          )}
+          <div className="hidden md:block absolute inset-0 bg-linear-to-r from-li-canvas/65 from-0% via-li-canvas/15 via-14% to-transparent to-28%" />
         </div>
 
         <span className="sr-only">{heroVisual.alt}</span>

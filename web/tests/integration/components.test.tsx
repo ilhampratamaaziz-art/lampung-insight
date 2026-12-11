@@ -117,7 +117,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     expect(screen.getAllByText(/8,17 tahun/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/74,54 tahun/).length).toBeGreaterThanOrEqual(1);
     expect(
-      screen.getAllByText(/Dihitung oleh Lampung Insight dari data BPS, bukan rilis resmi BPS\./i)
+      screen.getAllByText(/Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS\./i)
         .length
     ).toBeGreaterThanOrEqual(1);
   });
@@ -125,7 +125,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
   it("renders cleanly separated DataDownloadLinks derived section with mandatory header", () => {
     render(<DataDownloadLinks includeDerived />);
     expect(
-      screen.getByText("Data Turunan — Hasil Perhitungan Lampung Insight dari Data BPS.")
+      screen.getByText("Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.")
     ).toBeInTheDocument();
     const links = screen.getAllByRole("link");
     const hrefs = links.map((a) => a.getAttribute("href"));
@@ -149,8 +149,9 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
       />
     );
 
-    expect(screen.getByText(/GVF = 0,9815/)).toBeInTheDocument();
-    const k5Button = screen.getByRole("button", { name: /13,97% – 15,78%/ });
+    expect(screen.getByText(/GVF = 0,9509/)).toBeInTheDocument();
+    expect(screen.getByText(/gabungan data 5 tahun/i)).toBeInTheDocument();
+    const k5Button = screen.getByRole("button", { name: /16,36% – 19,63%/ });
     expect(k5Button).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(k5Button);
     expect(onToggle).toHaveBeenCalledWith("K5");
@@ -195,6 +196,21 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     rerender(
       <RegionDetailPanel
         indicatorId="kemiskinan"
+        activeYear={2021}
+        selectedRegion={metro}
+        activeSummary={mapData.indicatorSummariesByYear[2021].kemiskinan}
+        onFocusSelected={onFocus}
+        onClearSelection={onClear}
+      />
+    );
+    expect(screen.getByText("8,93%")).toBeInTheDocument();
+    expect(screen.getByText("10,97 Tahun")).toBeInTheDocument();
+    expect(screen.getByText("74,73 Tahun")).toBeInTheDocument();
+
+    rerender(
+      <RegionDetailPanel
+        indicatorId="kemiskinan"
+        activeYear={2025}
         selectedRegion={metro}
         activeSummary={mapData.indicatorSummaries.kemiskinan}
         onFocusSelected={onFocus}
@@ -279,7 +295,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     expect(screen.getByText("6,44%")).toBeInTheDocument();
     expect(screen.getByText("11,19 Tahun")).toBeInTheDocument();
     expect(screen.getByText("75,86 Tahun")).toBeInTheDocument();
-    const mapLink = screen.getByRole("link", { name: /Fokus di Peta 2025/i });
+    const mapLink = screen.getByRole("link", { name: /Fokus di Peta/i });
     expect(mapLink.getAttribute("href")).toMatch(
       /^\/peta-interaktif\/?\?wilayah=1872$/
     );
