@@ -288,11 +288,12 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
       })
       .click();
     await expect(
-      dialog.getByText("Terhubung · Terverifikasi BPS", { exact: true })
+      dialog.getByText("Terhubung · Siap menganalisis", { exact: true })
     ).toBeVisible();
     await expect(
-      dialog.getByText("Terverifikasi BPS · Gemini", { exact: true })
+      dialog.getByText("Berdasarkan Data BPS", { exact: true })
     ).toBeVisible();
+    await expect(dialog.getByText(/Gemini|Groq|Versi v1/i)).toHaveCount(0);
     await expect(dialog.getByText("9,55%").first()).toBeVisible();
     // Desktop table appearance remains unchanged: mobile-only hint and fade stay hidden
     await expect(dialog.getByTestId("ai-table-mobile-scroll-hint")).toBeHidden();
@@ -321,7 +322,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     await textarea.press("Enter");
     await expect(dialog.getByRole("alert")).toHaveCount(0);
     await expect(
-      dialog.getByText("Mode jawaban otomatis berbasis data").first()
+      dialog.getByText("Jawaban otomatis dari data").first()
     ).toBeVisible();
     await expect(dialog.getByText(/10,97/).first()).toBeVisible();
 
@@ -583,7 +584,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     for (const q of starters) {
       await dialog.getByRole("button", { name: q }).click();
       await expect(
-        dialog.getByText("Mode jawaban otomatis berbasis data").last()
+        dialog.getByText("Jawaban otomatis dari data").last()
       ).toBeVisible();
       await expect(dialog.getByRole("alert")).toHaveCount(0);
       await dialog.getByRole("button", { name: "Mulai percakapan baru" }).click();
@@ -595,7 +596,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
     await textarea.fill("Berapa kemiskinan Lampung Utara tahun 2025?");
     await textarea.press("Enter");
     await expect(
-      dialog.getByText("Mode jawaban otomatis berbasis data").last()
+      dialog.getByText("Jawaban otomatis dari data").last()
     ).toBeVisible();
     await expect(dialog.getByText(/15,78%/).first()).toBeVisible();
     await expect(dialog.getByText(/stack|Quota exceeded/i)).toHaveCount(0);
@@ -608,7 +609,7 @@ test.describe("Phase 2C — Global Floating AI Assistant (E2E, Responsive, A11y 
       timeout: 16_000,
     });
     await expect(
-      dialog.getByText("Mode jawaban otomatis berbasis data").last()
+      dialog.getByText("Jawaban otomatis dari data").last()
     ).toBeVisible();
 
     // 4) Pertanyaan di luar cakupan

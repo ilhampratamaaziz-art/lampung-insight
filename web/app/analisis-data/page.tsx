@@ -194,7 +194,7 @@ export default function AnalisisDataPage() {
     <>
       <PageIntro
         title="Analisis Data Pembangunan Lampung"
-        description={`Ringkasan deskriptif atas 225 observasi data resmi BPS untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji nilai ekstrem, serta insight dan rekomendasi.`}
+        description={`Ringkasan deskriptif atas 225 observasi data BPS untuk 15 kabupaten/kota di Provinsi Lampung selama ${firstYear}–${latestYear}, mencakup pembanding wilayah, tren, kesenjangan, korelasi, uji nilai ekstrem, serta insight dan rekomendasi.`}
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -233,7 +233,7 @@ export default function AnalisisDataPage() {
           kicker="01 · Tren Umum & Rentang Wilayah"
           title="Bagaimana Tren Umum dan Selisih Antarwilayah Lampung (2021–2025)?"
           technicalNote="Ringkasan Temuan Utama, Tren & Gap (Maksimum–Minimum, 2021–2025)."
-          description="Sepanjang 2021–2025, rata-rata 15 wilayah membaik di seluruh sektor: kemiskinan turun dari 12,15% ke 9,55%, lama sekolah naik dari 8,18 ke 8,54 tahun, dan umur harapan hidup naik dari 73,72 ke 74,62 tahun. Ringkasan deskriptif dari 225 observasi data resmi BPS."
+          description="Sepanjang 2021–2025, rata-rata 15 wilayah membaik di seluruh sektor: kemiskinan turun dari 12,15% ke 9,55%, lama sekolah naik dari 8,18 ke 8,54 tahun, dan umur harapan hidup naik dari 73,72 ke 74,62 tahun. Ringkasan deskriptif dari 225 observasi data BPS."
           spacing="md"
           animate={false}
           animateHeader
@@ -309,27 +309,7 @@ export default function AnalisisDataPage() {
                             </p>
                           </div>
 
-                          <div className="mt-auto space-y-2 pt-3">
-                            <details className="text-[11px] text-li-secondary">
-                              <summary className="inline-flex min-h-11 cursor-pointer items-center py-1 font-medium text-li-blue-text hover:underline">
-                                Detail presisi 6 desimal ({def.officialName})
-                              </summary>
-                              <p className="mt-1 tabular-nums">
-                                {firstMeanRounded !== null
-                                  ? `${formatIdNumber(firstMeanRounded, 6)}${meanSuffix}`
-                                  : "—"}{" "}
-                                →{" "}
-                                {latestMeanRounded !== null
-                                  ? `${formatIdNumber(latestMeanRounded, 6)}${meanSuffix}`
-                                  : "—"}{" "}
-                                (Δ{" "}
-                                {meanDiff !== null
-                                  ? `${meanDiff > 0 ? "+" : ""}${formatIdNumber(meanDiff, 6)} ${changeUnitLabel}`
-                                  : "—"}
-                                ).
-                              </p>
-                            </details>
-
+                          <div className="mt-auto pt-3">
                             <div className="rounded-xl border border-li-border bg-li-surface-muted px-3.5 py-3 text-xs tabular-nums">
                               <p className="font-semibold text-li-navy">
                                 {gapDiff === 0
@@ -484,7 +464,7 @@ export default function AnalisisDataPage() {
           kicker="06 · Korelasi Lintas Sektor & Uji IQR"
           title="Grafik Perbedaan Antarwilayah dan Keterkaitan Antarsektor"
           technicalNote="Visualisasi Interaktif Gap, Korelasi (75 Data Gabungan), & Uji Nilai Ekstrem (Aturan IQR)."
-          description="Grafik berikut menampilkan selisih antarwilayah serta keterkaitan antarsektor 2021–2025 secara deskriptif (bukan hubungan sebab-akibat); pemisahan sementara Bandar Lampung dan Metro membalik arah hubungan statistik kemiskinan dan lama sekolah. Seluruh data diolah dari 225 observasi data resmi BPS tanpa garis regresi."
+          description="Grafik berikut menampilkan selisih antarwilayah serta keterkaitan antarsektor 2021–2025 secara deskriptif (bukan hubungan sebab-akibat); pemisahan sementara Bandar Lampung dan Metro membalik arah hubungan statistik kemiskinan dan lama sekolah. Seluruh data diolah dari 225 observasi data BPS tanpa garis regresi."
           spacing="md"
           animate={false}
         >
@@ -536,8 +516,8 @@ export default function AnalisisDataPage() {
             >
               <table className="w-full min-w-200 border-collapse text-left text-sm">
                 <caption className="border-b border-li-border-soft bg-li-canvas px-5 py-3.5 text-left text-xs font-semibold text-li-navy">
-                  Ringkasan Korelasi Antarindikator (Sumber: Data Resmi BPS
-                  Provinsi Lampung 2021–2025)
+                  Ringkasan Korelasi Antarindikator (Sumber: BPS Provinsi Lampung
+                  2021–2025)
                 </caption>
                 <thead>
                   <tr className="border-b border-li-border bg-li-surface-muted text-xs font-semibold text-li-navy">

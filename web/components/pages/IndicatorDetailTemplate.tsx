@@ -137,7 +137,7 @@ export function IndicatorDetailTemplate({
           id="ringkasan-kpi"
           kicker="01 · Snapshot Indikator"
           title="Ringkasan Indikator Terbaru"
-          description={`${kpiPlainSummary} Seluruh angka ringkasan dihitung langsung dari data resmi BPS menggunakan tahun terbaru yang tersedia.`}
+          description={`${kpiPlainSummary} Seluruh angka ringkasan dihitung langsung dari data BPS menggunakan tahun terbaru yang tersedia.`}
           spacing="md"
           animate={false}
           animateHeader
@@ -155,7 +155,7 @@ export function IndicatorDetailTemplate({
           kicker="02 · Grafik Tren & Sebaran"
           title="Bagaimana Perkembangan dari Tahun ke Tahun dan Selisih Antarwilayah?"
           technicalNote="Visualisasi Tren, Perbandingan Wilayah & Gap (Maksimum–Minimum, 2021–2025)."
-          description="Grafik interaktif disajikan dari data resmi BPS, lengkap dengan tabel data yang dapat dibuka dan keterangan angka berbahasa Indonesia."
+          description="Grafik interaktif disajikan dari data BPS, lengkap dengan tabel data yang dapat dibuka dan keterangan angka berbahasa Indonesia."
           spacing="sm"
           animate={false}
           animateHeader
@@ -195,7 +195,7 @@ export function IndicatorDetailTemplate({
           id="perbandingan-wilayah"
           kicker="05 · Komparasi Antarwilayah"
           title="Ringkasan Perbandingan Antarwilayah (2021–2025)"
-          description="Disarikan dari data resmi BPS periode 2021–2025 tanpa membentuk peringkat gabungan atau klaim sebab-akibat."
+          description="Disarikan dari data BPS periode 2021–2025 tanpa membentuk peringkat gabungan atau klaim sebab-akibat."
           spacing="sm"
         >
           <Card padding="lg" accent={accent}>

@@ -680,7 +680,7 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
       await page.evaluate(() => Math.round(document.getElementById("li-opening-welcome")?.getBoundingClientRect().top ?? -1))
     ).toBe(0);
 
-    // 4: Primary & clear Lewati (Skip) CTAs clickable immediately without auto-redirect
+    // 4: Primary & top-right fixed Lewati (Skip) CTAs clickable immediately before 4s auto-advance
     const enterBtn = overlay.getByRole("button", { name: /Lanjut ke Beranda/i });
     const skipBtn = overlay.getByRole("button", { name: /^Lewati$/i });
     await expect(enterBtn).toBeVisible();
@@ -688,7 +688,24 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     await expect(skipBtn).toBeVisible();
     await expect(skipBtn).toBeEnabled();
 
-    await page.waitForTimeout(2_500);
+    const skipStyle = await page.evaluate(() => {
+      const btn = document.querySelector(".li-welcome-cta-skip") as HTMLElement | null;
+      const cs = btn ? getComputedStyle(btn) : null;
+      const r = btn?.getBoundingClientRect();
+      return {
+        position: cs?.position,
+        opacity: cs?.opacity,
+        top: r?.top ?? -1,
+        right: r?.right ?? -1,
+        vw: window.innerWidth,
+      };
+    });
+    expect(skipStyle.position).toBe("fixed");
+    expect(skipStyle.opacity).toBe("1");
+    expect(skipStyle.top).toBeGreaterThanOrEqual(0);
+    expect(skipStyle.right).toBeLessThanOrEqual(skipStyle.vw);
+
+    await page.waitForTimeout(1_000);
     await expect(overlay).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.dataset.liWelcome)).toBe("active");
 
@@ -780,12 +797,14 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
         await metodologiCtx.close();
       }
 
-      // Verify CTA zero-scroll visibility, stats panel & responsive Teluk Lampung background across all 7 required viewports (320x568 .. 1920x1080)
+      // Verify CTA zero-scroll visibility, fixed top-right Lewati, stats panel & responsive Teluk Lampung background across mobile & desktop viewports
       const welcomeViewports = [
         { width: 320, height: 568, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
-        { width: 360, height: 800, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 360, height: 560, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 360, height: 640, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 375, height: 667, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
         { width: 390, height: 844, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
-        { width: 430, height: 932, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
+        { width: 412, height: 915, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
         { width: 768, height: 1024, expectedSrc: "sigerscope-welcome-bg-mobile.avif", expectedW: 768, expectedH: 1365 },
         { width: 1366, height: 768, expectedSrc: "sigerscope-welcome-bg-desktop.avif", expectedW: 1376, expectedH: 768 },
         { width: 1920, height: 1080, expectedSrc: "sigerscope-welcome-bg-desktop.avif", expectedW: 1376, expectedH: 768 },
@@ -800,17 +819,21 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
           await expect(vpOverlay).toBeVisible();
           await expect(vpOverlay.getByTestId("welcome-stats-panel")).toBeVisible();
           await expect(vpOverlay.getByTestId("welcome-topo-layer")).toBeVisible();
+          await expect(vpOverlay.getByRole("button", { name: /^Lewati$/i })).toBeVisible();
+          await expect(vpOverlay.getByRole("button", { name: /Lanjut ke Beranda/i })).toBeVisible();
 
           const metrics = await vpPage.evaluate(() => {
             const cta = document.querySelector(".li-welcome-cta-primary");
+            const skip = document.querySelector(".li-welcome-cta-skip");
             const stats = document.querySelector(".li-welcome-stats-panel");
             const title = document.querySelector(".li-welcome-title");
             const desc = document.querySelector(".li-welcome-desc");
+            const logo = document.querySelector(".li-welcome-logo");
             const bgImg = document.querySelector(".li-welcome-bg-img") as HTMLImageElement | null;
-            const ctaRect = cta?.getBoundingClientRect();
-            const statsRect = stats?.getBoundingClientRect();
-            const titleRect = title?.getBoundingClientRect();
-            const descRect = desc?.getBoundingClientRect();
+            const toBox = (el: Element | null) => {
+              const r = el?.getBoundingClientRect();
+              return r ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right, height: r.height, width: r.width } : null;
+            };
             return {
               vw: window.innerWidth,
               vh: window.innerHeight,
@@ -821,10 +844,14 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
               bgH: bgImg?.naturalHeight ?? 0,
               bgFetchPriority: bgImg?.getAttribute("fetchpriority") ?? null,
               bgFilter: bgImg ? getComputedStyle(bgImg).filter : null,
-              ctaRect: ctaRect ? { top: ctaRect.top, bottom: ctaRect.bottom, left: ctaRect.left, right: ctaRect.right, height: ctaRect.height } : null,
-              statsRect: statsRect ? { top: statsRect.top, bottom: statsRect.bottom } : null,
-              titleRect: titleRect ? { top: titleRect.top, bottom: titleRect.bottom } : null,
-              descRect: descRect ? { top: descRect.top, bottom: descRect.bottom } : null,
+              skipPos: skip ? getComputedStyle(skip).position : null,
+              skipOpacity: skip ? getComputedStyle(skip).opacity : null,
+              ctaRect: toBox(cta),
+              skipRect: toBox(skip),
+              statsRect: toBox(stats),
+              titleRect: toBox(title),
+              descRect: toBox(desc),
+              logoRect: toBox(logo),
             };
           });
 
@@ -835,15 +862,23 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
           expect(metrics.bgSrc).toContain(vp.expectedSrc);
           expect(metrics.bgW).toBe(vp.expectedW);
           expect(metrics.bgH).toBe(vp.expectedH);
+          expect(metrics.skipPos).toBe("fixed");
+          expect(metrics.skipOpacity).toBe("1");
           expect(metrics.titleRect?.top ?? -1).toBeGreaterThanOrEqual(0);
-          expect(metrics.descRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.statsRect?.top ?? 0);
-          expect(metrics.statsRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.ctaRect?.top ?? 0);
+          expect(metrics.descRect?.bottom ?? 99999).toBeLessThanOrEqual((metrics.statsRect?.top ?? 0) + 1);
+          expect(metrics.statsRect?.top ?? -1).toBeGreaterThanOrEqual(0);
+          expect(metrics.statsRect?.bottom ?? 99999).toBeLessThanOrEqual((metrics.ctaRect?.top ?? 0) + 1);
           expect(metrics.ctaRect?.top ?? -1).toBeGreaterThanOrEqual(0);
           expect(metrics.ctaRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.vh);
           expect(metrics.ctaRect?.left ?? -1).toBeGreaterThanOrEqual(0);
           expect(metrics.ctaRect?.right ?? 99999).toBeLessThanOrEqual(metrics.vw);
           expect(metrics.ctaRect?.height ?? 0).toBeGreaterThanOrEqual(52);
           expect(metrics.ctaRect?.height ?? 0).toBeLessThanOrEqual(58);
+          expect(metrics.skipRect?.top ?? -1).toBeGreaterThanOrEqual(0);
+          expect(metrics.skipRect?.bottom ?? 99999).toBeLessThanOrEqual(metrics.vh);
+          expect(metrics.skipRect?.right ?? 99999).toBeLessThanOrEqual(metrics.vw);
+          expect(metrics.skipRect?.height ?? 0).toBeGreaterThanOrEqual(44);
+          expect(metrics.logoRect?.right ?? 99999).toBeLessThanOrEqual(metrics.skipRect?.left ?? 0);
         } finally {
           await vpCtx.close();
         }
@@ -851,6 +886,109 @@ test.describe("Wave 4G E2E — 7 Routes, Security Headers, Downloads, Interactio
     } finally {
       await reducedCtx.close();
     }
+  });
+
+  test("Bagian A — layar pembuka mobile (360x640, 375x667, 390x844, 412x915) mendukung tap di mana saja & lanjut otomatis 4 detik", async ({
+    browser,
+  }) => {
+    const mobileSizes = [
+      { width: 360, height: 640 },
+      { width: 375, height: 667 },
+      { width: 390, height: 844 },
+      { width: 412, height: 915 },
+    ] as const;
+
+    for (const vp of mobileSizes) {
+      const ctx = await browser.newContext({ viewport: vp });
+      try {
+        const vpPage = await ctx.newPage();
+        await vpPage.goto("/", { waitUntil: "networkidle" });
+        const vpOverlay = vpPage.getByTestId("opening-welcome-overlay");
+        await expect(vpOverlay).toBeVisible();
+
+        const bounds = await vpPage.evaluate(() => {
+          const rect = (sel: string) => {
+            const r = document.querySelector(sel)?.getBoundingClientRect();
+            return r ? { top: r.top, bottom: r.bottom, left: r.left, right: r.right } : null;
+          };
+          return {
+            vw: window.innerWidth,
+            vh: window.innerHeight,
+            stats: rect('[data-testid="welcome-stats-panel"]'),
+            cta: rect(".li-welcome-cta-primary"),
+            skip: rect(".li-welcome-cta-skip"),
+          };
+        });
+        for (const box of [bounds.stats, bounds.cta, bounds.skip]) {
+          expect(box).not.toBeNull();
+          expect(box!.top).toBeGreaterThanOrEqual(0);
+          expect(box!.left).toBeGreaterThanOrEqual(0);
+          expect(box!.bottom).toBeLessThanOrEqual(bounds.vh);
+          expect(box!.right).toBeLessThanOrEqual(bounds.vw);
+        }
+
+        // Tap anywhere in open sky area dismisses welcome overlay immediately
+        await vpOverlay.click({ position: { x: Math.round(vp.width / 2), y: Math.round(vp.height * 0.45) } });
+        await expect(vpOverlay).toHaveCount(0);
+        expect(await vpPage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+      } finally {
+        await ctx.close();
+      }
+    }
+
+    // Auto-advance check: idle session dismisses automatically ~4s after load
+    const autoCtx = await browser.newContext({ viewport: { width: 360, height: 640 } });
+    try {
+      const autoPage = await autoCtx.newPage();
+      await autoPage.goto("/", { waitUntil: "networkidle" });
+      const autoOverlay = autoPage.getByTestId("opening-welcome-overlay");
+      await expect(autoOverlay).toBeVisible();
+      await expect(autoOverlay).toHaveCount(0, { timeout: 6000 });
+      expect(await autoPage.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe("hidden");
+    } finally {
+      await autoCtx.close();
+    }
+  });
+
+  test("Bagian B — UI bebas label lomba, nama penyedia AI di panel, presisi 6 desimal, dan batas klaim tertutup default", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+
+    // Home page
+    await page.goto("/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
+    await expect(page.getByText(/3 Insight Terverifikasi/i)).toHaveCount(0);
+    await expect(page.getByText(/Sosial dan Kependudukan/i)).toHaveCount(0);
+    await expect(page.getByText(/rilis awal/i)).toHaveCount(0);
+    const homeInsightOpenDetails = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("#insight-dan-solusi details")).filter((el) =>
+        el.hasAttribute("open")
+      ).length
+    );
+    expect(homeInsightOpenDetails).toBe(0);
+
+    // Analisis Data page: no 6-decimal mean UI and all insight/recommendation <details> collapsed by default
+    await page.goto("/analisis-data/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
+    await expect(page.getByText(/Detail presisi 6 desimal/i)).toHaveCount(0);
+    await expect(page.getByText(/12,147333/)).toHaveCount(0);
+    const analisisInsightOpenDetails = await page.evaluate(() =>
+      Array.from(document.querySelectorAll("#insight-rekomendasi details")).filter((el) =>
+        el.hasAttribute("open")
+      ).length
+    );
+    expect(analisisInsightOpenDetails).toBe(0);
+
+    // Metodologi page: preserves AI Assistance Disclosure & Tim Trio Ombak while removing subtema/lomba label
+    await page.goto("/metodologi/", { waitUntil: "networkidle" });
+    await dismissOpeningWelcomeIfActive(page);
+    await expect(page.getByText(/Subtema:/i)).toHaveCount(0);
+    await expect(page.getByText(/Challenge/i)).toHaveCount(0);
+    await expect(page.locator("#ai-disclosure").getByText("Gemini (Google Antigravity)")).toBeVisible();
+    await expect(page.locator("#ai-disclosure").getByText("Claude (Anthropic)")).toBeVisible();
+    await expect(page.locator("#tim-pengembang").getByText("Tim Trio Ombak")).toBeVisible();
+    await expect(page.locator("#tim-pengembang").getByText("Universitas Teknokrat Indonesia")).toBeVisible();
   });
 
   test("Langkah 6 — parameter ?demo=1 langsung melewati layar pembuka dan tampil penuh < 1 detik", async ({

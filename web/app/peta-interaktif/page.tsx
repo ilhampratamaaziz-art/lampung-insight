@@ -134,7 +134,7 @@ export default function PetaInteraktifPage() {
                   2021–{geoSummary.referenceYear}
                 </p>
                 <p className="mt-1 text-xs text-li-secondary tabular-nums">
-                  5 tahun eksplorasi ({geoSummary.matchedIndicatorValues} nilai terverifikasi di GeoJSON 2025)
+                  5 tahun eksplorasi ({geoSummary.matchedIndicatorValues} nilai indikator di GeoJSON 2025)
                 </p>
               </Card>
             </StaggerItem>

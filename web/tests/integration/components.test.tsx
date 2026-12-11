@@ -60,7 +60,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     expect(btn).toBeDisabled();
   });
 
-  it("renders SiteFooter with mandatory BPS attribution, non-affiliation, zero analytics, and transparent platform scope notice", () => {
+  it("renders SiteFooter with mandatory BPS attribution, non-affiliation, and transparent platform scope notice", () => {
     render(<SiteFooter />);
     expect(
       screen.getByText(SITE_IDENTITY.mandatoryFooterDescription)
@@ -68,7 +68,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
     expect(
       screen.getByText(SITE_IDENTITY.nonAffiliationNotice)
     ).toBeInTheDocument();
-    expect(screen.getByText(SITE_IDENTITY.privacyNotice)).toBeInTheDocument();
+    expect(screen.queryByText(/rilis awal/i)).not.toBeInTheDocument();
     expect(
       screen.getByText(SITE_IDENTITY.platformScopeNotice)
     ).toBeInTheDocument();
@@ -478,7 +478,7 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
       configurable: true,
     });
 
-    render(
+    const { container } = render(
       <div>
         <InsightsAndRecommendations mode="full" />
         <AnalyticalStoryFrame indicatorId="kemiskinan" accent="poverty" />
@@ -486,9 +486,14 @@ describe("Integration: UI, Layout, Chart & Map Components", () => {
       </div>
     );
 
-    expect(screen.getByText("3 Insight Terverifikasi")).toBeInTheDocument();
+    expect(screen.queryByText("3 Insight Terverifikasi")).not.toBeInTheDocument();
     expect(screen.getByText("4 Rekomendasi Terarah")).toBeInTheDocument();
     expect(screen.getAllByText(/Data Pendukung Lanjutan:/i)).toHaveLength(4);
+    expect(
+      Array.from(container.querySelectorAll("details")).every(
+        (el) => !el.hasAttribute("open")
+      )
+    ).toBe(true);
     expect(screen.getAllByText(/Pesawaran/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Tanggamus/).length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText(/Konfirmasi Substansi/i)).not.toBeInTheDocument();

@@ -85,7 +85,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       meaning:
         "Meski seluruh daerah membaik, kantong kemiskinan tinggi masih bertahan: empat kabupaten (Lampung Utara, Lampung Timur, Pesisir Barat, dan Lampung Selatan) tetap di atas 12% pada 2025.",
       limitation:
-        "Angka ini merupakan rata-rata sederhana 15 kab/kota (bukan agregat provinsi berbobot penduduk). CV dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS, dan bersifat deskriptif—tidak membuktikan efektivitas program tunggal.",
+        "Menggambarkan angka tingkat kabupaten/kota (bukan agregat provinsi berbobot penduduk) dan bersifat deskriptif—tidak membuktikan efektivitas program tunggal.",
       sourceAndPeriod: "BPS Prov. Lampung · Seri Maret · 2021–2025",
       detailHref: "/kemiskinan/",
     },
@@ -106,7 +106,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       meaning:
         "Bagi pemerataan pendidikan Lampung, kenaikan di sebagian besar kabupaten mulai sedikit mengurangi jarak rata-rata terhadap kota, namun belum mengubah jarak ekstrem antarwilayah. Membaca angka gabungan tanpa memisahkan kota dan kabupaten tetap berisiko menimbulkan tafsir yang keliru.",
       limitation:
-        "Rata-rata lama sekolah mengukur akumulasi pendidikan formal penduduk usia 25+ (bukan mutu pembelajaran sekolah tahun berjalan). CV dan selisih rata-rata kota–kabupaten dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.",
+        "Rata-rata lama sekolah mengukur akumulasi pendidikan formal penduduk usia 25+ (bukan mutu pembelajaran sekolah tahun berjalan); CV dan selisih kota–kabupaten merupakan ukuran deskriptif.",
       sourceAndPeriod: "BPS Prov. Lampung · Metode Baru · 2021–2025",
       detailHref: "/pendidikan/",
     },
@@ -127,7 +127,7 @@ export const MAIN_VERIFIED_INSIGHTS: readonly VerifiedInsightItem[] =
       meaning:
         "Jika laju kenaikan di wilayah pesisir dan timur-utara tetap lebih lambat, ketertinggalannya dari wilayah dengan capaian tertinggi berisiko semakin jauh.",
       limitation:
-        "Umur harapan hidup (LF SP2020) adalah estimasi mortalitas populasi, bukan prediksi usia individu. CV dan korelasi konvergensi dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS, dan tidak membuktikan penyebab medis secara kausal.",
+        "Umur harapan hidup (LF SP2020) adalah estimasi mortalitas populasi, bukan prediksi usia individu, dan ukuran konvergensi tidak membuktikan penyebab medis secara kausal.",
       sourceAndPeriod: "BPS Prov. Lampung · LF SP2020 · 2021–2025",
       detailHref: "/kesehatan/",
     },

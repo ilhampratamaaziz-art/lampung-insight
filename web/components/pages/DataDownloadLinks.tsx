@@ -68,8 +68,7 @@ export function DataDownloadLinks({
                 Data Turunan — Hasil Perhitungan SigerScope dari Data BPS.
               </p>
               <p className="mt-0.5 text-xs text-li-secondary">
-                Disimpan terpisah dari CSV sumber asli BPS. Dihitung oleh
-                SigerScope dari data BPS, bukan rilis resmi BPS.
+                Dihitung oleh SigerScope dari data BPS dan disimpan terpisah dari CSV sumber otoritatif BPS.
               </p>
             </div>
             <Badge variant="primary">Hasil Olahan Independen</Badge>
@@ -83,7 +82,7 @@ export function DataDownloadLinks({
                 formatLabel={entry.format}
                 description={`${entry.description} Cakupan tahun: ${entry.yearCoverage}.`}
                 href={entry.publicPath}
-                attributionNote="Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS. Tidak dicampur dengan CSV sumber otoritatif BPS."
+                attributionNote="Dihitung terpisah oleh SigerScope dari data BPS."
               />
             ))}
           </Stack>

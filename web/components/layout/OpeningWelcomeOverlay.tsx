@@ -7,6 +7,7 @@ import { LampungWelcomeScene } from "@/components/layout/LampungWelcomeScene";
 import { SITE_IDENTITY } from "@/config/site.config";
 
 const WELCOME_EXIT_MS = 460;
+const WELCOME_AUTO_ADVANCE_MS = 4000;
 
 export const WELCOME_EXIT_EVENT = "li:welcome-exit";
 export const WELCOME_COMPLETE_EVENT = "li:welcome-complete";
@@ -83,6 +84,7 @@ export function OpeningWelcomeOverlay({
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const exitingRef = useRef(false);
   const exitTimerRef = useRef<number | null>(null);
+  const autoAdvanceTimerRef = useRef<number | null>(null);
   const scrollRafRef = useRef<number | null>(null);
   const homeResetTimerRef = useRef<number | null>(null);
   const pendingHomeScrollResetRef = useRef(false);
@@ -102,6 +104,11 @@ export function OpeningWelcomeOverlay({
       if (exitingRef.current) return;
       exitingRef.current = true;
       setIsExiting(true);
+
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+        autoAdvanceTimerRef.current = null;
+      }
 
       const { goHome = false, instant = false } = options;
 
@@ -313,7 +320,16 @@ export function OpeningWelcomeOverlay({
     handleVisibilityChange();
     document.addEventListener("visibilitychange", handleVisibilityChange);
 
+    // Otomatis lanjut setelah 4 detik jika pengguna belum memilih tombol
+    autoAdvanceTimerRef.current = window.setTimeout(() => {
+      dismissOverlay({ goHome: false });
+    }, WELCOME_AUTO_ADVANCE_MS);
+
     return () => {
+      if (autoAdvanceTimerRef.current !== null) {
+        window.clearTimeout(autoAdvanceTimerRef.current);
+        autoAdvanceTimerRef.current = null;
+      }
       if (exitTimerRef.current !== null) {
         window.clearTimeout(exitTimerRef.current);
       }
@@ -341,6 +357,16 @@ export function OpeningWelcomeOverlay({
     return null;
   }
 
+  const handleOverlayTap = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (
+      event.target instanceof Element &&
+      event.target.closest("button, a")
+    ) {
+      return;
+    }
+    dismissOverlay({ goHome: true });
+  };
+
   return (
     <div
       ref={overlayRef}
@@ -350,8 +376,22 @@ export function OpeningWelcomeOverlay({
       aria-modal="true"
       aria-label="Pembuka SigerScope — Mengenal Provinsi Lampung"
       tabIndex={-1}
+      onClick={handleOverlayTap}
       className="li-welcome-overlay focus:outline-none"
     >
+      {/* Fixed top-right Lewati CTA: always visible from initial paint */}
+      <button
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+          dismissOverlay({ goHome: false });
+        }}
+        disabled={isExiting}
+        className="li-welcome-cta-secondary li-welcome-cta-skip"
+      >
+        Lewati
+      </button>
+
       {/* Layered Cinematic Teluk Lampung Geographic Intelligence Scene */}
       <LampungWelcomeScene />
 
@@ -433,7 +473,10 @@ export function OpeningWelcomeOverlay({
           <div className="li-welcome-cta-group">
             <button
               type="button"
-              onClick={() => dismissOverlay({ goHome: true })}
+              onClick={(event) => {
+                event.stopPropagation();
+                dismissOverlay({ goHome: true });
+              }}
               disabled={isExiting}
               className="li-welcome-cta-primary"
             >
@@ -452,14 +495,6 @@ export function OpeningWelcomeOverlay({
               >
                 <path d="M4.5 10h11m0 0-4-4m4 4-4 4" />
               </svg>
-            </button>
-            <button
-              type="button"
-              onClick={() => dismissOverlay({ goHome: false })}
-              disabled={isExiting}
-              className="li-welcome-cta-secondary"
-            >
-              Lewati
             </button>
           </div>
         </div>

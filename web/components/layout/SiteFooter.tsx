@@ -164,10 +164,9 @@ export function SiteFooter({ items = SITE_NAVIGATION }: SiteFooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright & Privacy Bar (keeps safe clearance from fixed bottom-right AI launcher & BackToTopButton) */}
+        {/* Bottom Copyright Bar (keeps safe clearance from fixed bottom-right AI launcher & BackToTopButton) */}
         <div className="mt-10 flex flex-col gap-2 border-t border-white/12 pt-6 pb-22 text-xs text-li-inverse-muted md:flex-row md:items-center md:justify-between md:pb-0 md:pr-48 lg:pr-52">
           <p>{SITE_IDENTITY.copyrightNotice}</p>
-          <p>{SITE_IDENTITY.privacyNotice}</p>
         </div>
       </Container>
     </footer>

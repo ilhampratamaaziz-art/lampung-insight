@@ -3,12 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container, Divider, Section } from "@/components/layout";
 import {
-  Alert,
   Badge,
   Card,
   EmptyState,
   MiniSparkline,
-  ScrollReveal,
   StaggerGroup,
   StaggerItem,
 } from "@/components/ui";
@@ -19,7 +17,6 @@ import {
   QuickRegionExplorer,
   type QuickRegionProfile,
 } from "@/components/pages";
-import { APPROVED_EDA_REFERENCE } from "@/config/approved-eda.config";
 import { SITE_IDENTITY } from "@/config/site.config";
 import { INDICATOR_SPARK_COLORS } from "@/lib/charts/chart-theme";
 import {
@@ -44,7 +41,7 @@ export const metadata: Metadata = buildPageMetadata({
   title:
     "Satu Provinsi, 15 Realitas — Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025",
   description:
-    "Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025. Dashboard independen (bukan situs resmi BPS) berbasis 225 observasi data resmi BPS.",
+    "Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025. Dashboard independen berbasis 225 observasi data BPS.",
   pathname: "/",
   keywords: [
     "SigerScope",
@@ -78,7 +75,7 @@ const INDICATOR_CARD_META: Readonly<
     plainLabel: "Penduduk miskin (%)",
     shortDescription:
       "Proporsi penduduk di bawah garis kemiskinan pada 15 kabupaten/kota berdasarkan seri Maret BPS.",
-    methodologyTag: "Seri Maret · Data resmi BPS",
+    methodologyTag: "Seri Maret · BPS",
     sparkStroke: INDICATOR_SPARK_COLORS.kemiskinan,
     iconBg: "bg-li-soft-blue",
     iconFg: "text-li-blue-text",
@@ -89,7 +86,7 @@ const INDICATOR_CARD_META: Readonly<
     plainLabel: "Rata-rata lama sekolah (tahun)",
     shortDescription:
       "Rata-rata tahun pendidikan formal penduduk usia 25 tahun ke atas menggunakan Metode Baru BPS.",
-    methodologyTag: "Metode Baru · Data resmi BPS",
+    methodologyTag: "Metode Baru · BPS",
     sparkStroke: INDICATOR_SPARK_COLORS.rls,
     iconBg: "bg-li-green-soft",
     iconFg: "text-li-green-text",
@@ -100,7 +97,7 @@ const INDICATOR_CARD_META: Readonly<
     plainLabel: "Umur harapan hidup (tahun)",
     shortDescription:
       "Perkiraan rata-rata lama hidup sejak lahir berdasarkan mortalitas wilayah (metode SP2020).",
-    methodologyTag: "Metode SP2020 · Data resmi BPS",
+    methodologyTag: "Metode SP2020 · BPS",
     sparkStroke: INDICATOR_SPARK_COLORS.uhh,
     iconBg: "bg-li-amber-soft",
     iconFg: "text-li-amber-text",
@@ -371,7 +368,7 @@ export default function HomePage() {
             SITE_IDENTITY.headline
           )
         }
-        description={`Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di ${summary.regionCount} Kabupaten/Kota Lampung, ${firstYear}–${latestYear}. Ringkasan independen berbasis ${summary.totalObservations} observasi data resmi BPS.`}
+        description={`Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di ${summary.regionCount} Kabupaten/Kota Lampung, ${firstYear}–${latestYear}. Ringkasan independen berbasis ${summary.totalObservations} observasi data BPS.`}
         accent="navy"
         showYearBadge={false}
         heroArtwork={{
@@ -417,8 +414,7 @@ export default function HomePage() {
           </div>
           <p className="mt-1.5 text-xs leading-relaxed text-li-text sm:text-[13.5px]">
             SigerScope adalah dashboard publik independen (bukan situs
-            resmi BPS) pada subtema <strong>Sosial dan Kependudukan</strong>.
-            Platform ini menyajikan data BPS 2021–2025 untuk 15 kabupaten/kota
+            resmi BPS) yang menyajikan data BPS 2021–2025 untuk 15 kabupaten/kota
             di Lampung agar warga, jurnalis, peneliti, dan perencana daerah mudah
             memantau perkembangan kemiskinan, pendidikan, dan kesehatan melalui
             peta, perbandingan wilayah, serta temuan utama.
@@ -528,7 +524,7 @@ export default function HomePage() {
                 </div>
               </div>
               <p className="mt-3 text-xs leading-snug font-semibold text-li-navy">
-                Cakupan Data BPS
+                Cakupan Data
               </p>
               <p className="mt-1.5 font-heading text-2xl leading-none font-extrabold tracking-tight text-li-navy tabular-nums sm:text-[1.65rem]">
                 {summary.regionCount} Wilayah
@@ -548,8 +544,7 @@ export default function HomePage() {
           {summary.regionCount} kabupaten/kota (bukan agregat provinsi berbobot
           penduduk). Angka hijau menunjukkan perbaikan (kemiskinan turun dalam{" "}
           <strong className="font-semibold text-li-navy">pp</strong>/poin
-          persentase; RLS dan UHH naik dalam tahun)—seluruhnya rujukan awal
-          data BPS, bukan keputusan resmi.{" "}
+          persentase; RLS dan UHH naik dalam tahun).{" "}
           <Link
             href="/metodologi/#keterbatasan-data"
             prefetch={false}
@@ -854,7 +849,7 @@ export default function HomePage() {
           id="ringkasan-indikator"
           kicker="02 · Kinerja Antarsektor"
           title="Dashboard Sektoral"
-          description={`Rincian perkembangan tiap sektor lintas ${summary.regionCount} kabupaten/kota periode ${firstYear}–${latestYear} dari data resmi BPS.`}
+          description={`Rincian perkembangan tiap sektor lintas ${summary.regionCount} kabupaten/kota periode ${firstYear}–${latestYear} dari data BPS.`}
           action={
             <Link
               href="/analisis-data/"
@@ -1064,12 +1059,6 @@ export default function HomePage() {
               )}
             </StaggerGroup>
           )}
-
-          <ScrollReveal delayMs={100} className="mt-5">
-            <Alert variant="info" title="Catatan Metodologi Statistik">
-              {APPROVED_EDA_REFERENCE.simpleMeanNotice}
-            </Alert>
-          </ScrollReveal>
         </Section>
 
         <Divider />
@@ -1081,7 +1070,7 @@ export default function HomePage() {
           id="insight-dan-solusi"
           kicker="03 · Temuan Utama & Arah Kebijakan"
           title="Dari Data ke Insight, Dari Insight ke Solusi"
-          description={`Sintesis temuan utama kesejahteraan masyarakat Provinsi Lampung ${firstYear}–${latestYear} (kemiskinan, pendidikan, dan kesehatan) beserta rekomendasi prioritas dari data resmi BPS.`}
+          description={`Sintesis temuan utama kesejahteraan masyarakat Provinsi Lampung ${firstYear}–${latestYear} (kemiskinan, pendidikan, dan kesehatan) beserta rekomendasi prioritas dari data BPS.`}
           spacing="md"
           animate={false}
         >

@@ -61,12 +61,12 @@ function getAvailabilityBadge(status: AiServiceStatus): {
     case "connected_llm":
       return {
         dotClass: "bg-li-green",
-        label: "Terhubung · Terverifikasi BPS",
+        label: "Terhubung · Siap menganalisis",
       };
     case "deterministic_mode":
       return {
         dotClass: "bg-li-blue",
-        label: "Mode jawaban otomatis berbasis data",
+        label: "Jawaban otomatis dari data",
       };
     case "unavailable":
       return {
@@ -582,7 +582,7 @@ export function LampungAiPanel({
                     Umur Harapan Hidup (Tahun)
                   </strong>{" "}
                   pada 15 kabupaten/kota periode 2021–2025. Seluruh angka
-                  dihitung langsung dari data resmi BPS.
+                  dihitung langsung dari data BPS.
                 </p>
                 <p className="mt-2 rounded-lg bg-li-soft-blue/70 px-2.5 py-1.5 text-[11.5px] text-li-blue-text">
                   {pageContextView.contextSummary}
@@ -747,7 +747,7 @@ export function LampungAiPanel({
                       aria-hidden="true"
                       className="size-3.5 animate-spin rounded-full border-2 border-li-border-strong border-t-li-navy"
                     />
-                    <span>Memverifikasi data BPS Lampung…</span>
+                    <span>Memeriksa data BPS Lampung…</span>
                   </div>
                 </div>
               )}

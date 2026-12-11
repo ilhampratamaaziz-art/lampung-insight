@@ -142,8 +142,7 @@ function buildIndicatorClarificationPrompt(
 }
 
 function getModeBadge(
-  response: AiVerifiedResponse,
-  providerHeader: AiServiceProviderHeader
+  response: AiVerifiedResponse
 ): { readonly label: string; readonly className: string } {
   if (response.status === "out_of_scope") {
     return {
@@ -160,24 +159,14 @@ function getModeBadge(
   }
   if (response.mode === "deterministic_fallback") {
     return {
-      label: "Mode jawaban otomatis berbasis data",
+      label: "Jawaban otomatis dari data",
       className: "border-li-info-border bg-li-info-bg text-li-info-fg",
     };
   }
-  if (response.mode === "llm_grounded") {
-    const via =
-      providerHeader === "gemini" || providerHeader === "groq"
-        ? ` · ${providerHeader === "gemini" ? "Gemini" : "Groq"}`
-        : "";
-    return {
-      label: `Terverifikasi BPS${via}`,
-      className:
-        "border-li-success-border bg-li-success-bg text-li-success-fg",
-    };
-  }
   return {
-    label: "Analisis Langsung Data BPS",
-    className: "border-li-success-border bg-li-success-bg text-li-success-fg",
+    label: "Berdasarkan Data BPS",
+    className:
+      "border-li-success-border bg-li-success-bg text-li-success-fg",
   };
 }
 
@@ -215,12 +204,11 @@ function getClassificationCaption(
 
 export function AiResponseContent({
   response,
-  providerHeader,
   onFollowUpClick,
   previousUserPrompt,
   disabled = false,
 }: AiResponseContentProps) {
-  const modeBadge = getModeBadge(response, providerHeader);
+  const modeBadge = getModeBadge(response);
 
   // Clarification responses must show ONLY one clarifying question + indicator/option buttons
   // (never "Temuan Utama" or "Batasan Metodologi").
@@ -487,10 +475,7 @@ export function AiResponseContent({
             <p className="mt-0.5">
               {response.provenance.sourceInstitution} · Periode{" "}
               {response.provenance.coveragePeriod} ·{" "}
-              {response.provenance.regionCount} Kabupaten/Kota · Versi{" "}
-              <code className="font-mono text-[10.5px]">
-                {response.provenance.datasetVersion}
-              </code>
+              {response.provenance.regionCount} Kabupaten/Kota
             </p>
           </div>
         </div>
@@ -510,7 +495,7 @@ export function AiResponseContent({
           </ul>
         ) : (
           <p className="mt-0.5">
-            Seluruh angka berasal dari 225 observasi data resmi BPS dan
+            Seluruh angka berasal dari 225 observasi data BPS dan
             bersifat deskriptif (tidak membuktikan sebab-akibat).
           </p>
         )}

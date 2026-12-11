@@ -171,8 +171,9 @@ describe("LampungAiPanel & AiResponseContent integration tests (Phase 2C)", () =
     );
 
     expect(
-      screen.getAllByText("Mode jawaban otomatis berbasis data").length
+      screen.getAllByText("Jawaban otomatis dari data").length
     ).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText(/Gemini|Groq|Versi/i)).not.toBeInTheDocument();
     expect(
       screen.getByText("Matriks Perbandingan Wilayah Tahun 2025")
     ).toBeInTheDocument();

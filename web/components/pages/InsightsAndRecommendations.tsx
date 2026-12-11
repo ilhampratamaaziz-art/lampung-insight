@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Alert, Badge, Card, StaggerGroup, StaggerItem } from "@/components/ui";
+import { Badge, Card, StaggerGroup, StaggerItem } from "@/components/ui";
 import {
   ACTION_RECOMMENDATIONS,
   MAIN_VERIFIED_INSIGHTS,
@@ -40,7 +40,6 @@ export function InsightsAndRecommendations({
                 : "Setiap temuan dibuka dengan ringkasan bahasa sederhana, diikuti detail angka dan batas metodologi yang dapat dibuka sesuai kebutuhan."}
             </p>
           </div>
-          <Badge variant="primary">3 Insight Terverifikasi</Badge>
         </div>
 
         <StaggerGroup className="grid grid-cols-1 gap-5 lg:grid-cols-3">
@@ -84,49 +83,48 @@ export function InsightsAndRecommendations({
                 </div>
 
                 <div className="mt-auto space-y-3 pt-1">
-                  {mode === "full" ? (
-                    <details
-                      open
-                      className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70"
-                    >
-                      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
-                        <span>Detail Teknis, Angka &amp; Batas Klaim</span>
-                        <span
-                          aria-hidden="true"
-                          className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
-                        >
-                          ▾
-                        </span>
-                      </summary>
-                      <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                  <details className="group rounded-xl border border-li-border-soft bg-li-surface-muted/70">
+                    <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
+                      <span>
+                        {mode === "full"
+                          ? "Detail Teknis, Angka & Batas Klaim"
+                          : "Batas Interpretasi & Detail Teknis"}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+                      >
+                        ▾
+                      </span>
+                    </summary>
+                    <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                      {mode === "full" && (
                         <p className="text-li-text">
                           <strong className="font-semibold text-li-navy">
                             Bukti Angka:
                           </strong>{" "}
                           {item.dataEvidence}
                         </p>
-                        <p className="text-li-secondary">
-                          <strong className="font-semibold text-li-navy">
-                            Batas Interpretasi:
-                          </strong>{" "}
-                          {item.limitation}
-                        </p>
-                      </div>
-                    </details>
-                  ) : (
-                    <div className="flex items-center justify-between gap-2 rounded-xl border border-li-border-soft bg-li-surface-muted/70 px-3.5 py-2 text-xs">
-                      <span className="text-li-secondary">
-                        Perhitungan statistik lanjutan tersedia di halaman Analisis Data.
-                      </span>
-                      <Link
-                        href="/analisis-data/#perbandingan-kesenjangan"
-                        prefetch={false}
-                        className="shrink-0 font-semibold text-li-blue-text hover:text-li-navy hover:underline"
-                      >
-                        lihat detail teknis →
-                      </Link>
+                      )}
+                      <p className="text-li-secondary">
+                        <strong className="font-semibold text-li-navy">
+                          Batas Interpretasi:
+                        </strong>{" "}
+                        {item.limitation}
+                      </p>
+                      {mode === "compact" && (
+                        <div className="pt-0.5">
+                          <Link
+                            href="/analisis-data/#perbandingan-kesenjangan"
+                            prefetch={false}
+                            className="inline-flex font-semibold text-li-blue-text hover:text-li-navy hover:underline"
+                          >
+                            lihat detail teknis →
+                          </Link>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  </details>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 border-t border-li-border-soft pt-3 text-xs">
                     <span className="text-li-secondary">
@@ -223,29 +221,20 @@ export function InsightsAndRecommendations({
                     )}
                   </div>
 
-                  <div className="space-y-2 rounded-xl border border-li-border-soft bg-li-surface-muted/50 px-3.5 py-2.5 text-xs leading-relaxed text-li-secondary">
+                  <div className="rounded-xl border border-li-border-soft bg-li-surface-muted/50 px-3.5 py-2.5 text-xs leading-relaxed text-li-secondary">
                     <p>
                       <strong className="font-semibold text-li-navy">
                         Indikator untuk memantau keberhasilan:
                       </strong>{" "}
                       {rec.monitoringIndicator}
                     </p>
-                    <p>
-                      <strong className="font-semibold text-li-navy">
-                        Batas klaim:
-                      </strong>{" "}
-                      {rec.interpretationBoundary}
-                    </p>
                   </div>
                 </div>
 
-                {/* Layer 2: Technical Evidence & Additional Support Data */}
-                <details
-                  open={mode === "full"}
-                  className="group mt-auto rounded-xl border border-li-border-soft bg-li-surface-muted/70"
-                >
+                {/* Layer 2: Collapsible Claim Boundaries, Technical Evidence & Support Data (closed by default) */}
+                <details className="group mt-auto rounded-xl border border-li-border-soft bg-li-surface-muted/70">
                   <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold text-li-navy select-none hover:bg-li-soft-blue/60">
-                    <span>Data Pendukung Lanjutan &amp; Dasar Statistik</span>
+                    <span>Batas Klaim &amp; Data Pendukung Lanjutan</span>
                     <span
                       aria-hidden="true"
                       className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
@@ -254,6 +243,12 @@ export function InsightsAndRecommendations({
                     </span>
                   </summary>
                   <div className="space-y-2.5 border-t border-li-border-soft px-3.5 py-3 text-xs leading-relaxed">
+                    <p className="text-li-secondary">
+                      <strong className="font-semibold text-li-navy">
+                        Batas klaim:
+                      </strong>{" "}
+                      {rec.interpretationBoundary}
+                    </p>
                     {mode === "full" && (
                       <p className="text-li-secondary">
                         <strong className="font-semibold text-li-navy">
@@ -275,17 +270,25 @@ export function InsightsAndRecommendations({
           ))}
         </StaggerGroup>
 
-        <Alert
-          variant="info"
-          title="Kejujuran Metodologis: Batas Bukti Dataset 3 Indikator"
-        >
-          Seluruh uraian di atas merupakan rujukan awal berbasis data deskriptif
-          BPS 2021–2025, bukan keputusan resmi pemerintah daerah maupun BPS.
-          Perancangan program operasional dan analisis kausalitas berada di
-          luar cakupan tiga indikator ini dan memerlukan data pendukung
-          tambahan (seperti data tingkat kecamatan, sebaran fasilitas pendidikan,
-          serta rasio layanan kesehatan).
-        </Alert>
+        <details className="group rounded-2xl border border-li-info-border bg-li-info-bg/70 px-4 py-3 text-xs leading-relaxed text-li-info-fg">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-2 font-heading font-bold text-li-navy select-none">
+            <span>Batas Interpretasi Dataset 3 Indikator</span>
+            <span
+              aria-hidden="true"
+              className="text-li-secondary transition-transform duration-150 group-open:rotate-180"
+            >
+              ▾
+            </span>
+          </summary>
+          <p className="mt-2 border-t border-li-info-border/60 pt-2.5 text-li-text">
+            Seluruh uraian di atas merupakan rujukan awal berbasis data deskriptif
+            BPS 2021–2025, bukan keputusan resmi pemerintah daerah maupun BPS.
+            Perancangan program operasional dan analisis kausalitas berada di
+            luar cakupan tiga indikator ini dan memerlukan data pendukung
+            tambahan (seperti data tingkat kecamatan, sebaran fasilitas pendidikan,
+            serta rasio layanan kesehatan).
+          </p>
+        </details>
       </div>
     </div>
   );

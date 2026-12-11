@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Container, Divider, Section } from "@/components/layout";
-import { SITE_IDENTITY } from "@/config/site.config";
 import {
   Alert,
   AppLink,
@@ -326,9 +325,6 @@ export default function MetodologiPage() {
               <Badge variant="success">
                 Status Data: Lengkap &amp; Konsisten
               </Badge>
-              <Badge variant="primary">
-                Subtema: {SITE_IDENTITY.competitionSubtheme}
-              </Badge>
               <Badge variant="gold" className="font-mono">
                 Tanggal Ekstraksi Sumber:{" "}
                 {formatIsoDateId(provenance.extractionDate)}
@@ -381,14 +377,10 @@ export default function MetodologiPage() {
 
             <div className="mt-5 rounded-xl border border-li-border bg-li-surface-muted/85 p-4 sm:p-5">
               <h3 className="li-h4">
-                Tentang Dimensi Analisis (Subtema: {SITE_IDENTITY.competitionSubtheme})
+                Tentang Dimensi Analisis Kesejahteraan Daerah
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-li-text">
-                Dalam kerangka subtema{" "}
-                <strong className="font-semibold text-li-navy">
-                  {SITE_IDENTITY.competitionSubtheme}
-                </strong>
-                , dashboard SigerScope menyajikan gambaran kesejahteraan masyarakat
+                Dashboard SigerScope menyajikan gambaran kesejahteraan masyarakat
                 melalui tiga dimensi, yaitu kemiskinan, pendidikan, dan kesehatan, di
                 15 kabupaten/kota Provinsi Lampung selama periode 2021–2025.
                 Ringkasan ini disusun untuk memperlihatkan perbedaan kondisi dan
@@ -653,7 +645,6 @@ export default function MetodologiPage() {
           <Card accent="navy" padding="lg">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary">Grafik Interaktif</Badge>
-              <Badge variant="neutral">Sumber Data: Data Resmi BPS</Badge>
               <Badge variant="success">Alternatif Tabel Aksesibel</Badge>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-3.5 md:grid-cols-2">
@@ -662,7 +653,7 @@ export default function MetodologiPage() {
                   Keterlacakan Sumber Tunggal
                 </h3>
                 <p className="mt-1.5 text-xs leading-relaxed text-li-secondary sm:text-sm">
-                  Seluruh seri titik, garis, batang, dan diagram pencar disusun langsung dari 225 observasi data resmi BPS. Perhitungan tampilan pada komponen visualisasi bersifat eksplorasi deskriptif dan bukan rilis statistik resmi tambahan dari BPS.
+                  Seluruh seri titik, garis, batang, dan diagram pencar disusun langsung dari 225 observasi data BPS. Perhitungan tampilan pada komponen visualisasi bersifat eksplorasi deskriptif.
                 </p>
               </div>
               <div className="rounded-xl border border-li-border bg-li-surface-muted/85 p-4 text-sm leading-relaxed text-li-text">
@@ -868,14 +859,13 @@ export default function MetodologiPage() {
           id="analisis-turunan"
           kicker="08 · Rumus & Spesifikasi Turunan"
           title="Metodologi Analisis Turunan SigerScope (Kesenjangan, Konvergensi & Tipologi)"
-          description="Seluruh perhitungan analitik tambahan dihitung langsung dari 225 observasi data resmi BPS dan disimpan terpisah dari CSV sumber asli BPS."
+          description="Seluruh perhitungan analitik tambahan dihitung langsung dari 225 observasi data BPS dan disimpan terpisah dari CSV sumber asli BPS."
           spacing="sm"
         >
           <Card accent="navy" padding="lg" className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <Badge variant="primary" className="font-mono">Simpangan Baku Populasi (N = 15)</Badge>
               <Badge variant="supporting" className="font-mono">Konvergensi Deskriptif (n = 15)</Badge>
-              <Badge variant="warning">Bukan Rilis Resmi BPS</Badge>
             </div>
             <p className="text-xs font-semibold text-li-navy">
               Dihitung oleh SigerScope dari data BPS, bukan rilis resmi BPS.
@@ -1171,7 +1161,7 @@ export default function MetodologiPage() {
           id="tim-pengembang"
           kicker="13 · Identitas Pengembang"
           title="Tim Pengembang"
-          description="Informasi tim penyusun untuk keikutsertaan AI &amp; Coding Dashboard Challenge 2026 (subtema Sosial dan Kependudukan)."
+          description="Informasi tim pengembang dashboard SigerScope."
           spacing="sm"
         >
           <Card padding="lg" accent="navy">

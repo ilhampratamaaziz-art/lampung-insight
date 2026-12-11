@@ -568,7 +568,7 @@ export function SensitivityDumbbellChart({
       methodBadge="Uji Nilai Ekstrem · Aturan 1,5 IQR"
       accent="navy"
       readingGuide="Koefisien mendekati +1 berarti dua indikator cenderung bergerak searah, mendekati −1 berarti berlawanan arah, dan mendekati 0 berarti lemah (bukan sebab-akibat)."
-      sourceAttribution="Data resmi BPS Provinsi Lampung & analisis korelasi SigerScope (2021–2025)."
+      sourceAttribution="Data BPS Provinsi Lampung & analisis korelasi SigerScope (2021–2025)."
       contextualNote="Temuan kunci: mengecualikan sementara 10 observasi RLS bertanda IQR (Bandar Lampung & Metro 2021–2025) mengubah Pearson Kemiskinan–RLS dari −0,222 menjadi +0,427. Dataset utama TIDAK diubah dan tetap mempertahankan seluruh 75 observasi; pemisahan ini hanya pembanding sementara, bukan dataset pengganti."
       accessibleSummary="Pearson Kemiskinan–RLS berubah tanda dari −0,222 (n=75) menjadi +0,427 (n=65) saat 10 observasi RLS perkotaan dikecualikan sementara; Kemiskinan–UHH berubah dari −0,436 ke −0,386 (n=73); RLS–UHH melemah dari +0,677 ke +0,331 (n=65)."
       accessibleTableLabel="Lihat tabel perbandingan korelasi Pearson & Spearman"

@@ -241,7 +241,7 @@ export function RegionalTypologySection({
               (Median Pembanding: Kemiskinan{" "}
               {formatIdNumber(medians.kemiskinan, 2)}%, Lama Sekolah{" "}
               {formatIdNumber(medians.rls, 2)} tahun, UHH{" "}
-              {formatIdNumber(medians.uhh, 2)} tahun) — {attributionLabel}
+              {formatIdNumber(medians.uhh, 2)} tahun)
             </caption>
             <thead>
               <tr className="border-b border-li-border bg-li-surface-muted text-li-navy">
@@ -360,7 +360,7 @@ export function RegionalTypologySection({
         Lampung Timur tepat di median UHH 74,54 tahun) sehingga tidak masuk
         kriteria tantangan pada dimensi tersebut. Kategori ini tidak membuktikan
         sebab-akibat dan dapat menjadi bahan pertimbangan awal sebelum
-        pemeriksaan data mikro lebih lanjut. {attributionLabel}
+        pemeriksaan data mikro lebih lanjut.
       </Alert>
     </div>
   );

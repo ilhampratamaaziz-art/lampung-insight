@@ -6,14 +6,11 @@ export const SITE_IDENTITY = {
   problemSubtitle:
     "Kesenjangan Kemiskinan, Pendidikan, dan Kesehatan di 15 Kabupaten/Kota Lampung, 2021–2025",
   category: "Regional Development Intelligence",
-  competitionSubtheme: "Sosial dan Kependudukan",
   subtitle: "Regional Development Intelligence",
   mandatoryFooterDescription:
-    "Regional Development Intelligence independen untuk melihat data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) dari sumber resmi Badan Pusat Statistik (BPS).",
+    "Regional Development Intelligence independen untuk melihat data kesejahteraan masyarakat Provinsi Lampung (kemiskinan, pendidikan, dan kesehatan) dari sumber Badan Pusat Statistik (BPS).",
   nonAffiliationNotice:
     "Platform ini bukan situs web resmi dan tidak berafiliasi maupun mendapat dukungan kelembagaan dari Badan Pusat Statistik (BPS) atau instansi pemerintah.",
-  privacyNotice:
-    "Privasi: Rilis awal tidak menggunakan pelacakan atau analitik pengunjung.",
   copyrightNotice:
     "© 2026 SigerScope — Regional Development Intelligence.",
   platformScopeNotice:

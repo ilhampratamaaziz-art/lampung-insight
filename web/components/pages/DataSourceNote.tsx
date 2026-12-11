@@ -16,7 +16,7 @@ export function DataSourceNote({
   if (!prov) {
     return (
       <SourceAttribution
-        referencePeriod="2021–2025 (data resmi BPS)"
+        referencePeriod="2021–2025 (BPS Provinsi Lampung)"
         includeWilkerstatDisclaimer={includeWilkerstatDisclaimer}
       />
     );

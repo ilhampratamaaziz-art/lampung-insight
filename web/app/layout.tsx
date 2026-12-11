@@ -50,7 +50,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   ...(verifiedSiteUrl ? { metadataBase: new URL(verifiedSiteUrl) } : {}),
   title: `${SITE_IDENTITY.headline.replace(/\.$/, "")} — ${SITE_IDENTITY.problemSubtitle} | ${SITE_IDENTITY.name}`,
-  description: `${SITE_IDENTITY.problemSubtitle}. Dashboard publik independen (bukan situs resmi BPS) berbasis 225 observasi data resmi BPS.`,
+  description: `${SITE_IDENTITY.problemSubtitle}. Dashboard publik independen berbasis 225 observasi data BPS.`,
   icons: {
     icon: [
       { url: "/images/sigerscope-favicon-32.png", sizes: "32x32", type: "image/png" },
