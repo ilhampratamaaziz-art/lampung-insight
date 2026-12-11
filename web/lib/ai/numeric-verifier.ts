@@ -178,6 +178,13 @@ function hasForbiddenMethodologyProse(text: string): boolean {
   return false;
 }
 
+function hasUnexpectedClarificationProse(text: string): boolean {
+  const normalized = normalizeText(text);
+  return /\b(?:perlu\s+klarifikasi|mohon\s+(?:tentukan|sebutkan|pilih)\s+(?:indikator|wilayah|tahun)|indikator\s+(?:apa|mana)\s+yang\s+ingin|silakan\s+(?:pilih|tentukan|sebutkan)\s+(?:indikator|wilayah|tahun)|belum\s+dapat\s+menentukan\s+indikator)\b/i.test(
+    normalized
+  );
+}
+
 /**
  * Collects all verified numeric values produced in the `AiAnalysisBundle`
  * (including evidence items, fences, rankings, counts, and annual correlations)
@@ -650,6 +657,17 @@ export function verifyNarrativeOrFallback(
       code: "FORBIDDEN_METHODOLOGY_CLAIM",
       message:
         "Narasi kandidat mengandung klaim metodologis keliru (mis. rata-rata berbobot penduduk atau kesalahan validasi BPS).",
+    });
+  }
+
+  if (
+    bundle.result.status === "ok" &&
+    hasUnexpectedClarificationProse(combinedProse)
+  ) {
+    issues.push({
+      code: "LLM_UNEXPECTED_CLARIFICATION",
+      message:
+        "Narasi LLM meminta klarifikasi padahal intent router dan statistical engine telah mendeteksi indikator dan menghasilkan bukti terverifikasi.",
     });
   }
 

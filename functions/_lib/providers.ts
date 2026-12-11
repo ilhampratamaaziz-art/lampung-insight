@@ -11,7 +11,10 @@
  *   verified `AiAnalysisBundle` evidence produced by Phase 2A.
  */
 
-import type { AiAnalysisBundle } from "../../web/lib/ai/types";
+import type {
+  AiAnalysisBundle,
+  RoutedIntentResult,
+} from "../../web/lib/ai/types";
 import { narrateAnalysisBundle } from "../../web/lib/ai/deterministic-narrator";
 import type { AiFunctionEnv, SanitizedHistoryTurn } from "./security";
 
@@ -76,7 +79,8 @@ const SYSTEM_INSTRUCTION = [
   "8. Tulis seluruh narasi dalam Bahasa Indonesia yang jelas, ringkas, objektif, dan berlaras statistik resmi.",
   "9. Buat `summary` dan setiap butir `keyFindings` singkat, padat, dan langsung menjawab pertanyaan tanpa mengulang bukti yang sama; tetap sertakan seluruh `claims` yang diperlukan untuk mendukung setiap angka faktual yang dikutip agar lolos verifikasi.",
   "10. JANGAN PERNAH memasukkan pertanyaan lanjutan atau saran pertanyaan ke dalam `keyFindings` maupun classification `scope_boundary`; pertanyaan lanjutan HANYA boleh ditulis di array `followUpSuggestions`.",
-  "11. Keluarkan HANYA objek JSON valid sesuai skema yang diminta tanpa teks pembuka atau markdown fence.",
+  "11. Hasil intent router sudah tercantum pada field `intentRouterResult` (termasuk indikator, tahun, dan wilayah yang terdeteksi). DILARANG KERAS meminta klarifikasi, menyatakan 'Perlu Klarifikasi', atau meminta pengguna menentukan/memilih indikator apabila `intentRouterResult.detectedIndicators` tidak kosong atau `VERIFIED_EVIDENCE` sudah tersedia; jawab langsung menggunakan angka dari `VERIFIED_EVIDENCE`.",
+  "12. Keluarkan HANYA objek JSON valid sesuai skema yang diminta tanpa teks pembuka atau markdown fence.",
 ].join("\n");
 
 /**
@@ -86,7 +90,8 @@ const SYSTEM_INSTRUCTION = [
 export function buildGroundedUserPrompt(
   userMessage: string,
   bundle: AiAnalysisBundle,
-  history: readonly SanitizedHistoryTurn[]
+  history: readonly SanitizedHistoryTurn[],
+  route?: RoutedIntentResult
 ): string {
   const baseline = narrateAnalysisBundle(bundle, "deterministic_primary");
 
@@ -103,9 +108,27 @@ export function buildGroundedUserPrompt(
     calculationMethod: ev.calculationMethod,
   }));
 
+  const detectedIndicators = route
+    ? [...route.entities.indicators]
+    : [...new Set(bundle.evidence.map((ev) => ev.indicatorId))];
+  const detectedYears = route
+    ? [...route.entities.years]
+    : [];
+  const detectedRegions = route
+    ? route.entities.regions.map((r) => r.canonicalName)
+    : [];
+
   const contextPayload = {
     capability: bundle.capability,
     analysisType: bundle.analysisType,
+    intentRouterResult: {
+      status: "routed",
+      intent: route?.intent ?? bundle.capability,
+      analysisType: route?.analysisType ?? bundle.analysisType,
+      detectedIndicators,
+      detectedYears,
+      detectedRegions,
+    },
     sourceInstitution: bundle.provenance.sourceInstitution,
     coveragePeriod: bundle.provenance.coveragePeriod,
     datasetVersion: bundle.provenance.datasetVersion,
@@ -316,6 +339,7 @@ export async function callGeminiNarrator(options: {
   readonly userMessage: string;
   readonly bundle: AiAnalysisBundle;
   readonly history: readonly SanitizedHistoryTurn[];
+  readonly route?: RoutedIntentResult;
   readonly fetchImpl?: FetchLike;
   readonly timeoutMs?: number;
 }): Promise<ProviderCallResult> {
@@ -327,7 +351,8 @@ export async function callGeminiNarrator(options: {
   const userPrompt = buildGroundedUserPrompt(
     options.userMessage,
     options.bundle,
-    options.history
+    options.history,
+    options.route
   );
 
   const requestBody = {
@@ -517,6 +542,7 @@ export async function callGroqNarrator(options: {
   readonly userMessage: string;
   readonly bundle: AiAnalysisBundle;
   readonly history: readonly SanitizedHistoryTurn[];
+  readonly route?: RoutedIntentResult;
   readonly fetchImpl?: FetchLike;
   readonly timeoutMs?: number;
 }): Promise<ProviderCallResult> {
@@ -528,7 +554,8 @@ export async function callGroqNarrator(options: {
   const userPrompt = buildGroundedUserPrompt(
     options.userMessage,
     options.bundle,
-    options.history
+    options.history,
+    options.route
   );
 
   const responseFormat = supportsStrictGroqJsonSchema(model)

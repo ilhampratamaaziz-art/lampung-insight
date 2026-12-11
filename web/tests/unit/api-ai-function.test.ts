@@ -1130,5 +1130,111 @@ describe("Cloudflare Pages Function /api/ai — Handler, Providers & Security (P
       expect(missingIndBody.followUpSuggestions).toEqual(["Kemiskinan", "RLS", "UHH"]);
       expect(spyZero).not.toHaveBeenCalled();
     });
+
+    it("passes detected intentRouterResult to LLM and rejects spurious LLM clarification with deterministic answer", async () => {
+      const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
+      const capturedBodies: string[] = [];
+      try {
+        const spuriousClarificationFetch = vi
+          .fn<FetchLike>()
+          .mockImplementation(async (url, init) => {
+            const urlStr = String(url);
+            capturedBodies.push(String(init?.body ?? ""));
+            const spuriousNarrative = {
+              summary:
+                "Perlu Klarifikasi: Mohon tentukan indikator yang ingin diperingkatkan (Kemiskinan, RLS, atau UHH).",
+              keyFindings: [
+                {
+                  title: "Klarifikasi Diperlukan",
+                  detail: "Silakan pilih indikator terlebih dahulu.",
+                  classification: "scope_boundary",
+                },
+              ],
+              claims: [
+                {
+                  claimId: "c1",
+                  indicatorId: "kemiskinan",
+                  regionCode: "1806",
+                  regionName: "Lampung Utara",
+                  period: "2025",
+                  numericValue: 15.78,
+                  unit: "%",
+                  calculationMethod: "Observasi langsung BPS",
+                  evidenceRef: "rank_obs:kemiskinan:1806:2025",
+                  statement: "Lampung Utara 2025 sebesar 15,78%.",
+                },
+              ],
+              followUpSuggestions: ["Kemiskinan", "RLS", "UHH"],
+            };
+
+            if (urlStr.includes("generativelanguage.googleapis.com")) {
+              return new Response(
+                JSON.stringify({
+                  candidates: [
+                    {
+                      finishReason: "STOP",
+                      content: { parts: [{ text: JSON.stringify(spuriousNarrative) }] },
+                    },
+                  ],
+                }),
+                { status: 200, headers: { "Content-Type": "application/json" } }
+              );
+            }
+
+            return new Response(
+              JSON.stringify({
+                choices: [
+                  {
+                    message: { content: JSON.stringify(spuriousNarrative) },
+                  },
+                ],
+              }),
+              { status: 200, headers: { "Content-Type": "application/json" } }
+            );
+          });
+
+        const res = await handleAiRequest(
+          makePostRequest({
+            message: "Wilayah mana yang kemiskinannya tertinggi tahun 2025?",
+          }),
+          { GEMINI_API_KEY: FAKE_GEMINI_KEY, GROQ_API_KEY: FAKE_GROQ_KEY },
+          { fetchImpl: spuriousClarificationFetch }
+        );
+
+        expect(res.status).toBe(200);
+        expect(res.headers.get("X-Lampung-AI-Mode")).toBe("deterministic_fallback");
+        expect(res.headers.get("X-Lampung-AI-Provider")).toBe("deterministic");
+
+        const body = (await res.json()) as AiVerifiedResponse;
+        expect(body.status).toBe("ok");
+        expect(body.mode).toBe("deterministic_fallback");
+        expect(body.capability).toBe("insight_generator");
+        expect(body.summary).toContain("Lampung Utara");
+        expect(body.summary).toContain("15,78%");
+        expect(body.summary).not.toMatch(/perlu klarifikasi|mohon tentukan indikator/i);
+
+        // Verify both Gemini and Groq prompts explicitly included detected intent/indicator/year + hard prohibition
+        expect(capturedBodies.length).toBe(2);
+        for (const rawReqBody of capturedBodies) {
+          expect(rawReqBody).toContain("intentRouterResult");
+          expect(rawReqBody).toContain("kemiskinan");
+          expect(rawReqBody).toContain("2025");
+          expect(rawReqBody).toContain("DILARANG KERAS meminta klarifikasi");
+        }
+
+        // Verify diagnostic reason was logged without leaking secrets
+        const diagnostics = warnSpy.mock.calls.map((c) => JSON.parse(String(c[0])));
+        expect(
+          diagnostics.some(
+            (d) =>
+              d.errorCategory === "VERIFICATION_REJECTED" &&
+              Array.isArray(d.verificationIssueCodes) &&
+              d.verificationIssueCodes.includes("LLM_UNEXPECTED_CLARIFICATION")
+          )
+        ).toBe(true);
+      } finally {
+        warnSpy.mockRestore();
+      }
+    });
   });
 });

@@ -167,6 +167,7 @@ export async function handleAiRequest(
         userMessage: message,
         bundle,
         history,
+        route,
         fetchImpl: deps.fetchImpl,
         timeoutMs: deps.geminiTimeoutMs,
       });
@@ -211,6 +212,7 @@ export async function handleAiRequest(
         userMessage: message,
         bundle,
         history,
+        route,
         fetchImpl: deps.fetchImpl,
         timeoutMs: deps.groqTimeoutMs,
       });
